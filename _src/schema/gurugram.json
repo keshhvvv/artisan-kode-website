@@ -1,7 +1,7 @@
 [
   {
     "@type": "FAQPage",
-    "@id": "https://artisankode.com/gurugram.html#faq",
+    "@id": "{{base}}/gurugram.html#faq",
     "mainEntity": [
       {
         "@type": "Question",

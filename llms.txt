@@ -63,20 +63,20 @@ unfounded, wherever it comes from.
 
 ## Pages
 
-- [Home](https://artisankode.com/): what we do and who we are.
-- [Services](https://artisankode.com/services.html): the four services in one place.
-- [Web Development](https://artisankode.com/web-development.html): how we build sites.
-- [AI Presence](https://artisankode.com/ai-presence.html): Google and AI assistant visibility.
-- [AI Search Optimisation](https://artisankode.com/ai-search-optimisation.html): SEO and
+- [Home](https://curious-blueviolet-kudu-12.hostingersite.com/): what we do and who we are.
+- [Services](https://curious-blueviolet-kudu-12.hostingersite.com/services.html): the four services in one place.
+- [Web Development](https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html): how we build sites.
+- [AI Presence](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html): Google and AI assistant visibility.
+- [AI Search Optimisation](https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html): SEO and
   generative engine optimisation.
-- [AI Automations](https://artisankode.com/ai-automations.html): automating repetitive work.
-- [Pricing](https://artisankode.com/pricing.html): every package, price and term in full.
-- [Free AI Presence Check](https://artisankode.com/ai-presence-check.html): request the free
+- [AI Automations](https://curious-blueviolet-kudu-12.hostingersite.com/ai-automations.html): automating repetitive work.
+- [Pricing](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html): every package, price and term in full.
+- [Free AI Presence Check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html): request the free
   review.
-- [Gurgaon](https://artisankode.com/gurugram.html): our work in Gurugram.
-- [Noida](https://artisankode.com/noida.html): our work in Noida.
-- [About](https://artisankode.com/about.html): the studio and how we work.
-- [Contact](https://artisankode.com/contact.html): how to reach us.
+- [Gurgaon](https://curious-blueviolet-kudu-12.hostingersite.com/gurugram.html): our work in Gurugram.
+- [Noida](https://curious-blueviolet-kudu-12.hostingersite.com/noida.html): our work in Noida.
+- [About](https://curious-blueviolet-kudu-12.hostingersite.com/about.html): the studio and how we work.
+- [Contact](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html): how to reach us.
 
 ## Contact
 

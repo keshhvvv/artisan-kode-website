@@ -506,7 +506,7 @@ export function mountGlass(host, { model, models } = {}) {
     const wide = window.innerWidth >= 1000;
     if (isHero) {
       // Wide: towers stand right of the headline. Narrow: above it.
-      stage.position.set(wide ? Math.min(w / h, 2.1) * 1.24 : 0, wide ? 0.05 : 0.7, 0);
+      stage.position.set(wide ? Math.min(w / h, 2.1) * 1.32 : 0, wide ? 0.05 : 0.7, 0);
       stage.scale.setScalar(wide ? 1.02 : Math.min(0.92, (w / h) * 1.12));
     } else {
       stage.position.set(0, 0, 0);

@@ -27,9 +27,9 @@ $src  = Join-Path $root '_src'
 # Site configuration
 # ---------------------------------------------------------------------------
 
-# PLACEHOLDER DOMAIN - nothing has been registered. Change this one value and
-# rebuild once the real domain is decided.
-$BASE = 'https://artisankode.com'
+# The address the site is served from. This is the free temporary Hostinger
+# address; change this one value and rebuild when the real domain is ready.
+$BASE = 'https://curious-blueviolet-kudu-12.hostingersite.com'
 
 $SITE = @{
     Name        = 'Artisan Kode'
@@ -299,7 +299,7 @@ function Get-SchemaJson {
     # the graph as raw JSON, which keeps those files readable and hand-editable.
     $extraPath = Join-Path $src "schema/$Slug.json"
     if (Test-Path $extraPath) {
-        $extraRaw = ([System.IO.File]::ReadAllText($extraPath)).Trim()
+        $extraRaw = ([System.IO.File]::ReadAllText($extraPath)).Replace('{{base}}', $BASE).Trim()
         if ($extraRaw.StartsWith('[')) {
             $extraRaw = $extraRaw.Substring(1, $extraRaw.Length - 2).Trim()
         }

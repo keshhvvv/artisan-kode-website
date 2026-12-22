@@ -1,7 +1,7 @@
 [
   {
     "@type": "FAQPage",
-    "@id": "https://artisankode.com/noida.html#faq",
+    "@id": "{{base}}/noida.html#faq",
     "mainEntity": [
       {
         "@type": "Question",

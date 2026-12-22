@@ -1,10 +1,10 @@
 [
   {
     "@type": "Service",
-    "@id": "https://artisankode.com/ai-presence-check.html#service",
+    "@id": "{{base}}/ai-presence-check.html#service",
     "name": "AI Presence Check",
     "serviceType": "Free online visibility assessment",
-    "provider": { "@id": "https://artisankode.com/#organisation" },
+    "provider": { "@id": "{{base}}/#organisation" },
     "areaServed": [
       { "@type": "City", "name": "Gurugram" },
       { "@type": "City", "name": "Noida" },
@@ -16,7 +16,7 @@
       "price": "0",
       "priceCurrency": "INR",
       "availability": "https://schema.org/InStock",
-      "url": "https://artisankode.com/ai-presence-check.html"
+      "url": "{{base}}/ai-presence-check.html"
     }
   }
 ]

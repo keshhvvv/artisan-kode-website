@@ -3,8 +3,8 @@
 Static site for Artisan Kode: web development, AI presence, AI search
 optimisation and AI automations for businesses in Gurgaon and Noida.
 
-**Nothing here is live.** No domain has been bought and the site has not been
-deployed anywhere. See [Before it goes live](#before-it-goes-live).
+No domain has been bought. The site is prepared for a free
+temporary Hostinger address. See [Before it goes live](#before-it-goes-live).
 
 ---
 
@@ -129,7 +129,7 @@ Flip both flags to `$false` and rebuild. The placeholder styling disappears and
 `build.ps1` has:
 
 ```powershell
-$BASE = 'https://artisankode.com'   # PLACEHOLDER - no domain registered
+$BASE = 'https://curious-blueviolet-kudu-12.hostingersite.com'   # free temporary address
 ```
 
 This feeds canonical URLs, the sitemap, `llms.txt` and the Open Graph image

@@ -35,4 +35,4 @@ Allow: /
 User-agent: Bytespider
 Allow: /
 
-Sitemap: https://artisankode.com/sitemap.xml
+Sitemap: https://curious-blueviolet-kudu-12.hostingersite.com/sitemap.xml
