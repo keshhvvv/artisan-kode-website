@@ -7,27 +7,33 @@ body_class: page-home
 ---
 
 <section class="hero">
-  <div class="hero__glass" data-glass="skyline" data-stage="hero" aria-hidden="true"></div>
-
   <div class="shell hero__inner">
-    <h1 class="hero__title">
-      <span class="line-mask"><span>Built by hand.</span></span>
-      <span class="line-mask"><span>Found by machines.</span></span>
-    </h1>
+    <picture class="hero__mark">
+      <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/mark.webp" type="image/webp">
+      <img src="/assets/img/mark-bang.svg" width="512" height="512" alt="" fetchpriority="high">
+    </picture>
 
-    <div class="hero__foot">
-      <p class="lead">
-        Artisan Kode is a web studio in Gurugram. We build fast websites for
-        businesses in Gurgaon and Noida, then make sure Google and AI
-        assistants can find, read and trust them.
-      </p>
-      <div class="hero__actions">
-        <a class="btn btn--primary btn--lg" href="/ai-presence-check.html" data-magnetic>
-          <span class="btn__label">Get your free AI Presence Check</span>
-        </a>
-        <a class="btn btn--ghost btn--lg" href="#pricing">
-          <span class="btn__label">See prices</span>
-        </a>
+    <div class="hero__copy">
+      <h1 class="hero__title">
+        <span class="line-mask"><span>Built by hand.</span></span>
+        <span class="line-mask"><span>Found by</span></span>
+        <span class="line-mask"><span>machines.</span></span>
+      </h1>
+
+      <div class="hero__foot">
+        <p class="lead">
+          Artisan Kode is a web studio in Gurugram. We build fast websites for
+          businesses in Gurgaon and Noida, then make sure Google and AI
+          assistants can find, read and trust them.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="/ai-presence-check.html" data-magnetic>
+            <span class="btn__label">Get your free AI Presence Check</span>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#pricing">
+            <span class="btn__label">See prices</span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -325,41 +331,7 @@ body_class: page-home
           </p></div>
         </div>
       </div>
-
-      <div class="faq__item">
-        <h3>
-          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-5">
-            Do you work with businesses outside Gurgaon and Noida?
-            <span class="faq__icon" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="faq__a" id="faq-5">
-          <div><p>
-            Yes. We are based in Sector 54 on Golf Course Road in Gurugram and
-            most of our work is across Delhi NCR, where we can meet you in
-            person. The work itself does not require it, so we take clients
-            elsewhere in India too — we will just do more of it over calls.
-          </p></div>
-        </div>
-      </div>
-
-      <div class="faq__item">
-        <h3>
-          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-6">
-            Who owns the website when it is finished?
-            <span class="faq__icon" aria-hidden="true"></span>
-          </button>
-        </h3>
-        <div class="faq__a" id="faq-6">
-          <div><p>
-            You do, completely. The domain is registered in your name, the
-            hosting account is yours, and every file we write is handed over.
-            There is no platform you are locked into and no monthly fee required
-            to keep the site online. If you ever want to work with someone else,
-            you take everything with you.
-          </p></div>
-        </div>
-      </div>
+      <p class="faq-more"><a class="service__more" href="/faq.html">Read every question and answer</a></p>
     </div>
   </div>
 </section>
@@ -368,6 +340,7 @@ body_class: page-home
 
 <section class="section closing">
   <div class="shell">
+    <div class="closing__glass" data-glass="skyline" aria-hidden="true"></div>
     <h2>Find out what the internet says about you.</h2>
     <div class="closing__foot">
       <p class="lead">

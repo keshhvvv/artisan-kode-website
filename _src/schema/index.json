@@ -1,63 +1,11 @@
 [
   {
-    "@type": "FAQPage",
-    "@id": "{{base}}/#faq",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Can you guarantee ChatGPT or Gemini will recommend my business?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No, and you should not trust anyone who says otherwise. AI assistants do not sell placements and do not take instructions from agencies. Their answers vary by phrasing, by user and by week. What Artisan Kode does is make your business accurate, consistent and machine-readable everywhere it appears, so that when an assistant builds an answer about businesses like yours, yours is among the information it can actually use."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What does the free AI Presence Check involve?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Artisan Kode looks your business up the way a customer would. We check what Google shows and what your Business Profile is missing, ask the major AI assistants about your business and your category in your area, note where your name, address and phone number disagree across the web, and test your current site on a mid-range phone. You receive a plain-language summary with an ordered list of fixes. It is free, carries no obligation, and the list is yours to act on with or without us."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How long does a website project take?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A typical build runs seven to ten working days from the day Artisan Kode has your content and access, and two to three weeks end to end once review rounds are counted. Google Basics alone is usually three to five working days. Google's own Business Profile verification can add time and is outside our control."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How does payment work at Artisan Kode?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Fifty per cent in advance to begin and fifty per cent on handover. Monthly AI Care is billed month to month and can be stopped at any time with no notice period. Domain and hosting fees are paid by the client directly, in their own name. Artisan Kode tells you what those cost before you commit."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you work with businesses outside Gurgaon and Noida?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Artisan Kode is based in Sector 54 on Golf Course Road in Gurugram and most work is across Delhi NCR, where we can meet clients in person. The work itself does not require it, so we also take clients elsewhere in India and run those projects over calls."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Who owns the website when it is finished?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The client owns it completely. The domain is registered in the client's name, the hosting account is theirs, and every file Artisan Kode writes is handed over. There is no platform lock-in and no monthly fee is required to keep the site online."
-        }
-      }
-    ]
-  },
-  {
     "@type": "OfferCatalog",
     "@id": "{{base}}/#offers",
     "name": "Artisan Kode packages",
-    "provider": { "@id": "{{base}}/#organisation" },
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
     "itemListElement": [
       {
         "@type": "Offer",

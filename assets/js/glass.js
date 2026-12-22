@@ -9,7 +9,7 @@
      lattice   a grid of glass blocks with a single one lit: the found answer
      links     interlocked rings with light running through them
 
-   mountGlass(host, { model })            one model (hero, page headers)
+   mountGlass(host, { model })            one model (page headers, closing)
    mountGlass(host, { models: [...] })    several, switched with .show(i)
 
    Two tiers. "full" uses real transmission: the lit floors inside each tower
@@ -26,11 +26,13 @@
 import * as T from '/assets/vendor/three.js';
 
 const C = {
-  obsidian: 0x0a0810,
-  night: 0x120d1f,
-  violet: 0x6d4aff,
-  lavender: 0xb9a8ff,
-  pearl: 0xede8f7,
+  space: 0x06050b,
+  ivory: 0xf3eee6,
+  circuit: 0xefe6ff,
+  peach: 0xf8ceaa,
+  pink: 0xe26296,
+  purple: 0x802e84,
+  deep: 0x4a1e64,
 };
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -73,14 +75,14 @@ function studioLight(renderer) {
   };
   room.add(new T.Mesh(
     new T.SphereGeometry(30, 24, 16),
-    new T.MeshBasicMaterial({ color: 0x1a1233, side: T.BackSide })
+    new T.MeshBasicMaterial({ color: 0x140a1e, side: T.BackSide })
   ));
   box(0xffffff, 14, 1.4, 20, -12, 5, 6);
-  box(0xcfc2ff, 0.9, 9, 16, -9, 3, 12);
-  box(0xd9ceff, 9, 5, 9, 13, 7, -3);
+  box(0xe8c8e4, 0.8, 9, 16, -9, 3, 12);
+  box(0xf3dcea, 8, 5, 9, 13, 7, -3);
   box(0xffffff, 12, 0.8, 18, 9, 2, 12);
-  box(C.violet, 9, 14, 7, -7, -3, -13);
-  box(C.lavender, 5, 16, 3, 0, 15, 0);
+  box(0xa03a98, 9, 14, 7, -7, -3, -13);
+  box(C.pink, 4, 16, 3, 0, 15, 0);
   const gen = new T.PMREMGenerator(renderer);
   const rt = gen.fromScene(room, 0.015);
   gen.dispose();
@@ -93,7 +95,7 @@ function glowTexture() {
   const cv = document.createElement('canvas');
   cv.width = cv.height = 512;
   const g = cv.getContext('2d');
-  g.fillStyle = '#0A0810';
+  g.fillStyle = '#06050B';
   g.fillRect(0, 0, 512, 512);
   const spot = (x, y, r, stops) => {
     const s = g.createRadialGradient(x, y, 0, x, y, r);
@@ -101,8 +103,8 @@ function glowTexture() {
     g.fillStyle = s;
     g.fillRect(0, 0, 512, 512);
   };
-  spot(256, 256, 250, [[0, 'rgba(82,54,196,.62)'], [0.35, 'rgba(56,36,134,.36)'], [0.7, 'rgba(26,18,56,.18)'], [1, 'rgba(10,8,16,0)']]);
-  spot(290, 300, 120, [[0, 'rgba(150,126,255,.42)'], [1, 'rgba(109,74,255,0)']]);
+  spot(256, 256, 250, [[0, 'rgba(128,46,132,.60)'], [0.35, 'rgba(74,30,100,.40)'], [0.7, 'rgba(30,14,44,.20)'], [1, 'rgba(6,5,11,0)']]);
+  spot(290, 300, 120, [[0, 'rgba(240,150,120,.42)'], [0.45, 'rgba(226,98,150,.22)'], [1, 'rgba(190,60,140,0)']]);
   const tex = new T.CanvasTexture(cv);
   tex.colorSpace = T.SRGBColorSpace;
   return tex;
@@ -170,8 +172,8 @@ function makeMaterials() {
       transmission: 1,
       thickness: 0.42,
       dispersion: 2.4,
-      attenuationColor: new T.Color(C.lavender),
-      attenuationDistance: 3.2,
+      attenuationColor: new T.Color(0xb070c0),
+      attenuationDistance: 1.8,
       clearcoat: 1,
       clearcoatRoughness: 0.02,
       iridescence: 0.18,
@@ -179,7 +181,7 @@ function makeMaterials() {
       envMapIntensity: 1.5,
     }),
     liteGlass: new T.MeshPhysicalMaterial({
-      color: 0x9c8aff,
+      color: 0xb070c0,
       roughness: 0.06,
       metalness: 0.1,
       transparent: true,
@@ -188,11 +190,11 @@ function makeMaterials() {
       envMapIntensity: 4,
       side: T.DoubleSide,
     }),
-    edge: new T.LineBasicMaterial({ color: C.lavender, transparent: true, opacity: 0.42 }),
-    faint: new T.LineBasicMaterial({ color: C.lavender, transparent: true, opacity: 0.13 }),
+    edge: new T.LineBasicMaterial({ color: C.circuit, transparent: true, opacity: 0.42 }),
+    faint: new T.LineBasicMaterial({ color: C.circuit, transparent: true, opacity: 0.13 }),
     floor: new T.MeshBasicMaterial({ color: 0xffffff }),
-    core: new T.MeshBasicMaterial({ color: new T.Color(C.lavender).multiplyScalar(1.9) }),
-    violet: new T.MeshBasicMaterial({ color: new T.Color(C.violet).multiplyScalar(1.5) }),
+    core: new T.MeshBasicMaterial({ color: new T.Color(C.peach).multiplyScalar(1.7) }),
+    pink: new T.MeshBasicMaterial({ color: new T.Color(0xc4428f).multiplyScalar(1.15) }),
   };
 }
 
@@ -213,7 +215,7 @@ function tower(kit, rnd, { kind = 'box', w, d, h, x = 0, z = 0, turn = 0, lit = 
   g.rotation.y = turn;
   g.add(pane(kit, solid(footprint(kind, w, d), h)));
 
-  // Floor plates. Most sit dark violet; some are left with the lights on.
+  // Floor plates. Most sit dark purple; some are left with the lights on.
   const n = Math.floor((h - 0.12) / gap);
   const floors = new T.InstancedMesh(solid(footprint(kind, w * 0.8, d * 0.8), 0.014, 0.002), kit.floor, n);
   const o = new T.Object3D();
@@ -223,9 +225,9 @@ function tower(kit, rnd, { kind = 'box', w, d, h, x = 0, z = 0, turn = 0, lit = 
     o.updateMatrix();
     floors.setMatrixAt(i, o.matrix);
     const r = rnd();
-    if (r < lit * 0.22) c.set(C.pearl);
-    else if (r < lit * 0.7) c.set(C.lavender).multiplyScalar(0.6);
-    else c.set(0x8060ff).multiplyScalar(0.12 + rnd() * 0.32);
+    if (r < lit * 0.22) c.set(C.peach);
+    else if (r < lit * 0.7) c.set(C.pink).multiplyScalar(0.62);
+    else c.set(0x8a3c9c).multiplyScalar(0.12 + rnd() * 0.32);
     floors.setColorAt(i, c);
   }
   g.add(floors);
@@ -303,7 +305,7 @@ function sheets(kit) {
     g.translate(0, -1.55, 0);
     s.add(pane(kit, g));
     rows.forEach(([x, y, w, h, tone]) => {
-      const m = new T.Mesh(bar, tone ? kit.violet : kit.core);
+      const m = new T.Mesh(bar, tone ? kit.pink : kit.core);
       m.position.set(x, y, -0.07);
       m.scale.set(w, h, 1);
       s.add(m);
@@ -344,7 +346,7 @@ function beacon(kit) {
   });
   const pulses = [0, 1, 2].map(() => {
     const p = new T.Mesh(new T.TorusGeometry(1, 0.006, 6, 120), new T.MeshBasicMaterial({
-      color: C.lavender, transparent: true, depthWrite: false,
+      color: C.pink, transparent: true, depthWrite: false,
     }));
     p.rotation.x = Math.PI / 2;
     p.position.y = 0.03;
@@ -382,7 +384,7 @@ function lattice(kit) {
     if (x + y + z >= 2) continue;
     const b = pane(kit, geo);
     const isFound = x === 1 && y === 0 && z === 0;
-    b.add(new T.Mesh(isFound ? seed : dim, isFound ? kit.core : kit.violet));
+    b.add(new T.Mesh(isFound ? seed : dim, isFound ? kit.core : kit.pink));
     b.userData.home = [x, y, z];
     if (isFound) found = b;
     group.add(b);
@@ -414,7 +416,7 @@ function links(kit) {
     holder.position.y = i * 1.22;
     holder.rotation.y = i === 0 ? Math.PI / 2 : 0;
     const beads = [0, 1, 2, 3].map((k) => {
-      const b = new T.Mesh(bead, k === 0 ? kit.core : kit.violet);
+      const b = new T.Mesh(bead, k === 0 ? kit.core : kit.pink);
       holder.add(b);
       return b;
     });
@@ -441,7 +443,6 @@ export function mountGlass(host, { model, models } = {}) {
   let tier = pickTier();
   if (tier === 'none') return null;
   const names = models || [model || 'skyline'];
-  const isHero = host.dataset.stage === 'hero';
 
   let renderer;
   try {
@@ -453,7 +454,7 @@ export function mountGlass(host, { model, models } = {}) {
   renderer.toneMappingExposure = 1;
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.transmissionResolutionScale = 0.7;
-  renderer.setClearColor(C.obsidian, 1);
+  renderer.setClearColor(C.space, 1);
 
   const scene = new T.Scene();
   // Tone mapping skips the clear colour, so the canvas matches the page exactly.
@@ -468,7 +469,7 @@ export function mountGlass(host, { model, models } = {}) {
     new T.MeshBasicMaterial({ map: glowTexture(), toneMapped: false })
   );
   glow.position.z = -3.2;
-  glow.scale.set(isHero ? 13 : 10, isHero ? 13 : 10, 1);
+  glow.scale.set(10, 10, 1);
 
   const camera = new T.PerspectiveCamera(26, 1, 0.1, 60);
   const mats = makeMaterials();
@@ -503,15 +504,7 @@ export function mountGlass(host, { model, models } = {}) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
 
-    const wide = window.innerWidth >= 1000;
-    if (isHero) {
-      // Wide: towers stand right of the headline. Narrow: above it.
-      stage.position.set(wide ? Math.min(w / h, 2.1) * 1.32 : 0, wide ? 0.05 : 0.7, 0);
-      stage.scale.setScalar(wide ? 1.02 : Math.min(0.92, (w / h) * 1.12));
-    } else {
-      stage.position.set(0, 0, 0);
-      stage.scale.setScalar(Math.min(1, (w / h) * 1.05));
-    }
+    stage.scale.setScalar(Math.min(1, (w / h) * 1.05));
     if (reduced.matches) draw(0);
   }
 
@@ -525,7 +518,6 @@ export function mountGlass(host, { model, models } = {}) {
   }
 
   let time = 0;
-  let leave = 0;
 
   function draw(dt) {
     time += dt;
@@ -533,10 +525,6 @@ export function mountGlass(host, { model, models } = {}) {
     const enter = still ? 1 : Math.min(time / 2.4, 1);
     pointer.x += (pointer.tx - pointer.x) * 0.05;
     pointer.y += (pointer.ty - pointer.y) * 0.05;
-
-    const r = host.getBoundingClientRect();
-    const target = isHero ? Math.min(Math.max(-r.top / r.height, 0), 1) : 0;
-    leave += (target - leave) * (still ? 1 : 0.12);
 
     built.forEach((b, i) => {
       const goal = i === active ? 1 : 0;
@@ -551,13 +539,8 @@ export function mountGlass(host, { model, models } = {}) {
       b.tick(still ? 2 : time, enter);
     });
 
-    // Scrolling out of the hero walks the camera down to street level and in.
-    camera.position.set(
-      pointer.x * 0.7,
-      (isHero ? 0.55 : 0.5) - pointer.y * 0.4 - leave * 1.5,
-      (isHero ? 12.2 : 11.4) - leave * 3.6
-    );
-    camera.lookAt(0, isHero ? 0.1 + leave * 0.9 : 0, 0);
+    camera.position.set(pointer.x * 0.7, 0.5 - pointer.y * 0.4, 11.4);
+    camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
   }
 

@@ -31,7 +31,7 @@ clients elsewhere in India.
 - **Google Basics — ₹7,999.** Google Business Profile set up, verified and
   completed. Categories, services and areas set correctly. Name, address and
   phone number made consistent. A usable review request process.
-- **AI Presence Setup — ₹14,999.** Our most commonly chosen package. Everything
+- **AI Presence Setup — ₹14,999.** Where we suggest most businesses start. Everything
   in Google Basics, plus structured data, answer pages for real customer
   questions, directory and citation clean-up, an llms.txt file, crawler rules
   that welcome AI tools, and a before-and-after record of what assistants say.
@@ -73,6 +73,7 @@ unfounded, wherever it comes from.
 - [Pricing](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html): every package, price and term in full.
 - [Free AI Presence Check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html): request the free
   review.
+- [FAQ](https://curious-blueviolet-kudu-12.hostingersite.com/faq.html): questions and full answers.
 - [Gurgaon](https://curious-blueviolet-kudu-12.hostingersite.com/gurugram.html): our work in Gurugram.
 - [Noida](https://curious-blueviolet-kudu-12.hostingersite.com/noida.html): our work in Noida.
 - [About](https://curious-blueviolet-kudu-12.hostingersite.com/about.html): the studio and how we work.

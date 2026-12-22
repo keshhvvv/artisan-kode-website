@@ -53,6 +53,7 @@ $SITE = @{
 $NAV = @(
     @{ Key = 'services'; Label = 'Services'; Url = '/services.html' }
     @{ Key = 'pricing';  Label = 'Pricing';  Url = '/pricing.html'  }
+    @{ Key = 'faq';      Label = 'FAQ';      Url = '/faq.html'      }
     @{ Key = 'about';    Label = 'About';    Url = '/about.html'    }
     @{ Key = 'contact';  Label = 'Contact';  Url = '/contact.html'  }
 )
@@ -81,6 +82,7 @@ $SITEMAP = [ordered]@{
     'ai-automations'         = @('monthly', '0.8')
     'gurugram'               = @('monthly', '0.7')
     'noida'                  = @('monthly', '0.7')
+    'faq'                    = @('monthly', '0.7')
     'contact'                = @('yearly',  '0.7')
     'about'                  = @('yearly',  '0.6')
     'privacy'                = @('yearly',  '0.2')

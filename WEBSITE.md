@@ -42,8 +42,8 @@ the HTML: the site uses ES modules, which browsers refuse to load over
 ## What to upload to the host
 
 Only the generated files: every `.html` in this folder, `assets/`,
-`.htaccess`, `robots.txt`, `sitemap.xml` and `llms.txt`. Leave out `_src/`,
-`tools/`, the `.ps1` scripts and this file.
+`.htaccess`, `robots.txt`, `sitemap.xml`, `llms.txt`, `favicon.ico` and
+`site.webmanifest`. Leave out the brand folders (`logo/`, `icons/`, `web/` and so on), `_src/`, the `.ps1` scripts and this file.
 
 ---
 
@@ -58,11 +58,9 @@ _src/
 assets/
   css/              base.css (tokens, type, motion), layout.css, components.css
   js/               main.js (behaviour), glass.js (the five 3D models)
-  fonts/            Unbounded and Geist, plus a tiny file for the rupee sign
+  fonts/            Jost and Inter, each with a small file for the rupee sign
   vendor/           three.js (only the parts used) and Lenis
-  img/              favicon, apple touch icon, OG card
-tools/
-  make-images.ps1   regenerates apple-touch-icon.png and og.png
+  img/              the brand mark, wordmark, icons and share image
 build.ps1           the static site builder
 serve.ps1           local preview server
 ```
@@ -80,7 +78,7 @@ changing them needs no rebuild — just reload the page.
 Every word on this site is real text in the HTML source, with no hydration
 step. That is the whole point: the site's job is partly to be read by Google
 and by AI assistants, and the surest way to be read is to already be there.
-The 3D hero is the only JavaScript-dependent thing on any page, and it is
+The glass models are the only JavaScript-dependent thing on any page, and they are
 purely decorative.
 
 Three deliberate consequences:
@@ -172,9 +170,19 @@ launch.
 
 ## Images
 
-`assets/img/og.png` (1200x630) is a render of the hero. `apple-touch-icon.png`
-comes from `tools\make-images.ps1`; that script also writes its own simpler
-`og.png`, so keep a copy of the current one if you run it.
+Everything in `assets/img/` is copied from the brand folders, so replace the
+file there if the brand changes:
+
+| Site file | Comes from |
+|---|---|
+| `wordmark.svg` | `logo/artisan-kode-wordmark-ivory.svg` |
+| `mark.webp` | `logo/artisan-kode-mark-transparent.png`, resized |
+| `mark-bang.svg` | `animated/artisan-kode-mark-animated.svg` with its endless loops removed: it plays the big bang once, then the page moves the finished picture gently, which is much lighter on a phone |
+| `favicon.svg`, `apple-touch-icon.png`, `icon-*.png`, `/favicon.ico` | `icons/` |
+| `og.png` | `web/og-share-image-1200x630.png` |
+
+Visitors who ask their device for less motion get `mark.webp` instead of the
+animation.
 
 ---
 
@@ -202,7 +210,7 @@ If you add content later, keep both of these true.
 ## Prices
 
 Set in `_src/pages/pricing.html` and `index.html`, and mirrored in the
-structured data in `_src/schema/index.json`, `_src/schema/pricing.json` and in
+structured data in `_src/schema/index.json` and in
 `_src/llms.txt`. **Change all of them together** or the page and the schema
 will disagree.
 
@@ -222,22 +230,28 @@ Terms: 50% advance, 50% on handover.
 
 | | |
 |---|---|
-| Obsidian | `#0A0810` |
-| Night | `#120D1F` |
-| Violet | `#6D4AFF` |
-| Lavender | `#B9A8FF` |
-| Pearl | `#EDE8F7` |
+| Space | `#06050B` background |
+| Surface | `#120E1C` panels |
+| Ivory | `#F3EEE6` headings and logo |
+| Mist | `#D9D0E6` body text |
+| Pink | `#E26296` links and small highlights |
+| Peach, magenta, purple, violet | `#F8CEAA` `#BE3C8C` `#802E84` `#4A1E64` glass and glows |
 
-Unbounded for headlines, Geist for body. Sentence case everywhere.
+Jost for headlines, Inter for body. Sentence case everywhere. The name in the
+header and footer always comes from the logo file.
+
+The questions on `faq.html` also appear on the home, pricing, web development
+and AI search pages. Change an answer everywhere it appears, and in
+`_src/schema/faq.json`.
 
 The glass models (`assets/js/glass.js`), chosen with `data-glass` in the HTML:
 
 | Name | Used for | Idea |
 |---|---|---|
-| `skyline` | Home, Services, About, area pages | Golf Course Road as a glass maquette |
+| `skyline` | Home (closing), Services, About, area pages | Golf Course Road as a glass maquette |
 | `sheets` | Web development | The layers of a web page |
 | `beacon` | AI presence, free check | A lit core that can be seen from outside |
-| `lattice` | AI search | One lit answer among many blocks |
+| `lattice` | AI search, FAQ | One lit answer among many blocks |
 | `links` | AI automations | Connected steps that run on their own |
 
 Add `?glass=full`, `?glass=lite` or `?glass=none` to any address to preview

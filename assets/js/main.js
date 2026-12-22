@@ -468,7 +468,7 @@ function initServices() {
 
    TO GO LIVE: set data-endpoint on the <form> to your handler URL
    (Web3Forms, Formspree, or your own /api/enquiry) and this will POST to it
-   instead. See README.md. */
+   instead. See WEBSITE.md. */
 
 function serialiseBrief(form) {
   const fd = new FormData(form);
