@@ -7,9 +7,20 @@ body_class: page-home
 ---
 
 <section class="hero">
-  <div class="hero__glass" data-glass="skyline" data-stage="hero" aria-hidden="true"></div>
+  <!-- The big bang: the logo assembling itself, straight from the brand kit.
+       The file carries its own prefers-reduced-motion rule, so a visitor who
+       asks for less motion is served the finished logo as a still. -->
+  <div class="hero__bang" aria-hidden="true">
+    <img class="hero__bang-art" src="/assets/img/brand/logo-animated.svg"
+         alt="" width="1200" height="760" fetchpriority="high" decoding="async">
+  </div>
 
   <div class="shell hero__inner">
+    <p class="hero__essence" data-reveal="fade">
+      Where the artistic soul of a business meets the <em>kode</em> that
+      machines read.
+    </p>
+
     <h1 class="hero__title">
       <span class="line-mask"><span>Built by hand.</span></span>
       <span class="line-mask"><span>Found by machines.</span></span>
@@ -25,14 +36,13 @@ body_class: page-home
         <a class="btn btn--primary btn--lg" href="/ai-presence-check.html" data-magnetic>
           <span class="btn__label">Get your free AI Presence Check</span>
         </a>
-        <a class="btn btn--ghost btn--lg" href="#pricing">
-          <span class="btn__label">See prices</span>
+        <a class="btn btn--ghost btn--lg" href="/plans.html">
+          <span class="btn__label">See plans</span>
         </a>
       </div>
     </div>
   </div>
 </section>
-
 <!-- ===================== What a machine reads ===================== -->
 
 <section class="section" id="why">
@@ -139,7 +149,7 @@ body_class: page-home
 
 <!-- ===================== Pricing ===================== -->
 
-<section class="section" id="pricing">
+<section class="section" id="plans">
   <div class="shell">
     <div class="price-head">
       <h2>Fixed prices, written down.</h2>
@@ -156,13 +166,13 @@ body_class: page-home
         what to fix first.</p>
         <p class="ledger__price">Free</p>
       </a>
-      <a class="ledger__row" href="/pricing.html#google-basics">
+      <a class="ledger__row" href="/plans.html#google-basics">
         <h3>Google Basics</h3>
         <p>Your Google Business Profile set up, verified and completed, with
         matching details across listings.</p>
         <p class="ledger__price">&#8377;7,999</p>
       </a>
-      <a class="ledger__row ledger__row--lead" href="/pricing.html#ai-presence-setup">
+      <a class="ledger__row ledger__row--lead" href="/plans.html#ai-presence-setup">
         <h3>AI Presence Setup</h3>
         <div>
           <p class="ledger__why">Where we suggest most businesses start.</p>
@@ -172,13 +182,13 @@ body_class: page-home
         </div>
         <p class="ledger__price">&#8377;14,999</p>
       </a>
-      <a class="ledger__row" href="/pricing.html#ai-presence-plus">
+      <a class="ledger__row" href="/plans.html#ai-presence-plus">
         <h3>AI Presence Plus</h3>
         <p>Everything in Setup, plus a hand-built website of up to five pages,
         handed over in your name.</p>
         <p class="ledger__price">&#8377;24,999</p>
       </a>
-      <a class="ledger__row" href="/pricing.html#monthly-ai-care">
+      <a class="ledger__row" href="/plans.html#monthly-ai-care">
         <h3>Monthly AI Care</h3>
         <p>A monthly re-check, profile updates, one new answer page and a
         one-page report. Stop any month.</p>
@@ -189,7 +199,7 @@ body_class: page-home
     <p class="ledger__note">
       Domain and hosting are paid by you, in your own name. Larger websites,
       online shops and automations are quoted per project on the same 50/50
-      terms. <a href="/pricing.html">Compare every package</a>
+      terms. <a href="/plans.html">Compare every package</a>
     </p>
   </div>
 </section>

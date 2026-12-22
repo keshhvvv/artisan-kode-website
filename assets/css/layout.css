@@ -96,7 +96,7 @@ section { position: relative; }
 }
 
 .nav.is-stuck {
-  background: color-mix(in oklab, var(--obsidian) 72%, transparent);
+  background: color-mix(in oklab, var(--space) 72%, transparent);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   border-bottom-color: var(--line-faint);
@@ -115,34 +115,44 @@ section { position: relative; }
   justify-content: space-between;
   gap: var(--sp-md);
 }
-
-/* Wordmark */
+/* Logo lockup — the kit's own SVGs: brand star + the "artisan kode" wordmark.
+   The name is never set as live text (the kit says use the logo files), so the
+   accessible name rides on the wordmark's alt text and the link's aria-label. */
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 500;
-  letter-spacing: -0.045em;
-  color: var(--pearl);
+  gap: 0.55rem;
+  color: var(--ivory);
   white-space: nowrap;
 }
 
-.brand__mark {
-  width: 22px;
-  height: 22px;
+.brand__star {
+  width: auto;
+  height: 1.55rem;
   flex: none;
-  color: var(--lavender);
-  transition: rotate 760ms var(--ease-out), color var(--dur-fast) var(--ease-out);
+  transition: transform 760ms var(--ease-out), filter var(--dur-fast) var(--ease-out);
+  filter: drop-shadow(0 0 10px rgba(226, 98, 150, 0.35));
 }
 
-.brand:hover .brand__mark {
-  rotate: 90deg;
-  color: var(--violet);
+.brand__word {
+  width: auto;
+  height: 1.2rem;
+  flex: none;
+  /* Optical: the wordmark's box carries headroom for the star over the i. */
+  margin-top: 0.1em;
 }
 
-.brand__dot { color: var(--violet); }
+.brand:hover .brand__star {
+  transform: rotate(90deg) scale(1.06);
+  filter: drop-shadow(0 0 16px rgba(226, 98, 150, 0.6));
+}
+
+.brand--lg .brand__star { height: 2rem; }
+.brand--lg .brand__word { height: 1.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand:hover .brand__star { transform: none; }
+}
 
 /* Desktop links */
 .nav__links {
@@ -166,24 +176,24 @@ section { position: relative; }
   inset-inline: 0;
   bottom: 0;
   height: 1px;
-  background: var(--lavender);
+  background: var(--circuit);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 420ms var(--ease-out);
 }
 
-.nav__link:hover { color: var(--pearl); }
+.nav__link:hover { color: var(--ivory); }
 
 .nav__link:hover::after {
   transform: scaleX(1);
   transform-origin: left;
 }
 
-.nav__link[aria-current='page'] { color: var(--pearl); }
+.nav__link[aria-current='page'] { color: var(--ivory); }
 
 .nav__link[aria-current='page']::after {
   transform: scaleX(1);
-  background: var(--violet);
+  background: var(--pink);
 }
 
 .nav__actions {
@@ -200,7 +210,7 @@ section { position: relative; }
   margin-right: -10px;
   place-items: center;
   align-content: center;
-  color: var(--pearl);
+  color: var(--ivory);
 }
 
 .nav__toggle span {
@@ -244,7 +254,7 @@ section { position: relative; }
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   padding: var(--nav-h) var(--gutter) var(--sp-lg);
-  background: color-mix(in oklab, var(--obsidian) 94%, transparent);
+  background: color-mix(in oklab, var(--space) 94%, transparent);
   backdrop-filter: blur(26px);
   -webkit-backdrop-filter: blur(26px);
   visibility: hidden;
@@ -257,7 +267,7 @@ section { position: relative; }
    off (older Android browsers, "reduce transparency" settings), that leaves
    the hero headline showing through the menu. Go effectively opaque there. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .drawer { background: color-mix(in oklab, var(--obsidian) 99%, transparent); }
+  .drawer { background: color-mix(in oklab, var(--space) 99%, transparent); }
 }
 
 .drawer.is-open { visibility: visible; opacity: 1; }
@@ -293,7 +303,7 @@ section { position: relative; }
 }
 
 .drawer__list a:hover,
-.drawer__list a[aria-current='page'] { color: var(--pearl); }
+.drawer__list a[aria-current='page'] { color: var(--ivory); }
 
 .drawer__list a span {
   font-size: var(--fs-micro);
@@ -323,7 +333,7 @@ body.is-locked { overflow: hidden; }
   padding-block: var(--sp-xl) var(--sp-md);
   border-top: 1px solid var(--line-faint);
   background:
-    var(--obsidian);
+    var(--space);
 }
 
 .footer__top {
@@ -365,22 +375,22 @@ body.is-locked { overflow: hidden; }
   transition: color var(--dur-fast) var(--ease-out);
 }
 
-.footer__col a:hover { color: var(--lavender); }
+.footer__col a:hover { color: var(--circuit); }
 
 /* The name, set as wide as the page, sunk into the floor */
 .footer__mark {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: min(12.4vw, 12.5rem);
+  font-weight: 400;
+  font-size: min(11.2vw, 11.5rem);
   line-height: 0.9;
-  letter-spacing: -0.06em;
+  /* The name is always lowercase, with the kit's own tracking. */
+  letter-spacing: var(--logo-tracking);
   white-space: nowrap;
   color: transparent;
-  background: linear-gradient(180deg, rgba(185, 168, 255, 0.34), rgba(109, 74, 255, 0.04) 88%);
+  background: linear-gradient(180deg, rgba(248, 206, 170, 0.30), rgba(128, 46, 132, 0.06) 88%);
   -webkit-background-clip: text;
   background-clip: text;
   padding-bottom: 0.12em;
-  margin-left: -0.04em;
 }
 
 .footer__bottom {
@@ -401,7 +411,7 @@ body.is-locked { overflow: hidden; }
   gap: var(--sp-sm) var(--sp-md);
 }
 
-.footer__bottom a:hover { color: var(--lavender); }
+.footer__bottom a:hover { color: var(--circuit); }
 
 @media (max-width: 960px) {
   .footer__brand { grid-column: 1 / -1; }

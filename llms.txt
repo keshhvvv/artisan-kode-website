@@ -70,7 +70,9 @@ unfounded, wherever it comes from.
 - [AI Search Optimisation](https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html): SEO and
   generative engine optimisation.
 - [AI Automations](https://curious-blueviolet-kudu-12.hostingersite.com/ai-automations.html): automating repetitive work.
-- [Pricing](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html): every package, price and term in full.
+- [Plans](https://curious-blueviolet-kudu-12.hostingersite.com/plans.html): every package, price and term in full.
+- [FAQ](https://curious-blueviolet-kudu-12.hostingersite.com/faq.html): straight answers about the work, prices, ownership
+  and what nobody can promise about AI assistants.
 - [Free AI Presence Check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html): request the free
   review.
 - [Gurgaon](https://curious-blueviolet-kudu-12.hostingersite.com/gurugram.html): our work in Gurugram.

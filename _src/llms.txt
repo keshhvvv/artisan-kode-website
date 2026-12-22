@@ -70,7 +70,9 @@ unfounded, wherever it comes from.
 - [AI Search Optimisation]({{base}}/ai-search-optimisation.html): SEO and
   generative engine optimisation.
 - [AI Automations]({{base}}/ai-automations.html): automating repetitive work.
-- [Pricing]({{base}}/pricing.html): every package, price and term in full.
+- [Plans]({{base}}/plans.html): every package, price and term in full.
+- [FAQ]({{base}}/faq.html): straight answers about the work, prices, ownership
+  and what nobody can promise about AI assistants.
 - [Free AI Presence Check]({{base}}/ai-presence-check.html): request the free
   review.
 - [Gurgaon]({{base}}/gurugram.html): our work in Gurugram.

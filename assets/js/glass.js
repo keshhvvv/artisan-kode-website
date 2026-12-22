@@ -26,11 +26,14 @@
 import * as T from '/assets/vendor/three.js';
 
 const C = {
-  obsidian: 0x0a0810,
-  night: 0x120d1f,
-  violet: 0x6d4aff,
-  lavender: 0xb9a8ff,
-  pearl: 0xede8f7,
+  space:   0x06050b,  /* brand: ak-space   */
+  surface: 0x120e1c,  /* brand: ak-surface */
+  pink:    0xe26296,  /* brand: ak-pink    */
+  circuit: 0xefe6ff,  /* brand: ak-circuit */
+  peach:   0xf8ceaa,  /* brand: ak-peach   */
+  purple:  0x802e84,  /* brand: ak-purple  */
+  magenta: 0xbe3c8c,  /* brand: ak-magenta */
+  core:    0xfff8f0,  /* brand: ak-core    */
 };
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -73,14 +76,14 @@ function studioLight(renderer) {
   };
   room.add(new T.Mesh(
     new T.SphereGeometry(30, 24, 16),
-    new T.MeshBasicMaterial({ color: 0x1a1233, side: T.BackSide })
+    new T.MeshBasicMaterial({ color: 0x1b1428, side: T.BackSide })
   ));
   box(0xffffff, 14, 1.4, 20, -12, 5, 6);
-  box(0xcfc2ff, 0.9, 9, 16, -9, 3, 12);
-  box(0xd9ceff, 9, 5, 9, 13, 7, -3);
+  box(0xf3c6dc, 0.9, 9, 16, -9, 3, 12);
+  box(0xf8ceaa, 9, 5, 9, 13, 7, -3);
   box(0xffffff, 12, 0.8, 18, 9, 2, 12);
-  box(C.violet, 9, 14, 7, -7, -3, -13);
-  box(C.lavender, 5, 16, 3, 0, 15, 0);
+  box(C.pink, 9, 14, 7, -7, -3, -13);
+  box(C.circuit, 5, 16, 3, 0, 15, 0);
   const gen = new T.PMREMGenerator(renderer);
   const rt = gen.fromScene(room, 0.015);
   gen.dispose();
@@ -93,7 +96,7 @@ function glowTexture() {
   const cv = document.createElement('canvas');
   cv.width = cv.height = 512;
   const g = cv.getContext('2d');
-  g.fillStyle = '#0A0810';
+  g.fillStyle = '#06050B';
   g.fillRect(0, 0, 512, 512);
   const spot = (x, y, r, stops) => {
     const s = g.createRadialGradient(x, y, 0, x, y, r);
@@ -101,8 +104,8 @@ function glowTexture() {
     g.fillStyle = s;
     g.fillRect(0, 0, 512, 512);
   };
-  spot(256, 256, 250, [[0, 'rgba(82,54,196,.62)'], [0.35, 'rgba(56,36,134,.36)'], [0.7, 'rgba(26,18,56,.18)'], [1, 'rgba(10,8,16,0)']]);
-  spot(290, 300, 120, [[0, 'rgba(150,126,255,.42)'], [1, 'rgba(109,74,255,0)']]);
+  spot(256, 256, 250, [[0, 'rgba(128,46,132,.60)'], [0.35, 'rgba(94,34,104,.34)'], [0.7, 'rgba(52,22,68,.18)'], [1, 'rgba(6,5,11,0)']]);
+  spot(290, 300, 120, [[0, 'rgba(226,98,150,.42)'], [1, 'rgba(248,206,170,0)']]);
   const tex = new T.CanvasTexture(cv);
   tex.colorSpace = T.SRGBColorSpace;
   return tex;
@@ -170,7 +173,7 @@ function makeMaterials() {
       transmission: 1,
       thickness: 0.42,
       dispersion: 2.4,
-      attenuationColor: new T.Color(C.lavender),
+      attenuationColor: new T.Color(0xd79ac2),
       attenuationDistance: 3.2,
       clearcoat: 1,
       clearcoatRoughness: 0.02,
@@ -179,7 +182,7 @@ function makeMaterials() {
       envMapIntensity: 1.5,
     }),
     liteGlass: new T.MeshPhysicalMaterial({
-      color: 0x9c8aff,
+      color: 0xd49ac8,
       roughness: 0.06,
       metalness: 0.1,
       transparent: true,
@@ -188,11 +191,11 @@ function makeMaterials() {
       envMapIntensity: 4,
       side: T.DoubleSide,
     }),
-    edge: new T.LineBasicMaterial({ color: C.lavender, transparent: true, opacity: 0.42 }),
-    faint: new T.LineBasicMaterial({ color: C.lavender, transparent: true, opacity: 0.13 }),
+    edge: new T.LineBasicMaterial({ color: C.circuit, transparent: true, opacity: 0.42 }),
+    faint: new T.LineBasicMaterial({ color: C.circuit, transparent: true, opacity: 0.13 }),
     floor: new T.MeshBasicMaterial({ color: 0xffffff }),
-    core: new T.MeshBasicMaterial({ color: new T.Color(C.lavender).multiplyScalar(1.9) }),
-    violet: new T.MeshBasicMaterial({ color: new T.Color(C.violet).multiplyScalar(1.5) }),
+    core: new T.MeshBasicMaterial({ color: new T.Color(C.circuit).multiplyScalar(1.9) }),
+    violet: new T.MeshBasicMaterial({ color: new T.Color(C.pink).multiplyScalar(1.5) }),
   };
 }
 
@@ -223,9 +226,9 @@ function tower(kit, rnd, { kind = 'box', w, d, h, x = 0, z = 0, turn = 0, lit = 
     o.updateMatrix();
     floors.setMatrixAt(i, o.matrix);
     const r = rnd();
-    if (r < lit * 0.22) c.set(C.pearl);
-    else if (r < lit * 0.7) c.set(C.lavender).multiplyScalar(0.6);
-    else c.set(0x8060ff).multiplyScalar(0.12 + rnd() * 0.32);
+    if (r < lit * 0.22) c.set(C.core);
+    else if (r < lit * 0.7) c.set(C.circuit).multiplyScalar(0.6);
+    else c.set(C.magenta).multiplyScalar(0.12 + rnd() * 0.32);
     floors.setColorAt(i, c);
   }
   g.add(floors);
@@ -344,7 +347,7 @@ function beacon(kit) {
   });
   const pulses = [0, 1, 2].map(() => {
     const p = new T.Mesh(new T.TorusGeometry(1, 0.006, 6, 120), new T.MeshBasicMaterial({
-      color: C.lavender, transparent: true, depthWrite: false,
+      color: C.circuit, transparent: true, depthWrite: false,
     }));
     p.rotation.x = Math.PI / 2;
     p.position.y = 0.03;
@@ -453,7 +456,7 @@ export function mountGlass(host, { model, models } = {}) {
   renderer.toneMappingExposure = 1;
   renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.transmissionResolutionScale = 0.7;
-  renderer.setClearColor(C.obsidian, 1);
+  renderer.setClearColor(C.space, 1);
 
   const scene = new T.Scene();
   // Tone mapping skips the clear colour, so the canvas matches the page exactly.

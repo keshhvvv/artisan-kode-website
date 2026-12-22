@@ -52,7 +52,8 @@ $SITE = @{
 # key, label, url - the desktop navigation
 $NAV = @(
     @{ Key = 'services'; Label = 'Services'; Url = '/services.html' }
-    @{ Key = 'pricing';  Label = 'Pricing';  Url = '/pricing.html'  }
+    @{ Key = 'plans';    Label = 'Plans';    Url = '/plans.html'    }
+    @{ Key = 'faq';      Label = 'FAQ';      Url = '/faq.html'      }
     @{ Key = 'about';    Label = 'About';    Url = '/about.html'    }
     @{ Key = 'contact';  Label = 'Contact';  Url = '/contact.html'  }
 )
@@ -75,7 +76,8 @@ $SITEMAP = [ordered]@{
     'services'               = @('monthly', '0.9')
     'ai-presence'            = @('monthly', '0.9')
     'ai-presence-check'      = @('monthly', '0.9')
-    'pricing'                = @('monthly', '0.9')
+    'plans'                  = @('monthly', '0.9')
+    'faq'                    = @('monthly', '0.8')
     'web-development'        = @('monthly', '0.8')
     'ai-search-optimisation' = @('monthly', '0.8')
     'ai-automations'         = @('monthly', '0.8')

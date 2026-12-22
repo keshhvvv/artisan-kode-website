@@ -1,0 +1,192 @@
+[
+  {
+    "@type": "FAQPage",
+    "@id": "{{base}}/faq.html#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does the free AI Presence Check actually involve?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We look at what a machine can currently learn about your business: your website’s readable text and structure, your Google Business Profile, how consistently your name, address and phone number appear across the web, and what the big assistants say when asked about your line of work in your area. You get a short written summary of what is missing and what is worth fixing first. It is genuinely free, there is no obligation, and sometimes the answer is that you need less than you thought."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What do you need from me to start?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Less than you would expect. Your business name and address as you want them published, your services and what they cost, your opening hours, and access to your Google Business Profile if one exists. Photographs if you have them. If you do not have written copy, we draft it and you correct it — that is part of the work, not an extra."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does a project take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Seven to ten working days for a build, from the day we have your content and access. The clock stops while we are waiting on you for photos, text or approvals, which is the one thing that genuinely decides whether a project takes a week or a month."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you work with businesses outside Gurgaon and Noida?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. We are based in Sector 54 on Golf Course Road and we know Delhi NCR best, which matters for local search. The build and AI presence work itself is done remotely and works anywhere in India. If you are outside NCR you simply get fewer in-person meetings, not less work."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does payment work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "50% in advance, 50% on handover, by bank transfer or UPI. The advance commits both sides and covers work that starts immediately. The second half is due when you can see exactly what you are paying for, which keeps the incentive where it belongs. Monthly AI Care is billed monthly at ₹4,999."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which plan should I pick?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Start with the free check and let the findings decide. Broadly: Google Basics at ₹7,999 if your Google presence is the weak link, AI Presence Setup at ₹14,999 if you need both a readable site and a clean profile — this is what most businesses take — and AI Presence Plus at ₹24,999 when you have several services or locations to describe properly. Every plan is written out in full."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is GST included in these prices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Prices shown are the service fee. Any applicable taxes are stated clearly on your quotation and invoice before you pay anything, so the total is never a surprise. Ask and we will confirm your exact figure in writing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are there any recurring fees?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "None to us unless you choose Monthly AI Care. You pay your domain registrar annually and your host on their own schedule, both directly and in your own name. Our sites are static files, so hosting is inexpensive and sometimes free at the scale a local business needs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I want to stop midway?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can. You will not owe the second instalment, and we hand over whatever has been completed — profile access, files, drafts — so you are not left with nothing. The advance covers work already done and is not refundable, which is why we agree the scope in writing first."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you offer a guarantee on results?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "We guarantee the work listed in your scope will be completed properly, and we fix anything we got wrong. We do not guarantee rankings, enquiry volumes, or that an AI assistant will name you — nobody controls those, and a guarantee on them would be dishonest."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you guarantee ChatGPT or Gemini will recommend my business?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No, and neither can anyone else. Those systems choose their own words and change weekly. What we do is make sure that the facts about you — what you do, where, for whom, at what price, at what hours — are correct, consistent and readable in the places those systems draw from. That is the part that is actually in anyone’s control."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is this different from ordinary SEO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Classic SEO aims at a ranked list of blue links. An assistant does not hand back a list — it writes one answer, from whatever it can read and reconcile about you. So the work shifts: real text instead of text baked into images, structured data that states the facts outright, consistent details everywhere, and answers to the questions customers actually ask. It helps Google too, because Google reads the same way."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How would I even know if it worked?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "By the things that can be checked. Whether your facts are correct and consistent wherever they appear. Whether your pages are readable without JavaScript. Whether your Google profile is complete and verified. Whether assistants, when asked, describe your business accurately rather than vaguely or wrongly. We record where you stood before and show you the same checks afterwards. We will not invent a number that cannot be measured."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long before anything changes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your own site is correct the day it goes live. Google typically takes a few weeks to re-read a site and a profile. Assistants are slower and far less predictable, because each refreshes what it knows on its own schedule. Anyone quoting you a precise date for that is making it up."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who owns the website when it is finished?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You do, outright, once the final instalment is paid. The domain and hosting accounts are registered in your name from the start, not ours, so nothing is held hostage. You get the files. If you ever want to move to another studio, you can, and we will help you hand over cleanly."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will I be able to edit the site myself?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Text and prices, yes — we show you how, and small edits are quick. Big structural changes are a job for us or for whoever you hand the files to. If you would rather never touch it, Monthly AI Care covers edits along with the rest."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do you use WordPress?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Not by default. Most local business sites are a handful of pages that change a few times a year, and for that a hand-built static site is faster, safer and cheaper to host — nothing to update weekly, nothing to be hacked through a plugin. If you genuinely need a blog your team will write every week, or a shop, we will say so and build on something suited to it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does hosting cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A domain is roughly ₹800 to ₹1,200 a year depending on the extension. Hosting a static site of this size is often free and rarely more than a few hundred rupees a month. You pay both directly, in your own name — we do not mark them up or resell them."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you work with the website I already have?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Often, yes. If the site is sound but unreadable to machines, the AI presence work can be done on it as it stands and that is usually the cheaper path. If it is slow, built entirely out of pictures of text, or broken on a phone, we will tell you plainly that fixing it costs more than replacing it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Who will I actually be dealing with?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Keshav Tyagi, directly. Artisan Kode is a small studio in Gurugram, not an agency with an account-management layer. The person who answers your first message is the person doing the work."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why are there no client logos or testimonials on this site?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because the studio is new and we are not going to invent them. Every figure on this site is a standard we hold ourselves to, never a result we are claiming. When there are real clients who are happy to be named, they will appear here, with their permission, and not before."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How quickly do you reply?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Within one working day. The studio’s hours are Monday to Saturday, 10:00 to 19:00."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I cancel Monthly AI Care?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Any time, with no notice period and no exit fee. It is a monthly arrangement that should hold because it is worth keeping, not because it is hard to leave. Your site and profiles stay yours and keep working exactly as they are."
+        }
+      }
+    ]
+  }
+]

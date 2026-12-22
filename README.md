@@ -1,244 +1,43 @@
-# Artisan Kode — website
-
-Static site for Artisan Kode: web development, AI presence, AI search
-optimisation and AI automations for businesses in Gurgaon and Noida.
-
-No domain has been bought. The site is prepared for a free
-temporary Hostinger address. See [Before it goes live](#before-it-goes-live).
-
----
-
-## Run it
-
-```powershell
-.\serve.ps1
-```
-
-Then open <http://localhost:8080>.
-
-`serve.ps1` builds the site first, then serves it. Options:
-
-```powershell
-.\serve.ps1 -Port 3000    # different port
-.\serve.ps1 -NoBuild      # skip the build, just serve
-.\serve.ps1 -Quiet        # no per-request logging
-```
-
-Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop it.
-
-To build without serving:
-
-```powershell
-.\build.ps1
-```
-
-There is no Node, npm or Python involved — everything runs on the PowerShell
-that ships with Windows. A real server is needed rather than double-clicking
-the HTML: the site uses ES modules, which browsers refuse to load over
-`file://`.
-
----
-
-## What to upload to the host
-
-Only the generated files: every `.html` in this folder, `assets/`,
-`.htaccess`, `robots.txt`, `sitemap.xml` and `llms.txt`. Leave out `_src/`,
-`tools/`, the `.ps1` scripts and this file.
-
----
-
-## How it is put together
-
-```
-_src/
-  shell.html        the one page template everything is wrapped in
-  pages/*.html      page content + front matter (title, description, ...)
-  schema/*.json     extra schema.org nodes, spliced into that page's @graph
-  llms.txt          plain-language summary for AI tools
-assets/
-  css/              base.css (tokens, type, motion), layout.css, components.css
-  js/               main.js (behaviour), glass.js (the five 3D models)
-  fonts/            Unbounded and Geist, plus a tiny file for the rupee sign
-  vendor/           three.js (only the parts used) and Lenis
-  img/              favicon, apple touch icon, OG card
-tools/
-  make-images.ps1   regenerates apple-touch-icon.png and og.png
-build.ps1           the static site builder
-serve.ps1           local preview server
-```
-
-`build.ps1` reads each fragment in `_src/pages/`, wraps it in `_src/shell.html`,
-and writes a standalone `.html` file to the project root — plus `sitemap.xml`,
-`robots.txt` and `llms.txt`. **The `.html` files in the root are generated.
-Edit `_src/`, not them.**
-
-CSS and JS are served straight from `assets/` and are not templated, so
-changing them needs no rebuild — just reload the page.
-
-### Why static HTML and not React
-
-Every word on this site is real text in the HTML source, with no hydration
-step. That is the whole point: the site's job is partly to be read by Google
-and by AI assistants, and the surest way to be read is to already be there.
-The 3D hero is the only JavaScript-dependent thing on any page, and it is
-purely decorative.
-
-Three deliberate consequences:
-
-- Reveal animations are scoped under a `.js` class, so with JavaScript off
-  every element is simply visible. Crawlers see the full page.
-- `main.js` carries a `sweep()` safety net that force-reveals anything still
-  hidden after 1.4s, and again when the tab becomes visible or is printed.
-  Content must never be left invisible because an observer did not fire.
-- `three.js` is loaded after the page is usable, only where a glass model is
-  about to come on screen. Phones and weaker machines get a lighter glass, and
-  the site lowers the quality by itself if frames are slow.
-
-Fonts, three.js and Lenis are all served from this folder. The site makes no
-third-party requests.
-
----
-
-## Before it goes live
-
-Some things are deliberately unset. Each is marked in the code.
-
-### 1. Phone and email
-
-Both are placeholders and are shown on the site as obvious placeholders
-("Business number to come"), not as invented values. They are also **left out
-of the schema.org output entirely** — Google is never fed a fake number.
-
-Set them at the top of `build.ps1`:
-
-```powershell
-$SITE = @{
-    Phone              = '+91 00000 00000'   # <- real number
-    Email              = 'hello@artisankode.com'  # <- real inbox
-    PhoneIsPlaceholder = $true               # <- set to $false
-    EmailIsPlaceholder = $true               # <- set to $false
-    ...
-}
-```
-
-Flip both flags to `$false` and rebuild. The placeholder styling disappears and
-`telephone` / `email` start appearing in the structured data.
-
-### 2. The domain
-
-`build.ps1` has:
-
-```powershell
-$BASE = 'https://curious-blueviolet-kudu-12.hostingersite.com'   # free temporary address
-```
-
-This feeds canonical URLs, the sitemap, `llms.txt` and the Open Graph image
-URL. Set it to the real domain before launch and rebuild.
-
-### 3. The enquiry form
-
-The form currently **transmits nothing**. On submit it validates, then shows
-the enquiry composed as a plain-text brief with a "Copy brief" button and a
-mailto link — because there is no inbox to send to yet.
-
-To wire a real endpoint, add `data-endpoint` to the form in
-`_src/pages/contact.html`:
-
-```html
-<form class="form" data-endpoint="https://your-endpoint.example/submit">
-```
-
-`main.js` then POSTs the fields as JSON instead. There is a `TO GO LIVE:`
-comment next to the handler with the details. A honeypot field
-(`company_website`) is already in place and checked.
-
-`privacy.html` currently states plainly that the form sends nothing —
-**update that page when the inbox goes live.**
-
-### 4. Facts to confirm
-
-These were written as drafts and need a yes from the business: 7-10 working
-days per build, replies within one working day, hours of Monday to Saturday
-10:00-19:00, no-notice cancellation of Monthly AI Care, and the PIN code
-(`Postcode` in `build.ps1`, blank and hidden until filled in).
-
-### 5. Legal pages
-
-`privacy.html` and `terms.html` are written in plain language and both carry a
-notice saying they are not legal advice. Have them reviewed properly before
-launch.
-
----
-
-## Images
-
-`assets/img/og.png` (1200x630) is a render of the hero. `apple-touch-icon.png`
-comes from `tools\make-images.ps1`; that script also writes its own simpler
-`og.png`, so keep a copy of the current one if you run it.
-
----
-
-## What the site will not say
-
-This matters more than any of the above, and is worth keeping that way.
-
-The site **never promises that an AI will name, recommend or mention a
-client.** No one can promise that, and the homepage, the AI Presence page, the
-FAQ and the terms all say so in as many words. The pitch is that your business
-is accurate, consistent and machine-readable everywhere it appears — so that
-when an assistant does build an answer, yours is among the information it can
-actually use.
-
-There are also no invented clients, logos, testimonials or results anywhere.
-`about.html` says outright that the studio is new and that testimonials will
-not be made up. The figures on the web development page are commitments the studio sets
-itself, never claimed outcomes. The clinic on the homepage is labelled as an
-illustration.
-
-If you add content later, keep both of these true.
-
----
-
-## Prices
-
-Set in `_src/pages/pricing.html` and `index.html`, and mirrored in the
-structured data in `_src/schema/index.json`, `_src/schema/pricing.json` and in
-`_src/llms.txt`. **Change all of them together** or the page and the schema
-will disagree.
-
-| | |
-|---|---|
-| AI Presence Check | Free |
-| Google Basics | ₹7,999 |
-| AI Presence Setup | ₹14,999 — the lead offer |
-| AI Presence Plus | ₹24,999 |
-| Monthly AI Care | ₹4,999 / month |
-
-Terms: 50% advance, 50% on handover.
-
----
-
-## Design
-
-| | |
-|---|---|
-| Obsidian | `#0A0810` |
-| Night | `#120D1F` |
-| Violet | `#6D4AFF` |
-| Lavender | `#B9A8FF` |
-| Pearl | `#EDE8F7` |
-
-Unbounded for headlines, Geist for body. Sentence case everywhere.
-
-The glass models (`assets/js/glass.js`), chosen with `data-glass` in the HTML:
-
-| Name | Used for | Idea |
-|---|---|---|
-| `skyline` | Home, Services, About, area pages | Golf Course Road as a glass maquette |
-| `sheets` | Web development | The layers of a web page |
-| `beacon` | AI presence, free check | A lit core that can be seen from outside |
-| `lattice` | AI search | One lit answer among many blocks |
-| `links` | AI automations | Connected steps that run on their own |
-
-Add `?glass=full`, `?glass=lite` or `?glass=none` to any address to preview
-each quality level.
+# Artisan Kode — final brand files (star network)
+
+Chosen 22 Dec 2026. Replaces every earlier logo round (crystal K and the rest stay in the older folders for reference only).
+
+## The idea
+A human spark, shaped by hand, carried out into the world through code.
+- Star at the centre: the person behind the business and the idea that started it.
+- Glowing cloud: the artisan side, meaning emotion, craft and story. Uneven on purpose.
+- Strands turning into circuits: art becoming Kode. The circuits grow out of the strands.
+- Branches that split at random: growth in many directions (website, Google, AI answers, automations).
+- Ends, dotted links and stars: where the business meets people, all connected.
+- Colours: warm peach core (human), pink and purple (emotion, the universe), lavender-white circuits (tech).
+- Lowercase ivory name: friendly and calm; the dot of the i is a small star from the mark.
+
+## Folders
+- logo/ — stacked, horizontal, light-background, transparent versions, the mark alone, wordmarks (SVG + PNG)
+- icons/ — app icons 48 to 1024, favicon.ico and favicon.svg (simplified mark for small sizes)
+- social/ — WhatsApp profile picture (circle-safe)
+- card/ — business card front and back, 3.5 x 2 in at 300 dpi
+- print/ — AI Presence Plans cover, A4
+- web/ — hero art 2400x1350, share image 1200x630, site.webmanifest, head-snippet.html (favicon, icons, fonts, tokens)
+- animated/ — the logo building itself: animated SVG (for the website; inline it so it plays), MP4 and GIF (for WhatsApp, Instagram, presentations), and the mark alone animated
+- artisan-kode-tokens.css — colours and fonts
+
+## Colours
+Space #06050B · Surface #120E1C · Ivory #F3EEE6 · Mist #D9D0E6 · Circuit #EFE6FF
+Peach #F8CEAA · Coral #F09678 · Pink #E26296 · Magenta #BE3C8C · Purple #802E84 · Violet #4A1E64
+Paper #F6F2EC · Plum #2A1638
+
+## Type
+Logo name: artisan kode, always lowercase, in Jost weight 400 with letter spacing 0.06em. The dot of the i is replaced by the small four-point star from the mark. Use the logo files; don't retype the name. Headings: Jost.
+Body: Inter (free, Google Fonts).
+
+## Rules
+- Use the dark versions first. On light backgrounds use the light version (mark in its dark rounded square, name in plum).
+- Where there isn't room for the full logo (favicon, small app icons, watermarks, social avatars, stamps), use the brand star on its own. It's the same star as the centre of the mark and the dot of the i.
+- Below 96 px use the small-sizes mark or the app icons; below 48 px use the favicon.
+- Don't recolour, rotate, stretch or add effects to the mark.
+- Keep clear space around the logo at least the height of the letter k in the name.
+
+## Still placeholders
+Business card email and website (hello@artisankode.com, artisankode.com): the domain isn't registered yet. Phone 96250 30026 is the number picked, not yet active.
+Secondary name logo: the AK monogram (monogram-v10 folder).

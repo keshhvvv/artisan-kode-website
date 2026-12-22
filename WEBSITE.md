@@ -41,9 +41,20 @@ the HTML: the site uses ES modules, which browsers refuse to load over
 
 ## What to upload to the host
 
-Only the generated files: every `.html` in this folder, `assets/`,
-`.htaccess`, `robots.txt`, `sitemap.xml` and `llms.txt`. Leave out `_src/`,
-`tools/`, the `.ps1` scripts and this file.
+Only these: the 16 generated site pages (`index.html`, `services.html`,
+`plans.html`, `faq.html`, `ai-presence-check.html`, `about.html`,
+`contact.html`, `web-development.html`, `ai-presence.html`,
+`ai-search-optimisation.html`, `ai-automations.html`, `gurugram.html`,
+`noida.html`, `privacy.html`, `terms.html`, `404.html`), the `assets/` folder,
+`favicon.ico`, `site.webmanifest`, `.htaccess`, `robots.txt`, `sitemap.xml`
+and `llms.txt`.
+
+Leave out everything else: `_src/`, the `.ps1` scripts, this file, and the
+brand kit sitting in the root (`README.md`, `artisan-kode-tokens.css`,
+`animated/`, `card/`, `icons/`, `logo/`, `print/`, `social/`, `web/`, the
+`star-network-anatomy*` files and the `.py` scripts). Do **not** upload "every
+`.html` in the folder": `star-network-anatomy-animated.html` belongs to the
+brand kit, not the site.
 
 ---
 
@@ -56,15 +67,18 @@ _src/
   schema/*.json     extra schema.org nodes, spliced into that page's @graph
   llms.txt          plain-language summary for AI tools
 assets/
-  css/              base.css (tokens, type, motion), layout.css, components.css
+  css/              artisan-kode-tokens.css (the brand kit's, unedited),
+                    base.css (type, motion), layout.css, components.css
   js/               main.js (behaviour), glass.js (the five 3D models)
-  fonts/            Unbounded and Geist, plus a tiny file for the rupee sign
+  fonts/            Jost and Inter, plus Jost's latin-ext file for the ₹ sign
   vendor/           three.js (only the parts used) and Lenis
-  img/              favicon, apple touch icon, OG card
-tools/
-  make-images.ps1   regenerates apple-touch-icon.png and og.png
+  img/              favicon.svg, apple touch icon, OG card
+  img/brand/        the kit files the site serves: star, wordmark, animated
+                    logo, 192/512 app icons
 build.ps1           the static site builder
 serve.ps1           local preview server
+favicon.ico         from the kit's icons/
+site.webmanifest    the kit's manifest, with icon paths pointed at assets/
 ```
 
 `build.ps1` reads each fragment in `_src/pages/`, wraps it in `_src/shell.html`,
@@ -172,9 +186,21 @@ launch.
 
 ## Images
 
-`assets/img/og.png` (1200x630) is a render of the hero. `apple-touch-icon.png`
-comes from `tools\make-images.ps1`; that script also writes its own simpler
-`og.png`, so keep a copy of the current one if you run it.
+Every image the site serves is an unedited copy of a brand kit file:
+
+| Site file | From the kit |
+|---|---|
+| `assets/img/brand/star.svg` | `logo/star/star-glow.svg` |
+| `assets/img/brand/wordmark.svg` | `logo/artisan-kode-wordmark-ivory.svg` |
+| `assets/img/brand/logo-animated.svg` | `animated/artisan-kode-logo-animated-transparent.svg` |
+| `assets/img/brand/icon-192.png`, `icon-512.png` | `icons/app-icon-192.png`, `app-icon-512.png` |
+| `assets/img/favicon.svg`, `favicon.ico` | `icons/favicon.svg`, `icons/favicon.ico` |
+| `assets/img/apple-touch-icon.png` | `icons/app-icon-180.png` |
+| `assets/img/og.png` | `web/og-share-image-1200x630.png` |
+
+If the kit is ever revised, copy the new files over these names. The old
+`tools\make-images.ps1` has been removed: it drew a pre-brand OG card and touch
+icon and would have overwritten the kit's.
 
 ---
 
@@ -201,10 +227,14 @@ If you add content later, keep both of these true.
 
 ## Prices
 
-Set in `_src/pages/pricing.html` and `index.html`, and mirrored in the
-structured data in `_src/schema/index.json`, `_src/schema/pricing.json` and in
-`_src/llms.txt`. **Change all of them together** or the page and the schema
-will disagree.
+Set in `_src/pages/plans.html`, `index.html` and `faq.html`, and mirrored in
+the structured data in `_src/schema/index.json`, `_src/schema/plans.json` and
+in `_src/llms.txt`. **Change all of them together** or the page and the schema
+will disagree. (The page was called Pricing; `.htaccess` sends the old
+`/pricing.html` address to `/plans.html` with a permanent redirect.)
+
+`_src/schema/faq.json` is generated from the questions on `faq.html`. If you
+edit the FAQ page, regenerate it or edit both by hand so they stay identical.
 
 | | |
 |---|---|
@@ -220,23 +250,45 @@ Terms: 50% advance, 50% on handover.
 
 ## Design
 
-| | |
-|---|---|
-| Obsidian | `#0A0810` |
-| Night | `#120D1F` |
-| Violet | `#6D4AFF` |
-| Lavender | `#B9A8FF` |
-| Pearl | `#EDE8F7` |
+Everything follows the final star-network brand kit (its `README.md` is in
+the root of this folder). Colours come from `assets/css/artisan-kode-tokens.css`,
+an unedited copy of the kit's token sheet; `base.css` only adds short aliases
+on top (`--pink` for `--ak-pink` and so on).
 
-Unbounded for headlines, Geist for body. Sentence case everywhere.
+| | | Used for |
+|---|---|---|
+| Space | `#06050B` | page background |
+| Surface | `#120E1C` | cards and panels |
+| Ivory | `#F3EEE6` | headings, the logo name |
+| Mist | `#D9D0E6` | body text |
+| Circuit | `#EFE6FF` | thin rules, icons |
+| Peach → Pink → Purple | `#F8CEAA` `#E26296` `#802E84` | the burst: glows, the lead plan, hairlines |
 
-The glass models (`assets/js/glass.js`), chosen with `data-glass` in the HTML:
+**Type.** Jost for headings, Inter for body, both as the kit specifies. They are
+served from `assets/fonts/` rather than Google Fonts as the kit's head snippet
+does, so the site still makes no third-party request. Sentence case
+everywhere; the name in the logo is always lowercase.
+
+**Logo.** The header and footer use the kit's own files, never retyped text:
+the brand star plus the ivory wordmark. The kit's rule is to use the star
+alone below 48px, and the header mark is about 25px, so the full burst mark
+would be wrong there. The wordmark's alt text, `artisan kode`, is what
+screen readers and crawlers get.
+
+**The big bang.** The homepage hero plays the kit's animated logo
+(`logo-animated.svg`): a point of light, the burst, the circuits, then the
+name rising. It is served as an `<img>`, which keeps its internal stylesheet
+sealed off from the page. The file carries its own `prefers-reduced-motion`
+rule, so visitors who ask for less motion get the finished logo as a still.
+
+The glass models (`assets/js/glass.js`), chosen with `data-glass` in the HTML,
+are tinted with the same palette:
 
 | Name | Used for | Idea |
 |---|---|---|
-| `skyline` | Home, Services, About, area pages | Golf Course Road as a glass maquette |
+| `skyline` | Services, About, area pages | Golf Course Road as a glass maquette |
 | `sheets` | Web development | The layers of a web page |
-| `beacon` | AI presence, free check | A lit core that can be seen from outside |
+| `beacon` | AI presence, free check, FAQ | A lit core that can be seen from outside |
 | `lattice` | AI search | One lit answer among many blocks |
 | `links` | AI automations | Connected steps that run on their own |
 

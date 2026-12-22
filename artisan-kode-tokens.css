@@ -1,0 +1,26 @@
+/* Artisan Kode brand tokens — star network identity (final, 22 Dec 2026) */
+:root{
+  /* base */
+  --ak-space:#06050B;      /* main background, near-black */
+  --ak-surface:#120E1C;    /* cards and panels on dark */
+  --ak-ivory:#F3EEE6;      /* logo name, headings on dark */
+  --ak-mist:#D9D0E6;       /* body text on dark */
+  --ak-circuit:#EFE6FF;    /* circuit lines, icons, thin rules */
+  /* the burst, warm core to cool edge */
+  --ak-core:#FFF8F0;
+  --ak-peach:#F8CEAA;
+  --ak-coral:#F09678;
+  --ak-pink:#E26296;       /* accent: links, small highlights */
+  --ak-magenta:#BE3C8C;
+  --ak-purple:#802E84;
+  --ak-violet:#4A1E64;
+  /* light backgrounds */
+  --ak-paper:#F6F2EC;
+  --ak-plum:#2A1638;       /* logo name and text on light */
+  /* gradient used for glows and dividers */
+  --ak-burst:linear-gradient(90deg,#F8CEAA 0%,#E26296 50%,#802E84 100%);
+  /* type: Jost for the logo name and headings, Inter for body (both free on Google Fonts) */
+  --ak-font-display:'Jost',system-ui,sans-serif;
+  --ak-font-body:'Inter',system-ui,sans-serif;
+  --ak-logo-tracking:0.06em; /* artisan kode: lowercase, Jost 400, the i's dot is a star. Use the logo files. */
+}
