@@ -148,12 +148,10 @@ function Get-NavHtml {
 function Get-DrawerHtml {
     param([string]$Active)
     $items = @($NAV) + @($DRAWER_EXTRA)
-    $n = 0
     $rows = foreach ($item in $items) {
-        $n++
         $cur = ''
         if ($item.Key -eq $Active) { $cur = ' aria-current="page"' }
-        '<li><a href="{0}"{1}>{2}<span>{3:d2}</span></a></li>' -f $item.Url, $cur, $item.Label, $n
+        '<li><a href="{0}"{1}>{2}</a></li>' -f $item.Url, $cur, $item.Label
     }
     return ($rows -join "`n            ")
 }

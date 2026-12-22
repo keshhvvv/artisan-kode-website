@@ -255,6 +255,7 @@ strong, b { font-weight: 600; color: var(--text); }
 }
 
 /* Line-mask reveal for headlines */
+.line-mask { display: block; }
 .js .line-mask {
   overflow: hidden;
   display: block;

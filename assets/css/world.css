@@ -111,7 +111,7 @@ main, .footer { position: relative; z-index: 1; }
   padding-bottom: clamp(1.75rem, 4.4vw, 4rem);
 }
 
-.arrive .mega span.line-mask + span.line-mask { margin-top: -0.32em; }
+.js .arrive .mega span.line-mask + span.line-mask { margin-top: -0.32em; }
 .arrive__foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.75rem 3rem; margin-top: clamp(1.25rem, 2.6vw, 2.5rem); }
 .arrive__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; }
 

@@ -140,6 +140,8 @@ Page: https://curious-blueviolet-kudu-12.hostingersite.com/services.html
 We are deliberately narrow. These four overlap, and doing them together is what makes any one of them work. A beautiful site nobody can find is decoration; a perfect Google profile pointing at a slow site wastes the click.
 See prices Start with the free check
 
+### The four services
+
 #### Web Development
 
 Hand-written sites with no page builder underneath. Real text in the HTML, headings that mean something, and a page that loads in under two seconds on a mid-range phone on mobile data. Yours completely at handover — domain, hosting and files.
@@ -312,6 +314,8 @@ We will show you the exact prompts we used so you can repeat them yourself. What
 Page: https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html
 
 You will know the number before anything starts. No hourly billing, no scope that quietly grows, and no retainer required to get going. Fifty per cent in advance, fifty per cent on handover.
+
+### Packages
 
 #### Google Basics
 

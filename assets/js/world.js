@@ -751,8 +751,8 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     }
     if (end) {
       const d = slim ? 20 : 12.8, sx = slim ? 0 : 0.5, sy = slim ? 0.42 : 0.08;
-      add(end.top - vh * 0.7, { z: Z.end + d + 6, m: 3, grow: 0, sx, sy: 1.7 });
-      add(end.top - vh * 0.3, { z: Z.end + d + 5, m: 3, grow: 0.02, sx, sy });
+      add(end.top - vh * 0.25, { z: Z.end + d + 6, m: 3, grow: 0, sx, sy: 1.7 });
+      add(end.top + vh * 0.12, { z: Z.end + d + 5, m: 3, grow: 0.02, sx, sy });
       add(end.top + end.h - vh, { z: Z.end + d, m: 3, grow: 1, sx, sy });
       add(end.top + end.h - vh * 0.35, { z: Z.end + d - 1.5, m: 3, grow: 1, dim: 0.12, sx, sy: sy + 0.35 });
     }
@@ -826,7 +826,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     if (beacon.visible) {
       beacon.rotation.set(0.2, clock * 0.1, 0.05);
       hoops.forEach((h, i) => { h.position.y = 1.25 - i * 0.85 + Math.sin(clock * 0.6 + i) * 0.08; h.rotation.set(Math.PI / 2 + Math.sin(clock * 0.4 + i * 1.4) * 0.14, Math.cos(clock * 0.33 + i) * 0.1, 0); });
-      waves.forEach((w, i) => { const k = (clock * 0.12 + i / 4) % 1; w.scale.setScalar(0.7 + k * 4.6); w.material.uniforms.uA.value = (1 - k) * (1 - k); });
+      waves.forEach((w, i) => { const k = (clock * 0.12 + i / 4) % 1; w.scale.setScalar(0.7 + k * 3.3); w.material.uniforms.uA.value = (1 - k) * (1 - k); });
     }
     if (lattice.visible) {
       lattice.scale.setScalar(0.84);

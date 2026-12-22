@@ -42,7 +42,7 @@ the HTML: the site uses ES modules, which browsers refuse to load over
 ## What to upload to the host
 
 Only the generated files: every `.html` in this folder, `assets/`,
-`.htaccess`, `robots.txt`, `sitemap.xml`, `llms.txt`, `favicon.ico` and
+`.htaccess`, `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `favicon.ico` and
 `site.webmanifest`. Leave out the brand folders (`logo/`, `icons/`, `web/` and so on), `_src/`, the `.ps1` scripts and this file.
 
 ---
@@ -56,8 +56,9 @@ _src/
   schema/*.json     extra schema.org nodes, spliced into that page's @graph
   llms.txt          plain-language summary for AI tools
 assets/
-  css/              base.css (tokens, type, motion), layout.css, components.css
-  js/               main.js (behaviour), glass.js (the five 3D models)
+  css/              base, layout, components and world .css, joined by the build
+                    into site.css, the only one the browser loads
+  js/               main.js (behaviour), world.js (the 3D world)
   fonts/            Jost and Inter, each with a small file for the rupee sign
   vendor/           three.js (only the parts used) and Lenis
   img/              the brand mark, wordmark, icons and share image
@@ -67,19 +68,20 @@ serve.ps1           local preview server
 
 `build.ps1` reads each fragment in `_src/pages/`, wraps it in `_src/shell.html`,
 and writes a standalone `.html` file to the project root — plus `sitemap.xml`,
-`robots.txt` and `llms.txt`. **The `.html` files in the root are generated.
+`robots.txt`, `llms.txt`, `llms-full.txt` (every page as plain text) and
+`assets/css/site.css`. **The `.html` files in the root are generated.
 Edit `_src/`, not them.**
 
-CSS and JS are served straight from `assets/` and are not templated, so
-changing them needs no rebuild — just reload the page.
+JS is served straight from `assets/`, so a change needs only a reload. CSS
+needs a rebuild, because the pages load the joined `site.css`.
 
 ### Why static HTML and not React
 
 Every word on this site is real text in the HTML source, with no hydration
 step. That is the whole point: the site's job is partly to be read by Google
 and by AI assistants, and the surest way to be read is to already be there.
-The glass models are the only JavaScript-dependent thing on any page, and they are
-purely decorative.
+The 3D is the only JavaScript-dependent thing on any page, and it is purely
+decorative.
 
 Three deliberate consequences:
 
@@ -88,9 +90,34 @@ Three deliberate consequences:
 - `main.js` carries a `sweep()` safety net that force-reveals anything still
   hidden after 1.4s, and again when the tab becomes visible or is printed.
   Content must never be left invisible because an observer did not fire.
-- `three.js` is loaded after the page is usable, only where a glass model is
-  about to come on screen. Phones and weaker machines get a lighter glass, and
-  the site lowers the quality by itself if frames are slow.
+- The 3D is fetched only after the page has been painted.
+
+### The 3D world
+
+One canvas sits fixed behind the page and `world.js` flies a camera through it
+as the page scrolls. The page tells it what to show:
+
+- `data-stop="star|words|sheets|beacon|lattice|links|price|vow|end"` on the
+  homepage sections, and `data-stop="end"` on the closing section elsewhere.
+- `data-hero="star|spark|sheets|beacon|lattice|links|words"` on the first
+  section of an inner page. With `words`, `data-words="Line one|Line two"` is
+  what the light spells.
+
+A small script in the page head picks one of three levels: `full`, `lite`
+(phones and weaker machines) and `none`. With `none`, and on machines without a
+graphics chip, the `still-*.webp` pictures show instead; they are frames of the
+same world. Reduced motion and data saver both mean `none`. Add `?world=full`,
+`?world=lite` or `?world=none` to any address to see each one. If frames are
+slow, the world lowers its own quality.
+
+### What search engines and AI crawlers get
+
+- Questions and answers in the structured data are read from the page by the
+  build, so the two cannot disagree. Services, prices and packages are in
+  `_src/schema/`.
+- `robots.txt` names each AI crawler; the list is in `build.ps1`
+  (`Write-Robots`). It was checked against Cloudflare's bot reference in
+  December 2026 and is worth checking again every few months.
 
 Fonts, three.js and Lenis are all served from this folder. The site makes no
 third-party requests.
@@ -176,13 +203,10 @@ file there if the brand changes:
 | Site file | Comes from |
 |---|---|
 | `wordmark.svg` | `logo/artisan-kode-wordmark-ivory.svg` |
-| `mark.webp` | `logo/artisan-kode-mark-transparent.png`, resized |
-| `mark-bang.svg` | `animated/artisan-kode-mark-animated.svg` with its endless loops removed: it plays the big bang once, then the page moves the finished picture gently, which is much lighter on a phone |
+| `mark-small.webp` | `logo/artisan-kode-mark-small-sizes.svg`, without its background |
+| `still-*.webp` | frames of the 3D world itself |
 | `favicon.svg`, `apple-touch-icon.png`, `icon-*.png`, `/favicon.ico` | `icons/` |
 | `og.png` | `web/og-share-image-1200x630.png` |
-
-Visitors who ask their device for less motion get `mark.webp` instead of the
-animation.
 
 ---
 

@@ -385,12 +385,25 @@ function initFaq() {
 /* Three levels, decided in the page head: full, lite (phones and weaker
    machines) and none, where the page shows still pictures instead.
    ?world=full|lite|none forces one. */
+/* Without a graphics chip the processor would draw every pixel and the page
+   would crawl, so those machines get the still pictures too. */
+function drawsInHardware() {
+  if (/[?&]world=/.test(location.search)) return true;
+  const gl = document.createElement('canvas').getContext('webgl2');
+  if (!gl) return false;
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
+}
+
 async function initWorld() {
   const canvas = $('.world canvas');
   if (!canvas || !$('[data-hero], [data-stop]')) return;
   const html = document.documentElement;
   const tier = html.dataset.world;
   if (tier === 'none') return;
+  if (!drawsInHardware()) { html.classList.remove('wants-world'); return; }
   initStory();
   try {
     // Words first: nothing 3D is fetched until the page has been painted.
@@ -441,7 +454,7 @@ function serialiseBrief(form) {
   const lines = [];
 
   for (const [key, value] of fd.entries()) {
-    if (key === 'company_website' || !String(value).trim()) continue; // honeypot
+    if (key === 'company_website' || key === 'consent' || !String(value).trim()) continue; // honeypot
     const field = form.querySelector(`[name="${CSS.escape(key)}"]`);
     const label = field?.closest('.field')?.querySelector('.field__label')?.textContent
       ?.replace(/\s*\*\s*$/, '').trim() || key;
@@ -452,6 +465,11 @@ function serialiseBrief(form) {
 }
 
 function initForms() {
+  // "Enquire" links on the price list carry the package along.
+  const wanted = new URLSearchParams(location.search).get('package');
+  const choice = $('select[name="package"]');
+  if (wanted && choice && [...choice.options].some((o) => o.value === wanted)) choice.value = wanted;
+
   $$('form[data-brief]').forEach((form) => {
     const status = form.querySelector('[data-form-status]');
 
