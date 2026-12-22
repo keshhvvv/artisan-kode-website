@@ -1,0 +1,619 @@
+/* ==========================================================================
+   Artisan Kode — Behaviour
+   Smooth scroll, reveals, navigation, accordion, forms.
+
+   No animation library: IntersectionObserver plus CSS transitions cover every
+   motion outside the 3D. Lenis is loaded dynamically for inertial
+   scroll and the site is fully correct without it.
+   ========================================================================== */
+
+const LENIS_URL = '/assets/vendor/lenis.mjs';
+
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+const canHover = window.matchMedia('(hover: hover)');
+
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+/* --- Smooth scroll -------------------------------------------------------- */
+
+let lenis = null;
+
+async function initSmoothScroll() {
+  if (reduced.matches) return;
+
+  try {
+    const { default: Lenis } = await import(/* @vite-ignore */ LENIS_URL);
+    lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      syncTouch: false,          // native momentum on touch feels better
+      touchMultiplier: 1.6,
+      wheelMultiplier: 0.95,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  } catch {
+    /* Native scrolling. Nothing to do. */
+  }
+}
+
+function scrollToTarget(target) {
+  if (lenis) lenis.scrollTo(target, { offset: -90, duration: 1.2 });
+  else target.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+}
+
+function initAnchors() {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href');
+    if (!id || id === '#') return;
+    const target = document.getElementById(id.slice(1));
+    if (!target) return;
+    e.preventDefault();
+    closeDrawer();
+    scrollToTarget(target);
+    history.pushState(null, '', id);
+  });
+}
+
+/* --- Reveal on scroll ----------------------------------------------------- */
+
+function initReveals() {
+  const items = $$('[data-reveal], .line-mask');
+  if (!items.length) return;
+
+  if (reduced.matches || !('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('is-in'));
+    return;
+  }
+
+  // Stagger siblings inside a shared parent so groups cascade.
+  const groups = new Map();
+  items.forEach((el) => {
+    if (el.dataset.revealDelay) {
+      el.style.setProperty('--reveal-delay', `${el.dataset.revealDelay}ms`);
+      return;
+    }
+    const parent = el.parentElement;
+    const idx = groups.get(parent) ?? 0;
+    groups.set(parent, idx + 1);
+    if (idx > 0) el.style.setProperty('--reveal-delay', `${Math.min(idx * 70, 420)}ms`);
+  });
+
+  // Flipped by the first callback of any kind: proof the observer is alive.
+  let observerAlive = false;
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      observerAlive = true;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      }
+    },
+    { rootMargin: '0px 0px -12% 0px', threshold: 0.08 }
+  );
+
+  items.forEach((el) => io.observe(el));
+
+  /* Safety net.
+     IntersectionObserver callbacks are throttled, and sometimes never
+     delivered at all, in background tabs, occluded windows, prerendered
+     pages and some embedded webviews. Text animated from opacity:0 that
+     never gets its callback is text nobody can read, which is a far worse
+     failure than a missed animation. So anything already within the viewport
+     is revealed directly if the observer has not got to it. */
+  function sweep() {
+    let remaining = 0;
+    for (const el of items) {
+      if (el.classList.contains('is-in')) continue;
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) {
+        el.classList.add('is-in');
+        io.unobserve(el);
+      } else {
+        remaining++;
+      }
+    }
+    return remaining;
+  }
+
+  /* The timer alone only rescues what happens to be on screen at 1.4s - if
+     the observer is dead, everything further down the page stays invisible
+     no matter how far the reader scrolls. So the sweep is also driven by
+     scroll and resize, throttled to one animation frame. Once every item has
+     been revealed the listeners take themselves off, so in the normal case
+     where the observer works this costs a handful of frames at most. */
+  let queued = false;
+
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(() => {
+      queued = false;
+      if (sweep() === 0) stopWatching();
+    });
+  }
+
+  function stopWatching() {
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onScroll);
+    document.removeEventListener('scroll', onScroll, { capture: true });
+  }
+
+  // Both: with a smooth-scroll library the scroller can be an element rather
+  // than the window, and scroll events from an element do not bubble up to
+  // it - but they are still seen on the way down, in the capture phase.
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  document.addEventListener('scroll', onScroll, { passive: true, capture: true });
+
+  window.setTimeout(() => {
+    if (sweep() === 0) stopWatching();
+  }, 1400);
+
+  /* Last resort. If the observer has not delivered a single callback by now,
+     it is not going to - occluded windows, prerender, some webviews and
+     embedded browsers simply never run it. Scroll events can be throttled in
+     the same situations, so the sweep above may never be reached either.
+     Rather than leave the rest of the page as unreadable transparent text,
+     drop the animation and show everything. A missed animation is a far
+     smaller failure than a page the reader cannot read. */
+  window.setTimeout(() => {
+    if (observerAlive) return;
+    items.forEach((el) => el.classList.add('is-in'));
+    stopWatching();
+  }, 3000);
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) window.setTimeout(onScroll, 180);
+  });
+
+  // Printing a page of invisible text would be worse still.
+  window.addEventListener('beforeprint', () => {
+    items.forEach((el) => el.classList.add('is-in'));
+    stopWatching();
+  });
+}
+
+/* --- Navigation ----------------------------------------------------------- */
+
+function initNav() {
+  const nav = $('.nav');
+  if (!nav) return;
+
+  let last = window.scrollY;
+  let ticking = false;
+
+  function update() {
+    const y = window.scrollY;
+    nav.classList.toggle('is-stuck', y > 24);
+
+    const drawerOpen = $('.drawer')?.classList.contains('is-open');
+    if (!drawerOpen) {
+      // Hide going down past the fold, reveal on any upward move.
+      const goingDown = y > last && y > 320;
+      nav.classList.toggle('is-hidden', goingDown);
+    }
+
+    last = y;
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }, { passive: true });
+
+  update();
+}
+
+/* --- Mobile drawer -------------------------------------------------------- */
+
+let lastFocused = null;
+
+function openDrawer() {
+  const drawer = $('.drawer');
+  const toggle = $('.nav__toggle');
+  if (!drawer || !toggle) return;
+
+  lastFocused = document.activeElement;
+  drawer.classList.add('is-open');
+  drawer.removeAttribute('inert');
+  toggle.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('is-locked');
+  lenis?.stop();
+
+  // Cascade the links in
+  $$('.drawer__list a', drawer).forEach((a, i) => {
+    a.style.transitionDelay = `${80 + i * 45}ms`;
+  });
+
+  $('.drawer__list a', drawer)?.focus({ preventScroll: true });
+}
+
+function closeDrawer() {
+  const drawer = $('.drawer');
+  const toggle = $('.nav__toggle');
+  if (!drawer || !drawer.classList.contains('is-open')) return;
+
+  drawer.classList.remove('is-open');
+  toggle?.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('is-locked');
+  lenis?.start();
+
+  $$('.drawer__list a', drawer).forEach((a) => { a.style.transitionDelay = ''; });
+
+  window.setTimeout(() => {
+    if (!drawer.classList.contains('is-open')) drawer.setAttribute('inert', '');
+  }, 420);
+
+  if (lastFocused instanceof HTMLElement) lastFocused.focus({ preventScroll: true });
+}
+
+function initDrawer() {
+  const drawer = $('.drawer');
+  const toggle = $('.nav__toggle');
+  if (!drawer || !toggle) return;
+
+  drawer.setAttribute('inert', '');
+
+  toggle.addEventListener('click', () => {
+    drawer.classList.contains('is-open') ? closeDrawer() : openDrawer();
+  });
+
+  $$('a', drawer).forEach((a) => a.addEventListener('click', closeDrawer));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+      e.preventDefault();
+      closeDrawer();
+    }
+    if (e.key !== 'Tab' || !drawer.classList.contains('is-open')) return;
+
+    const focusables = $$('a[href], button:not([disabled])', drawer)
+      .filter((el) => el.offsetParent !== null);
+    if (!focusables.length) return;
+
+    const first = focusables[0];
+    const last  = focusables[focusables.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    }
+  });
+
+  // Leaving the breakpoint while open would strand the lock.
+  window.matchMedia('(min-width: 1001px)').addEventListener('change', (e) => {
+    if (e.matches) closeDrawer();
+  });
+}
+
+/* --- Card sheen ----------------------------------------------------------- */
+
+function initSheen() {
+  if (!canHover.matches || reduced.matches) return;
+
+  const cards = $$('.card');
+  if (!cards.length) return;
+
+  cards.forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
+      card.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+    }, { passive: true });
+  });
+}
+
+/* --- Magnetic buttons ------------------------------------------------------ */
+
+function initMagnetic() {
+  if (!canHover.matches || reduced.matches) return;
+
+  const PULL = 0.28;
+  const RANGE = 72;
+
+  $$('[data-magnetic]').forEach((el) => {
+    let raf = 0;
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+
+    function loop() {
+      cx += (tx - cx) * 0.18;
+      cy += (ty - cy) * 0.18;
+      el.style.translate = `${cx.toFixed(2)}px ${cy.toFixed(2)}px`;
+      if (Math.abs(tx - cx) > 0.1 || Math.abs(ty - cy) > 0.1) {
+        raf = requestAnimationFrame(loop);
+      } else {
+        raf = 0;
+      }
+    }
+
+    function start() { if (!raf) raf = requestAnimationFrame(loop); }
+
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2);
+      const dy = e.clientY - (r.top + r.height / 2);
+      if (Math.hypot(dx, dy) > RANGE + Math.max(r.width, r.height) / 2) return;
+      tx = dx * PULL;
+      ty = dy * PULL;
+      start();
+    }, { passive: true });
+
+    el.addEventListener('pointerleave', () => { tx = 0; ty = 0; start(); });
+  });
+}
+
+/* --- FAQ accordion --------------------------------------------------------- */
+
+function initFaq() {
+  $$('.faq').forEach((faq) => {
+    $$('.faq__q', faq).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq__item');
+        const open = btn.getAttribute('aria-expanded') === 'true';
+
+        // One panel at a time reads calmer than many.
+        if (!open) {
+          $$('.faq__q[aria-expanded="true"]', faq).forEach((other) => {
+            other.setAttribute('aria-expanded', 'false');
+            other.closest('.faq__item')?.classList.remove('is-open');
+          });
+        }
+
+        btn.setAttribute('aria-expanded', String(!open));
+        item?.classList.toggle('is-open', !open);
+      });
+    });
+  });
+}
+
+/* --- Reader demo ----------------------------------------------------------- */
+
+/* The same clinic as a person, a machine, and a machine after our work.
+   Without JavaScript all three panels are simply shown one after another. */
+function initReader() {
+  $$('[data-reader]').forEach((demo) => {
+    const tabs = $$('[data-view]', demo);
+    const panels = $$('[data-panel]', demo);
+    const show = (view) => {
+      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.view === view)));
+      panels.forEach((p) => {
+        const on = p.dataset.panel === view;
+        p.classList.toggle('is-on', on);
+        p.toggleAttribute('inert', !on);
+      });
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.view)));
+    show('person');
+  });
+}
+
+/* --- Glass ------------------------------------------------------------------ */
+
+/* Models load after the page is usable, and only as they come near the
+   screen, so the 3D never competes with the first paint. */
+function initGlass() {
+  const hosts = $$('[data-glass]');
+  if (!hosts.length) return;
+
+  const mount = (host) => import('./glass.js')
+    .then(({ mountGlass }) => {
+      host.glass = mountGlass(host, { models: host.dataset.glass.split(',') });
+      host.dispatchEvent(new Event('glass-ready'));
+    })
+    .catch(() => { /* the CSS glow stays */ });
+
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      io.unobserve(e.target);
+      mount(e.target);
+    }
+  }, { rootMargin: '400px' });
+
+  const start = () => hosts.forEach((h) => io.observe(h));
+  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
+  else window.setTimeout(start, 300);
+}
+
+/* The service being read decides which structure is on the stage. */
+function initServices() {
+  const root = $('[data-services]');
+  if (!root) return;
+  const stage = $('[data-glass]', root);
+  const items = $$('.service', root);
+  let current = 0;
+
+  const set = (i) => {
+    current = i;
+    items.forEach((el, k) => el.classList.toggle('is-current', k === i));
+    stage.glass?.show(i);
+  };
+  stage.addEventListener('glass-ready', () => set(current));
+
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const wide = window.innerWidth >= 1000;
+    const line = window.innerHeight * (wide ? 0.5 : 0.72);
+    let best = 0;
+    items.forEach((el, i) => { if (el.getBoundingClientRect().top < line) best = i; });
+    if (best !== current) set(best);
+  };
+  window.addEventListener('scroll', () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  set(0);
+  update();
+}
+
+/* --- Forms ----------------------------------------------------------------- */
+
+/* No backend is wired yet, because the business email and number are still to
+   come. Rather than fake a submission, the form validates, composes the brief,
+   and hands it over to be sent — with a copy button and a mail link.
+
+   TO GO LIVE: set data-endpoint on the <form> to your handler URL
+   (Web3Forms, Formspree, or your own /api/enquiry) and this will POST to it
+   instead. See README.md. */
+
+function serialiseBrief(form) {
+  const fd = new FormData(form);
+  const lines = [];
+
+  for (const [key, value] of fd.entries()) {
+    if (key === 'company_website' || !String(value).trim()) continue; // honeypot
+    const field = form.querySelector(`[name="${CSS.escape(key)}"]`);
+    const label = field?.closest('.field')?.querySelector('.field__label')?.textContent
+      ?.replace(/\s*\*\s*$/, '').trim() || key;
+    lines.push(`${label}: ${value}`);
+  }
+
+  return lines.join('\n');
+}
+
+function initForms() {
+  $$('form[data-brief]').forEach((form) => {
+    const status = form.querySelector('[data-form-status]');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Honeypot: a filled hidden field means a bot.
+      if (form.querySelector('[name="company_website"]')?.value) return;
+
+      if (!form.reportValidity()) return;
+
+      const endpoint = form.dataset.endpoint;
+      const submit = form.querySelector('[type="submit"]');
+      const brief = serialiseBrief(form);
+
+      if (endpoint) {
+        submit?.setAttribute('disabled', '');
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' },
+          });
+          if (!res.ok) throw new Error(String(res.status));
+          form.reset();
+          renderStatus(status, 'sent');
+        } catch {
+          renderStatus(status, 'error', brief);
+        } finally {
+          submit?.removeAttribute('disabled');
+        }
+        return;
+      }
+
+      renderStatus(status, 'ready', brief);
+    });
+  });
+}
+
+function renderStatus(host, state, brief = '') {
+  if (!host) return;
+
+  const subject = encodeURIComponent('AI Presence Check — new enquiry');
+  const body = encodeURIComponent(brief);
+
+  if (state === 'sent') {
+    host.innerHTML = `
+      <div class="notice" role="status">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M3 9.5L7 13.5L15 5" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div><p><strong>Received.</strong> We reply within one working day with
+        your AI Presence Check.</p></div>
+      </div>`;
+    host.hidden = false;
+    return;
+  }
+
+  const heading = state === 'error'
+    ? '<strong>That did not send.</strong> Copy your brief below and mail it to us directly.'
+    : '<strong>Your brief is ready to send.</strong> The enquiry inbox goes live with our business email — until then, copy this across or use the mail link.';
+
+  host.innerHTML = `
+    <div class="notice" role="status">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M9 1.5V9l4.5 2.6" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="9" cy="9" r="7.4" stroke="currentColor" stroke-width="1.4"/>
+      </svg>
+      <div>
+        <p>${heading}</p>
+        <pre class="brief-out" tabindex="0">${brief.replace(/[<>&]/g, (c) =>
+          ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}</pre>
+        <p class="brief-actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-copy>
+            <span class="btn__label">Copy brief</span>
+          </button>
+          <a class="btn btn--ghost btn--sm" href="mailto:?subject=${subject}&body=${body}">
+            <span class="btn__label">Open in mail</span>
+          </a>
+        </p>
+      </div>
+    </div>`;
+
+  host.hidden = false;
+
+  host.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
+    const label = e.currentTarget.querySelector('.btn__label');
+    try {
+      await navigator.clipboard.writeText(brief);
+      label.textContent = 'Copied';
+      window.setTimeout(() => { label.textContent = 'Copy brief'; }, 2200);
+    } catch {
+      label.textContent = 'Select and copy above';
+    }
+  });
+
+  host.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center' });
+}
+
+/* --- Footer year ------------------------------------------------------------ */
+
+function initYear() {
+  const y = String(new Date().getFullYear());
+  $$('[data-year]').forEach((el) => { el.textContent = y; });
+}
+
+/* --- Boot -------------------------------------------------------------------- */
+
+function boot() {
+  initSmoothScroll();
+  initAnchors();
+  initNav();
+  initDrawer();
+  initReveals();
+  initSheen();
+  initMagnetic();
+  initFaq();
+  initReader();
+  initForms();
+  initYear();
+  initGlass();
+  initServices();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', boot, { once: true });
+} else {
+  boot();
+}

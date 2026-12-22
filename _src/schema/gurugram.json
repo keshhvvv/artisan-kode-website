@@ -1,0 +1,32 @@
+[
+  {
+    "@type": "FAQPage",
+    "@id": "https://artisankode.com/gurugram.html#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Artisan Kode meet clients in person in Gurgaon?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, by appointment. Artisan Kode is in Sector 54 on Golf Course Road, near Sector 54 Chowk metro, and will come to you anywhere in Gurgaon for the first conversation and for photographs. Later rounds are usually handled over calls."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does a website cost in Gurgaon?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Artisan Kode's prices are fixed. AI Presence Plus at 24999 rupees includes a hand-built site of up to five pages with full Google and AI presence setup. Presence work alone starts at 7999 rupees for Google Basics and 14999 rupees for AI Presence Setup. Larger or custom builds are quoted per project. Terms are 50% in advance and 50% on handover."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can you fix a Google listing someone else set up badly?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Usually yes. Common problems are a profile claimed under a previous agency's account, a wrong category, a misplaced map pin, or duplicate listings competing with each other. Recovering access can take time because Google controls that process."
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Artisan Kode — Foundation
+   Tokens, reset, typography, motion primitives.
+   ========================================================================== */
+
+/* --- Fonts --------------------------------------------------------------
+   Served from this site: no third-party request, no layout wait. The rupee
+   sign lives in its own 1 KB file because the main subsets do not include it. */
+
+@font-face { font-family: 'Unbounded'; src: url('/assets/fonts/unbounded-latin-wght-normal.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'Unbounded'; src: url('/assets/fonts/unbounded-rupee.woff2') format('woff2'); font-weight: 200 900; font-display: swap; unicode-range: U+20B9; }
+@font-face { font-family: 'Geist'; src: url('/assets/fonts/geist-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Geist'; src: url('/assets/fonts/geist-rupee.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+20B9; }
+
+/* --- Tokens ------------------------------------------------------------ */
+
+:root {
+  /* Core palette */
+  --obsidian: #0A0810;
+  --night:    #120D1F;
+  --violet:   #6D4AFF;
+  --lavender: #B9A8FF;
+  --pearl:    #EDE8F7;
+
+  /* Derived surfaces — layered, never flat */
+  --surface-0: #0A0810;
+  --surface-1: #0F0B18;
+  --surface-2: #120D1F;
+  --surface-3: #1A1330;
+  --surface-4: #231a42;
+
+  /* Lines & edges */
+  --line-faint:  rgba(185, 168, 255, 0.08);
+  --line:        rgba(185, 168, 255, 0.14);
+  --line-strong: rgba(185, 168, 255, 0.26);
+
+  /* Text */
+  --text:        #EDE8F7;
+  --text-soft:   rgba(237, 232, 247, 0.8);
+  --text-muted:  rgba(237, 232, 247, 0.68);
+  --text-faint:  rgba(237, 232, 247, 0.56);
+
+  /* Accent light */
+  --glow-violet: rgba(109, 74, 255, 0.40);
+  --glow-lav:    rgba(185, 168, 255, 0.22);
+
+  /* Type families */
+  --font-display: 'Unbounded', 'Unbounded Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-body:    'Geist', 'Geist Fallback', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Fluid type scale — display-forward */
+  --fs-micro:   0.8125rem;
+  --fs-sm:      clamp(0.9375rem, 0.92rem + 0.08vw, 1rem);
+  --fs-base:    clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --fs-lg:      clamp(1.125rem, 1.04rem + 0.36vw, 1.375rem);
+  --fs-xl:      clamp(1.25rem, 1.13rem + 0.55vw, 1.625rem);
+  --fs-2xl:     clamp(1.625rem, 1.38rem + 1.10vw, 2.5rem);
+  --fs-3xl:     clamp(1.75rem, 1.2rem + 2.4vw, 3.5rem);
+  --fs-4xl:     clamp(2.125rem, 1.2rem + 4vw, 5rem);
+  --fs-display: clamp(3rem, 1.10rem + 8.45vw, 9rem);
+
+  /* Fluid space */
+  --sp-2xs: clamp(0.375rem, 0.35rem + 0.12vw, 0.5rem);
+  --sp-xs:  clamp(0.625rem, 0.58rem + 0.22vw, 0.8125rem);
+  --sp-sm:  clamp(1rem, 0.92rem + 0.36vw, 1.25rem);
+  --sp-md:  clamp(1.5rem, 1.32rem + 0.90vw, 2.25rem);
+  --sp-lg:  clamp(2.25rem, 1.86rem + 1.95vw, 4rem);
+  --sp-xl:  clamp(3.5rem, 2.50rem + 5.00vw, 7rem);
+  --sp-2xl: clamp(5rem, 3.00rem + 10.00vw, 11rem);
+  --sp-3xl: clamp(7rem, 4.00rem + 15.00vw, 16rem);
+
+  /* Structure */
+  --gutter:    clamp(1.25rem, 0.80rem + 2.25vw, 3.5rem);
+  --measure:   68ch;
+  --max:       96rem;
+  --max-text:  46rem;
+  --radius:    2px;
+  --radius-md: 10px;
+  --radius-lg: 20px;
+
+  /* Motion — the long luxury curves */
+  --ease-out:   cubic-bezier(0.16, 1, 0.30, 1);
+  --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-soft:  cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-fast:   260ms;
+  --dur-mid:    560ms;
+  --dur-slow:   980ms;
+
+  /* Chrome */
+  --nav-h: 74px;
+
+  color-scheme: dark;
+}
+
+/* --- Reset ------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+/* Lenis drives scroll when active; disable native smoothing to avoid conflict */
+html.lenis { scroll-behavior: auto; }
+html.lenis body { overscroll-behavior-y: none; }
+
+body {
+  min-height: 100svh;
+  background: var(--obsidian);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.62;
+  letter-spacing: -0.005em;
+  font-synthesis-weight: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img, svg, video, canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input, button, textarea, select { font: inherit; color: inherit; }
+
+button { background: none; border: 0; cursor: pointer; }
+
+ul, ol { list-style: none; padding: 0; }
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--violet);
+  color: #fff;
+}
+
+/* --- Typography -------------------------------------------------------- */
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-4xl); }
+h2 { font-size: var(--fs-3xl); }
+h3 { font-size: var(--fs-xl); letter-spacing: -0.025em; line-height: 1.12; }
+h4 { font-size: var(--fs-lg); letter-spacing: -0.02em;  line-height: 1.22; }
+
+p { text-wrap: pretty; }
+
+strong, b { font-weight: 600; color: var(--text); }
+
+/* Lead paragraph */
+.lead {
+  font-size: var(--fs-lg);
+  line-height: 1.52;
+  color: var(--text-soft);
+  letter-spacing: -0.015em;
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+
+.lead--wide { max-width: 52ch; }
+
+.prose {
+  max-width: var(--max-text);
+  color: var(--text-soft);
+}
+
+.prose > * + * { margin-top: var(--sp-sm); }
+.prose h2 { margin-top: var(--sp-lg); color: var(--text); }
+.prose h3 { margin-top: var(--sp-md); color: var(--text); }
+.prose strong { color: var(--pearl); }
+
+.prose a {
+  color: var(--lavender);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--lavender) 40%, transparent);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+.prose a:hover { text-decoration-color: var(--lavender); }
+
+/* Numerals that line up in tables and price rows */
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* --- Utilities --------------------------------------------------------- */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0; left: 50%;
+  translate: -50% -140%;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  background: var(--lavender);
+  color: var(--obsidian);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  transition: translate var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus-visible { translate: -50% 0; }
+
+.text-muted { color: var(--text-muted); }
+.text-soft  { color: var(--text-soft); }
+.nowrap     { white-space: nowrap; }
+
+/* --- Scroll-reveal primitives ------------------------------------------ */
+
+/* Elements start hidden only when JS has confirmed it will animate them.
+   Without JS, .reveal is inert and content is visible — crawlers see everything. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 760ms var(--ease-out),
+    transform 760ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal='fade'] { transform: none; }
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Line-mask reveal for headlines */
+.js .line-mask {
+  overflow: hidden;
+  display: block;
+  /* Display headlines run a tight line-height (~0.88), so the line box is
+     SHORTER than the glyphs: Unbounded's ascenders and the descender of
+     "y" spill outside it, and overflow:hidden would crop them. Pad the mask
+     and pull it back by the same amount - the glyphs get room, the layout
+     rhythm is unchanged. */
+  padding-block: 0.2em;
+  margin-block: -0.2em;
+}
+
+.js .line-mask > span {
+  display: block;
+  /* Must clear the PADDED box above, not just the line box, hence the
+     extra 0.22em rather than a flat 105%. */
+  transform: translate3d(0, calc(100% + 0.22em), 0);
+  transition: transform 980ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js .line-mask.is-in > span { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .js [data-reveal],
+  .js .line-mask > span {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
