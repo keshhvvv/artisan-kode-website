@@ -1,0 +1,906 @@
+/* ==========================================================================
+   Artisan Kode — The world behind the homepage
+
+   One fixed canvas, one continuous place. Scrolling flies the camera through
+   it: a glass star at the centre of a burst, a wall of raw pixels that turns
+   into words, four glass structures, and the star again at the end.
+
+   How a frame is made
+     1. light      strands, circuits, dust and lit parts, in high dynamic range
+     2. glass      back faces, then front faces. Each bends what is already
+                   drawn behind it, a little differently per colour
+     3. bloom      bright areas spill light, at falling resolutions
+     4. finish     tone, a trace of lens fringing, vignette, fine grain
+
+   setView(name) and still(...) exist so any moment can be rendered by hand;
+   the pictures used for reduced motion are made that way.
+   ========================================================================== */
+
+import * as T from '/assets/vendor/three.js';
+
+const Z = { star: 0, words: -34, sheets: -64, beacon: -88, lattice: -112, links: -136, end: -196 };
+const SIDE = 3.1; // structures stand this far off the flight path
+
+const hex = (h) => new T.Color(h).convertSRGBToLinear();
+const PEACH = '#F8CEAA', PINK = '#E26296', MAGENTA = '#BE3C8C', PURPLE = '#802E84', CIRCUIT = '#EFE6FF';
+
+function seeded(s) { return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; }
+const clamp = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
+const ease = (t) => t * t * (3 - 2 * t);
+const mix = (a, b, t) => a + (b - a) * t;
+
+/* --- Light: strands ------------------------------------------------------- */
+
+const RAMP = /* glsl */`
+  vec3 ramp(float s) {
+    vec3 c = mix(vec3(1.0, .80, .58), vec3(.95, .42, .19), smoothstep(.0, .26, s));
+    c = mix(c, vec3(.76, .125, .30), smoothstep(.22, .52, s));
+    c = mix(c, vec3(.51, .045, .262), smoothstep(.48, .74, s));
+    return mix(c, vec3(.16, .022, .24), smoothstep(.7, 1., s));
+  }`;
+
+function strands(count, time, rnd) {
+  const SEG = 26;
+  const g = new T.InstancedBufferGeometry();
+  const base = [], idx = [];
+  for (let i = 0; i <= SEG; i++) base.push(i / SEG, -1, 0, i / SEG, 1, 0);
+  for (let i = 0; i < SEG; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  g.setAttribute('position', new T.BufferAttribute(new Float32Array(base), 3));
+  g.setIndex(idx);
+  const dir = new Float32Array(count * 3), par = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) {
+    const a = rnd() * Math.PI * 2, z = (rnd() * 2 - 1) * 0.86, r = Math.sqrt(1 - z * z);
+    dir.set([Math.cos(a) * r * 1.12, Math.sin(a) * r * 0.92, z], i * 3);
+    const long = rnd() < 0.12;
+    par.set([long ? 4.6 + rnd() * 3.2 : 1.9 + Math.pow(rnd(), 1.5) * 3.1, rnd(), rnd(), 0.006 + Math.pow(rnd(), 3) * 0.03], i * 4);
+  }
+  g.setAttribute('aDir', new T.InstancedBufferAttribute(dir, 3));
+  g.setAttribute('aPar', new T.InstancedBufferAttribute(par, 4));
+  const m = new T.ShaderMaterial({
+    uniforms: { uT: time, uGrow: { value: 0 }, uGain: { value: 1 } },
+    transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide,
+    vertexShader: /* glsl */`
+      attribute vec3 aDir; attribute vec4 aPar;
+      uniform float uT, uGrow;
+      varying float vS, vE, vA, vSeed;
+      vec3 at(float s) {
+        vec3 d = normalize(aDir);
+        vec3 u = normalize(cross(d, vec3(.31, .9, .29))), v = cross(d, u);
+        float g = clamp(uGrow * 1.35 - aPar.y * .35, 0., 1.);
+        g = 1. - pow(1. - g, 3.);
+        float L = aPar.x * g, k = aPar.y * 40.;
+        vec3 p = aDir * (.12 + L * s);
+        float sw = s * s * aPar.x;
+        p += (u * sin(s * 3.4 + k + uT * .22) + v * cos(s * 2.7 + k * 1.7 - uT * .18)) * sw * .24 * g;
+        p += (u * cos(s * 11. + k * 2.3 + uT * .5) + v * sin(s * 13. + k - uT * .4)) * sw * s * .055 * g;
+        return p;
+      }
+      void main() {
+        float s = position.x;
+        vec3 p = at(s), q = at(s + .012);
+        vec4 w = modelMatrix * vec4(p, 1.);
+        vec3 tan = normalize((modelMatrix * vec4(q - p, 0.)).xyz + 1e-5);
+        vec3 toCam = cameraPosition - w.xyz;
+        float dist = length(toCam);
+        vec3 side = normalize(cross(tan, toCam));
+        float want = aPar.w * (1. - s * .8) * smoothstep(0., .1, s);
+        float least = dist * .00085;
+        float wd = max(want, least);
+        vA = clamp(want / wd, .12, 1.) * smoothstep(.6, 3.5, dist);
+        w.xyz += side * position.y * wd;
+        vS = s * mix(.72, 1.12, aPar.z); vE = position.y; vSeed = aPar.y;
+        gl_Position = projectionMatrix * viewMatrix * w;
+      }`,
+    fragmentShader: /* glsl */`
+      uniform float uT, uGain; varying float vS, vE, vA, vSeed; ${RAMP}
+      void main() {
+        float body = 1. - vE * vE;
+        float run = fract(vS * .8 - uT * .09 + vSeed * 7.);
+        float pulse = exp(-pow((run - .5) * 16., 2.));
+        float a = body * vA * pow(1. - clamp(vS, 0., 1.), .8);
+        gl_FragColor = vec4(ramp(vS) * a * (.05 + .14 * smoothstep(.02, .3, vS) + pulse * .8 * smoothstep(.05, .3, vS)) * uGain, 1.);
+      }`,
+  });
+  const mesh = new T.Mesh(g, m);
+  mesh.frustumCulled = false;
+  return mesh;
+}
+
+/* The strands that leave the burst straighten into circuit traces. */
+function circuits(count, time, rnd) {
+  const pos = [], nxt = [], par = [], idx = [], ends = [];
+  const strip = (pts, seed) => {
+    const len = pts.slice(1).reduce((a, p, i) => a + p.distanceTo(pts[i]), 0);
+    let run = 0;
+    pts.forEach((p, i) => {
+      if (i) run += p.distanceTo(pts[i - 1]);
+      const n = pts[i + 1] || p.clone().multiplyScalar(2).sub(pts[i - 1]);
+      for (const e of [-1, 1]) { pos.push(p.x, p.y, p.z); nxt.push(n.x, n.y, n.z); par.push(run / len, e, seed); }
+      if (i) { const k = pos.length / 3; idx.push(k - 4, k - 3, k - 2, k - 3, k - 1, k - 2); }
+    });
+  };
+  const V = (x, y, z) => new T.Vector3(x, y, z);
+  for (let i = 0; i < count; i++) {
+    const a = (i + rnd() * 0.8) / count * Math.PI * 2;
+    const z = (rnd() * 2 - 1) * 1.7;
+    const seed = rnd();
+    const c = Math.cos(a), s = Math.sin(a);
+    const p = V(c * 1.5, s * 1.3, z * 0.5);
+    const pts = [p];
+    let q = V(c * (3.1 + rnd()), s * (2.6 + rnd() * 0.8), z);
+    pts.push(q);
+    // then only straight and 45 degree runs, the way a board is routed
+    let h = Math.round(a / (Math.PI / 4));
+    const n = 2 + Math.floor(rnd() * 3);
+    for (let k = 0; k < n; k++) {
+      const d = 0.45 + rnd() * 1.5;
+      const b = h * Math.PI / 4;
+      q = V(q.x + Math.cos(b) * d, q.y + Math.sin(b) * d, q.z + (k === 1 ? (rnd() - 0.5) * 1.2 : 0));
+      pts.push(q);
+      if (k === 0 && rnd() < 0.5) {
+        const b2 = (h + (rnd() < 0.5 ? 1 : -1)) * Math.PI / 4, d2 = 0.4 + rnd() * 0.9;
+        const e = V(q.x + Math.cos(b2) * d2, q.y + Math.sin(b2) * d2, q.z);
+        strip([q, e], seed);
+        ends.push([e, rnd()]);
+      }
+      h += rnd() < 0.5 ? 1 : -1;
+    }
+    strip(pts, seed);
+    ends.push([q, rnd()]);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3));
+  g.setAttribute('aNext', new T.BufferAttribute(new Float32Array(nxt), 3));
+  g.setAttribute('aPar', new T.BufferAttribute(new Float32Array(par), 3));
+  g.setIndex(idx);
+  const uniforms = { uT: time, uGrow: { value: 0 }, uPx: { value: 1 } };
+  const lines = new T.Mesh(g, new T.ShaderMaterial({
+    uniforms, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide,
+    vertexShader: /* glsl */`
+      attribute vec3 aNext, aPar; varying vec3 vP; varying float vF;
+      void main() {
+        vec4 w = modelMatrix * vec4(position, 1.);
+        vec3 tan = normalize((modelMatrix * vec4(aNext - position, 0.)).xyz);
+        vec3 toCam = cameraPosition - w.xyz; float dist = length(toCam);
+        w.xyz += normalize(cross(tan, toCam)) * aPar.y * max(.0085, dist * .0008);
+        vP = aPar; vF = smoothstep(1., 4., dist);
+        gl_Position = projectionMatrix * viewMatrix * w;
+      }`,
+    fragmentShader: /* glsl */`
+      uniform float uT, uGrow; varying vec3 vP; varying float vF;
+      void main() {
+        float g = clamp(uGrow * 2. - 1. - vP.z * .15, 0., 1.);
+        if (vP.x > g) discard;
+        float run = fract(vP.x * .7 - uT * .16 + vP.z * 5.);
+        float pulse = exp(-pow((run - .5) * 22., 2.));
+        vec3 c = mix(vec3(.75, .2, .42), vec3(.80, .72, 1.), smoothstep(.0, .35, vP.x));
+        gl_FragColor = vec4(c * (.22 + pulse * 1.8) * smoothstep(0., .18, vP.x) * vF, 1.);
+      }`,
+  }));
+  lines.frustumCulled = false;
+  const pg = new T.BufferGeometry();
+  pg.setAttribute('position', new T.BufferAttribute(new Float32Array(ends.flatMap(([p]) => [p.x, p.y, p.z])), 3));
+  pg.setAttribute('aR', new T.BufferAttribute(new Float32Array(ends.map(([, r]) => r)), 1));
+  const nodes = new T.Points(pg, new T.ShaderMaterial({
+    uniforms, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+    vertexShader: /* glsl */`
+      attribute float aR; uniform float uPx, uGrow, uT; varying float vR, vF, vB;
+      void main() {
+        vec4 v = modelViewMatrix * vec4(position, 1.);
+        float on = smoothstep(.86, 1., uGrow - aR * .04);
+        vR = aR; vF = smoothstep(1., 4., -v.z) * on; vB = .75 + .5 * sin(uT * 1.3 + aR * 40.);
+        gl_PointSize = uPx * (.17 + aR * .1) * on / -v.z;
+        gl_Position = projectionMatrix * v;
+      }`,
+    fragmentShader: /* glsl */`
+      varying float vR, vF, vB;
+      void main() {
+        vec2 p = gl_PointCoord * 2. - 1.; float r = length(p);
+        float dotted = smoothstep(.5, .38, r);
+        float ring = smoothstep(.95, .82, r) * smoothstep(.62, .74, r) + smoothstep(.3, .2, r);
+        float a = vR < .45 ? dotted : ring;
+        gl_FragColor = vec4(vec3(.86, .78, 1.) * a * vF * vB * .8, 1.);
+      }`,
+  }));
+  nodes.frustumCulled = false;
+  return { lines, nodes, uniforms };
+}
+
+function glowSprite(size, stops) {
+  const m = new T.ShaderMaterial({
+    uniforms: { uA: { value: 1 }, uC: { value: stops } },
+    transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending,
+    vertexShader: `varying vec2 vU; void main(){ vU = uv * 2. - 1.;
+      vec4 c = modelViewMatrix * vec4(0., 0., 0., 1.); float s = length(modelMatrix[0].xyz);
+      c.xy += position.xy * s; gl_Position = projectionMatrix * c; }`,
+    fragmentShader: `uniform float uA; uniform vec3 uC[3]; varying vec2 vU;
+      void main(){ float r = length(vU); float e = smoothstep(1., 0., r);
+      vec3 c = uC[0] * pow(e, 14.) + uC[1] * pow(e, 5.) + uC[2] * pow(e, 2.2);
+      gl_FragColor = vec4(c * uA, 1.); }`,
+  });
+  const q = new T.Mesh(new T.PlaneGeometry(size, size), m);
+  q.frustumCulled = false;
+  return q;
+}
+
+/* --- Light: dust that becomes words ---------------------------------------- */
+
+function wordTargets(count, narrow, rnd, own) {
+  const cv = document.createElement('canvas');
+  const lines = own || (narrow
+    ? ['Your Dental', 'Clinic', 'Sector 54', 'Open till 7']
+    : ['Your Dental Clinic', 'Sector 54, Gurugram', 'Open today until 7']);
+  cv.width = 1900; cv.height = lines.length * 190 + 40;
+  const c = cv.getContext('2d', { willReadFrequently: true });
+  c.font = '500 160px Jost, sans-serif';
+  c.textBaseline = 'middle';
+  c.fillStyle = '#fff';
+  lines.forEach((l, i) => c.fillText(l, 10, 120 + i * 190));
+  const w = Math.max(...lines.map((l) => c.measureText(l).width));
+  const px = c.getImageData(0, 0, cv.width, cv.height).data;
+  const hits = [];
+  for (let y = 0; y < cv.height; y += 2) for (let x = 0; x < cv.width; x += 2) if (px[(y * cv.width + x) * 4 + 3] > 120) hits.push(x, y);
+  const k = Math.min((narrow ? 5.3 : 6.4) / w, (narrow ? 4.4 : 4.1) / (lines.length * 190)), width = w * k, out = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const h = Math.floor(rnd() * hits.length / 2) * 2;
+    out.set([(hits[h] + rnd() * 2) * k - width / 2, (cv.height / 2 - hits[h + 1] - rnd() * 2) * k, Z.words + (rnd() - 0.5) * 0.1], i * 3);
+  }
+  return out;
+}
+
+function dust(count, narrow, time, rnd, own) {
+  const g = new T.BufferGeometry();
+  const a = new Float32Array(count * 3), b = new Float32Array(count * 3), d = new Float32Array(count * 3), r = new Float32Array(count * 4);
+  const cols = narrow ? 118 : 220, rows = Math.ceil(count / cols);
+  const pw = narrow ? 5.3 : 6.9, ph = narrow ? 5.4 : 5.2;
+  for (let i = 0; i < count; i++) {
+    const t = rnd() * Math.PI * 2, rad = 2.5 + Math.pow(rnd(), 0.7) * 13;
+    a.set([Math.cos(t) * rad, Math.sin(t) * rad * 0.75, (rnd() - 0.5) * 11], i * 3);
+    b.set([((i % cols) / cols - 0.5) * pw, (0.5 - Math.floor(i / cols) / rows) * ph, Z.words], i * 3);
+    const t2 = rnd() * Math.PI * 2, r2 = 3.2 + rnd() * 11;
+    d.set([Math.cos(t2) * r2, Math.sin(t2) * r2 * 0.7, Z.words - 6 - rnd() * 46], i * 3);
+    r.set([rnd(), rnd(), rnd(), rnd()], i * 4);
+  }
+  g.setAttribute('position', new T.BufferAttribute(a, 3));
+  g.setAttribute('aPix', new T.BufferAttribute(b, 3));
+  g.setAttribute('aWord', new T.BufferAttribute(wordTargets(count, narrow, rnd, own), 3));
+  g.setAttribute('aFar', new T.BufferAttribute(d, 3));
+  g.setAttribute('aR', new T.BufferAttribute(r, 4));
+  const m = new T.ShaderMaterial({
+    uniforms: { uT: time, uM: { value: 0 }, uPx: { value: 1 }, uGrow: { value: 0 }, uFit: { value: narrow ? 1.35 : 1 } },
+    transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+    vertexShader: /* glsl */`
+      attribute vec3 aPix, aWord, aFar; attribute vec4 aR;
+      uniform float uT, uM, uPx, uGrow, uFit; varying vec3 vC;
+      vec3 swirl(vec3 p, float k) {
+        return vec3(sin(p.y * .9 + uT * .5 + k), cos(p.x * .7 - uT * .4 + k * 1.7), sin(p.x * .8 + p.y * .6 + uT * .3)) ;
+      }
+      void main() {
+        float lag = aR.x * .35;
+        float m1 = smoothstep(0., 1., clamp((uM - lag) / .65, 0., 1.));
+        float m2 = smoothstep(0., 1., clamp((uM - 1. - lag) / .65, 0., 1.));
+        float m3 = smoothstep(0., 1., clamp((uM - 2. - lag) / .65, 0., 1.));
+        vec3 home = position * mix(.05, 1., uGrow);
+        home += swirl(position, aR.y * 6.) * .25;
+        vec3 noise = vec3(0., 0., (step(.5, aR.y) * 2. - 1.) * aR.z * .05);
+        vec3 p = mix(home, aPix + noise, m1);
+        p = mix(p, aWord, m2);
+        p = mix(p, aFar + swirl(aFar, aR.y * 6.) * .3, m3);
+        float fly = m1 * (1. - m1) + m2 * (1. - m2) + m3 * (1. - m3);
+        p += swirl(p * .9, aR.y * 6.28) * fly * (1.4 + aR.z * 3.2);
+        vec4 v = modelViewMatrix * vec4(p, 1.);
+        float dist = -v.z;
+        // As pixels every dot shows one shade of a picture; as words they agree.
+        vec2 cell = floor(aPix.xy * 4.4) / 4.4;
+        float shade = fract(sin(cell.x * 57.1 + cell.y * 311.7) * 437.5);
+        float form = .5 + .5 * sin(cell.x * 1.1 + sin(cell.y * 1.4) * 1.6 + 1.);
+        shade = clamp(form * .75 + (shade - .5) * .7, 0., 1.);
+        vec3 pixel = mix(vec3(.05, .008, .09), vec3(.42, .05, .17), smoothstep(0., .55, shade));
+        pixel = mix(pixel, vec3(.95, .42, .26), smoothstep(.55, 1., shade)) * (.35 + aR.w * .5);
+        float wx = clamp(aWord.x / 6.4 + .5, 0., 1.);
+        vec3 word = mix(vec3(1., .82, .66), vec3(.95, .36, .55), wx * wx) * .42;
+        vec3 ember = mix(vec3(.62, .12, .30), vec3(1., .72, .52), aR.z * aR.z) * (.05 + pow(aR.w, 9.) * 2.2);
+        vec3 c = mix(ember, pixel, m1); c = mix(c, word, m2); c = mix(c, ember * .8, m3);
+        c *= 1. + fly * 2.;
+        float size = mix(.013 + pow(aR.w, 7.) * .045, .036 * uFit, m1); size = mix(size, .024 * uFit, m2); size = mix(size, .012 + pow(aR.w, 6.) * .04, m3);
+        float s = uPx * size / dist;
+        vC = c * clamp(s / 1.4, .05, 1.) * smoothstep(.4, 2.4, dist) * smoothstep(46., 22., dist);
+        gl_PointSize = max(s, 1.4);
+        gl_Position = projectionMatrix * v;
+      }`,
+    fragmentShader: `varying vec3 vC; void main(){ float r = length(gl_PointCoord * 2. - 1.); gl_FragColor = vec4(vC * smoothstep(1., .35, r), 1.); }`,
+  });
+  const p = new T.Points(g, m);
+  p.frustumCulled = false;
+  return p;
+}
+
+/* --- Glass ------------------------------------------------------------------- */
+
+function glassMaterial(shared, side, o = {}) {
+  return new T.ShaderMaterial({
+    side,
+    uniforms: {
+      tBack: shared.tBack, uRes: shared.uRes, uT: shared.uT,
+      uBend: { value: o.bend ?? 0.16 }, uTint: { value: o.tint ?? new T.Vector3(0.78, 0.62, 0.86) },
+      uSpill: { value: o.spill ?? 1 }, uSplit: { value: o.split ?? 0.2 }, uEdge: { value: o.edge ?? 0 }, uBackFace: { value: side === T.BackSide ? 1 : 0 },
+    },
+    vertexShader: /* glsl */`
+      attribute vec3 aCut; varying vec3 vN, vP, vCut;
+      void main() {
+        vCut = aCut;
+        #ifdef USE_INSTANCING
+          mat4 mm = modelMatrix * instanceMatrix;
+        #else
+          mat4 mm = modelMatrix;
+        #endif
+        vec4 w = mm * vec4(position, 1.); vP = w.xyz; vN = normalize(mat3(mm) * normal);
+        gl_Position = projectionMatrix * viewMatrix * w;
+      }`,
+    fragmentShader: /* glsl */`
+      uniform sampler2D tBack; uniform vec2 uRes; uniform float uBend, uSpill, uSplit, uEdge, uBackFace; uniform vec3 uTint;
+      varying vec3 vN, vP, vCut;
+      // A dark studio: thin white strips, one broad pink wall, a purple floor.
+      float strip(vec3 d, vec3 c, vec3 u, float w, float h) {
+        vec3 n = normalize(c), r = normalize(cross(u, n)), t = cross(n, r);
+        float k = dot(d, n); if (k < .05) return 0.;
+        vec2 q = vec2(dot(d, r), dot(d, t)) / k;
+        return smoothstep(w, w * .55, abs(q.x)) * smoothstep(h, h * .7, abs(q.y));
+      }
+      vec3 studio(vec3 d) {
+        vec3 c = vec3(.010, .006, .018) + vec3(.05, .012, .07) * smoothstep(.3, -1., d.y);
+        c += vec3(1., .97, .95) * 5.5 * strip(d, vec3(-1., .35, .55), vec3(0., 1., 0.), .06, 1.5);
+        c += vec3(1., .90, .84) * 4. * strip(d, vec3(.8, .25, .8), vec3(.15, 1., 0.), .035, 1.1);
+        c += vec3(.86, .20, .42) * 1.5 * strip(d, vec3(1., .1, -.5), vec3(0., 1., 0.), .75, 1.);
+        c += vec3(.36, .07, .55) * 1.3 * strip(d, vec3(-.7, -.5, -.8), vec3(0., 1., 0.), 1., .8);
+        c += vec3(1., .86, .74) * 2.4 * strip(d, vec3(.1, 1., .15), vec3(0., 0., 1.), .9, .16);
+        return c;
+      }
+      void main() {
+        vec3 V = normalize(cameraPosition - vP), N = normalize(vN);
+        if (dot(N, V) < 0.) N = -N;
+        float nv = clamp(dot(N, V), 0., 1.);
+        float f = .045 + .955 * pow(1. - nv, 5.);
+        vec2 uv = gl_FragCoord.xy / uRes;
+        vec2 n2 = (viewMatrix * vec4(N, 0.)).xy;
+        n2.x *= uRes.y / uRes.x;
+        float bend = uBend * (.35 + .65 * (1. - nv));
+        vec3 through = vec3(0.);
+        for (int i = 0; i < 5; i++) {
+          float k = float(i) / 4.;
+          vec3 s = texture2D(tBack, uv - n2 * bend * (1. + (k - .5) * uSplit * 2.)).rgb;
+          vec3 w = vec3(smoothstep(.7, 0., k), 1. - abs(k - .5) * 1.7, smoothstep(.3, 1., k));
+          through += min(s, vec3(9.)) * w;
+        }
+        through /= vec3(1.79, 2.45, 1.79);
+        vec3 R = reflect(-V, N);
+        vec3 film = .5 + .5 * cos(6.283 * (vec3(0., .33, .67) + nv * 1.4 + .15));
+        vec3 light = studio(R) * mix(vec3(1.), film * 1.5, .32);
+        float rim = pow(1. - nv, 2.6);
+        vec3 c = through * uTint * uSpill * (1. - f * .7);
+        c += light * (f * 1.5 + .035);
+        c += vec3(.50, .13, .42) * rim * .16;
+        if (uBackFace > .5) c = mix(through, c, .75);
+        if (uEdge > 0.) {
+          vec3 e = smoothstep(fwidth(vCut) * 1.6, vec3(0.), vCut);
+          c += vec3(1., .86, .74) * max(e.x, max(e.y, e.z)) * uEdge * (.35 + .65 * (1. - uBackFace));
+        }
+        gl_FragColor = vec4(c, 1.);
+      }`,
+  });
+}
+
+/* The brand star as a cut stone, in the logo's own proportions: two long
+   upright rays, four at thirty degrees, two short ones level. */
+function starGeometry() {
+  const S = 0.112, rays = [[90, 27], [30, 22.1], [0, 11.3], [-30, 22.1], [-90, 27], [-150, 22.1], [-180, 11.3], [-210, 22.1]];
+  const out = [];
+  rays.forEach(([deg, r], i) => {
+    const next = i === rays.length - 1 ? -270 : rays[i + 1][0];
+    const a = deg * Math.PI / 180, b = (deg + next) / 2 * Math.PI / 180, inner = deg - next > 40 ? 4.4 : 5.6;
+    out.push([Math.cos(a) * r * S, Math.sin(a) * r * S, 0], [Math.cos(b) * inner * S, Math.sin(b) * inner * S, 0]);
+  });
+  const v = [], D = 0.62, n = out.length;
+  for (let i = 0; i < n; i++) { // the outline runs clockwise
+    const p = out[i], q = out[(i + 1) % n];
+    v.push(0, 0, D, ...q, ...p, 0, 0, -D, ...p, ...q);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(new Float32Array(v), 3));
+  g.setAttribute('aCut', new T.BufferAttribute(new Float32Array(v.map((_, i) => (i % 9 === 0 || i % 9 === 4 || i % 9 === 8 ? 1 : 0))), 3));
+  g.computeVertexNormals();
+  return g;
+}
+
+function block(w, h, d, bevel = 0.03, sides = 0) {
+  const s = new T.Shape();
+  if (sides) for (let i = 0; i < sides; i++) { const a = i / sides * Math.PI * 2; s[i ? 'lineTo' : 'moveTo'](Math.cos(a) * w / 2, Math.sin(a) * w / 2); }
+  else { const x = w / 2 - bevel, y = d / 2 - bevel; s.moveTo(-x, -y); s.lineTo(x, -y); s.lineTo(x, y); s.lineTo(-x, y); }
+  s.closePath();
+  const g = new T.ExtrudeGeometry(s, { depth: h - bevel * 2, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 12 });
+  g.rotateX(-Math.PI / 2);
+  g.translate(0, -h / 2 + bevel, 0);
+  return g;
+}
+
+/* Lit matter, drawn before the glass so the glass can bend it. */
+const lit = (color, power) => { const c = hex(color).multiplyScalar(power); return new T.ShaderMaterial({ uniforms: { uC: { value: c } }, vertexShader: `void main(){
+  #ifdef USE_INSTANCING
+  gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.);
+  #else
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.);
+  #endif
+  }`, fragmentShader: `uniform vec3 uC; void main(){ gl_FragColor = vec4(uC, 1.); }` }); };
+
+/* --- The world ----------------------------------------------------------------- */
+
+export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
+  const lite = tier === 'lite';
+  let renderer;
+  try {
+    renderer = new T.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
+  } catch { return null; }
+  renderer.autoClear = false;
+  renderer.setClearColor(0x000000, 1);
+  renderer.toneMapping = T.NoToneMapping;
+
+  // An inner page opens on one thing: the star, a structure, or words of its own.
+  const opening = root.querySelector('[data-hero]');
+  const lead = opening?.dataset.hero;
+  const spelled = opening?.dataset.words?.split('|');
+  const onStage = (n) => (lead ? lead === n : !!root.querySelector(`[data-stop="${n}"]`));
+
+  const rnd = seeded(5417);
+  const narrow = () => canvas.clientWidth / canvas.clientHeight < 0.95;
+  const shared = { tBack: { value: null }, uRes: { value: new T.Vector2(1, 1) }, uT: { value: 0 } };
+  const time = shared.uT;
+
+  const light = new T.Scene(), glassBack = new T.Scene(), glassFront = new T.Scene();
+  const camera = new T.PerspectiveCamera(32, 1, 0.1, 90);
+
+  // Every glass piece exists twice, inner faces and outer faces, moving together.
+  const pairs = [];
+  function glass(geo, parent, opts) {
+    const anchor = new T.Object3D();
+    parent.add(anchor);
+    const b = new T.Mesh(geo, glassMaterial(shared, T.BackSide, opts));
+    const f = new T.Mesh(geo, glassMaterial(shared, T.FrontSide, opts));
+    for (const m of [b, f]) { m.matrixAutoUpdate = false; m.frustumCulled = false; }
+    glassBack.add(b); glassFront.add(f);
+    pairs.push({ anchor, b, f });
+    return anchor;
+  }
+
+  /* The star and its burst: at the start of the page and again at the end. */
+  const star = new T.Group();
+  light.add(star);
+  const fibre = strands(lite ? 1100 : 2600, time, rnd);
+  const board = circuits(lite ? 26 : 40, time, rnd);
+  const core = glowSprite(9, [new T.Vector3(3, 2.1, 1.35), new T.Vector3(0.20, 0.065, 0.035), new T.Vector3(0.035, 0.005, 0.02)]);
+  star.add(core, fibre, board.lines, board.nodes);
+  const gem = glass(starGeometry(), star, { bend: 0.42, tint: new T.Vector3(0.62, 0.42, 0.60), spill: 1.0, split: 0.3, edge: 1.1 });
+
+  let motes = null, motesNarrow = null;
+  function makeDust() {
+    if (motes) { light.remove(motes); motes.geometry.dispose(); }
+    motesNarrow = narrow();
+    motes = dust(lite ? 13000 : 32000, motesNarrow, time, seeded(77), spelled);
+    light.add(motes);
+  }
+
+  /* A thin, still sky the whole way along, so there is always depth to fly through. */
+  {
+    const n = lite ? 900 : 2200, pos = new Float32Array(n * 3), r = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      const a = rnd() * Math.PI * 2, d = 4.5 + Math.pow(rnd(), 0.6) * 17;
+      pos.set([Math.cos(a) * d, Math.sin(a) * d * 0.7, 6 - rnd() * 232], i * 3);
+      r[i] = rnd();
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(pos, 3));
+    g.setAttribute('aR', new T.BufferAttribute(r, 1));
+    const sky = new T.Points(g, new T.ShaderMaterial({
+      uniforms: { uPx: board.uniforms.uPx, uT: time }, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+      vertexShader: `attribute float aR; uniform float uPx, uT; varying vec3 vC;
+        void main(){ vec4 v = modelViewMatrix * vec4(position, 1.); float d = -v.z;
+          float s = uPx * (.014 + pow(aR, 5.) * .05) / d;
+          vC = mix(vec3(.95, .42, .5), vec3(.86, .80, 1.), fract(aR * 7.)) * (.25 + pow(aR, 5.) * 1.5) * (.8 + .2 * sin(uT + aR * 60.))
+             * smoothstep(1., 5., d) * smoothstep(52., 26., d) * clamp(s / 1.3, .1, 1.);
+          gl_PointSize = max(s, 1.3); gl_Position = projectionMatrix * v; }`,
+      fragmentShader: 'varying vec3 vC; void main(){ gl_FragColor = vec4(vC * smoothstep(1., .3, length(gl_PointCoord * 2. - 1.)), 1.); }',
+    }));
+    sky.frustumCulled = false;
+    light.add(sky);
+  }
+
+  /* Four structures along the flight path. */
+  const at = (z, side) => { const g = new T.Group(); g.position.set(side * SIDE, 0, z); light.add(g); return g; };
+
+  const sheets = at(Z.sheets, 1);
+  const pages = [0, 1, 2, 3].map((i) => {
+    const p = new T.Group();
+    sheets.add(p);
+    glass(block(2.7, 3.5, 0.09, 0.02), p, { bend: 0.05 });
+    const rows = [
+      [[0, 1.3, 2.1, 0.05, 1], [-0.45, 0.72, 1.2, 0.3, 0], [-0.6, 0.3, 0.9, 0.06, 1], [-0.76, -0.12, 0.56, 0.16, 0], [0, -1.05, 2.1, 0.7, 2]],
+      [[-0.72, 0.55, 0.64, 0.86, 1], [0, 0.55, 0.64, 0.86, 2], [0.72, 0.55, 0.64, 0.86, 1], [0, -0.35, 2.08, 0.04, 0], [0, -0.6, 2.08, 0.04, 0]],
+      [[-0.5, 0.95, 1.1, 0.06, 0], [-0.42, 0.75, 1.26, 0.06, 1], [-0.55, 0.55, 1.0, 0.06, 1], [0.62, 0.35, 0.72, 1.3, 2], [-0.5, -0.9, 1.1, 0.06, 1]],
+      [[0, 1.2, 2.1, 0.04, 2], [0, -1.2, 2.1, 0.04, 2], [-0.7, 0, 0.62, 1.3, 1]],
+    ][i];
+    rows.forEach(([x, y, w, h, tone]) => {
+      const m = new T.Mesh(new T.BoxGeometry(w, h, 0.01), tones[tone]);
+      m.position.set(x, y, -0.075);
+      p.add(m);
+    });
+    return p;
+  });
+
+  const beacon = at(Z.beacon, -1);
+  glass(block(1.25, 4.4, 0, 0.03, 6), beacon, { bend: 0.12 });
+  const wick = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 4.1, 12), lit(PEACH, 3.2));
+  beacon.add(wick);
+  for (let i = 0; i < 13; i++) {
+    const m = new T.Mesh(block(0.94, 0.02, 0, 0.004, 6), [tones[1], tones[2], tones[2]][i % 3]);
+    m.position.y = -1.95 + i * 0.325;
+    beacon.add(m);
+  }
+  const hoops = [0, 1, 2].map((i) => glass(new T.TorusGeometry(1.35 + i * 0.5, 0.085 - i * 0.015, 20, 110), beacon, { bend: 0.12 }));
+  const waves = [0, 1, 2, 3].map(() => {
+    const m = new T.Mesh(new T.TorusGeometry(1, 0.0045, 6, 140), new T.ShaderMaterial({
+      uniforms: { uA: { value: 1 } }, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+      vertexShader: 'void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: 'uniform float uA; void main(){ gl_FragColor = vec4(vec3(1.2, .38, .62) * uA, 1.); }',
+    }));
+    m.rotation.x = Math.PI / 2;
+    m.position.y = -2.3;
+    beacon.add(m);
+    return m;
+  });
+
+  const lattice = at(Z.lattice, 1);
+  const cube = block(0.92, 0.92, 0.92, 0.05), seed = new T.BoxGeometry(0.07, 0.07, 0.07);
+  const cells = [];
+  for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
+    if (x + y + z >= 2) continue;
+    const g = new T.Group();
+    lattice.add(g);
+    glass(cube, g, { bend: 0.09 });
+    const found = x === 1 && y === 0 && z === 0;
+    g.add(found ? new T.Mesh(new T.OctahedronGeometry(0.3), lit(PEACH, 4)) : new T.Mesh(seed, tones[1]));
+    if (found) g.add(glowSprite(4.4, [new T.Vector3(1.2, 0.8, 0.5), new T.Vector3(0.6, 0.2, 0.2), new T.Vector3(0.1, 0.02, 0.06)]));
+    cells.push({ g, home: [x, y, z], found });
+  }
+
+  const links = at(Z.links, -1);
+  const loops = [-1, 0, 1].map((i) => {
+    const h = new T.Group();
+    links.add(h);
+    glass(new T.TorusGeometry(1.08, 0.26, 32, 110), h, { bend: 0.15 });
+    h.position.y = i * 1.38;
+    h.rotation.y = i === 0 ? Math.PI / 2 : 0;
+    const beads = Array.from({ length: 16 }, (_, k) => {
+      const b = new T.Mesh(new T.SphereGeometry(0.085 * (1 - k / 20), 14, 10), lit(k < 2 ? PEACH : k < 7 ? PINK : MAGENTA, k < 2 ? 4 : 1.7 - k * 0.07));
+      h.add(b);
+      return b;
+    });
+    return { beads, dir: i === 0 ? -1 : 1 };
+  });
+
+  const halos = [sheets, beacon, lattice, links].map((g) => {
+    const h = glowSprite(13, [new T.Vector3(0, 0, 0), new T.Vector3(0.085, 0.018, 0.05), new T.Vector3(0.06, 0.009, 0.05)]);
+    h.position.set(g === beacon || g === links ? -0.8 : 0.8, 0.3, -3.4);
+    g.add(h);
+    return h;
+  });
+
+  /* --- Frame pipeline --------------------------------------------------- */
+
+  const HALF = T.HalfFloatType;
+  const target = (o = {}) => new T.WebGLRenderTarget(4, 4, { type: HALF, depthBuffer: false, ...o });
+  const main = target({ depthBuffer: true, samples: lite ? 0 : 4 });
+  const copy = target();
+  const LEVELS = 5;
+  const down = Array.from({ length: LEVELS }, () => target());
+  const up = Array.from({ length: LEVELS - 1 }, () => target());
+  shared.tBack.value = copy.texture;
+
+  const flat = new T.PerspectiveCamera();
+  const quadGeo = new T.BufferGeometry();
+  quadGeo.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
+  const VS = 'varying vec2 vU; void main(){ vU = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }';
+  const pass = (fragmentShader, uniforms) => {
+    const m = new T.ShaderMaterial({ vertexShader: VS, fragmentShader, uniforms, depthTest: false, depthWrite: false });
+    const s = new T.Scene();
+    const q = new T.Mesh(quadGeo, m);
+    q.frustumCulled = false;
+    s.add(q);
+    return { s, u: uniforms, run(to) { renderer.setRenderTarget(to); renderer.render(s, flat); } };
+  };
+  const COPY = 'uniform sampler2D t; varying vec2 vU; void main(){ gl_FragColor = texture2D(t, vU); }';
+  const pCopy = pass(COPY, { t: { value: main.texture } });
+  for (const sc of [glassBack, glassFront]) {
+    const q = new T.Mesh(quadGeo, new T.ShaderMaterial({ vertexShader: VS, fragmentShader: COPY, uniforms: { t: { value: copy.texture } }, depthTest: false, depthWrite: false }));
+    q.frustumCulled = false;
+    q.renderOrder = -10;
+    sc.add(q);
+  }
+  const pDown = pass(/* glsl */`
+    uniform sampler2D t; uniform vec2 px; uniform float first; varying vec2 vU;
+    vec3 g(vec2 o){ vec3 c = min(texture2D(t, vU + o * px).rgb, vec3(24.)); 
+      if (first > .5) { float l = max(c.r, max(c.g, c.b)); c *= smoothstep(.35, 1.5, l) / (1. + l * .06); } return c; }
+    void main(){
+      vec3 c = g(vec2(0.)) * .25;
+      c += (g(vec2(-1., -1.)) + g(vec2(1., -1.)) + g(vec2(-1., 1.)) + g(vec2(1., 1.))) * .125;
+      c += (g(vec2(-2., 0.)) + g(vec2(2., 0.)) + g(vec2(0., -2.)) + g(vec2(0., 2.))) * .0625;
+      gl_FragColor = vec4(c, 1.); }`, { t: { value: null }, px: { value: new T.Vector2() }, first: { value: 0 } });
+  const pUp = pass(/* glsl */`
+    uniform sampler2D t, b; uniform vec2 px; varying vec2 vU;
+    void main(){ vec3 c = vec3(0.);
+      for (int x = -1; x <= 1; x++) for (int y = -1; y <= 1; y++) { float w = (x == 0 ? 2. : 1.) * (y == 0 ? 2. : 1.);
+        c += texture2D(t, vU + vec2(float(x), float(y)) * px).rgb * w; }
+      gl_FragColor = vec4(texture2D(b, vU).rgb + c / 16. * .92, 1.); }`, { t: { value: null }, b: { value: null }, px: { value: new T.Vector2() } });
+  const pEnd = pass(/* glsl */`
+    uniform sampler2D t, b; uniform float uT, uFade, uAsp; varying vec2 vU;
+    vec3 film(vec3 x){ return clamp((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0., 1.); }
+    float hash(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+    void main(){
+      vec2 d = vU - .5; float r2 = dot(d * vec2(min(uAsp, 1.6) / 1.2, 1.), d * vec2(min(uAsp, 1.6) / 1.2, 1.));
+      vec2 ca = d * r2 * .0022;
+      vec3 c = vec3(texture2D(t, vU + ca).r, texture2D(t, vU).g, texture2D(t, vU - ca).b);
+      c += texture2D(b, vU).rgb * .13;
+      c = film(c * 1.05 * (1. - r2 * .85) * uFade);
+      c = mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c));
+      c += (hash(gl_FragCoord.xy + fract(uT) * 91.7) - .5) * .022;
+      vec3 page = vec3(.0235, .0196, .0431);
+      gl_FragColor = vec4(page + c * (1. - page), 1.); }`,
+  { t: { value: main.texture }, b: { value: up[0].texture }, uT: time, uFade: { value: 1 }, uAsp: { value: 1 } });
+
+  let scale = lite ? Math.min(devicePixelRatio || 1, 1.5) : Math.min(devicePixelRatio || 1, 1.5);
+  let W = 1, H = 1, inner = true;
+
+  function resize() {
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    if (!W || !H) return;
+    const w = Math.round(W * scale), h = Math.round(H * scale);
+    renderer.setPixelRatio(1);
+    renderer.setSize(w, h, false);
+    main.setSize(w, h); copy.setSize(w, h);
+    shared.uRes.value.set(w, h);
+    let a = w, b = h;
+    down.forEach((d, i) => { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); d.setSize(a, b); if (up[i]) up[i].setSize(a, b); });
+    camera.aspect = W / H;
+    camera.fov = 32;
+    const px = h / (2 * Math.tan(camera.fov * Math.PI / 360));
+    pEnd.u.uAsp.value = W / H;
+    if (motesNarrow !== narrow()) makeDust();
+    motes.material.uniforms.uPx.value = px;
+    board.uniforms.uPx.value = px;
+    measure();
+  }
+
+  /* --- Flight plan ---------------------------------------------------------
+     A stop is a scroll position with a camera pose. sx, sy slide the picture
+     inside the frame, which leaves room for words without turning the camera. */
+
+  function openingPoses(slim, far) {
+    if (lead === 'star') return slim
+      ? [{ z: 19, sy: 0.34 }, { z: 9, sy: 0.24, roll: 0.05 }]
+      : [{ z: 13.5, sx: 0.46, sy: 0.12, roll: -0.12 }, { z: 6, sx: 0.3, roll: 0.06 }];
+    if (lead === 'spark') return slim
+      ? [{ z: 9, sy: 0.42, grow: 0 }, { z: 6, sy: 0.6, grow: 0 }]
+      : [{ z: 5.6, sx: 0.5, sy: 0.16, grow: 0 }, { z: 4, sx: 0.5, sy: 0.4, grow: 0 }];
+    if (lead === 'words') {
+      const d = slim ? 25 : 13.6, at = slim ? { sy: 0.42 } : { sx: 0.38, sy: 0.27 };
+      return [{ z: Z.words + d, m: 2, ...at }, { z: Z.words + d - 2, m: 2.2, ...at }];
+    }
+    const side = lead === 'beacon' || lead === 'links' ? -1 : 1, dist = (slim ? 21 : 12.4);
+    const at = slim ? { x: side * SIDE, sy: 0.4 } : { x: side * SIDE, sx: 0.5, sy: 0.1 };
+    return [{ ...at, z: Z[lead] + dist, m: 3 }, { ...at, z: Z[lead] + dist * 0.8, m: 3 }];
+  }
+
+  let stops = [];
+  function measure() {
+    const slim = narrow();
+    const far = slim ? 1.55 : 1;
+    const y = window.scrollY, vh = window.innerHeight;
+    const box = (sel) => { const e = root.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return { top: r.top + y, h: r.height }; };
+    const list = [];
+    const add = (px, pose) => list.push({ px, x: 0, y: 0, sx: 0, sy: 0, m: 0, grow: 1, dim: 1, roll: 0, ...pose });
+    const hero = box('[data-stop="star"]'), why = box('[data-stop="words"]');
+    if (lead) {
+      const b = box('[data-hero]'), end = box('[data-stop="end"]');
+      // It leaves with the first screen, as if it stood on the page, and only
+      // once it is out of sight does the camera fly on past it.
+      const [first, then] = openingPoses(slim, far), last = end ? end.top - vh * 1.7 : document.documentElement.scrollHeight - vh;
+      const gone = { ...then, sy: (first.sy || 0) + 2.4 }, past = { z: (Z[lead] ?? 0) - 6, m: 3, dim: 0.5, grow: then.grow ?? 1 };
+      add(0, first);
+      add(b.top + b.h, gone);
+      add(b.top + b.h * 1.25, { ...past, sy: 2.4 });
+      add(b.top + b.h * 1.6, { ...past, z: past.z - 4 });
+      if (last > b.top + b.h * 1.7) add(last, { z: -152, m: 3, dim: 0.5, grow: 0 });
+    } else if (hero) {
+    add(0, slim ? { z: 19, sy: 0.3 } : { z: 13, sx: 0.36, sy: 0.3 });
+    add(hero.top + hero.h * 0.45, slim ? { z: 13, sy: 0.24, roll: 0.05 } : { z: 8.4, sx: 0.22, sy: 0.16, roll: 0.08 });
+    }
+    if (why) {
+      const d = slim ? 23 : 13.5;
+      add(why.top - vh * 0.35, { z: -2, m: 0.2, roll: 0.2 });
+      add(why.top, { z: Z.words + d + 2, m: 1, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 });
+      add(why.top + (why.h - vh) * 0.30, { z: Z.words + d, m: 1, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 });
+      add(why.top + (why.h - vh) * 0.72, { z: Z.words + d - 0.6, m: 2, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 });
+      add(why.top + why.h - vh, { z: Z.words + d - 1, m: 2.02, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 });
+    }
+    ['sheets', 'beacon', 'lattice', 'links'].forEach((n, i) => {
+      const b = box(`[data-stop="${n}"]`);
+      if (!b) return;
+      const s = i % 2 ? -1 : 1, dist = 12.4 * far;
+      const pose = slim ? { x: s * SIDE, sy: 0.36 } : { x: s * 0.4, sx: 0 };
+      add(b.top + b.h / 2 - vh / 2 - vh * 0.12, { ...pose, z: Z[n] + dist + 0.5, m: 3 });
+      add(b.top + b.h / 2 - vh / 2 + vh * 0.12, { ...pose, z: Z[n] + dist - 0.7, m: 3 });
+    });
+    const price = box('[data-stop="price"]'), vow = box('[data-stop="vow"]'), end = box('[data-stop="end"]');
+    if (price) {
+      add(price.top - vh * 0.2, { z: -152, m: 3, dim: 0.55, grow: 0 });
+      add(price.top + price.h - vh * 0.7, { z: -160, m: 3, dim: 0.55, grow: 0 });
+    }
+    if (vow) {
+      const pose = slim ? { sy: 0.62, sx: 0.45 } : { sy: 0.44, sx: 0.66 };
+      add(vow.top, { z: Z.end + 27, m: 3, grow: 0, ...pose });
+      add(vow.top + vow.h - vh, { z: Z.end + 22, m: 3, grow: 0, ...pose });
+      add(vow.top + vow.h, { z: Z.end + 21, m: 3, grow: 0, ...pose, sy: 1.7 });
+    }
+    if (end) {
+      const d = slim ? 20 : 12.8, sx = slim ? 0 : 0.5, sy = slim ? 0.42 : 0.08;
+      add(end.top - vh * 0.25, { z: Z.end + d + 6, m: 3, grow: 0, sx, sy: 1.7 });
+      add(end.top + vh * 0.12, { z: Z.end + d + 5, m: 3, grow: 0.02, sx, sy });
+      add(end.top + end.h - vh, { z: Z.end + d, m: 3, grow: 1, sx, sy });
+      add(end.top + end.h - vh * 0.35, { z: Z.end + d - 1.5, m: 3, grow: 1, dim: 0.12, sx, sy: sy + 0.35 });
+    }
+    list.sort((p, q) => p.px - q.px);
+    stops = list;
+  }
+  const keys = ['x', 'y', 'z', 'sx', 'sy', 'm', 'grow', 'dim', 'roll'];
+  function poseAt(px) {
+    if (!stops.length) return null;
+    let i = 0;
+    while (i < stops.length - 2 && px > stops[i + 1].px) i++;
+    const a = stops[i], b = stops[i + 1] || a;
+    const t = ease(clamp((px - a.px) / Math.max(b.px - a.px, 1)));
+    const o = {};
+    keys.forEach((k) => { o[k] = mix(a[k], b[k], t); });
+    return o;
+  }
+
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+  const onMove = (e) => { pointer.tx = e.clientX / innerWidth * 2 - 1; pointer.ty = e.clientY / innerHeight * 2 - 1; };
+  if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', onMove, { passive: true });
+
+  const cast = { sheets: onStage('sheets'), beacon: onStage('beacon'), lattice: onStage('lattice'), links: onStage('links') };
+  let clock = 0, now = null, born = 0;
+
+  function frame(dt, px, snap = false) {
+    clock += dt; born += dt;
+    time.value = clock;
+    const want = poseAt(px);
+    if (!want) return;
+    if (!now || snap) now = want;
+    else { const k = 1 - Math.exp(-dt * 7); keys.forEach((n) => { now[n] = mix(now[n], want[n], k); }); }
+    pointer.x += (pointer.tx - pointer.x) * 0.04;
+    pointer.y += (pointer.ty - pointer.y) * 0.04;
+
+    // The big bang: a point of light, a breath, then everything at once.
+    const bang = clamp((born - 0.35) / 2.6);
+    const grow = now.z < -140 ? now.grow : (1 - Math.pow(1 - bang, 4)) * now.grow;
+
+    camera.position.set(now.x + pointer.x * 0.55, now.y - pointer.y * 0.4, now.z);
+    camera.rotation.set(-pointer.y * 0.018, pointer.x * 0.024, now.roll);
+    camera.updateProjectionMatrix();
+    camera.projectionMatrix.elements[8] -= now.sx;
+    camera.projectionMatrix.elements[9] -= now.sy;
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+
+    star.position.z = now.z < -140 ? Z.end : Z.star;
+    const near = (z, ahead = 30) => z < now.z + 3.5 && z > now.z - ahead;
+    star.visible = near(star.position.z, 34) || Math.abs(now.z) < 9;
+    star.rotation.set(Math.sin(clock * 0.16) * 0.05, Math.sin(clock * 0.12) * 0.1, clock * 0.008);
+    fibre.material.uniforms.uGrow.value = grow;
+    board.uniforms.uGrow.value = grow;
+    fibre.visible = board.lines.visible = board.nodes.visible = grow > 0.03;
+    const flash = now.z < -140 ? Math.exp(-Math.pow((grow - 0.22) * 9, 2)) * 1.2 : Math.exp(-Math.pow((born - 0.6) * 3.2, 2)) * 2.2;
+    core.material.uniforms.uA.value = 0.62 + grow * 0.3 + flash;
+    core.scale.setScalar(mix(0.34, 1, grow) + flash * 0.4);
+    const g = mix(0.16, 1, 1 - Math.pow(1 - clamp(grow * 1.6), 3));
+    gem.scale.setScalar(g);
+    gem.rotation.set(0.1 + Math.sin(clock * 0.3) * 0.12 + pointer.y * 0.2, 0.12 + Math.sin(clock * 0.21) * 0.3 + pointer.x * 0.35, 0);
+
+    motes.visible = now.z > -100 && lead !== 'spark';
+    motes.material.uniforms.uM.value = lead === 'words' ? Math.min(now.m, (now.m > 2 ? 2 : 1) + ease(clamp((born - 0.9) / 1.8))) : now.m;
+    motes.material.uniforms.uGrow.value = now.z < -140 ? 1 : grow;
+
+    sheets.visible = cast.sheets && near(Z.sheets); beacon.visible = cast.beacon && near(Z.beacon); lattice.visible = cast.lattice && near(Z.lattice); links.visible = cast.links && near(Z.links);
+    if (sheets.visible) {
+      sheets.rotation.set(0.14, 0.42 + Math.sin(clock * 0.2) * 0.12, 0.03);
+      const open = 0.72 + Math.sin(clock * 0.4) * 0.08 + clamp((Z.sheets + 24 - now.z) / 14) * 0.25;
+      pages.forEach((p, i) => { const k = i - 1.5; p.position.set(k * -0.2, k * -0.16, k * open); });
+    }
+    if (beacon.visible) {
+      beacon.rotation.set(0.2, clock * 0.1, 0.05);
+      hoops.forEach((h, i) => { h.position.y = 1.25 - i * 0.85 + Math.sin(clock * 0.6 + i) * 0.08; h.rotation.set(Math.PI / 2 + Math.sin(clock * 0.4 + i * 1.4) * 0.14, Math.cos(clock * 0.33 + i) * 0.1, 0); });
+      waves.forEach((w, i) => { const k = (clock * 0.12 + i / 4) % 1; w.scale.setScalar(0.7 + k * 3.3); w.material.uniforms.uA.value = (1 - k) * (1 - k); });
+    }
+    if (lattice.visible) {
+      lattice.scale.setScalar(0.84);
+      lattice.rotation.set(0.44, -0.86 + Math.sin(clock * 0.17) * 0.24, 0);
+      const s = 1.12 + Math.sin(clock * 0.45) * 0.05;
+      cells.forEach(({ g: c, home: [x, y, z], found }) => { const o = found ? 0.7 + Math.sin(clock * 0.7) * 0.12 : 0; c.position.set(x * s + o, y * s, z * s + o * 0.5); c.rotation.y = found ? clock * 0.4 : 0; });
+    }
+    if (links.visible) {
+      links.rotation.set(0.2, 0.5 + clock * 0.12, 0.5);
+      loops.forEach(({ beads, dir }) => beads.forEach((b, k) => { const a = dir * (clock * 0.7 - k * 0.1 * 1); b.position.set(Math.cos(a) * 1.08, Math.sin(a) * 1.08, 0); }));
+    }
+
+    light.updateMatrixWorld(true);
+    let any = false;
+    for (const { anchor, b, f } of pairs) {
+      let on = true;
+      for (let o = anchor; o; o = o.parent) if (!o.visible) { on = false; break; }
+      b.visible = f.visible = on;
+      if (on) { any = true; b.matrixWorld.copy(anchor.matrixWorld); f.matrixWorld.copy(anchor.matrixWorld); b.matrix.copy(b.matrixWorld); f.matrix.copy(f.matrixWorld); }
+    }
+
+    renderer.setRenderTarget(main);
+    renderer.clear();
+    renderer.render(light, camera);
+    if (any) {
+      if (inner) { pCopy.run(copy); renderer.setRenderTarget(main); renderer.render(glassBack, camera); }
+      pCopy.run(copy); renderer.setRenderTarget(main); renderer.render(glassFront, camera);
+    }
+    let src = main;
+    down.forEach((d, i) => { pDown.u.t.value = src.texture; pDown.u.px.value.set(1 / src.width, 1 / src.height); pDown.u.first.value = i ? 0 : 1; pDown.run(d); src = d; });
+    for (let i = LEVELS - 2; i >= 0; i--) { pUp.u.t.value = src.texture; pUp.u.b.value = down[i].texture; pUp.u.px.value.set(1 / src.width, 1 / src.height); pUp.run(up[i]); src = up[i]; }
+    pEnd.u.uFade.value = now.dim;
+    pEnd.run(null);
+  }
+
+  /* Watch the real frame rate. A page capped at 30 by a battery saver is
+     healthy, so only frames slower than that count. */
+  let slow = 0, seen = 0;
+  function adapt(dt) {
+    if (++seen < 30) return;
+    slow = dt > 0.042 ? slow + 1 : Math.max(slow - 1, 0);
+    if (slow < 20) return;
+    slow = 0;
+    if (scale > 1) scale = 1;
+    else if (inner) inner = false;
+    else if (scale > 0.6) scale -= 0.2;
+    else return;
+    resize();
+  }
+
+  let raf = 0, last = 0;
+  function loop(t) {
+    raf = requestAnimationFrame(loop);
+    const dt = last ? (t - last) / 1000 : 0.016;
+    last = t;
+    adapt(dt);
+    frame(Math.min(dt, 0.05), window.scrollY);
+  }
+  function sync() { cancelAnimationFrame(raf); last = 0; if (!document.hidden) raf = requestAnimationFrame(loop); }
+
+  makeDust();
+  resize();
+  const ro = new ResizeObserver(resize);
+  ro.observe(canvas);
+  ro.observe(document.body);
+  document.addEventListener('visibilitychange', sync);
+  canvas.addEventListener('webglcontextlost', () => { cancelAnimationFrame(raf); document.documentElement.classList.remove('has-world'); });
+  sync();
+
+  return {
+    // Render one exact moment: seconds since arrival, at the current scroll.
+    still(seconds) { cancelAnimationFrame(raf); clock = born = seconds; frame(0, window.scrollY, true); },
+    get state() { return { scale, inner, ...now }; },
+  };
+}
+
+const tones = [lit(PEACH, 1.5), lit(PINK, 1.0), lit(PURPLE, 1.1)];

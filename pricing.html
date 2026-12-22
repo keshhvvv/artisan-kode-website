@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>Pricing — Fixed Packages from ₹7,999 | Artisan Kode</title>
-<meta name="description" content="Artisan Kode pricing in full. Free AI Presence Check, Google Basics ₹7,999, AI Presence Setup ₹14,999, AI Presence Plus ₹24,999 and Monthly AI Care ₹4,999. 50% advance, 50% on handover.">
+<meta name="description" content="Artisan Kode prices in full: free AI Presence Check, Google Basics ₹7,999, AI Presence Setup ₹14,999, Plus ₹24,999, Monthly AI Care ₹4,999.">
 <link rel="canonical" href="https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html">
 
 <meta name="theme-color" content="#06050B">
@@ -14,28 +14,45 @@
 
 <meta property="og:site_name" content="Artisan Kode">
 <meta property="og:locale" content="en_IN">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Fixed prices, written down">
-<meta property="og:description" content="Artisan Kode pricing in full. Free AI Presence Check, Google Basics ₹7,999, AI Presence Setup ₹14,999, AI Presence Plus ₹24,999 and Monthly AI Care ₹4,999. 50% advance, 50% on handover.">
+<meta property="og:description" content="Artisan Kode prices in full: free AI Presence Check, Google Basics ₹7,999, AI Presence Setup ₹14,999, Plus ₹24,999, Monthly AI Care ₹4,999.">
 <meta property="og:url" content="https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html">
 <meta property="og:image" content="https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artisan Kode">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Fixed prices, written down">
-<meta name="twitter:description" content="Artisan Kode pricing in full. Free AI Presence Check, Google Basics ₹7,999, AI Presence Setup ₹14,999, AI Presence Plus ₹24,999 and Monthly AI Care ₹4,999. 50% advance, 50% on handover.">
+<meta name="twitter:description" content="Artisan Kode prices in full: free AI Presence Check, Google Basics ₹7,999, AI Presence Setup ₹14,999, Plus ₹24,999, Monthly AI Care ₹4,999.">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="The whole site as text">
+
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/layout.css">
-<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/site.css">
 
-<script>document.documentElement.classList.add('js');</script>
+<script>
+/* Decide before anything is drawn whether this device gets the live 3D or the still pictures. */
+(function (d, q) {
+  var tier = (location.search.match(/[?&]world=(\w+)/) || [])[1];
+  if (!tier) {
+    var weak = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+    tier = q('(prefers-reduced-motion: reduce)').matches || (navigator.connection || {}).saveData ? 'none'
+      : q('(max-width: 820px)').matches || weak ? 'lite' : 'full';
+  }
+  d.dataset.world = tier;
+  d.classList.add('js');
+  if (tier !== 'none') d.classList.add('wants-world');
+})(document.documentElement, function (s) { return matchMedia(s); });
+</script>
 
 <script type="application/ld+json">
 {
@@ -47,6 +64,11 @@
       "name": "Artisan Kode",
       "description": "Artisan Kode is a web development and AI presence studio in Gurugram. We build fast websites and get local businesses found on Google and described accurately in AI assistant answers.",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/",
+      "logo": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/icon-512.png",
+      "image": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png",
+      "hasOfferCatalog": {
+        "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#offers"
+      },
       "founder": {
         "@type": "Person",
         "name": "Keshav Tyagi"
@@ -103,7 +125,7 @@
       "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#page",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html",
       "name": "Pricing — Fixed Packages from ₹7,999",
-      "description": "Artisan Kode pricing in full. Free AI Presence Check, Google Basics ₹7,999, AI Presence Setup ₹14,999, AI Presence Plus ₹24,999 and Monthly AI Care ₹4,999. 50% advance, 50% on handover.",
+      "description": "Artisan Kode prices in full: free AI Presence Check, Google Basics ₹7,999, AI Presence Setup ₹14,999, Plus ₹24,999, Monthly AI Care ₹4,999.",
       "isPartOf": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#website"
       },
@@ -127,7 +149,117 @@
           "name": "Pricing"
         }
       ]
-    }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why 50% in advance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a small studio and the work starts immediately — profile access, research, writing. The advance commits both sides. The remaining 50% is due at handover, when you can see exactly what you are paying for, which keeps the incentive where it should be."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is GST included in these prices?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prices shown are the service fee. Any applicable taxes will be stated clearly on your quotation and invoice before you pay anything, so the total is never a surprise. Ask and we will confirm your exact figure in writing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I want to stop midway?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can. You will not owe the second instalment, and we will hand over whatever has been completed — profile access, files, drafts — so you are not left with nothing. The advance covers work already done and is not refundable, which is why we agree the scope in writing first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there any recurring fees?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "None to us unless you choose Monthly AI Care. You will pay your domain registrar annually and your host on their own schedule, both directly and in your own name. Our sites are static files, so hosting is inexpensive and sometimes free at the scale a local business needs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you offer a guarantee on results?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We guarantee the work listed in your scope will be completed properly, and we will fix anything we got wrong. We do not guarantee rankings, enquiry volumes, or that an AI assistant will name you — nobody controls those, and a guarantee on them would be dishonest."
+          }
+        }
+      ]
+    },
+{
+    "@type": "OfferCatalog",
+    "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#offers",
+    "name": "Artisan Kode packages",
+    "provider": {
+      "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation"
+    },
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "name": "AI Presence Check",
+        "description": "A free, no-obligation review of what Google and the major AI assistants currently say about your business, with an ordered list of fixes.",
+        "price": "0",
+        "priceCurrency": "INR",
+        "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html",
+        "category": "Free assessment",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Google Basics",
+        "description": "Google Business Profile set up, verified and completed, with categories, services and areas set correctly, consistent name, address and phone details, and a workable review request process.",
+        "price": "7999",
+        "priceCurrency": "INR",
+        "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#google-basics",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "AI Presence Setup",
+        "description": "Everything in Google Basics plus structured data, answer pages for real customer questions, directory and citation clean-up, an llms.txt file, crawler rules that welcome AI tools, and a before-and-after record of what assistants say about your business.",
+        "price": "14999",
+        "priceCurrency": "INR",
+        "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#ai-presence-setup",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "AI Presence Plus",
+        "description": "Everything in AI Presence Setup plus a hand-built website of up to five pages, written for customers rather than stuffed with keywords, with an enquiry form and WhatsApp handoff, handed over entirely in the client's name.",
+        "price": "24999",
+        "priceCurrency": "INR",
+        "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#ai-presence-plus",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Monthly AI Care",
+        "description": "Monthly re-check across Google and the major AI assistants, profile posts, photos and detail updates, one new or rewritten answer page each month, and a plain one-page report. Cancel any month.",
+        "price": "4999",
+        "priceCurrency": "INR",
+        "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#monthly-ai-care",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "4999",
+          "priceCurrency": "INR",
+          "billingDuration": 1,
+          "billingIncrement": 1,
+          "unitCode": "MON"
+        }
+      }
+    ]
+  }
   ]
 }
 </script>
@@ -137,10 +269,13 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
+<div class="world" aria-hidden="true"><canvas></canvas></div>
+
 <header class="nav">
   <div class="nav__inner">
     <a class="brand" href="/" aria-label="Artisan Kode, home">
-      <img src="/assets/img/wordmark.svg" width="472" height="90" alt="artisan kode">
+      <img class="brand__mark" src="/assets/img/mark-small.webp" width="132" height="132" alt="">
+      <img class="brand__name" src="/assets/img/wordmark.svg" width="472" height="90" alt="artisan kode">
     </a>
 
     <nav class="nav__links" aria-label="Primary">
@@ -154,7 +289,7 @@
     </nav>
 
     <div class="nav__actions">
-      <a class="btn btn--primary btn--sm" href="/ai-presence-check.html" data-magnetic>
+      <a class="btn btn--glass btn--sm" href="/ai-presence-check.html" data-magnetic>
         <span class="btn__label">Free AI Presence Check</span>
       </a>
       <button class="nav__toggle" type="button" aria-expanded="false"
@@ -168,18 +303,18 @@
 <div class="drawer" id="drawer">
   <nav aria-label="Mobile">
     <ul class="drawer__list">
-            <li><a href="/services.html">Services<span>01</span></a></li>
-            <li><a href="/pricing.html" aria-current="page">Pricing<span>02</span></a></li>
-            <li><a href="/faq.html">FAQ<span>03</span></a></li>
-            <li><a href="/about.html">About<span>04</span></a></li>
-            <li><a href="/contact.html">Contact<span>05</span></a></li>
-            <li><a href="/ai-presence-check.html">Free AI Presence Check<span>06</span></a></li>
-            <li><a href="/web-development.html">Web Development<span>07</span></a></li>
-            <li><a href="/ai-presence.html">AI Presence<span>08</span></a></li>
-            <li><a href="/ai-search-optimisation.html">AI Search Optimisation<span>09</span></a></li>
-            <li><a href="/ai-automations.html">AI Automations<span>10</span></a></li>
-            <li><a href="/gurugram.html">Gurgaon<span>11</span></a></li>
-            <li><a href="/noida.html">Noida<span>12</span></a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html" aria-current="page">Pricing</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/ai-presence-check.html">Free AI Presence Check</a></li>
+            <li><a href="/web-development.html">Web Development</a></li>
+            <li><a href="/ai-presence.html">AI Presence</a></li>
+            <li><a href="/ai-search-optimisation.html">AI Search Optimisation</a></li>
+            <li><a href="/ai-automations.html">AI Automations</a></li>
+            <li><a href="/gurugram.html">Gurgaon</a></li>
+            <li><a href="/noida.html">Noida</a></li>
     </ul>
   </nav>
   <div class="drawer__foot">
@@ -195,18 +330,16 @@
     </nav>
 
 <main id="main">
-<section class="page-head">
-  <div class="shell page-head__inner">
-    <h1 data-reveal>Fixed prices, written down.</h1>
-    <p class="lead lead--wide" data-reveal>
+<section class="scene opening" data-hero="words" data-words="₹7,999|₹14,999|₹24,999">
+  <div class="scene__still scene__still--far"><img src="/assets/img/still-star.webp" alt="" loading="lazy" width="1600" height="1000"></div>
+  <div class="shell opening__inner">
+    <h1 class="vast">Fixed prices, written down.</h1>
+    <div class="opening__foot">
+      <p class="lead">
       You will know the number before anything starts. No hourly billing, no
       scope that quietly grows, and no retainer required to get going. Fifty
       per cent in advance, fifty per cent on handover.
-    </p>
-    <div class="pills" data-reveal style="margin-top:var(--sp-xs)">
-      <span class="pill">All prices in &#8377; INR</span>
-      <span class="pill">50% advance / 50% on handover</span>
-      <span class="pill">Domain &amp; hosting paid by you</span>
+      </p>
     </div>
   </div>
 </section>
@@ -214,6 +347,7 @@
 <section class="section section--tight">
   <div class="shell">
 
+    <h2 class="visually-hidden">Packages</h2>
     <div class="plans">
       <article class="plan" id="google-basics" data-reveal>
         <h3 class="plan__name">Google Basics</h3>
@@ -428,23 +562,18 @@
   </div>
 </section>
 
-<section class="section section--tight">
+<section class="scene finale" data-stop="end">
+  <div class="scene__still"><img src="/assets/img/still-star.webp" alt="" loading="lazy" width="1600" height="1000"></div>
   <div class="shell">
-    <div class="cta-band" data-reveal>
-      <h2>Start with the free check.</h2>
-      <p class="lead">
-        It tells you which of these you actually need — occasionally the answer
+    <h2 class="vast">Start with the free check.</h2>
+    <p class="lead">
+      It tells you which of these you actually need — occasionally the answer
         is none of them yet.
-      </p>
-      <div class="cta-band__actions">
-        <a class="btn btn--primary btn--lg" href="/ai-presence-check.html" data-magnetic>
-          <span class="btn__label">Get your free AI Presence Check</span>
-        </a>
-        <a class="btn btn--ghost btn--lg" href="/contact.html">
-          <span class="btn__label">Ask a question first</span>
-        </a>
+    </p>
+    <div class="arrive__acts">
+        <a class="quiet" href="/contact.html">Ask a question first</a>
+        <a class="go" href="/ai-presence-check.html"><span>Get your free AI Presence Check</span><span class="go__star"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 59 29.1 32 32 5l2.9 27ZM51.2 43.1 30.6 34.3 12.8 20.9l20.6 8.8ZM12.8 43.1l17.8-13.4 20.6-8.8-17.8 13.4ZM43.3 32 32 34.5 20.7 32 32 29.5Z"/><circle cx="32" cy="32" r="4.4"/></svg></span></a>
       </div>
-    </div>
   </div>
 </section>
 </main>
@@ -458,7 +587,7 @@
       </div>
 
       <div class="footer__col">
-        <h4>Services</h4>
+        <h2>Services</h2>
         <ul>
           <li><a href="/web-development.html">Web Development</a></li>
           <li><a href="/ai-presence.html">AI Presence</a></li>
@@ -468,7 +597,7 @@
       </div>
 
       <div class="footer__col">
-        <h4>Studio</h4>
+        <h2>Studio</h2>
         <ul>
           <li><a href="/about.html">About</a></li>
           <li><a href="/pricing.html">Pricing</a></li>
@@ -479,13 +608,13 @@
       </div>
 
       <div class="footer__col">
-        <h4>Where we work</h4>
+        <h2>Where we work</h2>
         <ul>
           <li><a href="/gurugram.html">Gurgaon / Gurugram</a></li>
           <li><a href="/noida.html">Noida</a></li>
           <li>Delhi NCR</li>
         </ul>
-        <h4 class="footer__second">Find us</h4>
+        <h2 class="footer__second">Find us</h2>
         <ul>
           <li>Keshav Tyagi</li>
           <li>Sector 54, Golf Course Road</li>
@@ -502,6 +631,7 @@
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">Full text</a>
         <a href="/sitemap.xml">Sitemap</a>
       </nav>
     </div>

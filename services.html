@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>Services — Web, AI Presence, AI Search and Automation | Artisan Kode</title>
-<meta name="description" content="Four services for businesses in Gurgaon and Noida: hand-built websites, AI presence on Google and in AI answers, AI search optimisation, and AI automations. Fixed prices, 50/50 terms.">
+<title>Web, AI Presence, SEO and Automation Services | Artisan Kode</title>
+<meta name="description" content="Four services for Gurgaon and Noida businesses: hand-built websites, AI presence, SEO and AI search, and AI automations. Fixed prices, 50/50 terms.">
 <link rel="canonical" href="https://curious-blueviolet-kudu-12.hostingersite.com/services.html">
 
 <meta name="theme-color" content="#06050B">
@@ -14,28 +14,45 @@
 
 <meta property="og:site_name" content="Artisan Kode">
 <meta property="og:locale" content="en_IN">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:title" content="What Artisan Kode does">
-<meta property="og:description" content="Four services for businesses in Gurgaon and Noida: hand-built websites, AI presence on Google and in AI answers, AI search optimisation, and AI automations. Fixed prices, 50/50 terms.">
+<meta property="og:description" content="Four services for Gurgaon and Noida businesses: hand-built websites, AI presence, SEO and AI search, and AI automations. Fixed prices, 50/50 terms.">
 <meta property="og:url" content="https://curious-blueviolet-kudu-12.hostingersite.com/services.html">
 <meta property="og:image" content="https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artisan Kode">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What Artisan Kode does">
-<meta name="twitter:description" content="Four services for businesses in Gurgaon and Noida: hand-built websites, AI presence on Google and in AI answers, AI search optimisation, and AI automations. Fixed prices, 50/50 terms.">
+<meta name="twitter:description" content="Four services for Gurgaon and Noida businesses: hand-built websites, AI presence, SEO and AI search, and AI automations. Fixed prices, 50/50 terms.">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="The whole site as text">
+
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/layout.css">
-<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/site.css">
 
-<script>document.documentElement.classList.add('js');</script>
+<script>
+/* Decide before anything is drawn whether this device gets the live 3D or the still pictures. */
+(function (d, q) {
+  var tier = (location.search.match(/[?&]world=(\w+)/) || [])[1];
+  if (!tier) {
+    var weak = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+    tier = q('(prefers-reduced-motion: reduce)').matches || (navigator.connection || {}).saveData ? 'none'
+      : q('(max-width: 820px)').matches || weak ? 'lite' : 'full';
+  }
+  d.dataset.world = tier;
+  d.classList.add('js');
+  if (tier !== 'none') d.classList.add('wants-world');
+})(document.documentElement, function (s) { return matchMedia(s); });
+</script>
 
 <script type="application/ld+json">
 {
@@ -47,6 +64,11 @@
       "name": "Artisan Kode",
       "description": "Artisan Kode is a web development and AI presence studio in Gurugram. We build fast websites and get local businesses found on Google and described accurately in AI assistant answers.",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/",
+      "logo": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/icon-512.png",
+      "image": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png",
+      "hasOfferCatalog": {
+        "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#offers"
+      },
       "founder": {
         "@type": "Person",
         "name": "Keshav Tyagi"
@@ -102,8 +124,8 @@
       "@type": "WebPage",
       "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/services.html#page",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/services.html",
-      "name": "Services — Web, AI Presence, AI Search and Automation",
-      "description": "Four services for businesses in Gurgaon and Noida: hand-built websites, AI presence on Google and in AI answers, AI search optimisation, and AI automations. Fixed prices, 50/50 terms.",
+      "name": "Web, AI Presence, SEO and Automation Services",
+      "description": "Four services for Gurgaon and Noida businesses: hand-built websites, AI presence, SEO and AI search, and AI automations. Fixed prices, 50/50 terms.",
       "isPartOf": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#website"
       },
@@ -127,7 +149,38 @@
           "name": "Services"
         }
       ]
-    }
+    },
+{
+    "@type": "ItemList",
+    "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/services.html#list",
+    "name": "Artisan Kode services",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Web development",
+        "url": "https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI presence",
+        "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AI search optimisation",
+        "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "AI automations",
+        "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-automations.html"
+      }
+    ]
+  }
   ]
 }
 </script>
@@ -137,10 +190,13 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
+<div class="world" aria-hidden="true"><canvas></canvas></div>
+
 <header class="nav">
   <div class="nav__inner">
     <a class="brand" href="/" aria-label="Artisan Kode, home">
-      <img src="/assets/img/wordmark.svg" width="472" height="90" alt="artisan kode">
+      <img class="brand__mark" src="/assets/img/mark-small.webp" width="132" height="132" alt="">
+      <img class="brand__name" src="/assets/img/wordmark.svg" width="472" height="90" alt="artisan kode">
     </a>
 
     <nav class="nav__links" aria-label="Primary">
@@ -154,7 +210,7 @@
     </nav>
 
     <div class="nav__actions">
-      <a class="btn btn--primary btn--sm" href="/ai-presence-check.html" data-magnetic>
+      <a class="btn btn--glass btn--sm" href="/ai-presence-check.html" data-magnetic>
         <span class="btn__label">Free AI Presence Check</span>
       </a>
       <button class="nav__toggle" type="button" aria-expanded="false"
@@ -168,18 +224,18 @@
 <div class="drawer" id="drawer">
   <nav aria-label="Mobile">
     <ul class="drawer__list">
-            <li><a href="/services.html" aria-current="page">Services<span>01</span></a></li>
-            <li><a href="/pricing.html">Pricing<span>02</span></a></li>
-            <li><a href="/faq.html">FAQ<span>03</span></a></li>
-            <li><a href="/about.html">About<span>04</span></a></li>
-            <li><a href="/contact.html">Contact<span>05</span></a></li>
-            <li><a href="/ai-presence-check.html">Free AI Presence Check<span>06</span></a></li>
-            <li><a href="/web-development.html">Web Development<span>07</span></a></li>
-            <li><a href="/ai-presence.html">AI Presence<span>08</span></a></li>
-            <li><a href="/ai-search-optimisation.html">AI Search Optimisation<span>09</span></a></li>
-            <li><a href="/ai-automations.html">AI Automations<span>10</span></a></li>
-            <li><a href="/gurugram.html">Gurgaon<span>11</span></a></li>
-            <li><a href="/noida.html">Noida<span>12</span></a></li>
+            <li><a href="/services.html" aria-current="page">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/ai-presence-check.html">Free AI Presence Check</a></li>
+            <li><a href="/web-development.html">Web Development</a></li>
+            <li><a href="/ai-presence.html">AI Presence</a></li>
+            <li><a href="/ai-search-optimisation.html">AI Search Optimisation</a></li>
+            <li><a href="/ai-automations.html">AI Automations</a></li>
+            <li><a href="/gurugram.html">Gurgaon</a></li>
+            <li><a href="/noida.html">Noida</a></li>
     </ul>
   </nav>
   <div class="drawer__foot">
@@ -195,33 +251,31 @@
     </nav>
 
 <main id="main">
-<section class="page-head page-head--glass">
-  <div class="page-head__glass" data-glass="skyline" aria-hidden="true"></div>
-  <div class="shell page-head__inner">
-    <h1 data-reveal>Four things, done properly.</h1>
-    <p class="lead lead--wide" data-reveal>
+<section class="scene opening" data-hero="star">
+  <div class="scene__still"><img src="/assets/img/still-star.webp" alt="" loading="lazy" width="1600" height="1000"></div>
+  <div class="shell opening__inner">
+    <h1 class="vast">Four things, done properly.</h1>
+    <div class="opening__foot">
+      <p class="lead">
       We are deliberately narrow. These four overlap, and doing them together
       is what makes any one of them work. A beautiful site nobody can find is
       decoration; a perfect Google profile pointing at a slow site wastes the
       click.
-    </p>
-    <div class="hero__actions" data-reveal>
-      <a class="btn btn--primary" href="/ai-presence-check.html" data-magnetic>
-        <span class="btn__label">Start with the free check</span>
-      </a>
-      <a class="btn btn--ghost" href="/pricing.html">
-        <span class="btn__label">See prices</span>
-      </a>
+      </p>
+      <div class="arrive__acts">
+        <a class="quiet" href="/pricing.html">See prices</a>
+        <a class="go" href="/ai-presence-check.html"><span>Start with the free check</span><span class="go__star"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 59 29.1 32 32 5l2.9 27ZM51.2 43.1 30.6 34.3 12.8 20.9l20.6 8.8ZM12.8 43.1l17.8-13.4 20.6-8.8-17.8 13.4ZM43.3 32 32 34.5 20.7 32 32 29.5Z"/><circle cx="32" cy="32" r="4.4"/></svg></span></a>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section section--tight">
   <div class="shell">
+    <h2 class="visually-hidden">The four services</h2>
     <div class="cards cards--2">
 
       <article class="card card--link" data-reveal>
-        <p class="card__index">Build</p>
         <h3 class="card__title">Web Development</h3>
         <p class="card__body">
           Hand-written sites with no page builder underneath. Real text in the
@@ -238,7 +292,6 @@
       </article>
 
       <article class="card card--link" data-reveal>
-        <p class="card__index">Be found</p>
         <h3 class="card__title">AI Presence</h3>
         <p class="card__body">
           The core offer. A complete, verified Google Business Profile, your
@@ -255,7 +308,6 @@
       </article>
 
       <article class="card card--link" data-reveal>
-        <p class="card__index">Be chosen</p>
         <h3 class="card__title">AI Search Optimisation</h3>
         <p class="card__body">
           Classic SEO — technical health, page speed, titles, internal links —
@@ -271,7 +323,6 @@
       </article>
 
       <article class="card card--link" data-reveal>
-        <p class="card__index">Save time</p>
         <h3 class="card__title">AI Automations</h3>
         <p class="card__body">
           The repetitive work handed to software. Enquiries routed and
@@ -349,20 +400,17 @@
   </div>
 </section>
 
-<section class="section section--tight">
+<section class="scene finale" data-stop="end">
+  <div class="scene__still"><img src="/assets/img/still-star.webp" alt="" loading="lazy" width="1600" height="1000"></div>
   <div class="shell">
-    <div class="cta-band" data-reveal>
-      <h2>Let the free check decide it.</h2>
-      <p class="lead">
-        We look at where you actually stand and tell you what is worth doing
+    <h2 class="vast">Let the free check decide it.</h2>
+    <p class="lead">
+      We look at where you actually stand and tell you what is worth doing
         first — which is sometimes less than you expected.
-      </p>
-      <div class="cta-band__actions">
-        <a class="btn btn--primary btn--lg" href="/ai-presence-check.html" data-magnetic>
-          <span class="btn__label">Get your free AI Presence Check</span>
-        </a>
+    </p>
+    <div class="arrive__acts">
+        <a class="go" href="/ai-presence-check.html"><span>Get your free AI Presence Check</span><span class="go__star"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 59 29.1 32 32 5l2.9 27ZM51.2 43.1 30.6 34.3 12.8 20.9l20.6 8.8ZM12.8 43.1l17.8-13.4 20.6-8.8-17.8 13.4ZM43.3 32 32 34.5 20.7 32 32 29.5Z"/><circle cx="32" cy="32" r="4.4"/></svg></span></a>
       </div>
-    </div>
   </div>
 </section>
 </main>
@@ -376,7 +424,7 @@
       </div>
 
       <div class="footer__col">
-        <h4>Services</h4>
+        <h2>Services</h2>
         <ul>
           <li><a href="/web-development.html">Web Development</a></li>
           <li><a href="/ai-presence.html">AI Presence</a></li>
@@ -386,7 +434,7 @@
       </div>
 
       <div class="footer__col">
-        <h4>Studio</h4>
+        <h2>Studio</h2>
         <ul>
           <li><a href="/about.html">About</a></li>
           <li><a href="/pricing.html">Pricing</a></li>
@@ -397,13 +445,13 @@
       </div>
 
       <div class="footer__col">
-        <h4>Where we work</h4>
+        <h2>Where we work</h2>
         <ul>
           <li><a href="/gurugram.html">Gurgaon / Gurugram</a></li>
           <li><a href="/noida.html">Noida</a></li>
           <li>Delhi NCR</li>
         </ul>
-        <h4 class="footer__second">Find us</h4>
+        <h2 class="footer__second">Find us</h2>
         <ul>
           <li>Keshav Tyagi</li>
           <li>Sector 54, Golf Course Road</li>
@@ -420,6 +468,7 @@
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">Full text</a>
         <a href="/sitemap.xml">Sitemap</a>
       </nav>
     </div>

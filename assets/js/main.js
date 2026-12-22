@@ -380,83 +380,62 @@ function initFaq() {
   });
 }
 
-/* --- Reader demo ----------------------------------------------------------- */
+/* --- The world behind the pages ----------------------------------------- */
 
-/* The same clinic as a person, a machine, and a machine after our work.
-   Without JavaScript all three panels are simply shown one after another. */
-function initReader() {
-  $$('[data-reader]').forEach((demo) => {
-    const tabs = $$('[data-view]', demo);
-    const panels = $$('[data-panel]', demo);
-    const show = (view) => {
-      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.view === view)));
-      panels.forEach((p) => {
-        const on = p.dataset.panel === view;
-        p.classList.toggle('is-on', on);
-        p.toggleAttribute('inert', !on);
-      });
-    };
-    tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.view)));
-    show('person');
-  });
+/* Three levels, decided in the page head: full, lite (phones and weaker
+   machines) and none, where the page shows still pictures instead.
+   ?world=full|lite|none forces one. */
+/* Without a graphics chip the processor would draw every pixel and the page
+   would crawl, so those machines get the still pictures too. */
+function drawsInHardware() {
+  if (/[?&]world=/.test(location.search)) return true;
+  const gl = document.createElement('canvas').getContext('webgl2');
+  if (!gl) return false;
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  gl.getExtension('WEBGL_lose_context')?.loseContext();
+  return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
 }
 
-/* --- Glass ------------------------------------------------------------------ */
-
-/* Models load after the page is usable, and only as they come near the
-   screen, so the 3D never competes with the first paint. */
-function initGlass() {
-  const hosts = $$('[data-glass]');
-  if (!hosts.length) return;
-
-  const mount = (host) => import('./glass.js')
-    .then(({ mountGlass }) => {
-      host.glass = mountGlass(host, { models: host.dataset.glass.split(',') });
-      host.dispatchEvent(new Event('glass-ready'));
-    })
-    .catch(() => { /* the CSS glow stays */ });
-
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      io.unobserve(e.target);
-      mount(e.target);
-    }
-  }, { rootMargin: '400px' });
-
-  const start = () => hosts.forEach((h) => io.observe(h));
-  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
-  else window.setTimeout(start, 300);
+async function initWorld() {
+  const canvas = $('.world canvas');
+  if (!canvas || !$('[data-hero], [data-stop]')) return;
+  const html = document.documentElement;
+  const tier = html.dataset.world;
+  if (tier === 'none') return;
+  if (!drawsInHardware()) { html.classList.remove('wants-world'); return; }
+  initStory();
+  try {
+    // Words first: nothing 3D is fetched until the page has been painted.
+    await new Promise((go) => { requestAnimationFrame(() => setTimeout(go, 0)); });
+    // The dust spells words in the brand typeface, so that has to be ready.
+    const [{ mountWorld }] = await Promise.all([import('./world.js'), document.fonts.load('500 160px Jost', 'A\u20B9')]);
+    const world = mountWorld(canvas, { tier });
+    if (!world) throw new Error('no webgl');
+    window.artisanWorld = world;
+    html.classList.add('has-world');
+  } catch {
+    html.classList.remove('wants-world', 'has-world');
+  }
 }
 
-/* The service being read decides which structure is on the stage. */
-function initServices() {
-  const root = $('[data-services]');
-  if (!root) return;
-  const stage = $('[data-glass]', root);
-  const items = $$('.service', root);
-  let current = 0;
-
-  const set = (i) => {
-    current = i;
-    items.forEach((el, k) => el.classList.toggle('is-current', k === i));
-    stage.glass?.show(i);
+/* Words that change while a scene is pinned. */
+function initStory() {
+  const read = $('[data-read]');
+  const says = $$('.read__say');
+  const vow = $('[data-vow]');
+  const words = vow ? $$('h2 span', vow) : [];
+  const through = (el) => {
+    const r = el.getBoundingClientRect();
+    return -r.top / Math.max(r.height - window.innerHeight, 1);
   };
-  stage.addEventListener('glass-ready', () => set(current));
-
   let queued = false;
   const update = () => {
     queued = false;
-    const wide = window.innerWidth >= 1000;
-    const line = window.innerHeight * (wide ? 0.5 : 0.72);
-    let best = 0;
-    items.forEach((el, i) => { if (el.getBoundingClientRect().top < line) best = i; });
-    if (best !== current) set(best);
+    if (read) { const second = through(read) > 0.5; says.forEach((s, i) => s.classList.toggle('is-on', (i === 1) === second)); }
+    if (vow) { const p = through(vow) * 1.5 + 0.12; words.forEach((w, i) => w.classList.toggle('is-lit', p > i / words.length)); }
   };
-  window.addEventListener('scroll', () => {
-    if (!queued) { queued = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  set(0);
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 }
 
@@ -475,7 +454,7 @@ function serialiseBrief(form) {
   const lines = [];
 
   for (const [key, value] of fd.entries()) {
-    if (key === 'company_website' || !String(value).trim()) continue; // honeypot
+    if (key === 'company_website' || key === 'consent' || !String(value).trim()) continue; // honeypot
     const field = form.querySelector(`[name="${CSS.escape(key)}"]`);
     const label = field?.closest('.field')?.querySelector('.field__label')?.textContent
       ?.replace(/\s*\*\s*$/, '').trim() || key;
@@ -486,6 +465,11 @@ function serialiseBrief(form) {
 }
 
 function initForms() {
+  // "Enquire" links on the price list carry the package along.
+  const wanted = new URLSearchParams(location.search).get('package');
+  const choice = $('select[name="package"]');
+  if (wanted && choice && [...choice.options].some((o) => o.value === wanted)) choice.value = wanted;
+
   $$('form[data-brief]').forEach((form) => {
     const status = form.querySelector('[data-form-status]');
 
@@ -605,11 +589,9 @@ function boot() {
   initSheen();
   initMagnetic();
   initFaq();
-  initReader();
+  initWorld();
   initForms();
   initYear();
-  initGlass();
-  initServices();
 }
 
 if (document.readyState === 'loading') {

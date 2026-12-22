@@ -14,11 +14,14 @@
 
 <meta property="og:site_name" content="Artisan Kode">
 <meta property="og:locale" content="en_IN">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Page not found">
 <meta property="og:description" content="That page does not exist on artisankode.com. Here is where to go instead.">
 <meta property="og:url" content="https://curious-blueviolet-kudu-12.hostingersite.com/404.html">
 <meta property="og:image" content="https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artisan Kode">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Page not found">
 <meta name="twitter:description" content="That page does not exist on artisankode.com. Here is where to go instead.">
@@ -28,14 +31,28 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="The whole site as text">
+
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/layout.css">
-<link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/site.css">
 
-<script>document.documentElement.classList.add('js');</script>
+<script>
+/* Decide before anything is drawn whether this device gets the live 3D or the still pictures. */
+(function (d, q) {
+  var tier = (location.search.match(/[?&]world=(\w+)/) || [])[1];
+  if (!tier) {
+    var weak = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+    tier = q('(prefers-reduced-motion: reduce)').matches || (navigator.connection || {}).saveData ? 'none'
+      : q('(max-width: 820px)').matches || weak ? 'lite' : 'full';
+  }
+  d.dataset.world = tier;
+  d.classList.add('js');
+  if (tier !== 'none') d.classList.add('wants-world');
+})(document.documentElement, function (s) { return matchMedia(s); });
+</script>
 
 <script type="application/ld+json">
 {
@@ -47,6 +64,11 @@
       "name": "Artisan Kode",
       "description": "Artisan Kode is a web development and AI presence studio in Gurugram. We build fast websites and get local businesses found on Google and described accurately in AI assistant answers.",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/",
+      "logo": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/icon-512.png",
+      "image": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png",
+      "hasOfferCatalog": {
+        "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#offers"
+      },
       "founder": {
         "@type": "Person",
         "name": "Keshav Tyagi"
@@ -137,10 +159,13 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
+<div class="world" aria-hidden="true"><canvas></canvas></div>
+
 <header class="nav">
   <div class="nav__inner">
     <a class="brand" href="/" aria-label="Artisan Kode, home">
-      <img src="/assets/img/wordmark.svg" width="472" height="90" alt="artisan kode">
+      <img class="brand__mark" src="/assets/img/mark-small.webp" width="132" height="132" alt="">
+      <img class="brand__name" src="/assets/img/wordmark.svg" width="472" height="90" alt="artisan kode">
     </a>
 
     <nav class="nav__links" aria-label="Primary">
@@ -154,7 +179,7 @@
     </nav>
 
     <div class="nav__actions">
-      <a class="btn btn--primary btn--sm" href="/ai-presence-check.html" data-magnetic>
+      <a class="btn btn--glass btn--sm" href="/ai-presence-check.html" data-magnetic>
         <span class="btn__label">Free AI Presence Check</span>
       </a>
       <button class="nav__toggle" type="button" aria-expanded="false"
@@ -168,18 +193,18 @@
 <div class="drawer" id="drawer">
   <nav aria-label="Mobile">
     <ul class="drawer__list">
-            <li><a href="/services.html">Services<span>01</span></a></li>
-            <li><a href="/pricing.html">Pricing<span>02</span></a></li>
-            <li><a href="/faq.html">FAQ<span>03</span></a></li>
-            <li><a href="/about.html">About<span>04</span></a></li>
-            <li><a href="/contact.html">Contact<span>05</span></a></li>
-            <li><a href="/ai-presence-check.html">Free AI Presence Check<span>06</span></a></li>
-            <li><a href="/web-development.html">Web Development<span>07</span></a></li>
-            <li><a href="/ai-presence.html">AI Presence<span>08</span></a></li>
-            <li><a href="/ai-search-optimisation.html">AI Search Optimisation<span>09</span></a></li>
-            <li><a href="/ai-automations.html">AI Automations<span>10</span></a></li>
-            <li><a href="/gurugram.html">Gurgaon<span>11</span></a></li>
-            <li><a href="/noida.html">Noida<span>12</span></a></li>
+            <li><a href="/services.html">Services</a></li>
+            <li><a href="/pricing.html">Pricing</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li><a href="/ai-presence-check.html">Free AI Presence Check</a></li>
+            <li><a href="/web-development.html">Web Development</a></li>
+            <li><a href="/ai-presence.html">AI Presence</a></li>
+            <li><a href="/ai-search-optimisation.html">AI Search Optimisation</a></li>
+            <li><a href="/ai-automations.html">AI Automations</a></li>
+            <li><a href="/gurugram.html">Gurgaon</a></li>
+            <li><a href="/noida.html">Noida</a></li>
     </ul>
   </nav>
   <div class="drawer__foot">
@@ -195,32 +220,28 @@
     </nav>
 
 <main id="main">
-<section class="page-head page-head--glass" style="padding-bottom:var(--sp-md)">
-  <div class="page-head__glass" data-glass="links" aria-hidden="true"></div>
-  <div class="shell page-head__inner">
-    <h1 class="display" style="max-width:12ch;font-size:clamp(2.75rem,1rem+6.6vw,7.25rem)" data-reveal>
-      That page isn&rsquo;t here.
-    </h1>
-    <p class="lead lead--wide" data-reveal>
+<section class="scene opening" data-hero="words" data-words="404">
+  <div class="scene__still scene__still--far"><img src="/assets/img/still-star.webp" alt="" loading="lazy" width="1600" height="1000"></div>
+  <div class="shell opening__inner">
+    <h1 class="vast">That page isn&rsquo;t here.</h1>
+    <div class="opening__foot">
+      <p class="lead">
       The link may be old, or slightly mistyped. Nothing is broken on your
       side. Here is everything that does exist.
-    </p>
-    <div class="hero__actions" data-reveal>
-      <a class="btn btn--primary btn--lg" href="/" data-magnetic>
-        <span class="btn__label">Back to the home page</span>
-      </a>
-      <a class="btn btn--ghost btn--lg" href="/ai-presence-check.html">
-        <span class="btn__label">Free AI Presence Check</span>
-      </a>
+      </p>
+      <div class="arrive__acts">
+        <a class="quiet" href="/ai-presence-check.html">Free AI Presence Check</a>
+        <a class="go" href="/"><span>Back to the home page</span><span class="go__star"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 59 29.1 32 32 5l2.9 27ZM51.2 43.1 30.6 34.3 12.8 20.9l20.6 8.8ZM12.8 43.1l17.8-13.4 20.6-8.8-17.8 13.4ZM43.3 32 32 34.5 20.7 32 32 29.5Z"/><circle cx="32" cy="32" r="4.4"/></svg></span></a>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section section--tight">
   <div class="shell">
+    <h2 class="visually-hidden">Pages on this site</h2>
     <div class="cards">
       <article class="card card--link" data-reveal>
-        <p class="card__index">Services</p>
         <h3 class="card__title">What we do</h3>
         <p class="card__body">
           Web development, AI presence, AI search optimisation and AI
@@ -234,7 +255,6 @@
       </article>
 
       <article class="card card--link" data-reveal>
-        <p class="card__index">Pricing</p>
         <h3 class="card__title">What it costs</h3>
         <p class="card__body">
           Every package and price in full, from &#8377;7,999, with the payment
@@ -248,7 +268,6 @@
       </article>
 
       <article class="card card--link" data-reveal>
-        <p class="card__index">Local</p>
         <h3 class="card__title">Gurgaon &amp; Noida</h3>
         <p class="card__body">
           Where we work and what is different about each market.
@@ -261,7 +280,6 @@
       </article>
 
       <article class="card card--link" data-reveal>
-        <p class="card__index">Contact</p>
         <h3 class="card__title">Talk to us</h3>
         <p class="card__body">
           Send an enquiry and get a straight answer within one working day.
@@ -286,7 +304,7 @@
       </div>
 
       <div class="footer__col">
-        <h4>Services</h4>
+        <h2>Services</h2>
         <ul>
           <li><a href="/web-development.html">Web Development</a></li>
           <li><a href="/ai-presence.html">AI Presence</a></li>
@@ -296,7 +314,7 @@
       </div>
 
       <div class="footer__col">
-        <h4>Studio</h4>
+        <h2>Studio</h2>
         <ul>
           <li><a href="/about.html">About</a></li>
           <li><a href="/pricing.html">Pricing</a></li>
@@ -307,13 +325,13 @@
       </div>
 
       <div class="footer__col">
-        <h4>Where we work</h4>
+        <h2>Where we work</h2>
         <ul>
           <li><a href="/gurugram.html">Gurgaon / Gurugram</a></li>
           <li><a href="/noida.html">Noida</a></li>
           <li>Delhi NCR</li>
         </ul>
-        <h4 class="footer__second">Find us</h4>
+        <h2 class="footer__second">Find us</h2>
         <ul>
           <li>Keshav Tyagi</li>
           <li>Sector 54, Golf Course Road</li>
@@ -330,6 +348,7 @@
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">Full text</a>
         <a href="/sitemap.xml">Sitemap</a>
       </nav>
     </div>
