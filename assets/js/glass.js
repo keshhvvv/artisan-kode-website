@@ -561,12 +561,13 @@ export function mountGlass(host, { model, models } = {}) {
     renderer.render(scene, camera);
   }
 
-  /* Watch the real frame rate for the first few seconds and adapt. */
+  /* Watch the real frame rate and adapt. The limit sits below 30 frames a second
+     because battery savers and some browsers cap a healthy page at exactly 30. */
   let slow = 0;
   let seen = 0;
   function adapt(dt) {
     if (++seen < 20) return;
-    slow = dt > 0.03 ? slow + 1 : Math.max(slow - 1, 0);
+    slow = dt > 0.04 ? slow + 1 : Math.max(slow - 1, 0);
     if (slow < 24) return;
     slow = 0;
     if (dpr > 1) { dpr = 1; resize(); }
