@@ -1,0 +1,59 @@
+[
+  {
+    "@type": "Service",
+    "@id": "{{base}}/ai-presence.html#service",
+    "name": "AI presence",
+    "serviceType": "Google Business Profile and AI visibility",
+    "url": "{{base}}/ai-presence.html",
+    "description": "Get your Gurgaon or Noida business found on Google and described correctly by AI assistants: profile, listings, structured data and clear pages.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Gurugram"
+      },
+      {
+        "@type": "City",
+        "name": "Noida"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Delhi NCR"
+      }
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Google Basics",
+        "price": "7999",
+        "priceCurrency": "INR",
+        "url": "{{base}}/pricing.html#google-basics",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "AI Presence Setup",
+        "price": "14999",
+        "priceCurrency": "INR",
+        "url": "{{base}}/pricing.html#ai-presence-setup",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Monthly AI Care",
+        "price": "4999",
+        "priceCurrency": "INR",
+        "url": "{{base}}/pricing.html#monthly-ai-care",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "4999",
+          "priceCurrency": "INR",
+          "unitCode": "MON"
+        }
+      }
+    ]
+  }
+]

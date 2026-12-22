@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>Web Development in Gurgaon — Fast, Hand-Built Websites | Artisan Kode</title>
-<meta name="description" content="Hand-built websites for businesses in Gurgaon and Noida. No page builders, no stock templates. Real text, semantic structure, under two seconds on a mid-range phone, and handed over entirely in your name.">
+<title>Web Development in Gurgaon, Built by Hand | Artisan Kode</title>
+<meta name="description" content="Hand-built websites for businesses in Gurgaon and Noida. No page builder, no template, real text, fast on a phone, and handed over in your name.">
 <link rel="canonical" href="https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html">
 
 <meta name="theme-color" content="#06050B">
@@ -14,29 +14,45 @@
 
 <meta property="og:site_name" content="Artisan Kode">
 <meta property="og:locale" content="en_IN">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Hand-built, not assembled">
-<meta property="og:description" content="Hand-built websites for businesses in Gurgaon and Noida. No page builders, no stock templates. Real text, semantic structure, under two seconds on a mid-range phone, and handed over entirely in your name.">
+<meta property="og:description" content="Hand-built websites for businesses in Gurgaon and Noida. No page builder, no template, real text, fast on a phone, and handed over in your name.">
 <meta property="og:url" content="https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html">
 <meta property="og:image" content="https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artisan Kode">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hand-built, not assembled">
-<meta name="twitter:description" content="Hand-built websites for businesses in Gurgaon and Noida. No page builders, no stock templates. Real text, semantic structure, under two seconds on a mid-range phone, and handed over entirely in your name.">
+<meta name="twitter:description" content="Hand-built websites for businesses in Gurgaon and Noida. No page builder, no template, real text, fast on a phone, and handed over in your name.">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="The whole site as text">
+
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/layout.css">
-<link rel="stylesheet" href="/assets/css/components.css">
-<link rel="stylesheet" href="/assets/css/world.css">
+<link rel="stylesheet" href="/assets/css/site.css">
 
-<script>document.documentElement.classList.add('js');</script>
+<script>
+/* Decide before anything is drawn whether this device gets the live 3D or the still pictures. */
+(function (d, q) {
+  var tier = (location.search.match(/[?&]world=(\w+)/) || [])[1];
+  if (!tier) {
+    var weak = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+    tier = q('(prefers-reduced-motion: reduce)').matches || (navigator.connection || {}).saveData ? 'none'
+      : q('(max-width: 820px)').matches || weak ? 'lite' : 'full';
+  }
+  d.dataset.world = tier;
+  d.classList.add('js');
+  if (tier !== 'none') d.classList.add('wants-world');
+})(document.documentElement, function (s) { return matchMedia(s); });
+</script>
 
 <script type="application/ld+json">
 {
@@ -48,6 +64,11 @@
       "name": "Artisan Kode",
       "description": "Artisan Kode is a web development and AI presence studio in Gurugram. We build fast websites and get local businesses found on Google and described accurately in AI assistant answers.",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/",
+      "logo": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/icon-512.png",
+      "image": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png",
+      "hasOfferCatalog": {
+        "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#offers"
+      },
       "founder": {
         "@type": "Person",
         "name": "Keshav Tyagi"
@@ -103,8 +124,8 @@
       "@type": "WebPage",
       "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html#page",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html",
-      "name": "Web Development in Gurgaon — Fast, Hand-Built Websites",
-      "description": "Hand-built websites for businesses in Gurgaon and Noida. No page builders, no stock templates. Real text, semantic structure, under two seconds on a mid-range phone, and handed over entirely in your name.",
+      "name": "Web Development in Gurgaon, Built by Hand",
+      "description": "Hand-built websites for businesses in Gurgaon and Noida. No page builder, no template, real text, fast on a phone, and handed over in your name.",
       "isPartOf": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#website"
       },
@@ -134,7 +155,80 @@
           "name": "Web Development"
         }
       ]
-    }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will I be able to edit the site myself?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for the things that change: text, prices, hours, photos and new pages of the same kind. We walk you through it at handover. Structural changes — a new section type, a redesign — are work we would quote for, the same as anyone else would."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you use WordPress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not by default. For most small business sites it adds a great deal of weight, a permanent update and security burden, and a plugin stack that slows the site down. If you specifically need WordPress — because your team already knows it, or you are moving an existing site — we will tell you honestly whether that is the right call for your case."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do you need from me to start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your business details as you want them published, a list of your services, any prices you are happy to show, photographs if you have them, and access to your domain and Google Business Profile if they already exist. If you do not have photos or written copy, say so — we will work with what you have rather than stalling the project."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does hosting cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the host you choose and we will set out the options before you commit. Because our sites are static files rather than a database-driven application, they run on very cheap hosting, and in some cases on free tiers that are entirely adequate for a local business. You pay the host directly, in your own name."
+          }
+        }
+      ]
+    },
+{
+    "@type": "Service",
+    "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html#service",
+    "name": "Web development",
+    "serviceType": "Website design and development",
+    "url": "https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html",
+    "description": "Hand-built websites for businesses in Gurgaon and Noida. No page builder, no template, real text, fast on a phone, and handed over in your name.",
+    "provider": {
+      "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Gurugram"
+      },
+      {
+        "@type": "City",
+        "name": "Noida"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Delhi NCR"
+      }
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "AI Presence Plus",
+        "price": "24999",
+        "priceCurrency": "INR",
+        "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#ai-presence-plus",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  }
   ]
 }
 </script>
@@ -206,7 +300,7 @@
 
 <main id="main">
 <section class="scene opening" data-hero="sheets">
-  <div class="scene__still"><img src="/assets/img/still-sheets.webp" alt="" width="1600" height="1000"></div>
+  <div class="scene__still"><img src="/assets/img/still-sheets.webp" alt="" loading="lazy" width="1600" height="1000"></div>
   <div class="shell opening__inner">
     <h1 class="vast">Hand-built, not assembled.</h1>
     <div class="opening__foot">
@@ -491,6 +585,7 @@
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">Full text</a>
         <a href="/sitemap.xml">Sitemap</a>
       </nav>
     </div>

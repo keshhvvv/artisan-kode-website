@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <title>Web Design &amp; AI Presence in Noida | Artisan Kode</title>
-<meta name="description" content="Artisan Kode builds websites and AI presence for businesses in Noida and Greater Noida — Sectors 62, 63, 18 and 16, Noida Expressway and Greater Noida West. Fixed prices, 50/50 terms.">
+<meta name="description" content="Websites and AI presence for businesses in Noida and Greater Noida, from Sector 62 to the Expressway. Fixed prices from ₹7,999, 50/50 terms.">
 <link rel="canonical" href="https://curious-blueviolet-kudu-12.hostingersite.com/noida.html">
 
 <meta name="theme-color" content="#06050B">
@@ -14,29 +14,45 @@
 
 <meta property="og:site_name" content="Artisan Kode">
 <meta property="og:locale" content="en_IN">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Web and AI presence in Noida">
-<meta property="og:description" content="Artisan Kode builds websites and AI presence for businesses in Noida and Greater Noida — Sectors 62, 63, 18 and 16, Noida Expressway and Greater Noida West. Fixed prices, 50/50 terms.">
+<meta property="og:description" content="Websites and AI presence for businesses in Noida and Greater Noida, from Sector 62 to the Expressway. Fixed prices from ₹7,999, 50/50 terms.">
 <meta property="og:url" content="https://curious-blueviolet-kudu-12.hostingersite.com/noida.html">
 <meta property="og:image" content="https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artisan Kode">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Web and AI presence in Noida">
-<meta name="twitter:description" content="Artisan Kode builds websites and AI presence for businesses in Noida and Greater Noida — Sectors 62, 63, 18 and 16, Noida Expressway and Greater Noida West. Fixed prices, 50/50 terms.">
+<meta name="twitter:description" content="Websites and AI presence for businesses in Noida and Greater Noida, from Sector 62 to the Expressway. Fixed prices from ₹7,999, 50/50 terms.">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="The whole site as text">
+
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/layout.css">
-<link rel="stylesheet" href="/assets/css/components.css">
-<link rel="stylesheet" href="/assets/css/world.css">
+<link rel="stylesheet" href="/assets/css/site.css">
 
-<script>document.documentElement.classList.add('js');</script>
+<script>
+/* Decide before anything is drawn whether this device gets the live 3D or the still pictures. */
+(function (d, q) {
+  var tier = (location.search.match(/[?&]world=(\w+)/) || [])[1];
+  if (!tier) {
+    var weak = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+    tier = q('(prefers-reduced-motion: reduce)').matches || (navigator.connection || {}).saveData ? 'none'
+      : q('(max-width: 820px)').matches || weak ? 'lite' : 'full';
+  }
+  d.dataset.world = tier;
+  d.classList.add('js');
+  if (tier !== 'none') d.classList.add('wants-world');
+})(document.documentElement, function (s) { return matchMedia(s); });
+</script>
 
 <script type="application/ld+json">
 {
@@ -48,6 +64,11 @@
       "name": "Artisan Kode",
       "description": "Artisan Kode is a web development and AI presence studio in Gurugram. We build fast websites and get local businesses found on Google and described accurately in AI assistant answers.",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/",
+      "logo": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/icon-512.png",
+      "image": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png",
+      "hasOfferCatalog": {
+        "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#offers"
+      },
       "founder": {
         "@type": "Person",
         "name": "Keshav Tyagi"
@@ -104,7 +125,7 @@
       "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/noida.html#page",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/noida.html",
       "name": "Web Design & AI Presence in Noida",
-      "description": "Artisan Kode builds websites and AI presence for businesses in Noida and Greater Noida — Sectors 62, 63, 18 and 16, Noida Expressway and Greater Noida West. Fixed prices, 50/50 terms.",
+      "description": "Websites and AI presence for businesses in Noida and Greater Noida, from Sector 62 to the Expressway. Fixed prices from ₹7,999, 50/50 terms.",
       "isPartOf": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#website"
       },
@@ -129,36 +150,44 @@
         }
       ]
     },
-{
-    "@type": "FAQPage",
-    "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/noida.html#faq",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Artisan Kode is in Gurugram — does that matter for a Noida business?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Not for the work itself. Google ranks a business on its own address and profile, not its agency's, and AI presence work does not depend on where the studio sits. It matters only for meeting in person: Artisan Kode comes to Noida for the first conversation and for photography and runs the rest over calls."
+    {
+      "@type": "FAQPage",
+      "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/noida.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "You are in Gurugram — does that matter for a Noida business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not for the work itself. Google ranks your business on your own address and profile, not your agency's, and none of the AI presence work depends on where we sit. It matters only for meeting in person: we come to Noida for the first conversation and for photography, and run the rest over calls. If you would rather do everything remotely, that is fine too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you charge Noida clients differently?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The same published prices apply: Google Basics ₹7,999, AI Presence Setup ₹14,999, AI Presence Plus ₹24,999 and Monthly AI Care ₹4,999 a month, all with 50% in advance and 50% on handover. Travel is not charged separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "We sell to other businesses, not consumers. Is this still relevant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often more so. B2B buyers increasingly start with an AI assistant when building a shortlist of suppliers, and that assistant can only consider companies whose capabilities are written down somewhere it can read. If your capacity, certifications and product range exist only in a PDF brochure or a sales deck, you are invisible to that process."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you work with our existing website?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually yes. AI Presence Setup is designed to improve a site you already have — markup, answer pages, crawler rules and consistency. If the existing site is so slow or so badly built that it undermines the work, we will say so and let you decide whether to rebuild."
+          }
         }
-      },
-      {
-        "@type": "Question",
-        "name": "Does Artisan Kode charge Noida clients differently?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. The same published prices apply: Google Basics 7999 rupees, AI Presence Setup 14999 rupees, AI Presence Plus 24999 rupees and Monthly AI Care 4999 rupees per month, all with 50% in advance and 50% on handover. Travel is not charged separately."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "We sell to other businesses, not consumers. Is AI presence still relevant?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Often more so. B2B buyers increasingly start with an AI assistant when building a shortlist of suppliers, and an assistant can only consider companies whose capabilities are written somewhere it can read. Capacity, certifications and product range held only in a PDF brochure or sales deck are invisible to that process."
-        }
-      }
-    ]
-  }
+      ]
+    }
   ]
 }
 </script>
@@ -230,7 +259,7 @@
 
 <main id="main">
 <section class="scene opening" data-hero="words" data-words="Noida">
-  <div class="scene__still scene__still--far"><img src="/assets/img/still-star.webp" alt="" width="1600" height="1000"></div>
+  <div class="scene__still scene__still--far"><img src="/assets/img/still-star.webp" alt="" loading="lazy" width="1600" height="1000"></div>
   <div class="shell opening__inner">
     <h1 class="vast">Noida businesses, properly findable.</h1>
     <div class="opening__foot">
@@ -432,6 +461,7 @@
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">Full text</a>
         <a href="/sitemap.xml">Sitemap</a>
       </nav>
     </div>

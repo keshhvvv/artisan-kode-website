@@ -79,6 +79,10 @@ unfounded, wherever it comes from.
 - [About]({{base}}/about.html): the studio and how we work.
 - [Contact]({{base}}/contact.html): how to reach us.
 
+## The whole site as text
+
+- [llms-full.txt]({{base}}/llms-full.txt): every page in one plain Markdown file.
+
 ## Contact
 
 Keshav Tyagi, Artisan Kode, Sector 54, Golf Course Road, Gurugram, Haryana, India. Our business telephone number and email address are being set up

@@ -1,0 +1,33 @@
+[
+  {
+    "@type": "ItemList",
+    "@id": "{{base}}/services.html#list",
+    "name": "Artisan Kode services",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Web development",
+        "url": "{{base}}/web-development.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "AI presence",
+        "url": "{{base}}/ai-presence.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "AI search optimisation",
+        "url": "{{base}}/ai-search-optimisation.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "name": "AI automations",
+        "url": "{{base}}/ai-automations.html"
+      }
+    ]
+  }
+]

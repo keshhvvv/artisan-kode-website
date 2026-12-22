@@ -1,0 +1,27 @@
+[
+  {
+    "@type": "Service",
+    "@id": "{{base}}/ai-automations.html#service",
+    "name": "AI automations",
+    "serviceType": "Business process automation",
+    "url": "{{base}}/ai-automations.html",
+    "description": "Practical AI automations for small businesses in Gurgaon and Noida: enquiry routing, follow-ups, quotes, reminders and reports, quoted per project.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Gurugram"
+      },
+      {
+        "@type": "City",
+        "name": "Noida"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Delhi NCR"
+      }
+    ]
+  }
+]

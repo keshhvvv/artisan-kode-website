@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>AI Search Optimisation — SEO for Google and AI Answers | Artisan Kode</title>
-<meta name="description" content="SEO and generative engine optimisation for businesses in Gurgaon and Noida. Technical health, pages that answer real questions in full, and markup that lets Google and AI assistants parse and cite you.">
+<title>SEO and AI Search Optimisation in Gurgaon | Artisan Kode</title>
+<meta name="description" content="SEO and AI search optimisation for Gurgaon and Noida: technical health, pages that answer real questions, and markup machines can read.">
 <link rel="canonical" href="https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html">
 
 <meta name="theme-color" content="#06050B">
@@ -14,29 +14,45 @@
 
 <meta property="og:site_name" content="Artisan Kode">
 <meta property="og:locale" content="en_IN">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Optimised for both kinds of search">
-<meta property="og:description" content="SEO and generative engine optimisation for businesses in Gurgaon and Noida. Technical health, pages that answer real questions in full, and markup that lets Google and AI assistants parse and cite you.">
+<meta property="og:description" content="SEO and AI search optimisation for Gurgaon and Noida: technical health, pages that answer real questions, and markup machines can read.">
 <meta property="og:url" content="https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html">
 <meta property="og:image" content="https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artisan Kode">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Optimised for both kinds of search">
-<meta name="twitter:description" content="SEO and generative engine optimisation for businesses in Gurgaon and Noida. Technical health, pages that answer real questions in full, and markup that lets Google and AI assistants parse and cite you.">
+<meta name="twitter:description" content="SEO and AI search optimisation for Gurgaon and Noida: technical health, pages that answer real questions, and markup machines can read.">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="The whole site as text">
+
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/layout.css">
-<link rel="stylesheet" href="/assets/css/components.css">
-<link rel="stylesheet" href="/assets/css/world.css">
+<link rel="stylesheet" href="/assets/css/site.css">
 
-<script>document.documentElement.classList.add('js');</script>
+<script>
+/* Decide before anything is drawn whether this device gets the live 3D or the still pictures. */
+(function (d, q) {
+  var tier = (location.search.match(/[?&]world=(\w+)/) || [])[1];
+  if (!tier) {
+    var weak = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+    tier = q('(prefers-reduced-motion: reduce)').matches || (navigator.connection || {}).saveData ? 'none'
+      : q('(max-width: 820px)').matches || weak ? 'lite' : 'full';
+  }
+  d.dataset.world = tier;
+  d.classList.add('js');
+  if (tier !== 'none') d.classList.add('wants-world');
+})(document.documentElement, function (s) { return matchMedia(s); });
+</script>
 
 <script type="application/ld+json">
 {
@@ -48,6 +64,11 @@
       "name": "Artisan Kode",
       "description": "Artisan Kode is a web development and AI presence studio in Gurugram. We build fast websites and get local businesses found on Google and described accurately in AI assistant answers.",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/",
+      "logo": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/icon-512.png",
+      "image": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png",
+      "hasOfferCatalog": {
+        "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#offers"
+      },
       "founder": {
         "@type": "Person",
         "name": "Keshav Tyagi"
@@ -103,8 +124,8 @@
       "@type": "WebPage",
       "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html#page",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html",
-      "name": "AI Search Optimisation — SEO for Google and AI Answers",
-      "description": "SEO and generative engine optimisation for businesses in Gurgaon and Noida. Technical health, pages that answer real questions in full, and markup that lets Google and AI assistants parse and cite you.",
+      "name": "SEO and AI Search Optimisation in Gurgaon",
+      "description": "SEO and AI search optimisation for Gurgaon and Noida: technical health, pages that answer real questions, and markup machines can read.",
       "isPartOf": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#website"
       },
@@ -134,7 +155,80 @@
           "name": "AI Search Optimisation"
         }
       ]
-    }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is \"AI SEO\" a real thing or a repackaged service?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both, depending on who is selling it. The genuinely new part is small: writing self-contained answers, keeping facts consistent across sources, marking content up properly, and not blocking AI crawlers. The rest is ordinary good SEO, which is also what AI assistants reward. Anyone selling \"AI SEO\" as an entirely new discipline with guaranteed outcomes is overselling it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long before anything changes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Technical and profile fixes can show up in Google within days to a few weeks. Content and authority work is slower — think months, not weeks. AI assistants vary most of all, because each one refreshes its sources on its own schedule, and some read the live web while others do not."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I block AI crawlers to protect my content?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a local business trying to be found, almost certainly not — blocking them removes you from the answers you want to appear in. It is a reasonable debate for publishers whose content is the product. We will set it up either way, and tell you which we would choose and why."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to publish a blog?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. A handful of genuinely useful pages that answer real customer questions will do more than a weekly post nobody reads. We would rather write five pages worth keeping than fifty worth nothing."
+          }
+        }
+      ]
+    },
+{
+    "@type": "Service",
+    "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html#service",
+    "name": "AI search optimisation",
+    "serviceType": "Search engine and generative engine optimisation",
+    "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html",
+    "description": "SEO and AI search optimisation for Gurgaon and Noida: technical health, pages that answer real questions, and markup machines can read.",
+    "provider": {
+      "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Gurugram"
+      },
+      {
+        "@type": "City",
+        "name": "Noida"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Delhi NCR"
+      }
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "AI Presence Setup",
+        "price": "14999",
+        "priceCurrency": "INR",
+        "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#ai-presence-setup",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  }
   ]
 }
 </script>
@@ -206,7 +300,7 @@
 
 <main id="main">
 <section class="scene opening" data-hero="lattice">
-  <div class="scene__still"><img src="/assets/img/still-lattice.webp" alt="" width="1600" height="1000"></div>
+  <div class="scene__still"><img src="/assets/img/still-lattice.webp" alt="" loading="lazy" width="1600" height="1000"></div>
   <div class="shell opening__inner">
     <h1 class="vast">Two kinds of search. One body of work.</h1>
     <div class="opening__foot">
@@ -399,6 +493,38 @@
   </div>
 </section>
 
+<section class="section" id="this-site">
+  <div class="shell">
+    <div class="section-head">
+      <div class="section-head__body">
+        <h2 data-reveal>Check our own work.</h2>
+        <p class="lead lead--wide" data-reveal>
+          This website is built the way we would build yours. Everything below
+          is public, so you can open it and see.
+        </p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step" data-reveal><div class="step__body">
+        <h3>Every word is in the page</h3>
+        <p>Turn JavaScript off and the 3D disappears, but each price, answer and address is still there. That is the version a crawler reads.</p>
+      </div></div>
+      <div class="step" data-reveal><div class="step__body">
+        <h3>AI crawlers are invited by name</h3>
+        <p>Our <a class="quiet" href="/robots.txt">robots.txt</a> lists the crawlers behind ChatGPT, Claude, Gemini, Copilot, Perplexity and others, and lets each of them read everything.</p>
+      </div></div>
+      <div class="step" data-reveal><div class="step__body">
+        <h3>A summary written for assistants</h3>
+        <p><a class="quiet" href="/llms.txt">llms.txt</a> states who we are, what we charge and what we do not claim. <a class="quiet" href="/llms-full.txt">llms-full.txt</a> is the whole site as plain text. Not every assistant reads these files yet, and they cost nothing to provide.</p>
+      </div></div>
+      <div class="step" data-reveal><div class="step__body">
+        <h3>Facts labelled for machines</h3>
+        <p>Each page carries structured data for the studio, the service, its price, the questions answered on it and where it sits in the site, plus a <a class="quiet" href="/sitemap.xml">sitemap</a> of every page.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
 <section class="scene finale" data-stop="end">
   <div class="shell">
     <h2 class="vast">Start by finding out where you stand.</h2>
@@ -466,6 +592,7 @@
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">Full text</a>
         <a href="/sitemap.xml">Sitemap</a>
       </nav>
     </div>

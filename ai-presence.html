@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>AI Presence — Get Found on Google and in AI Answers | Artisan Kode</title>
-<meta name="description" content="AI presence for businesses in Gurgaon and Noida. A complete Google Business Profile, consistent details everywhere, structured data and plainly written pages, so Google and AI assistants can find and describe you accurately.">
+<title>AI Presence in Gurgaon: Google and AI Answers | Artisan Kode</title>
+<meta name="description" content="Get your Gurgaon or Noida business found on Google and described correctly by AI assistants: profile, listings, structured data and clear pages.">
 <link rel="canonical" href="https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html">
 
 <meta name="theme-color" content="#06050B">
@@ -14,29 +14,45 @@
 
 <meta property="og:site_name" content="Artisan Kode">
 <meta property="og:locale" content="en_IN">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Be the answer, not the afterthought">
-<meta property="og:description" content="AI presence for businesses in Gurgaon and Noida. A complete Google Business Profile, consistent details everywhere, structured data and plainly written pages, so Google and AI assistants can find and describe you accurately.">
+<meta property="og:description" content="Get your Gurgaon or Noida business found on Google and described correctly by AI assistants: profile, listings, structured data and clear pages.">
 <meta property="og:url" content="https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html">
 <meta property="og:image" content="https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Artisan Kode">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Be the answer, not the afterthought">
-<meta name="twitter:description" content="AI presence for businesses in Gurgaon and Noida. A complete Google Business Profile, consistent details everywhere, structured data and plainly written pages, so Google and AI assistants can find and describe you accurately.">
+<meta name="twitter:description" content="Get your Gurgaon or Noida business found on Google and described correctly by AI assistants: profile, listings, structured data and clear pages.">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="The whole site as text">
+
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/base.css">
-<link rel="stylesheet" href="/assets/css/layout.css">
-<link rel="stylesheet" href="/assets/css/components.css">
-<link rel="stylesheet" href="/assets/css/world.css">
+<link rel="stylesheet" href="/assets/css/site.css">
 
-<script>document.documentElement.classList.add('js');</script>
+<script>
+/* Decide before anything is drawn whether this device gets the live 3D or the still pictures. */
+(function (d, q) {
+  var tier = (location.search.match(/[?&]world=(\w+)/) || [])[1];
+  if (!tier) {
+    var weak = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+    tier = q('(prefers-reduced-motion: reduce)').matches || (navigator.connection || {}).saveData ? 'none'
+      : q('(max-width: 820px)').matches || weak ? 'lite' : 'full';
+  }
+  d.dataset.world = tier;
+  d.classList.add('js');
+  if (tier !== 'none') d.classList.add('wants-world');
+})(document.documentElement, function (s) { return matchMedia(s); });
+</script>
 
 <script type="application/ld+json">
 {
@@ -48,6 +64,11 @@
       "name": "Artisan Kode",
       "description": "Artisan Kode is a web development and AI presence studio in Gurugram. We build fast websites and get local businesses found on Google and described accurately in AI assistant answers.",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/",
+      "logo": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/icon-512.png",
+      "image": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png",
+      "hasOfferCatalog": {
+        "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#offers"
+      },
       "founder": {
         "@type": "Person",
         "name": "Keshav Tyagi"
@@ -103,8 +124,8 @@
       "@type": "WebPage",
       "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html#page",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html",
-      "name": "AI Presence — Get Found on Google and in AI Answers",
-      "description": "AI presence for businesses in Gurgaon and Noida. A complete Google Business Profile, consistent details everywhere, structured data and plainly written pages, so Google and AI assistants can find and describe you accurately.",
+      "name": "AI Presence in Gurgaon: Google and AI Answers",
+      "description": "Get your Gurgaon or Noida business found on Google and described correctly by AI assistants: profile, listings, structured data and clear pages.",
       "isPartOf": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#website"
       },
@@ -134,7 +155,64 @@
           "name": "AI Presence"
         }
       ]
-    }
+    },
+{
+    "@type": "Service",
+    "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html#service",
+    "name": "AI presence",
+    "serviceType": "Google Business Profile and AI visibility",
+    "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html",
+    "description": "Get your Gurgaon or Noida business found on Google and described correctly by AI assistants: profile, listings, structured data and clear pages.",
+    "provider": {
+      "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Gurugram"
+      },
+      {
+        "@type": "City",
+        "name": "Noida"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Delhi NCR"
+      }
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Google Basics",
+        "price": "7999",
+        "priceCurrency": "INR",
+        "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#google-basics",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "AI Presence Setup",
+        "price": "14999",
+        "priceCurrency": "INR",
+        "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#ai-presence-setup",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Monthly AI Care",
+        "price": "4999",
+        "priceCurrency": "INR",
+        "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#monthly-ai-care",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "4999",
+          "priceCurrency": "INR",
+          "unitCode": "MON"
+        }
+      }
+    ]
+  }
   ]
 }
 </script>
@@ -206,7 +284,7 @@
 
 <main id="main">
 <section class="scene opening" data-hero="beacon">
-  <div class="scene__still"><img src="/assets/img/still-beacon.webp" alt="" width="1600" height="1000"></div>
+  <div class="scene__still"><img src="/assets/img/still-beacon.webp" alt="" loading="lazy" width="1600" height="1000"></div>
   <div class="shell opening__inner">
     <h1 class="vast">Be the answer, not the afterthought.</h1>
     <div class="opening__foot">
@@ -471,6 +549,7 @@
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">Full text</a>
         <a href="/sitemap.xml">Sitemap</a>
       </nav>
     </div>

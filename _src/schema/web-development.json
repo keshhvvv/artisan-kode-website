@@ -1,0 +1,37 @@
+[
+  {
+    "@type": "Service",
+    "@id": "{{base}}/web-development.html#service",
+    "name": "Web development",
+    "serviceType": "Website design and development",
+    "url": "{{base}}/web-development.html",
+    "description": "Hand-built websites for businesses in Gurgaon and Noida. No page builder, no template, real text, fast on a phone, and handed over in your name.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Gurugram"
+      },
+      {
+        "@type": "City",
+        "name": "Noida"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Delhi NCR"
+      }
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "AI Presence Plus",
+        "price": "24999",
+        "priceCurrency": "INR",
+        "url": "{{base}}/pricing.html#ai-presence-plus",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  }
+]

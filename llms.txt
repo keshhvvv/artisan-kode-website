@@ -79,6 +79,10 @@ unfounded, wherever it comes from.
 - [About](https://curious-blueviolet-kudu-12.hostingersite.com/about.html): the studio and how we work.
 - [Contact](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html): how to reach us.
 
+## The whole site as text
+
+- [llms-full.txt](https://curious-blueviolet-kudu-12.hostingersite.com/llms-full.txt): every page in one plain Markdown file.
+
 ## Contact
 
 Keshav Tyagi, Artisan Kode, Sector 54, Golf Course Road, Gurugram, Haryana, India. Our business telephone number and email address are being set up

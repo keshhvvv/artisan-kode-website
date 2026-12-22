@@ -382,27 +382,19 @@ function initFaq() {
 
 /* --- The world behind the pages ----------------------------------------- */
 
-/* Three levels: full, lite (phones and weaker machines) and none, where the
-   page shows still pictures instead. ?world=full|lite|none forces one. */
-function worldTier() {
-  const forced = new URLSearchParams(location.search).get('world');
-  if (forced) return forced;
-  if (reduced.matches || navigator.connection?.saveData) return 'none';
-  if (!document.createElement('canvas').getContext('webgl2')) return 'none';
-  const small = window.matchMedia('(max-width: 820px)').matches;
-  const weak = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
-  return small || weak ? 'lite' : 'full';
-}
-
+/* Three levels, decided in the page head: full, lite (phones and weaker
+   machines) and none, where the page shows still pictures instead.
+   ?world=full|lite|none forces one. */
 async function initWorld() {
   const canvas = $('.world canvas');
   if (!canvas || !$('[data-hero], [data-stop]')) return;
   const html = document.documentElement;
-  const tier = worldTier();
-  if (tier === 'none') { html.classList.remove('wants-world'); return; }
-  html.classList.add('wants-world');
+  const tier = html.dataset.world;
+  if (tier === 'none') return;
   initStory();
   try {
+    // Words first: nothing 3D is fetched until the page has been painted.
+    await new Promise((go) => { requestAnimationFrame(() => setTimeout(go, 0)); });
     // The dust spells words in the brand typeface, so that has to be ready.
     const [{ mountWorld }] = await Promise.all([import('./world.js'), document.fonts.load('500 160px Jost', 'A\u20B9')]);
     const world = mountWorld(canvas, { tier });

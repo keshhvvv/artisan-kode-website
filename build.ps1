@@ -203,8 +203,34 @@ function Get-CrumbsHtml {
 # Structured data
 # ---------------------------------------------------------------------------
 
+function ConvertTo-PlainText {
+    param([string]$Html)
+    $text = [regex]::Replace($Html, '(?s)<svg.*?</svg>|<[^>]+>', ' ')
+    $text = [System.Net.WebUtility]::HtmlDecode($text)
+    return [regex]::Replace($text, '\s+', ' ').Trim()
+}
+
+function Get-QuestionNodes {
+    param([string]$Body)
+    $found = [System.Collections.ArrayList]@()
+    $patterns = @(
+        '(?s)<button class="faq__q"[^>]*>(?<q>.*?)</button>.*?<div class="faq__a"[^>]*>\s*<div>(?<a>.*?)</div>'
+        '(?s)<div class="answer"[^>]*>\s*<h3[^>]*>(?<q>.*?)</h3>(?<a>.*?)</div>'
+    )
+    foreach ($p in $patterns) {
+        foreach ($m in [regex]::Matches($Body, $p)) {
+            [void]$found.Add([ordered]@{
+                '@type'          = 'Question'
+                'name'           = ConvertTo-PlainText $m.Groups['q'].Value
+                'acceptedAnswer' = [ordered]@{ '@type' = 'Answer'; 'text' = ConvertTo-PlainText $m.Groups['a'].Value }
+            })
+        }
+    }
+    return ,$found
+}
+
 function Get-SchemaJson {
-    param([hashtable]$Meta, [string]$Slug, $Trail)
+    param([hashtable]$Meta, [string]$Slug, $Trail, [string]$Body)
 
     $pageUrl = if ($Slug -eq 'index') { "$BASE/" } else { "$BASE/$Slug.html" }
 
@@ -214,6 +240,9 @@ function Get-SchemaJson {
         'name'        = $SITE.Name
         'description' = 'Artisan Kode is a web development and AI presence studio in Gurugram. We build fast websites and get local businesses found on Google and described accurately in AI assistant answers.'
         'url'         = "$BASE/"
+        'logo'        = "$BASE/assets/img/icon-512.png"
+        'image'       = "$BASE/assets/img/og.png"
+        'hasOfferCatalog' = [ordered]@{ '@id' = "$BASE/#offers" }
         'founder'     = [ordered]@{ '@type' = 'Person'; 'name' = $SITE.ContactName }
         'address'     = [ordered]@{
             '@type'           = 'PostalAddress'
@@ -265,7 +294,7 @@ function Get-SchemaJson {
     if ($Meta.ContainsKey('title')) { $name = $Meta['title'] }
 
     [void]$graph.Add([ordered]@{
-        '@type'       = 'WebPage'
+        '@type'       = $(switch ($Slug) { 'about' { 'AboutPage' } 'contact' { 'ContactPage' } default { 'WebPage' } })
         '@id'         = "$pageUrl#page"
         'url'         = $pageUrl
         'name'        = $name
@@ -289,6 +318,17 @@ function Get-SchemaJson {
         [void]$graph.Add([ordered]@{
             '@type'           = 'BreadcrumbList'
             'itemListElement' = $elements
+        })
+    }
+
+    # Questions and answers are read from the page itself, so the markup can
+    # never say something the visitor cannot see.
+    $qa = Get-QuestionNodes -Body $Body
+    if ($qa.Count -gt 0) {
+        [void]$graph.Add([ordered]@{
+            '@type'      = 'FAQPage'
+            '@id'        = "$pageUrl#faq"
+            'mainEntity' = @($qa)
         })
     }
 
@@ -345,7 +385,7 @@ function Build-Page {
     $ogTitle = $title
     if ($meta.ContainsKey('og_title')) { $ogTitle = $meta['og_title'] }
 
-    $ogType = if ($slug -eq 'index') { 'website' } else { 'article' }
+    $ogType = 'website'
 
     $bodyClass = "page-$slug"
     if ($meta.ContainsKey('body_class')) { $bodyClass = $meta['body_class'] }
@@ -374,7 +414,7 @@ function Build-Page {
         '{{nav}}'          = (Get-NavHtml   -Active $navKey)
         '{{drawer}}'       = (Get-DrawerHtml -Active $navKey)
         '{{crumbs}}'       = (Get-CrumbsHtml -Trail $trail)
-        '{{schema}}'       = (Get-SchemaJson -Meta $meta -Slug $slug -Trail $trail)
+        '{{schema}}'       = (Get-SchemaJson -Meta $meta -Slug $slug -Trail $trail -Body $frag.Body)
         '{{year}}'         = (Get-Date).Year.ToString()
         '{{phone}}'        = $SITE.Phone
         '{{email}}'        = $SITE.Email
@@ -429,34 +469,51 @@ function Write-Robots {
 User-agent: *
 Allow: /
 
-# Named AI crawlers, allowed explicitly so there is no ambiguity.
+# Named one by one, so there is no doubt that AI crawlers may read everything.
+
+# OpenAI
 User-agent: GPTBot
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
 Allow: /
 
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
+# Anthropic
 User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 Allow: /
 
-User-agent: Claude-Web
+# Google and Gemini
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Google-CloudVertexBot
 Allow: /
 
+# Microsoft Bing and Copilot
+User-agent: bingbot
+Allow: /
+
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Apple
+User-agent: Applebot
 User-agent: Applebot-Extended
 Allow: /
 
-User-agent: CCBot
+# Meta
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: FacebookBot
 Allow: /
 
+# Others
+User-agent: Amazonbot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+User-agent: CCBot
 User-agent: Bytespider
 Allow: /
 
@@ -470,6 +527,47 @@ function Write-Llms {
     if (-not (Test-Path $srcFile)) { return }
     $txt = ([System.IO.File]::ReadAllText($srcFile)).Replace('{{base}}', $BASE)
     [System.IO.File]::WriteAllText((Join-Path $root 'llms.txt'), $txt, (New-Object System.Text.UTF8Encoding $false))
+}
+
+function Write-LlmsFull {
+    <# Every indexed page as plain Markdown in one file, for assistants that
+       would rather read the whole site at once. #>
+    param($Fragments)
+    $sb = New-Object System.Text.StringBuilder
+    [void]$sb.Append("# Artisan Kode: the whole website as text`n`nShort version: $BASE/llms.txt`n")
+    foreach ($slug in $SITEMAP.Keys) {
+        $f = $Fragments | Where-Object { $_.BaseName -eq $slug }
+        if (-not $f) { continue }
+        $frag = Read-Fragment -Path $f.FullName
+        $url  = if ($slug -eq 'index') { "$BASE/" } else { "$BASE/$slug.html" }
+        $b = [regex]::Replace($frag.Body, '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>', '')
+        $b = [regex]::Replace($b, '\s+', ' ')
+        $b = [regex]::Replace($b, '<h1[^>]*>(.*?)</h1>', "`n`n## `$1`n`nPage: $url`n`n")
+        $b = [regex]::Replace($b, '<h2[^>]*>(.*?)</h2>', "`n`n### `$1`n`n")
+        $b = [regex]::Replace($b, '<h[34][^>]*>(.*?)</h[34]>', "`n`n#### `$1`n`n")
+        $b = [regex]::Replace($b, '<li[^>]*>', "`n- ")
+        $b = [regex]::Replace($b, '</t[hd]>\s*<t[hd][^>]*>', ' | ')
+        $b = [regex]::Replace($b, '</(p|tr|ul|ol|dd|div)>|<br\s*/?>', "`n")
+        $b = [regex]::Replace($b, '<[^>]+>', ' ')
+        $b = [System.Net.WebUtility]::HtmlDecode($b)
+        $b = $b.Replace('{{contact_name}}', $SITE.ContactName).Replace('{{street}}', $SITE.Street).Replace('{{city}}', $SITE.City).Replace('{{region}}', $SITE.Region).Replace('{{postcode}}', $SITE.Postcode)
+        $b = [regex]::Replace($b, '[ \t]+', ' ')
+        $b = [regex]::Replace($b, ' ?\n ?', "`n")
+        $b = [regex]::Replace($b, '\n{3,}', "`n`n")
+        [void]$sb.Append("`n`n---`n" + $b.TrimEnd())
+    }
+    [System.IO.File]::WriteAllText((Join-Path $root 'llms-full.txt'), $sb.ToString() + "`n", (New-Object System.Text.UTF8Encoding $false))
+}
+
+function Write-Css {
+    <# One stylesheet for the browser, made from the readable files. #>
+    $all = foreach ($n in 'base', 'layout', 'components', 'world') {
+        [System.IO.File]::ReadAllText((Join-Path $root "assets/css/$n.css"))
+    }
+    $css = [regex]::Replace(($all -join "`n"), '(?s)/\*.*?\*/', '')
+    $css = [regex]::Replace($css, '\s+', ' ')
+    $css = [regex]::Replace($css, ' ?([{};,]) ?', '$1').Trim()
+    [System.IO.File]::WriteAllText((Join-Path $root 'assets/css/site.css'), $css, (New-Object System.Text.UTF8Encoding $false))
 }
 
 # ---------------------------------------------------------------------------
@@ -498,9 +596,11 @@ foreach ($f in $fragments) {
 Write-Sitemap -Slugs $built
 Write-Robots
 Write-Llms
+Write-LlmsFull -Fragments $fragments
+Write-Css
 
 Write-Host ''
-Write-Host ("  {0} pages, sitemap.xml, robots.txt, llms.txt" -f $built.Count)
+Write-Host ("  {0} pages, sitemap.xml, robots.txt, llms.txt, llms-full.txt, site.css" -f $built.Count)
 Write-Host ("  Canonical base: {0}" -f $BASE)
 
 if ($SITE.PhoneIsPlaceholder -or $SITE.EmailIsPlaceholder) {

@@ -1,0 +1,66 @@
+[
+  {
+    "@type": "OfferCatalog",
+    "@id": "{{base}}/#offers",
+    "name": "Artisan Kode packages",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "name": "AI Presence Check",
+        "description": "A free, no-obligation review of what Google and the major AI assistants currently say about your business, with an ordered list of fixes.",
+        "price": "0",
+        "priceCurrency": "INR",
+        "url": "{{base}}/ai-presence-check.html",
+        "category": "Free assessment",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Google Basics",
+        "description": "Google Business Profile set up, verified and completed, with categories, services and areas set correctly, consistent name, address and phone details, and a workable review request process.",
+        "price": "7999",
+        "priceCurrency": "INR",
+        "url": "{{base}}/pricing.html#google-basics",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "AI Presence Setup",
+        "description": "Everything in Google Basics plus structured data, answer pages for real customer questions, directory and citation clean-up, an llms.txt file, crawler rules that welcome AI tools, and a before-and-after record of what assistants say about your business.",
+        "price": "14999",
+        "priceCurrency": "INR",
+        "url": "{{base}}/pricing.html#ai-presence-setup",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "AI Presence Plus",
+        "description": "Everything in AI Presence Setup plus a hand-built website of up to five pages, written for customers rather than stuffed with keywords, with an enquiry form and WhatsApp handoff, handed over entirely in the client's name.",
+        "price": "24999",
+        "priceCurrency": "INR",
+        "url": "{{base}}/pricing.html#ai-presence-plus",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "Monthly AI Care",
+        "description": "Monthly re-check across Google and the major AI assistants, profile posts, photos and detail updates, one new or rewritten answer page each month, and a plain one-page report. Cancel any month.",
+        "price": "4999",
+        "priceCurrency": "INR",
+        "url": "{{base}}/pricing.html#monthly-ai-care",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "4999",
+          "priceCurrency": "INR",
+          "billingDuration": 1,
+          "billingIncrement": 1,
+          "unitCode": "MON"
+        }
+      }
+    ]
+  }
+]

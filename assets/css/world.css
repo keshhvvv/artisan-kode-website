@@ -280,3 +280,13 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 @media (max-width: 999px) {
   .opening { min-height: 100svh; padding-top: 48svh; }
 }
+
+/* The still pictures of the tower and the chain leave their room on the other side */
+.opening[data-hero='beacon'] .scene__still img, .opening[data-hero='links'] .scene__still img { transform: scaleX(-1); }
+
+@media (max-width: 999px) {
+  .scene__still { bottom: 36%; }
+  .scene__still img { object-position: 71% 50%; }
+  .opening[data-hero='beacon'] .scene__still img, .opening[data-hero='links'] .scene__still img,
+  .work--right .scene__still img { object-position: 25% 50%; }
+}
