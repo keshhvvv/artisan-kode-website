@@ -5,6 +5,8 @@ ErrorDocument 404 /404.html
 AddDefaultCharset utf-8
 AddType text/javascript .js .mjs
 AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+AddType image/webp .webp
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -20,7 +22,7 @@ AddType font/woff2 .woff2
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
-  <FilesMatch "\.(woff2|png|svg)$">
+  <FilesMatch "\.(woff2|png|svg|webp|ico)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
   <FilesMatch "\.(css|js|mjs)$">
