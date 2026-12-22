@@ -1,0 +1,267 @@
+/* ==========================================================================
+   Artisan Kode — Homepage
+   The page is a set of windows onto one 3D world (assets/js/world.js), which
+   sits fixed behind everything. Words stay plain HTML on top of it.
+   ========================================================================== */
+
+.page-home { background: var(--space); }
+.page-home main, .page-home .footer { position: relative; z-index: 1; }
+.page-home .footer { margin-top: 0; border-top: 0; background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.86) 18rem); }
+
+.world { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.world canvas { width: 100%; height: 100%; max-width: none; opacity: 0; transition: opacity 500ms linear; }
+.has-world .world canvas { opacity: 1; }
+
+/* Without the live world, each scene carries its own still picture. */
+.scene__still { position: absolute; inset: 0; z-index: -1; }
+.scene__still img { width: 100%; height: 100%; object-fit: cover; }
+.wants-world .scene__still { display: none; }
+
+.scene { position: relative; isolation: isolate; }
+
+/* --- Type ------------------------------------------------------------------- */
+
+.mega {
+  font-weight: 400;
+  font-size: clamp(3.1rem, min(11.1vw, 21svh), 13.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-wrap: nowrap;
+}
+
+.vast {
+  font-size: clamp(2.7rem, min(7.4vw, 15svh), 8.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+}
+
+.page-home .lead { max-width: 34ch; color: var(--mist); font-size: clamp(1.0625rem, 0.95rem + 0.42vw, 1.375rem); line-height: 1.5; }
+
+/* --- Call to action: a sheet of glass with the brand star on it --------------- */
+
+.go {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.75rem;
+  min-height: 4rem;
+  border-radius: 100px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--ivory);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 0 0 1px rgba(239, 230, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 20px 60px -20px rgba(190, 60, 140, 0.55);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  transition: box-shadow var(--dur-mid) var(--ease-out), color var(--dur-fast);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.go__star {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  position: relative;
+  color: var(--space);
+  transition: rotate 900ms var(--ease-out);
+}
+
+.go__star::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #FFF8F0, #F8CEAA 45%, #F09678);
+  transition: scale 900ms var(--ease-out);
+}
+
+.go__star svg { width: 1.9rem; height: 1.9rem; }
+
+@media (hover: hover) {
+  .go:hover { color: var(--space); }
+  .go:hover .go__star { rotate: 60deg; }
+  .go:hover .go__star::before { scale: 14; }
+}
+
+.quiet {
+  color: var(--ivory);
+  padding-block: 0.75rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(243, 238, 230, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color var(--dur-fast), color var(--dur-fast);
+}
+.quiet:hover { color: var(--peach); text-decoration-color: currentColor; }
+
+/* --- Arrival -------------------------------------------------------------------- */
+
+.arrive { height: 170svh; }
+.arrive__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 34rem;
+  display: grid;
+  align-content: end;
+  padding-bottom: clamp(1.75rem, 4.4vw, 4rem);
+}
+
+.arrive .mega span.line-mask + span.line-mask { margin-top: -0.32em; }
+.arrive__foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.75rem 3rem; margin-top: clamp(1.25rem, 2.6vw, 2.5rem); }
+.arrive__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; }
+
+/* Words need solid ground under them, whatever the light behind is doing */
+.page-home .nav::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -60%;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(6, 5, 11, 0.78), rgba(6, 5, 11, 0));
+  transition: opacity var(--dur-mid);
+}
+.page-home .nav.is-stuck::before { opacity: 0; }
+
+.arrive__pin::before {
+  content: '';
+  position: absolute;
+  inset: 34% 0 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.62) 55%, rgba(6, 5, 11, 0.9));
+}
+
+/* --- Pixels into words ------------------------------------------------------------- */
+
+.read { height: 330svh; }
+.read__pin { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; }
+.read__pin .shell { display: grid; }
+.read__say { grid-area: 1 / 1; align-content: start; max-width: min(36rem, 38vw); display: grid; gap: clamp(1.25rem, 2.2vw, 2.25rem); }
+.read__say h2, .read__say .h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, min(4.8vw, 10svh), 5.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: var(--ivory);
+}
+.wants-world .read__say { transition: opacity 600ms var(--ease-soft), translate 900ms var(--ease-out); }
+.wants-world .read__say:not(.is-on) { opacity: 0; translate: 0 2.5rem; pointer-events: none; }
+html:not(.wants-world) .read, html:not(.wants-world) .arrive { height: auto; }
+html:not(.wants-world) .read__pin { position: relative; height: auto; padding-block: var(--sp-2xl); }
+html:not(.wants-world) .read__say { grid-area: auto; max-width: 36rem; margin-bottom: var(--sp-xl); }
+.read__small { color: var(--text-muted); font-size: var(--fs-sm); max-width: 40ch; }
+
+/* --- Four structures ------------------------------------------------------------------ */
+
+.work { height: 170svh; }
+.work__pin { position: sticky; top: 0; height: 100svh; display: grid; align-items: end; padding-bottom: clamp(2rem, 6vw, 6rem); }
+.work__pin .shell { display: grid; gap: clamp(1.25rem, 2.4vw, 2.5rem); }
+.work h2 { max-width: 7em; }
+.work h2 a { color: inherit; }
+.work--right .shell > * { margin-left: 50%; }
+.work p { max-width: 38ch; }
+
+.offers-head { min-height: 100svh; display: grid; align-content: center; }
+
+/* --- Prices ----------------------------------------------------------------------------- */
+
+.price { padding-block: var(--sp-3xl) var(--sp-2xl); }
+.price__top { display: grid; gap: var(--sp-md); margin-bottom: clamp(3rem, 7vw, 7rem); }
+@media (min-width: 1000px) { .price__top { grid-template-columns: 8fr 4fr; align-items: end; } }
+
+.lead-offer {
+  position: relative;
+  display: grid;
+  gap: var(--sp-lg);
+  padding: clamp(1.75rem, 4vw, 4rem);
+  border-radius: clamp(1.25rem, 2.6vw, 2.5rem);
+  background:
+    radial-gradient(60% 130% at 100% 0%, rgba(248, 206, 170, 0.42), rgba(226, 98, 150, 0.3) 32%, rgba(128, 46, 132, 0) 72%),
+    linear-gradient(200deg, rgba(128, 46, 132, 0.5), rgba(42, 22, 56, 0.42) 60%);
+  box-shadow: inset 0 0 0 1px rgba(239, 230, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(26px);
+  -webkit-backdrop-filter: blur(26px);
+  overflow: hidden;
+}
+.lead-offer h3 { font-size: clamp(2rem, 1.2rem + 3vw, 4.25rem); line-height: 1; letter-spacing: -0.035em; }
+.lead-offer__cost { font-family: var(--font-display); font-size: clamp(4rem, 13vw, 13rem); line-height: 0.8; letter-spacing: -0.06em; color: var(--ivory); }
+.lead-offer__why { color: var(--ivory); font-size: var(--fs-lg); max-width: 30ch; }
+.lead-offer p:not([class]) { color: var(--mist); max-width: 46ch; }
+@media (min-width: 1000px) {
+  .lead-offer { grid-template-columns: 7fr 5fr; align-items: end; }
+  .lead-offer__text { display: grid; gap: var(--sp-sm); }
+}
+
+.others { margin-top: clamp(2rem, 4vw, 4rem); display: grid; }
+.others a {
+  display: grid;
+  gap: 0.35rem 2rem;
+  padding-block: clamp(1.4rem, 2.4vw, 2.4rem);
+  border-top: 1px solid var(--line);
+  transition: padding var(--dur-mid) var(--ease-out);
+}
+.others h3 { font-size: clamp(1.6rem, 1.1rem + 1.7vw, 2.9rem); letter-spacing: -0.03em; line-height: 1.05; transition: color var(--dur-fast); }
+.others p { color: var(--text-muted); max-width: 44ch; }
+.others .cost { font-family: var(--font-display); font-size: clamp(1.6rem, 1.1rem + 1.7vw, 2.9rem); letter-spacing: -0.03em; line-height: 1.05; color: var(--ivory); white-space: nowrap; }
+.cost small { font-family: var(--font-body); font-size: var(--fs-sm); letter-spacing: 0; color: var(--text-muted); }
+@media (min-width: 900px) {
+  .others a { grid-template-columns: 4fr 5fr 3fr; align-items: baseline; }
+  .others .cost { text-align: right; }
+}
+@media (hover: hover) { .others a:hover { padding-inline: 1.25rem; } .others a:hover h3 { color: var(--peach); } }
+.price__note { margin-top: var(--sp-md); color: var(--text-muted); max-width: 62ch; font-size: var(--fs-sm); }
+
+/* --- The promise --------------------------------------------------------------------------- */
+
+.vow { height: 260svh; }
+.vow__pin { position: sticky; top: 0; height: 100svh; display: grid; align-content: center; }
+.vow h2 { font-size: clamp(2.6rem, min(8vw, 15.5svh), 9.5rem); line-height: 0.96; letter-spacing: -0.042em; max-width: 9.6em; }
+.wants-world .vow h2 span { opacity: 0.13; transition: opacity 500ms linear; }
+.wants-world .vow h2 span.is-lit { opacity: 1; }
+.vow__body { margin-top: clamp(1.5rem, 3vw, 3rem); max-width: 48ch; color: var(--mist); font-size: var(--fs-lg); line-height: 1.5; }
+html:not(.wants-world) .vow { height: auto; }
+html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-block: var(--sp-2xl); }
+
+/* --- How it goes ------------------------------------------------------------------------------- */
+
+.path { padding-block: var(--sp-2xl); }
+.path h2 { margin-bottom: clamp(3rem, 7vw, 7rem); }
+.path ol { display: grid; }
+.path li { display: grid; gap: 0.5rem 2rem; padding-block: clamp(1.75rem, 3.4vw, 3.5rem); border-top: 1px solid var(--line); }
+.path h3 { font-size: clamp(2.2rem, 1.2rem + 4vw, 5.5rem); line-height: 0.95; letter-spacing: -0.04em; }
+.path li p { color: var(--mist); max-width: 46ch; }
+@media (min-width: 900px) { .path li { grid-template-columns: 7fr 5fr; align-items: end; } }
+
+.asks { padding-block: var(--sp-2xl); background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.8) 20%, rgba(6, 5, 11, 0.8) 80%, rgba(6, 5, 11, 0)); }
+
+/* --- The star again ------------------------------------------------------------------------------- */
+
+.finale { min-height: 170svh; display: grid; align-items: end; padding-bottom: clamp(4rem, 12svh, 9rem); }
+.finale .shell { display: grid; gap: clamp(1.5rem, 3vw, 3rem); justify-items: start; }
+.finale h2 { max-width: 6.4em; }
+@media (min-width: 1000px) {
+  .finale::before { content: ''; position: absolute; inset: auto 50% 0 0; height: 100svh; z-index: -1; background: linear-gradient(90deg, rgba(6, 5, 11, 0.85), rgba(6, 5, 11, 0)); }
+}
+
+@media (max-width: 999px) {
+  .mega { font-size: clamp(2.7rem, 13.2vw, 7.5rem); line-height: 0.94; }
+  .arrive__foot { margin-top: 1rem; }
+  .read__pin { align-items: end; padding-bottom: 2.5rem; }
+  .read__say { align-self: end; max-width: 36rem; }
+  .work--right .shell > * { margin-left: 0; }
+  .work__pin::before, .read__pin::before, .finale::before {
+    content: ''; position: absolute; inset: 45% 0 0; z-index: -1;
+    background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.82) 40%, rgba(6, 5, 11, 0.94));
+  }
+  .finale::before { inset: auto 0 0; height: 60svh; }
+  .go { gap: 1rem; padding-left: 1.4rem; font-size: 1rem; }
+}
+
+/* A short, wide window: keep the first screen in one piece */
+@media (min-width: 1000px) {
+  .arrive__side { position: absolute; }
+}

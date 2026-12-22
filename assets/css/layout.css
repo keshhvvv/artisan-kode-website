@@ -117,8 +117,9 @@ section { position: relative; }
 }
 
 /* The name, always from the logo file. Its viewBox carries its own clear space. */
-.brand { display: inline-block; margin-left: -8px; }
-.brand img { width: 189px; height: 36px; }
+.brand { display: inline-flex; align-items: center; }
+.brand__mark { width: 46px; height: 46px; border-radius: 11px; }
+.brand__name { width: 189px; height: 36px; margin-left: 2px; }
 
 /* Desktop links */
 .nav__links {

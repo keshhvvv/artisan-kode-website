@@ -380,25 +380,58 @@ function initFaq() {
   });
 }
 
-/* --- Reader demo ----------------------------------------------------------- */
+/* --- The world behind the homepage ----------------------------------------- */
 
-/* The same clinic as a person, a machine, and a machine after our work.
-   Without JavaScript all three panels are simply shown one after another. */
-function initReader() {
-  $$('[data-reader]').forEach((demo) => {
-    const tabs = $$('[data-view]', demo);
-    const panels = $$('[data-panel]', demo);
-    const show = (view) => {
-      tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.view === view)));
-      panels.forEach((p) => {
-        const on = p.dataset.panel === view;
-        p.classList.toggle('is-on', on);
-        p.toggleAttribute('inert', !on);
-      });
-    };
-    tabs.forEach((t) => t.addEventListener('click', () => show(t.dataset.view)));
-    show('person');
-  });
+/* Three levels: full, lite (phones and weaker machines) and none, where the
+   page shows still pictures instead. ?world=full|lite|none forces one. */
+function worldTier() {
+  const forced = new URLSearchParams(location.search).get('world');
+  if (forced) return forced;
+  if (reduced.matches || navigator.connection?.saveData) return 'none';
+  if (!document.createElement('canvas').getContext('webgl2')) return 'none';
+  const small = window.matchMedia('(max-width: 820px)').matches;
+  const weak = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
+  return small || weak ? 'lite' : 'full';
+}
+
+async function initWorld() {
+  const canvas = $('.world canvas');
+  if (!canvas) return;
+  const html = document.documentElement;
+  const tier = worldTier();
+  if (tier === 'none') { html.classList.remove('wants-world'); return; }
+  html.classList.add('wants-world');
+  initStory();
+  try {
+    // The dust spells words in the brand typeface, so that has to be ready.
+    const [{ mountWorld }] = await Promise.all([import('./world.js'), document.fonts.load('500 160px Jost')]);
+    const world = mountWorld(canvas, { tier });
+    if (!world) throw new Error('no webgl');
+    window.artisanWorld = world;
+    html.classList.add('has-world');
+  } catch {
+    html.classList.remove('wants-world', 'has-world');
+  }
+}
+
+/* Words that change while a scene is pinned. */
+function initStory() {
+  const read = $('[data-read]');
+  const says = $$('.read__say');
+  const vow = $('[data-vow]');
+  const words = vow ? $$('h2 span', vow) : [];
+  const through = (el) => {
+    const r = el.getBoundingClientRect();
+    return -r.top / Math.max(r.height - window.innerHeight, 1);
+  };
+  let queued = false;
+  const update = () => {
+    queued = false;
+    if (read) { const second = through(read) > 0.5; says.forEach((s, i) => s.classList.toggle('is-on', (i === 1) === second)); }
+    if (vow) { const p = through(vow) * 1.5 + 0.12; words.forEach((w, i) => w.classList.toggle('is-lit', p > i / words.length)); }
+  };
+  window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
 }
 
 /* --- Glass ------------------------------------------------------------------ */
@@ -427,37 +460,6 @@ function initGlass() {
   const start = () => hosts.forEach((h) => io.observe(h));
   if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
   else window.setTimeout(start, 300);
-}
-
-/* The service being read decides which structure is on the stage. */
-function initServices() {
-  const root = $('[data-services]');
-  if (!root) return;
-  const stage = $('[data-glass]', root);
-  const items = $$('.service', root);
-  let current = 0;
-
-  const set = (i) => {
-    current = i;
-    items.forEach((el, k) => el.classList.toggle('is-current', k === i));
-    stage.glass?.show(i);
-  };
-  stage.addEventListener('glass-ready', () => set(current));
-
-  let queued = false;
-  const update = () => {
-    queued = false;
-    const wide = window.innerWidth >= 1000;
-    const line = window.innerHeight * (wide ? 0.5 : 0.72);
-    let best = 0;
-    items.forEach((el, i) => { if (el.getBoundingClientRect().top < line) best = i; });
-    if (best !== current) set(best);
-  };
-  window.addEventListener('scroll', () => {
-    if (!queued) { queued = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  set(0);
-  update();
 }
 
 /* --- Forms ----------------------------------------------------------------- */
@@ -605,11 +607,10 @@ function boot() {
   initSheen();
   initMagnetic();
   initFaq();
-  initReader();
+  initWorld();
   initForms();
   initYear();
   initGlass();
-  initServices();
 }
 
 if (document.readyState === 'loading') {
