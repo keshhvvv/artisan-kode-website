@@ -225,11 +225,11 @@ function glowSprite(size, stops) {
 
 /* --- Light: dust that becomes words ---------------------------------------- */
 
-function wordTargets(count, narrow, rnd) {
+function wordTargets(count, narrow, rnd, own) {
   const cv = document.createElement('canvas');
-  const lines = narrow
+  const lines = own || (narrow
     ? ['Your Dental', 'Clinic', 'Sector 54', 'Open till 7']
-    : ['Your Dental Clinic', 'Sector 54, Gurugram', 'Open today until 7'];
+    : ['Your Dental Clinic', 'Sector 54, Gurugram', 'Open today until 7']);
   cv.width = 1900; cv.height = lines.length * 190 + 40;
   const c = cv.getContext('2d', { willReadFrequently: true });
   c.font = '500 160px Jost, sans-serif';
@@ -240,7 +240,7 @@ function wordTargets(count, narrow, rnd) {
   const px = c.getImageData(0, 0, cv.width, cv.height).data;
   const hits = [];
   for (let y = 0; y < cv.height; y += 2) for (let x = 0; x < cv.width; x += 2) if (px[(y * cv.width + x) * 4 + 3] > 120) hits.push(x, y);
-  const width = narrow ? 5.3 : 6.4, k = width / w, out = new Float32Array(count * 3);
+  const k = Math.min((narrow ? 5.3 : 6.4) / w, (narrow ? 4.4 : 4.1) / (lines.length * 190)), width = w * k, out = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
     const h = Math.floor(rnd() * hits.length / 2) * 2;
     out.set([(hits[h] + rnd() * 2) * k - width / 2, (cv.height / 2 - hits[h + 1] - rnd() * 2) * k, Z.words + (rnd() - 0.5) * 0.1], i * 3);
@@ -248,7 +248,7 @@ function wordTargets(count, narrow, rnd) {
   return out;
 }
 
-function dust(count, narrow, time, rnd) {
+function dust(count, narrow, time, rnd, own) {
   const g = new T.BufferGeometry();
   const a = new Float32Array(count * 3), b = new Float32Array(count * 3), d = new Float32Array(count * 3), r = new Float32Array(count * 4);
   const cols = narrow ? 118 : 220, rows = Math.ceil(count / cols);
@@ -263,7 +263,7 @@ function dust(count, narrow, time, rnd) {
   }
   g.setAttribute('position', new T.BufferAttribute(a, 3));
   g.setAttribute('aPix', new T.BufferAttribute(b, 3));
-  g.setAttribute('aWord', new T.BufferAttribute(wordTargets(count, narrow, rnd), 3));
+  g.setAttribute('aWord', new T.BufferAttribute(wordTargets(count, narrow, rnd, own), 3));
   g.setAttribute('aFar', new T.BufferAttribute(d, 3));
   g.setAttribute('aR', new T.BufferAttribute(r, 4));
   const m = new T.ShaderMaterial({
@@ -444,6 +444,12 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   renderer.setClearColor(0x000000, 1);
   renderer.toneMapping = T.NoToneMapping;
 
+  // An inner page opens on one thing: the star, a structure, or words of its own.
+  const opening = root.querySelector('[data-hero]');
+  const lead = opening?.dataset.hero;
+  const spelled = opening?.dataset.words?.split('|');
+  const onStage = (n) => (lead ? lead === n : !!root.querySelector(`[data-stop="${n}"]`));
+
   const rnd = seeded(5417);
   const narrow = () => canvas.clientWidth / canvas.clientHeight < 0.95;
   const shared = { tBack: { value: null }, uRes: { value: new T.Vector2(1, 1) }, uT: { value: 0 } };
@@ -478,7 +484,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   function makeDust() {
     if (motes) { light.remove(motes); motes.geometry.dispose(); }
     motesNarrow = narrow();
-    motes = dust(lite ? 13000 : 32000, motesNarrow, time, seeded(77));
+    motes = dust(lite ? 13000 : 32000, motesNarrow, time, seeded(77), spelled);
     light.add(motes);
   }
 
@@ -676,6 +682,22 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
      A stop is a scroll position with a camera pose. sx, sy slide the picture
      inside the frame, which leaves room for words without turning the camera. */
 
+  function openingPoses(slim, far) {
+    if (lead === 'star') return slim
+      ? [{ z: 19, sy: 0.34 }, { z: 9, sy: 0.24, roll: 0.05 }]
+      : [{ z: 13.5, sx: 0.46, sy: 0.12, roll: -0.12 }, { z: 6, sx: 0.3, roll: 0.06 }];
+    if (lead === 'spark') return slim
+      ? [{ z: 9, sy: 0.42, grow: 0 }, { z: 6, sy: 0.6, grow: 0 }]
+      : [{ z: 5.6, sx: 0.5, sy: 0.16, grow: 0 }, { z: 4, sx: 0.5, sy: 0.4, grow: 0 }];
+    if (lead === 'words') {
+      const d = slim ? 25 : 13.6, at = slim ? { sy: 0.42 } : { sx: 0.38, sy: 0.27 };
+      return [{ z: Z.words + d, m: 2, ...at }, { z: Z.words + d - 2, m: 2.2, ...at }];
+    }
+    const side = lead === 'beacon' || lead === 'links' ? -1 : 1, dist = (slim ? 21 : 12.4);
+    const at = slim ? { x: side * SIDE, sy: 0.4 } : { x: side * SIDE, sx: 0.5, sy: 0.1 };
+    return [{ ...at, z: Z[lead] + dist, m: 3 }, { ...at, z: Z[lead] + dist * 0.8, m: 3 }];
+  }
+
   let stops = [];
   function measure() {
     const slim = narrow();
@@ -685,11 +707,23 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     const list = [];
     const add = (px, pose) => list.push({ px, x: 0, y: 0, sx: 0, sy: 0, m: 0, grow: 1, dim: 1, roll: 0, ...pose });
     const hero = box('[data-stop="star"]'), why = box('[data-stop="words"]');
-    if (!hero) return;
+    if (lead) {
+      const b = box('[data-hero]'), end = box('[data-stop="end"]');
+      // It leaves with the first screen, as if it stood on the page, and only
+      // once it is out of sight does the camera fly on past it.
+      const [first, then] = openingPoses(slim, far), last = end ? end.top - vh * 1.7 : document.documentElement.scrollHeight - vh;
+      const gone = { ...then, sy: (first.sy || 0) + 2.4 }, past = { z: (Z[lead] ?? 0) - 6, m: 3, dim: 0.5, grow: then.grow ?? 1 };
+      add(0, first);
+      add(b.top + b.h, gone);
+      add(b.top + b.h * 1.25, { ...past, sy: 2.4 });
+      add(b.top + b.h * 1.6, { ...past, z: past.z - 4 });
+      if (last > b.top + b.h * 1.7) add(last, { z: -152, m: 3, dim: 0.5, grow: 0 });
+    } else if (hero) {
     add(0, slim ? { z: 19, sy: 0.3 } : { z: 13, sx: 0.36, sy: 0.3 });
     add(hero.top + hero.h * 0.45, slim ? { z: 13, sy: 0.24, roll: 0.05 } : { z: 8.4, sx: 0.22, sy: 0.16, roll: 0.08 });
+    }
     if (why) {
-      const d = slim ? 15.5 : 13.5;
+      const d = slim ? 23 : 13.5;
       add(why.top - vh * 0.35, { z: -2, m: 0.2, roll: 0.2 });
       add(why.top, { z: Z.words + d + 2, m: 1, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 });
       add(why.top + (why.h - vh) * 0.30, { z: Z.words + d, m: 1, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 });
@@ -741,6 +775,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   const onMove = (e) => { pointer.tx = e.clientX / innerWidth * 2 - 1; pointer.ty = e.clientY / innerHeight * 2 - 1; };
   if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', onMove, { passive: true });
 
+  const cast = { sheets: onStage('sheets'), beacon: onStage('beacon'), lattice: onStage('lattice'), links: onStage('links') };
   let clock = 0, now = null, born = 0;
 
   function frame(dt, px, snap = false) {
@@ -755,7 +790,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
 
     // The big bang: a point of light, a breath, then everything at once.
     const bang = clamp((born - 0.35) / 2.6);
-    const grow = now.z < -140 ? now.grow : 1 - Math.pow(1 - bang, 4);
+    const grow = now.z < -140 ? now.grow : (1 - Math.pow(1 - bang, 4)) * now.grow;
 
     camera.position.set(now.x + pointer.x * 0.55, now.y - pointer.y * 0.4, now.z);
     camera.rotation.set(-pointer.y * 0.018, pointer.x * 0.024, now.roll);
@@ -778,11 +813,11 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     gem.scale.setScalar(g);
     gem.rotation.set(0.1 + Math.sin(clock * 0.3) * 0.12 + pointer.y * 0.2, 0.12 + Math.sin(clock * 0.21) * 0.3 + pointer.x * 0.35, 0);
 
-    motes.visible = now.z > -100;
-    motes.material.uniforms.uM.value = now.m;
+    motes.visible = now.z > -100 && lead !== 'spark';
+    motes.material.uniforms.uM.value = lead === 'words' ? Math.min(now.m, (now.m > 2 ? 2 : 1) + ease(clamp((born - 0.9) / 1.8))) : now.m;
     motes.material.uniforms.uGrow.value = now.z < -140 ? 1 : grow;
 
-    sheets.visible = near(Z.sheets); beacon.visible = near(Z.beacon); lattice.visible = near(Z.lattice); links.visible = near(Z.links);
+    sheets.visible = cast.sheets && near(Z.sheets); beacon.visible = cast.beacon && near(Z.beacon); lattice.visible = cast.lattice && near(Z.lattice); links.visible = cast.links && near(Z.links);
     if (sheets.visible) {
       sheets.rotation.set(0.14, 0.42 + Math.sin(clock * 0.2) * 0.12, 0.03);
       const open = 0.72 + Math.sin(clock * 0.4) * 0.08 + clamp((Z.sheets + 24 - now.z) / 14) * 0.25;

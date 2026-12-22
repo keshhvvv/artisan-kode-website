@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/layout.css">
 <link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/world.css">
 
 <script>document.documentElement.classList.add('js');</script>
 
@@ -137,6 +138,8 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
+<div class="world" aria-hidden="true"><canvas></canvas></div>
+
 <header class="nav">
   <div class="nav__inner">
     <a class="brand" href="/" aria-label="Artisan Kode, home">
@@ -155,7 +158,7 @@
     </nav>
 
     <div class="nav__actions">
-      <a class="btn btn--primary btn--sm" href="/ai-presence-check.html" data-magnetic>
+      <a class="btn btn--glass btn--sm" href="/ai-presence-check.html" data-magnetic>
         <span class="btn__label">Free AI Presence Check</span>
       </a>
       <button class="nav__toggle" type="button" aria-expanded="false"
@@ -196,13 +199,16 @@
     </nav>
 
 <main id="main">
-<section class="page-head">
-  <div class="shell page-head__inner">
-    <h1 data-reveal>Tell us what you need.</h1>
-    <p class="lead lead--wide" data-reveal>
+<section class="scene opening" data-hero="words" data-words="Namaste.">
+  <div class="scene__still scene__still--far"><img src="/assets/img/still-star.webp" alt="" width="1600" height="1000"></div>
+  <div class="shell opening__inner">
+    <h1 class="vast">Tell us what you need.</h1>
+    <div class="opening__foot">
+      <p class="lead">
       A straight answer within one working day, including when the answer is
       that we are not the right people for it.
-    </p>
+      </p>
+    </div>
   </div>
 </section>
 

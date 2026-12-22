@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/layout.css">
 <link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/world.css">
 
 <script>document.documentElement.classList.add('js');</script>
 
@@ -181,9 +182,11 @@
 </script>
 </head>
 
-<body class="page-home">
+<body class="page-index">
 
 <a class="skip-link" href="#main">Skip to content</a>
+
+<div class="world" aria-hidden="true"><canvas></canvas></div>
 
 <header class="nav">
   <div class="nav__inner">
@@ -203,7 +206,7 @@
     </nav>
 
     <div class="nav__actions">
-      <a class="btn btn--primary btn--sm" href="/ai-presence-check.html" data-magnetic>
+      <a class="btn btn--glass btn--sm" href="/ai-presence-check.html" data-magnetic>
         <span class="btn__label">Free AI Presence Check</span>
       </a>
       <button class="nav__toggle" type="button" aria-expanded="false"
@@ -242,10 +245,6 @@
 
 
 <main id="main">
-<link rel="stylesheet" href="/assets/css/home.css">
-
-<div class="world" aria-hidden="true"><canvas></canvas></div>
-
 <section class="scene arrive" data-stop="star">
   <div class="arrive__pin">
     <div class="scene__still"><img src="/assets/img/still-star.webp" alt="" width="1600" height="1000"></div>

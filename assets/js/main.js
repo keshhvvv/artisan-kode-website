@@ -380,7 +380,7 @@ function initFaq() {
   });
 }
 
-/* --- The world behind the homepage ----------------------------------------- */
+/* --- The world behind the pages ----------------------------------------- */
 
 /* Three levels: full, lite (phones and weaker machines) and none, where the
    page shows still pictures instead. ?world=full|lite|none forces one. */
@@ -396,7 +396,7 @@ function worldTier() {
 
 async function initWorld() {
   const canvas = $('.world canvas');
-  if (!canvas) return;
+  if (!canvas || !$('[data-hero], [data-stop]')) return;
   const html = document.documentElement;
   const tier = worldTier();
   if (tier === 'none') { html.classList.remove('wants-world'); return; }
@@ -404,7 +404,7 @@ async function initWorld() {
   initStory();
   try {
     // The dust spells words in the brand typeface, so that has to be ready.
-    const [{ mountWorld }] = await Promise.all([import('./world.js'), document.fonts.load('500 160px Jost')]);
+    const [{ mountWorld }] = await Promise.all([import('./world.js'), document.fonts.load('500 160px Jost', 'A\u20B9')]);
     const world = mountWorld(canvas, { tier });
     if (!world) throw new Error('no webgl');
     window.artisanWorld = world;
@@ -432,34 +432,6 @@ function initStory() {
   };
   window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
   update();
-}
-
-/* --- Glass ------------------------------------------------------------------ */
-
-/* Models load after the page is usable, and only as they come near the
-   screen, so the 3D never competes with the first paint. */
-function initGlass() {
-  const hosts = $$('[data-glass]');
-  if (!hosts.length) return;
-
-  const mount = (host) => import('./glass.js')
-    .then(({ mountGlass }) => {
-      host.glass = mountGlass(host, { models: host.dataset.glass.split(',') });
-      host.dispatchEvent(new Event('glass-ready'));
-    })
-    .catch(() => { /* the CSS glow stays */ });
-
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) {
-      if (!e.isIntersecting) continue;
-      io.unobserve(e.target);
-      mount(e.target);
-    }
-  }, { rootMargin: '400px' });
-
-  const start = () => hosts.forEach((h) => io.observe(h));
-  if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 1500 });
-  else window.setTimeout(start, 300);
 }
 
 /* --- Forms ----------------------------------------------------------------- */
@@ -610,7 +582,6 @@ function boot() {
   initWorld();
   initForms();
   initYear();
-  initGlass();
 }
 
 if (document.readyState === 'loading') {

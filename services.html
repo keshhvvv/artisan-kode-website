@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="/assets/css/base.css">
 <link rel="stylesheet" href="/assets/css/layout.css">
 <link rel="stylesheet" href="/assets/css/components.css">
+<link rel="stylesheet" href="/assets/css/world.css">
 
 <script>document.documentElement.classList.add('js');</script>
 
@@ -137,6 +138,8 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
+<div class="world" aria-hidden="true"><canvas></canvas></div>
+
 <header class="nav">
   <div class="nav__inner">
     <a class="brand" href="/" aria-label="Artisan Kode, home">
@@ -155,7 +158,7 @@
     </nav>
 
     <div class="nav__actions">
-      <a class="btn btn--primary btn--sm" href="/ai-presence-check.html" data-magnetic>
+      <a class="btn btn--glass btn--sm" href="/ai-presence-check.html" data-magnetic>
         <span class="btn__label">Free AI Presence Check</span>
       </a>
       <button class="nav__toggle" type="button" aria-expanded="false"
@@ -196,23 +199,21 @@
     </nav>
 
 <main id="main">
-<section class="page-head page-head--glass">
-  <div class="page-head__glass" data-glass="skyline" aria-hidden="true"></div>
-  <div class="shell page-head__inner">
-    <h1 data-reveal>Four things, done properly.</h1>
-    <p class="lead lead--wide" data-reveal>
+<section class="scene opening" data-hero="star">
+  <div class="scene__still"><img src="/assets/img/still-star.webp" alt="" width="1600" height="1000"></div>
+  <div class="shell opening__inner">
+    <h1 class="vast">Four things, done properly.</h1>
+    <div class="opening__foot">
+      <p class="lead">
       We are deliberately narrow. These four overlap, and doing them together
       is what makes any one of them work. A beautiful site nobody can find is
       decoration; a perfect Google profile pointing at a slow site wastes the
       click.
-    </p>
-    <div class="hero__actions" data-reveal>
-      <a class="btn btn--primary" href="/ai-presence-check.html" data-magnetic>
-        <span class="btn__label">Start with the free check</span>
-      </a>
-      <a class="btn btn--ghost" href="/pricing.html">
-        <span class="btn__label">See prices</span>
-      </a>
+      </p>
+      <div class="arrive__acts">
+        <a class="quiet" href="/pricing.html">See prices</a>
+        <a class="go" href="/ai-presence-check.html"><span>Start with the free check</span><span class="go__star"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 59 29.1 32 32 5l2.9 27ZM51.2 43.1 30.6 34.3 12.8 20.9l20.6 8.8ZM12.8 43.1l17.8-13.4 20.6-8.8-17.8 13.4ZM43.3 32 32 34.5 20.7 32 32 29.5Z"/><circle cx="32" cy="32" r="4.4"/></svg></span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -222,7 +223,6 @@
     <div class="cards cards--2">
 
       <article class="card card--link" data-reveal>
-        <p class="card__index">Build</p>
         <h3 class="card__title">Web Development</h3>
         <p class="card__body">
           Hand-written sites with no page builder underneath. Real text in the
@@ -239,7 +239,6 @@
       </article>
 
       <article class="card card--link" data-reveal>
-        <p class="card__index">Be found</p>
         <h3 class="card__title">AI Presence</h3>
         <p class="card__body">
           The core offer. A complete, verified Google Business Profile, your
@@ -256,7 +255,6 @@
       </article>
 
       <article class="card card--link" data-reveal>
-        <p class="card__index">Be chosen</p>
         <h3 class="card__title">AI Search Optimisation</h3>
         <p class="card__body">
           Classic SEO — technical health, page speed, titles, internal links —
@@ -272,7 +270,6 @@
       </article>
 
       <article class="card card--link" data-reveal>
-        <p class="card__index">Save time</p>
         <h3 class="card__title">AI Automations</h3>
         <p class="card__body">
           The repetitive work handed to software. Enquiries routed and
@@ -350,20 +347,16 @@
   </div>
 </section>
 
-<section class="section section--tight">
+<section class="scene finale" data-stop="end">
   <div class="shell">
-    <div class="cta-band" data-reveal>
-      <h2>Let the free check decide it.</h2>
-      <p class="lead">
-        We look at where you actually stand and tell you what is worth doing
+    <h2 class="vast">Let the free check decide it.</h2>
+    <p class="lead">
+      We look at where you actually stand and tell you what is worth doing
         first — which is sometimes less than you expected.
-      </p>
-      <div class="cta-band__actions">
-        <a class="btn btn--primary btn--lg" href="/ai-presence-check.html" data-magnetic>
-          <span class="btn__label">Get your free AI Presence Check</span>
-        </a>
+    </p>
+    <div class="arrive__acts">
+        <a class="go" href="/ai-presence-check.html"><span>Get your free AI Presence Check</span><span class="go__star"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 59 29.1 32 32 5l2.9 27ZM51.2 43.1 30.6 34.3 12.8 20.9l20.6 8.8ZM12.8 43.1l17.8-13.4 20.6-8.8-17.8 13.4ZM43.3 32 32 34.5 20.7 32 32 29.5Z"/><circle cx="32" cy="32" r="4.4"/></svg></span></a>
       </div>
-    </div>
   </div>
 </section>
 </main>
