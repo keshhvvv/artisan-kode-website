@@ -19,6 +19,7 @@ Phone
 Follow us
 [Instagram](https://www.instagram.com/artisankode/)
 [LinkedIn](https://www.linkedin.com/company/artisankode)
+[Crunchbase](https://www.crunchbase.com/organization/artisan-kode)
 
 Hours
 Open 24/7 for queries
