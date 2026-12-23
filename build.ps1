@@ -52,6 +52,13 @@ $SITE = @{
     FormsOn            = $true
 }
 
+# Our own pages elsewhere. One line each: a name and the full address. They
+# appear in the structured data (sameAs), the footer, the contact page, llms.txt
+# and agents/facts.json. Only add a page that really is ours.
+$PROFILES = [ordered]@{
+    'Instagram' = 'https://www.instagram.com/artisankode/'
+}
+
 # ---------------------------------------------------------------------------
 # Plans and prices - the ONE place to change a name or a price
 #
@@ -222,6 +229,10 @@ function Expand-Contact {
         $Text = [regex]::Replace($Text, "(?s)[ \t]*<!-- $drop -->.*?<!-- /$drop -->\r?\n?", '')
         $Text = [regex]::Replace($Text, "[ \t]*<!-- /?$keep -->\r?\n?", '')
     }
+    $links = @($PROFILES.Keys | ForEach-Object { "<a href=`"$($PROFILES[$_])`" rel=`"me`">$_</a>" })
+    $Text = $Text.Replace('{{profile_items}}', ($links | ForEach-Object { "<li class=`"footer__social`">$_</li>" }) -join "`n          ")
+    $Text = $Text.Replace('{{profile_links}}', $links -join '<br>')
+    $Text = $Text.Replace('{{profile_lines}}', @($PROFILES.Keys | ForEach-Object { "- ${_}: $($PROFILES[$_])" }) -join "`n")
     return $Text.Replace('{{phone}}', $SITE.Phone).Replace('{{phone_link}}', 'tel:' + ($SITE.Phone -replace '[^+0-9]', ''))
 }
 
@@ -428,6 +439,7 @@ function Get-SchemaJson {
     # Contact details are published only once they are real.
     if (-not $SITE.EmailIsPlaceholder) { $org['email']     = $SITE.Email }
     if (-not $SITE.PhoneIsPlaceholder) { $org['telephone'] = $SITE.Phone }
+    if ($PROFILES.Count) { $org['sameAs'] = @($PROFILES.Values) }
 
     $graph = [System.Collections.ArrayList]@()
     [void]$graph.Add($org)
@@ -838,6 +850,8 @@ function Write-ForAgents {
         free_check = if ($SITE.FormsOn) { "Book the free AI presence check with the form at $BASE/ai-presence-check.html, or call." } else { "Call to book the free AI presence check. What it covers: $BASE/ai-presence-check.html" }
     }
     if ($SITE.EmailIsPlaceholder) { $contact['email'] = 'Not published yet. Please use the form on the contact page, or call.' } else { $contact['email'] = $SITE.Email }
+
+    if ($PROFILES.Count) { $contact['profiles'] = $PROFILES }
 
     $facts = [ordered]@{
         plans = @($plans)

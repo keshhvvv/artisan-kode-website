@@ -441,6 +441,8 @@ body.is-locked { overflow: hidden; }
   .footer__col:nth-of-type(4) li:first-child { display: none; }
   .footer__col:nth-of-type(4) ul { display: block; }
   .footer__col:nth-of-type(4) li + li ~ li { display: inline; }
+  .footer__col:nth-of-type(4) li.footer__social { display: inline-block; margin-right: 1.2rem; }
+  .footer__col:nth-of-type(4) .footer__social a { font-family: inherit; font-size: var(--fs-sm); color: var(--text-soft); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.35em; }
   .footer__col:nth-of-type(4) li:nth-child(3)::after { content: ","; }
   .footer__col:nth-of-type(4) a { font-family: var(--font-display); font-size: var(--fs-lg); color: var(--ivory); }
 

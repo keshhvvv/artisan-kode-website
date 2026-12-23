@@ -17,6 +17,9 @@ India
 Phone
 [+91 99589 83325](tel:+919958983325)
 
+Follow us
+[Instagram](https://www.instagram.com/artisankode/)
+
 Hours
 Monday to Saturday, 10:00–19:00 India time
 
