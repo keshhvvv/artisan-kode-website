@@ -113,7 +113,7 @@ No, and you should not trust anyone who says otherwise. AI assistants do not sel
 
 #### What does the free AI Presence Check actually involve?
 
-We look your business up the way a customer would. We check what Google shows and what your Business Profile is missing, ask the major AI assistants about your business and about your category in your area, note where your name, address and phone number disagree across the web, and test your current site on a mid-range phone. You get a plain-language summary with an ordered list of fixes. It is free, there is no obligation, and the list is yours to act on with or without us.
+There are two parts, both free. The live check on this website takes about a minute: it reads your website the way an AI crawler does, puts a customer's questions to AI assistants and shows you their answers. If you want more, a person looks your business up the way a customer would. We check what Google shows and what your Business Profile is missing, ask the major AI assistants about your business and about your category in your area, note where your name, address and phone number disagree across the web, and test your current site on a mid-range phone. You get a plain-language summary with an ordered list of fixes. It is free, there is no obligation, and the list is yours to act on with or without us.
 
 #### How long does a project take?
 
@@ -267,11 +267,12 @@ See all prices Get your free AI Presence Check
 
 Page: https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html
 
-Before you spend a rupee, find out where you actually stand. We look your business up the way a customer would — on Google, and by asking the major AI assistants directly — and send you what we find in plain language.
+Run the check here, in about a minute. We read your website the way an AI crawler does, put a customer’s questions to AI assistants, and show you their answers on this page. Free, with no sign-up.
+Check my business
 
-### Request your check
+### Or have a person look
 
-Four fields are all we need. The rest helps us be more specific.
+The live check reads one page and asks two questions. We go further: your Google profile, the directories that list you, and what to fix first. This is free too. Four fields are all we need.
 
 #### What you get back
 
@@ -283,9 +284,9 @@ Four fields are all we need. The rest helps us be more specific.
 
 #### What it is not
 
-It is not an automated PDF from a tool, and it is not a pretext for a pressure call. If the honest answer is that your basics are fine and you should spend your money elsewhere, that is what we will write.
+It is not the live check in an email, and it is not a pretext for a pressure call. If the honest answer is that your basics are fine and you should spend your money elsewhere, that is what we will write.
 
-### Four steps, about a day.
+### When a person looks: four steps, about a day.
 
 #### You send the form
 
@@ -304,7 +305,7 @@ What we found, what is wrong, and what we would fix first. Written so you can ha
 Do it yourself, give it to someone else, or ask us for a quote. All three are fine. We will follow up once, and leave it there.
 
 What the check cannot tell you. AI assistants give different answers to different people and change their answers over time. A check is a snapshot taken on one day, from one place, with one set of wordings.
-We will show you the exact prompts we used so you can repeat them yourself. What the check reliably shows is whether the underlying information about your business is complete, consistent and readable — and that is the part anyone can actually act on.
+The live check asks through each company’s developer service, so the answers can differ from the ones in its own app. We always show you the exact questions, so you can repeat them yourself. What the check reliably shows is whether the underlying information about your business is complete, consistent and readable — and that is the part anyone can actually act on.
 
 ---
 
@@ -796,7 +797,7 @@ What people ask before they hire us, with the answers we would give across a tab
 
 #### What does the free AI Presence Check actually involve?
 
-We look your business up the way a customer would. We check what Google shows and what your Business Profile is missing, ask the major AI assistants about your business and about your category in your area, note where your name, address and phone number disagree across the web, and test your current site on a mid-range phone. You get a plain-language summary with an ordered list of fixes. It is free, there is no obligation, and the list is yours to act on with or without us.
+There are two parts, both free. The live check on this website takes about a minute: it reads your website the way an AI crawler does, puts a customer's questions to AI assistants and shows you their answers. If you want more, a person looks your business up the way a customer would. We check what Google shows and what your Business Profile is missing, ask the major AI assistants about your business and about your category in your area, note where your name, address and phone number disagree across the web, and test your current site on a mid-range phone. You get a plain-language summary with an ordered list of fixes. It is free, there is no obligation, and the list is yours to act on with or without us.
 
 #### What do you need from me to start?
 
@@ -1004,10 +1005,15 @@ Artisan Kode is a web and AI presence studio run by Keshav Tyagi at Sector 54, G
 
 ### What we collect
 
-Only what you type into a form on this site: your name, business name, phone number, email address, and whatever you choose to write in the message or notes field. If you request an AI Presence Check, we also record our findings about your business's public online presence — information that is already published, not anything private.
+What you type into the enquiry form on this site: your name, business name, phone number, email address, and whatever you choose to write in the message or notes field. If you request an AI Presence Check, we also record our findings about your business's public online presence — information that is already published, not anything private.
 We do not run advertising trackers or third-party analytics on this site, and we do not set cookies for marketing. Your web host keeps ordinary server access logs, as every host does.
 
-### A note on how the form works today
+### The live AI Presence Check
+
+When you run the live check, our server opens the website address you typed and reads its front page. It also sends the business name, what the business does and the city, inside the questions you see in your result, to the AI companies named there: OpenAI for ChatGPT, and Google for Gemini. They handle those questions under their own terms. We do not send them your name, phone number or email, because the live check never asks for them.
+We do not store what you typed or the answers. To stop misuse we count how many checks each visitor runs in a day, using a scrambled form of your internet address. The next day’s count replaces it.
+
+### A note on how the enquiry form works today
 
 Our business email address is still being set up. Until it is, the enquiry form does not transmit anything anywhere: it validates what you typed in your own browser and shows it back to you, so you can copy it or open it in your own mail application and send it yourself. Nothing leaves your device until you send it.
 Once the enquiry inbox is live this notice will be updated to name the form provider, and the form will submit directly.
@@ -1022,7 +1028,7 @@ We do not sell or rent your details. We do not pass them to anyone for their own
 
 ### Who else sees it
 
-Our email provider and our web host, as a necessary part of delivering a message and serving a page. Where we are doing work for you, the platforms that work happens on — for example Google, for your Business Profile. Nobody else, unless the law requires it.
+Our email provider and our web host, as a necessary part of delivering a message and serving a page. Where we are doing work for you, the platforms that work happens on — for example Google, for your Business Profile. If you run the live check, the AI companies described above. Nobody else, unless the law requires it.
 
 ### How long we keep it
 

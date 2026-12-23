@@ -591,6 +591,8 @@ function boot() {
   initFaq();
   initWorld();
   initForms();
+  const check = $('[data-check]');
+  if (check) import('./check.js').then((m) => m.initCheck(check));
   initYear();
 }
 
