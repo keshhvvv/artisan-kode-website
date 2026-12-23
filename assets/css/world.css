@@ -39,55 +39,27 @@ main, .footer { position: relative; z-index: 1; }
 
 .scene .lead { max-width: 34ch; color: var(--mist); font-size: clamp(1.0625rem, 0.95rem + 0.42vw, 1.375rem); line-height: 1.5; }
 
-/* --- Call to action: a sheet of glass with the brand star on it --------------- */
+/* --- Call to action: one solid shape, the brightest thing on the page ----------- */
 
 .go {
   display: inline-flex;
   align-items: center;
-  gap: 1.5rem;
-  padding: 0.5rem 0.5rem 0.5rem 1.75rem;
-  min-height: 4rem;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.9rem 1.9rem;
   border-radius: 100px;
   font-size: 1.0625rem;
-  font-weight: 500;
-  color: var(--ivory);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.04));
-  box-shadow: inset 0 0 0 1px rgba(239, 230, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 20px 60px -20px rgba(190, 60, 140, 0.55);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  transition: box-shadow var(--dur-mid) var(--ease-out), color var(--dur-fast);
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: #1C1329;
+  background: var(--ivory);
+  transition: background-color var(--dur-fast), box-shadow var(--dur-mid) var(--ease-out);
 }
-
-.go__star {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  position: relative;
-  color: var(--space);
-  transition: rotate 900ms var(--ease-out);
-}
-
-.go__star::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, #FFF8F0, #F8CEAA 45%, #F09678);
-  transition: scale 900ms var(--ease-out);
-}
-
-.go__star svg { width: 1.9rem; height: 1.9rem; }
+.go:active { scale: 0.98; }
 
 @media (hover: hover) {
-  .go:hover { color: var(--space); }
-  .go:hover .go__star { rotate: 60deg; }
-  .go:hover .go__star::before { scale: 14; }
+  .go:hover { color: #1C1329; background: var(--peach); box-shadow: 0 0 0 5px rgba(248, 206, 170, 0.18); }
 }
 
 .quiet {
@@ -244,6 +216,27 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 .path li .path__fact { color: var(--ivory); }
 .path--first { padding-top: var(--sp-xl); }
 .path--first ol { border-bottom: 1px solid var(--line); }
+.path__rail { display: none; }
+
+/* With the 3D world on, the four steps share one screen and take turns. */
+@media (min-height: 540px) {
+  .wants-world .path--first { height: 520svh; padding-block: 0; }
+  .wants-world .path__pin { position: sticky; top: 0; height: 100svh; display: grid; align-items: end; padding-block: calc(var(--nav-h) + 1rem) clamp(2rem, 6vw, 5.5rem); }
+  .wants-world .path__pin::before { content: ''; position: absolute; inset: 42% 0 0; z-index: -1; background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.8) 45%, rgba(6, 5, 11, 0.92)); }
+  .wants-world .path__rail { display: flex; gap: clamp(0.9rem, 2vw, 1.75rem); margin: 0 0 clamp(1.25rem, 3svh, 2.25rem); }
+  .wants-world .path__rail span { padding-top: 0.6rem; min-width: clamp(3.6rem, 7vw, 6rem); border-top: 2px solid rgba(239, 230, 255, 0.18); color: var(--text-muted); font-size: var(--fs-sm); transition: color 400ms, border-color 400ms; }
+  .wants-world .path__rail .is-on { color: var(--ivory); border-color: var(--peach); }
+  .wants-world .path--first ol { border: 0; }
+  .wants-world .path--first li { position: relative; grid-area: 1 / 1; align-self: start; grid-template-columns: minmax(0, 1fr); align-items: start; gap: clamp(0.9rem, 2.4svh, 1.75rem); max-width: 34rem; padding: 0; border: 0; opacity: 0; translate: 0 3.5rem; pointer-events: none; transition: opacity 350ms var(--ease-soft), translate 800ms var(--ease-out); }
+  .wants-world .path--first li.is-past { translate: 0 -3.5rem; }
+  .wants-world .path--first li.is-on { opacity: 1; translate: 0 0; pointer-events: auto; transition-delay: 160ms; }
+  .wants-world .path--first h3 { font-size: clamp(3rem, min(9vw, 15svh), 8rem); }
+}
+@media (min-height: 540px) and (min-aspect-ratio: 95/100) {
+  .wants-world .path__pin { align-items: center; }
+  .wants-world .path__pin::before { inset: 0 45% 0 0; background: linear-gradient(90deg, rgba(6, 5, 11, 0.8), rgba(6, 5, 11, 0)); }
+  .wants-world .path--first li { max-width: min(34rem, 46vw); }
+}
 @media (min-width: 900px) { .path li { grid-template-columns: 7fr 5fr; align-items: end; } }
 
 .asks { padding-block: var(--sp-2xl); background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.8) 20%, rgba(6, 5, 11, 0.8) 80%, rgba(6, 5, 11, 0)); }
@@ -263,14 +256,15 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
   .arrive__foot { margin-top: 1rem; }
   .read__pin { align-items: end; padding-bottom: 2.5rem; }
   .read__say { align-self: end; max-width: 36rem; }
-  .work--right .shell > * { margin-left: 0; }
   .work__pin::before, .read__pin::before, .finale::before {
     content: ''; position: absolute; inset: 45% 0 0; z-index: -1;
     background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.82) 40%, rgba(6, 5, 11, 0.94));
   }
   .finale::before { inset: auto 0 0; height: 60svh; }
-  .go { gap: 1rem; padding-left: 1.4rem; font-size: 1rem; }
+  .go { font-size: 1rem; }
 }
+
+@media (max-width: 699px), (max-aspect-ratio: 95/100) { .work--right .shell > * { margin-left: 0; } }
 
 /* --- Inner pages open on one scene ------------------------------------------------- */
 
@@ -301,6 +295,7 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
   .scene__still img { object-position: 71% 50%; }
   .opening[data-hero='beacon'] .scene__still img, .opening[data-hero='links'] .scene__still img,
   [data-stop='beacon'] .scene__still img { object-position: 25% 50%; }
+  .scene__still--left img { object-position: 24% 50%; }
 }
 
 /* --- Who you speak to: the business card, opened out ------------------------------- */
