@@ -441,9 +441,23 @@ function initStory() {
     const r = el.getBoundingClientRect();
     return -r.top / Math.max(r.height - window.innerHeight, 1);
   };
+  // How it works: one step at a time, in order, while the stairs rise beside it.
+  const climb = $('[data-climb]');
+  const steps = climb ? $$('li', climb) : [];
+  const rail = climb ? $$('.path__rail span', climb) : [];
+  steps.forEach((li, i) => li.addEventListener('focusin', () => {
+    if (li.classList.contains('is-on') || getComputedStyle(li).position !== 'relative') return;
+    const r = climb.getBoundingClientRect();
+    window.scrollTo({ top: r.top + window.scrollY + (r.height - window.innerHeight) * (i * 0.25 + 0.14) });
+  }));
   let queued = false;
   const update = () => {
     queued = false;
+    if (climb) {
+      const now = Math.min(Math.max(Math.floor((through(climb) - 0.025) * 4), 0), 3);
+      steps.forEach((li, i) => { li.classList.toggle('is-on', i === now); li.classList.toggle('is-past', i < now); });
+      rail.forEach((s, i) => s.classList.toggle('is-on', i <= now));
+    }
     if (read) { const second = through(read) > 0.5; says.forEach((s, i) => s.classList.toggle('is-on', (i === 1) === second)); }
     if (vow) { const p = through(vow) * 1.5 + 0.12; words.forEach((w, i) => w.classList.toggle('is-lit', p > i / words.length)); }
   };

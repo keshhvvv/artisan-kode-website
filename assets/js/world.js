@@ -3,7 +3,7 @@
 
    One fixed canvas, one continuous place. Scrolling flies the camera through
    it: a glass star at the centre of a burst, a wall of raw pixels that turns
-   into words, four sculptures made of rings, and the star again at the end.
+   into words, four figures built from those pixels, and the star again at the end.
 
    How a frame is made
      1. light      strands, circuits, dust and lit parts, in high dynamic range
@@ -22,10 +22,9 @@ const SIDE = 3.1; // structures stand this far off the flight path
 const STANDS = ['sheets', 'beacon', 'lattice', 'links'];
 
 const hex = (h) => new T.Color(h).convertSRGBToLinear();
-const PEACH = '#F8CEAA', PINK = '#E26296', CIRCUIT = '#EFE6FF';
+const PEACH = '#F8CEAA', CIRCUIT = '#EFE6FF';
 
 function seeded(s) { return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; }
-const SIDEWAYS = new T.Vector3(1, 0, 0), UP = new T.Vector3(0, 1, 0), TOWARD = new T.Vector3(0, 0, 1);
 const clamp = (v, a = 0, b = 1) => Math.min(Math.max(v, a), b);
 const ease = (t) => t * t * (3 - 2 * t);
 const mix = (a, b, t) => a + (b - a) * t;
@@ -413,107 +412,184 @@ function starGeometry() {
   return g;
 }
 
-/* --- Rings: one band of satin metal, repeated ------------------------------ */
+/* --- Pixels in depth --------------------------------------------------------- */
 
-/* Every sculpture is the same thin band, many times over. What changes is the
-   path the bands follow, how each one is turned, and how its outline waves.
-   They are lit from inside by a small light, and by the studio around them. */
-function rings(n, time, { segs = 180, wide = 0.08, thin = 0.018, lobes = 2, heat = 1.6, run = 0, closed = false } = {}) {
-  const cross = [], C = 10;
-  for (let i = 0; i < C; i++) { // a rounded rectangle, as a squashed superellipse
-    const a = i / C * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), p = 0.36;
-    const x = Math.sign(c) * Math.abs(c) ** p, y = Math.sign(s) * Math.abs(s) ** p;
-    cross.push([x * thin / 2, y * wide / 2, Math.sign(c) * Math.abs(c) ** (2 - p), Math.sign(s) * Math.abs(s) ** (2 - p)]);
-  }
-  const pos = [], off = [], idx = [];
-  for (let i = 0; i <= segs; i++) for (const c of cross) { pos.push(i / segs * Math.PI * 2, 0, 0); off.push(...c); }
-  for (let i = 0; i < segs; i++) for (let j = 0; j < C; j++) { const a = i * C + j, b = i * C + (j + 1) % C; idx.push(a, a + C, b, b, a + C, b + C); }
+/* The wall of pixels from the home page, given a third dimension. Every figure is
+   a set of blocks whose faces are printed with the same small dots:
+     at     where the block's back face stands
+     size   width, height, and how far it reaches forward
+     turn   turned about the upright axis
+     shade  0 dark violet to 1 warm peach, as on the wall
+     k      its place in the order in which light passes over the figure
+     mark   1 for a block that stays lit */
+function blocks(list, time, rnd, { pace = 0.12, width = 9, stir = 0.12, lit = 1 } = {}) {
+  const n = list.length, box = new T.BoxGeometry(1, 1, 1);
+  box.translate(0, 0, 0.5);
   const g = new T.InstancedBufferGeometry();
-  g.setAttribute('position', new T.BufferAttribute(new Float32Array(pos), 3));
-  g.setAttribute('aOff', new T.BufferAttribute(new Float32Array(off), 4));
-  g.setIndex(idx);
-  const shape = new Float32Array(n * 4), k = new Float32Array(n);
-  for (let i = 0; i < n; i++) k[i] = i / (closed ? n : n - 1);
-  g.setAttribute('aShape', new T.InstancedBufferAttribute(shape, 4)); // radius, wave height, wave turn, ruffle
-  g.setAttribute('aK', new T.InstancedBufferAttribute(k, 1));
+  g.index = box.index;
+  g.setAttribute('position', box.attributes.position);
+  g.setAttribute('normal', box.attributes.normal);
+  g.instanceCount = n;
+  const at = new Float32Array(n * 3), size = new Float32Array(n * 3), tone = new Float32Array(n * 4), r = new Float32Array(n * 4);
+  list.forEach((b, i) => {
+    at.set(b.at, i * 3); size.set(b.size, i * 3);
+    tone.set([b.shade, b.turn || 0, b.k, b.mark || 0], i * 4);
+    r.set([rnd(), rnd(), rnd(), rnd()], i * 4);
+  });
+  g.setAttribute('aAt', new T.InstancedBufferAttribute(at, 3));
+  g.setAttribute('aSize', new T.InstancedBufferAttribute(size, 3));
+  g.setAttribute('aTone', new T.InstancedBufferAttribute(tone, 4));
+  g.setAttribute('aR', new T.InstancedBufferAttribute(r, 4));
   const m = new T.ShaderMaterial({
-    side: T.DoubleSide,
-    uniforms: { uT: time, uLobes: { value: lobes }, uHeart: { value: new T.Vector3() }, uHeat: { value: heat }, uRun: { value: run }, uHot: { value: hex(PEACH) }, uClosed: { value: closed ? 1 : 0 } },
+    uniforms: { uT: time, uOpen: { value: 0 }, uPace: { value: pace }, uWidth: { value: width }, uStir: { value: stir }, uLit: { value: lit }, uSteps: { value: -1 } },
     vertexShader: /* glsl */`
-      attribute vec4 aOff, aShape; attribute float aK; uniform float uLobes;
-      varying vec3 vN, vP, vT; varying float vK;
-      vec3 at(float a) {
-        float w = cos(a * uLobes + aShape.z), r = aShape.x * (1. + aShape.y * w);
-        return vec3(cos(a) * r, sin(a) * r, aShape.w * sin(a * uLobes + aShape.z));
-      }
+      attribute vec3 aAt, aSize; attribute vec4 aTone, aR;
+      uniform float uT, uOpen, uPace, uWidth, uStir, uSteps;
+      varying vec2 vU; varying vec3 vN; varying float vShade, vLit, vMark, vFront, vSeed, vUp;
       void main() {
-        float a = position.x;
-        vec3 p = at(a), t = normalize(at(a + .01) - at(a - .01));
-        vec3 up = vec3(0., 0., 1.), out3 = normalize(cross(t, up)); up = cross(out3, t);
-        p += out3 * aOff.x + up * aOff.y;
-        mat4 mm = modelMatrix * instanceMatrix;
-        vec4 w = mm * vec4(p, 1.);
-        vP = w.xyz; vN = normalize(mat3(mm) * (out3 * aOff.z + up * aOff.w)); vT = normalize(mat3(mm) * t);
-        vK = aK;
-        gl_Position = projectionMatrix * viewMatrix * w;
+        float came = smoothstep(0., 1., clamp((uOpen * 1.5 - aR.x * .5), 0., 1.)), away = 1. - came;
+        float d = aTone.z > 9. ? 1. : fract(aTone.z - uT * uPace + .5) - .5;
+        vLit = exp(-d * d * uWidth * uWidth) * came;
+        vec3 size = aSize;
+        if (uSteps > -.5) { // the stairs: how many have risen, and which one is being talked about
+          float i = floor((aTone.z - .1) * 4. + .5), here = uSteps - 1. - i;
+          size.z *= mix(.05, 1., smoothstep(0., 1., clamp(uSteps - i - aR.y * .25, 0., 1.)));
+          vLit = mix(exp(-here * here * 5.) * 1.1, vLit, clamp(uSteps - 4., 0., 1.)) * came;
+        }
+        size.z *= (1. + uStir * sin(uT * (.4 + aR.y * .5) + aR.z * 6.283) + vLit * uStir * 1.5) * mix(.2, 1., came);
+        vec3 p = position * size;
+        float c = cos(aTone.y), s = sin(aTone.y);
+        mat3 turn = mat3(c, 0., -s, 0., 1., 0., s, 0., c);
+        vec3 n = abs(normal);
+        vec3 e = p + vec3(size.xy * .5, 0.);
+        vU = (n.z > .5 ? e.xy : n.x > .5 ? e.zy : e.xz) / .0345;
+        p = turn * p + aAt;
+        p += (aR.yzw - .5) * vec3(9., 7., 8.) * away * away + vec3(sin(p.y + uT), cos(p.x - uT), 0.) * away * came * 1.6;
+        vN = normalize(mat3(modelMatrix) * (turn * normal));
+        vShade = aTone.x; vMark = aTone.w; vSeed = aR.w; vFront = n.z; vUp = position.z;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.);
       }`,
     fragmentShader: /* glsl */`
-      uniform vec3 uHeart, uHot; uniform float uT, uHeat, uRun, uClosed;
-      varying vec3 vN, vP, vT; varying float vK;
-      float strip(vec3 d, vec3 c, vec3 u, float w, float h) {
-        vec3 n = normalize(c), r = normalize(cross(u, n)), t = cross(n, r);
-        float k = dot(d, n); if (k < .05) return 0.;
-        vec2 q = vec2(dot(d, r), dot(d, t)) / k;
-        return smoothstep(w * 1.5, w * .3, abs(q.x)) * smoothstep(h * 1.3, h * .5, abs(q.y));
-      }
-      vec3 studio(vec3 d) {
-        vec3 c = vec3(.02, .008, .035) + vec3(.10, .02, .12) * smoothstep(.4, -1., d.y);
-        c += vec3(1., .93, .9) * 3.4 * strip(d, vec3(-1., .5, .7), vec3(0., 1., 0.), .22, 1.5);
-        c += vec3(.95, .25, .48) * 1.9 * strip(d, vec3(1., .15, -.1), vec3(0., 1., 0.), .7, 1.2);
-        c += vec3(.42, .16, .95) * 1.3 * strip(d, vec3(-.6, -.7, -.3), vec3(0., 1., 0.), .9, .8);
-        c += vec3(1., .72, .52) * 1.6 * strip(d, vec3(.1, 1., .2), vec3(0., 0., 1.), .9, .3);
-        return c;
-      }
+      uniform float uLit;
+      varying vec2 vU; varying vec3 vN; varying float vShade, vLit, vMark, vFront, vSeed, vUp;
       void main() {
-        vec3 V = normalize(cameraPosition - vP), N = normalize(vN);
-        if (dot(N, V) < 0.) N = -N;
-        float nv = clamp(dot(N, V), 0., 1.), f = pow(1. - nv, 5.);
-        // the metal: warm at one end of the row, violet at the other, with a film of colour that turns with the view
-        float at = mix(vK, .5 - .5 * cos(6.283 * vK), uClosed);
-        vec3 metal = mix(vec3(1., .66, .47), vec3(.90, .23, .46), smoothstep(.0, .5, at));
-        metal = mix(metal, vec3(.42, .13, .62), smoothstep(.45, 1., at));
-        vec3 film = .5 + .5 * cos(6.283 * (vec3(0., .3, .62) + nv * .9 + at * .35));
-        metal = mix(metal, metal * film * 2., .35);
-        vec3 c = studio(reflect(-V, N)) * mix(metal, vec3(1.), f * .8) * (.55 + .8 * f);
-        // light from the heart reaches the faces turned to it
-        vec3 L = uHeart - vP; float d2 = dot(L, L); L /= sqrt(d2);
-        float facing = max(dot(normalize(vN), L), 0.);
-        vec3 H = normalize(L + V); float th = dot(vT, H);
-        c += uHot * metal * uHeat * (facing * .9 + .06) / (.25 + d2);
-        c += uHot * uHeat * pow(max(1. - th * th, 0.), 60.) * facing * .8 / (.4 + d2);
-        float run = fract(vK - uT * .11), pulse = exp(-pow((run - .5) * 9., 2.));
-        c += (metal * .5 + uHot * .35) * pulse * uRun;
-        gl_FragColor = vec4(c, 1.);
+        vec3 c = mix(vec3(.038, .008, .070), vec3(.43, .046, .165), smoothstep(0., .55, vShade));
+        c = mix(c, vec3(1.02, .45, .27), smoothstep(.55, 1., vShade));
+        c = mix(c, vec3(1.7, 1.2, .85), vMark);
+        vec3 warm = vec3(1.25, .72, .5);
+        c = mix(c, c * .6 + warm * .75, vLit * .75 * uLit);
+        // the face that looks out carries the picture; the sides fall into shade
+        float side = .10 + .30 * max(vN.y, 0.) + .16 * max(vN.x, 0.) + .10 * max(vN.z, 0.);
+        c *= mix(side * (.35 + .65 * vUp), 1., vFront);
+        vec2 id = floor(vU), q = abs(fract(vU) - .5);
+        float w = max(fwidth(vU.x), fwidth(vU.y));
+        float grain = .5 + .85 * fract(sin(dot(id, vec2(12.99, 78.23)) + vSeed * 40.) * 4375.5);
+        float dot_ = smoothstep(.40 + w * .5, .40 - w * .5, max(q.x, q.y));
+        float ink = mix(dot_ * grain, .55, smoothstep(.45, 1.1, w));
+        gl_FragColor = vec4(c * (.02 + ink), 1.);
       }`,
   });
-  const mesh = new T.InstancedMesh(g, m, n);
+  const mesh = new T.Mesh(g, m);
   mesh.frustumCulled = false;
-  const o = new T.Object3D(), heart = m.uniforms.uHeart.value;
-  return {
-    mesh,
-    /* place(k, o) sets o's position and turn for the ring k of the way along, and
-       returns [radius, height of the wave in its outline, where the wave starts, ruffle]. */
-    lay(place) {
-      for (let i = 0; i < n; i++) {
-        o.position.set(0, 0, 0); o.quaternion.identity(); o.scale.setScalar(1);
-        shape.set(place(k[i], o), i * 4);
-        o.updateMatrix(); mesh.setMatrixAt(i, o.matrix);
-      }
-      mesh.instanceMatrix.needsUpdate = true; g.attributes.aShape.needsUpdate = true;
-      mesh.parent.updateMatrixWorld(true);
-      heart.setFromMatrixPosition(mesh.parent.matrixWorld);
-    },
-  };
+  return { mesh, open: m.uniforms.uOpen, steps: m.uniforms.uSteps };
+}
+
+/* The shade of the wall at a cell: broad drifts of light, broken up cell by cell. */
+const drift = (x, y, r) => clamp((0.5 + 0.5 * Math.sin(x * 1.1 + Math.sin(y * 1.4) * 1.6 + 1)) * 0.75 + (r - 0.5) * 0.7);
+
+/* Consult: the wall laid down as a landscape. Light sweeps over it, and one block is yours. */
+function landscape(rnd) {
+  const list = [], n = 31, step = 0.146;
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const x = (i - (n - 1) / 2) * step, y = (j - (n - 1) / 2) * step, edge = Math.max(Math.abs(x), Math.abs(y)) / (n / 2 * step);
+    if (edge > 0.86 && rnd() < (edge - 0.86) * 4.5) continue;
+    const yours = i > 17 && i < 20 && j > 9 && j < 12, near = Math.max(Math.abs(i - 18.5), Math.abs(j - 10.5)) < 4;
+    const hill = Math.exp(-((x + 0.9) ** 2 + (y - 0.8) ** 2) * 0.55) + 0.55 * Math.exp(-((x - 1.4) ** 2 + (y - 1.5) ** 2) * 1.3) + 0.4 * Math.exp(-((x + 1.3) ** 2 + (y + 1.4) ** 2) * 1.5);
+    const high = yours ? 1.15 : (0.1 + hill * 1.35 * (0.55 + rnd() * 0.6)) * (near ? 0.3 : 1);
+    list.push({ at: [x, y, 0], size: [step * 0.93, step * 0.93, high], shade: clamp(hill * 0.75 + (rnd() - 0.42) * 0.6), k: (x + y) / (n * step * 2) + 0.5, mark: yours ? 1 : 0 });
+  }
+  return list;
+}
+
+/* Build: the picture on one side, taken apart into code on the other. */
+const CODE = ['{', '  "name": "Your Business",', '  "open": "Mon-Sat, 10-7",', '  "call": "Your number",', '  "book": "Online"', '}'];
+function page(rnd) {
+  const list = [], cols = 34, rows = 25, step = 0.146;
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+    const x = (i - (cols - 1) / 2) * step, y = (j - (rows - 1) / 2) * step;
+    const picture = clamp((x * 0.3 + y - 0.55) / 1.1); // 1 at the far corner, 0 where the code is
+    const s = drift(x * 1.3, y * 1.3, rnd());
+    list.push({ at: [x, y, 0], size: [step * 0.94, step * 0.94, 0.05 + picture * (0.1 + s * 0.8)], shade: picture < 0.03 ? rnd() * 0.1 : s * mix(0.2, 1.08, picture), k: picture < 0.03 ? 9.5 : (x - y) / (cols * step * 1.7) + 0.5 });
+  }
+  return list;
+}
+
+function codeDots(count, time, rnd) {
+  const cv = document.createElement('canvas'), W = 1500, L = 130;
+  cv.width = W; cv.height = CODE.length * L;
+  const c = cv.getContext('2d', { willReadFrequently: true });
+  c.font = '600 96px ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace';
+  c.textBaseline = 'middle';
+  const em = c.measureText('0').width, k = 3.95 / (26 * em);
+  CODE.forEach((line, i) => {
+    const colon = line.indexOf(':');
+    [...line].forEach((ch, x) => { c.fillStyle = colon < 0 || x === colon || /,$/.test(line) && x === line.length - 1 ? '#00f' : x < colon ? '#f00' : '#0f0'; c.fillText(ch, x * em, (i + 0.5) * L); });
+  });
+  const px = c.getImageData(0, 0, W, cv.height).data, hits = [];
+  for (let y = 0; y < cv.height; y += 2) for (let x = 0; x < W; x += 2) if (px[(y * W + x) * 4 + 3] > 140) hits.push(x, y);
+  const pos = new Float32Array(count * 3), info = new Float32Array(count * 4), INK = [[1.0, 0.36, 0.5], [1.15, 0.95, 0.82], [0.6, 0.4, 0.8]], ink = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const h = Math.floor(rnd() * hits.length / 2) * 2, x = hits[h], y = hits[h + 1], o = (y * W + x) * 4;
+    pos.set([(x + rnd() * 2) * k - 2.3, (cv.height / 2 - y - rnd() * 2) * k - 0.62, 0.4 + (rnd() - 0.5) * 0.03], i * 3);
+    ink.set(INK[px[o] > 90 ? 0 : px[o + 1] > 90 ? 1 : 2], i * 3);
+    info.set([(Math.floor(y / L) + x / (26 * em)) / CODE.length, rnd(), rnd(), rnd()], i * 4);
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.BufferAttribute(pos, 3));
+  g.setAttribute('aInk', new T.BufferAttribute(ink, 3));
+  g.setAttribute('aR', new T.BufferAttribute(info, 4));
+  const m = new T.ShaderMaterial({
+    uniforms: { uT: time, uOpen: { value: 0 }, uPx: { value: 1 }, uFit: { value: 1 } },
+    transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+    vertexShader: /* glsl */`
+      attribute vec3 aInk; attribute vec4 aR; uniform float uT, uOpen, uPx, uFit; varying vec3 vC;
+      void main() {
+        // the dots leave the picture and land letter by letter
+        float came = smoothstep(0., 1., clamp((uOpen * 1.45 - aR.x * .95 - aR.y * .1) / .4, 0., 1.)), away = 1. - came;
+        vec3 from = vec3(position.x * .5 + 1.5, position.y * .5 + 1.1, .5) + (aR.yzw - .5) * vec3(2., 1.6, 1.6);
+        vec3 p = mix(from, position, came) + vec3(sin(aR.z * 20. + uT), cos(aR.w * 20. - uT), 1.) * away * came * 1.4;
+        vec4 v = modelViewMatrix * vec4(p, 1.);
+        float read = fract(uT * .13) * 1.5 - .2, near = exp(-pow((aR.x - read) * 9., 2.));
+        float s = uPx * .027 * uFit / -v.z;
+        vC = aInk * (.62 + aR.z * .4 + near * .7) * (came + away * .5) * smoothstep(0., .08, uOpen) * clamp(s / 1.4, .3, 1.);
+        gl_PointSize = max(s, 1.4);
+        gl_Position = projectionMatrix * v;
+      }`,
+    fragmentShader: 'varying vec3 vC; void main(){ gl_FragColor = vec4(vC * smoothstep(1., .35, length(gl_PointCoord * 2. - 1.)), 1.); }',
+  });
+  const dots = new T.Points(g, m);
+  dots.frustumCulled = false;
+  return dots;
+}
+
+/* Platform: the wall bent into a ring of twelve pages, one for each month. */
+function year(rnd) {
+  const list = [], months = 12, cols = 6, rows = 15, R = 1.72, slot = Math.PI * 2 / (months * (cols + 0.8)), step = R * slot;
+  for (let m = 0; m < months; m++) for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+    const a = (m * (cols + 0.8) + i) * slot, y = (j - (rows - 1) / 2) * step, s = drift(a * 2.2, y * 1.5 + 2, rnd());
+    list.push({ at: [Math.sin(a) * R, y, Math.cos(a) * R], size: [step * 0.95, step * 0.94, 0.06 + s * s * 0.42], turn: a, shade: s, k: (m + 0.5) / months });
+  }
+  return list;
+}
+
+/* How it works: four steps, each one higher, light moving from one to the next. */
+function stairs(rnd) {
+  const list = [], step = 0.146;
+  for (let s = 0; s < 4; s++) for (let i = 0; i < 6; i++) for (let j = 0; j < 15; j++) {
+    const x = (s - 1.5) * 6.6 * step + (i - 2.5) * step, y = (j - 7) * step;
+    list.push({ at: [x, y, 0], size: [step * 0.94, step * 0.94, 0.35 + s * 0.5 + (rnd() < 0.2 ? 0.09 : 0) + rnd() * 0.04], shade: clamp(0.16 + s * 0.2 + (rnd() - 0.5) * 0.5), k: s / 4 + 0.1 });
+  }
+  return list;
 }
 
 /* --- The world ----------------------------------------------------------------- */
@@ -640,25 +716,21 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
 
   const sheets = at(Z.sheets, sideOf('sheets')), beacon = at(Z.beacon, sideOf('beacon'));
   const lattice = at(Z.lattice, sideOf('lattice')), links = at(Z.links, sideOf('links'));
-  const ringsIn = (parent, n, bright, o) => {
-    const r = rings(lite ? Math.round(n * 0.7) : n, time, { segs: lite ? 110 : 180, ...o });
-    const heart = glowSprite(2.6, [new T.Vector3(2.2, 1.5, 1), new T.Vector3(0.5, 0.17, 0.18), new T.Vector3(0.1, 0.02, 0.07)].map((v) => v.multiplyScalar(bright)));
-    heart.material.depthTest = true; // the rings pass in front of their light
-    parent.add(r.mesh, heart);
-    return r;
-  };
-  const rise = ringsIn(sheets, 80, 0.8, { heat: 2 });                             // Build: layers that lift and turn into one form
-  const round = ringsIn(beacon, 84, 1, { heat: 2.4, run: 1, closed: true });       // Platform: a loop without an end, light going round it
-  const iris = ringsIn(lattice, 42, 0.8, { wide: 0.15 });                         // Consult: rings that turn into focus around a light
-  const knot = ringsIn(links, 80, 0.7, { heat: 1.5, run: 0.5 });                  // How it works: one fold that leads into the next
+  const figure = (parent, list, o) => { const f = blocks(list, time, seeded(907), o); parent.add(f.mesh); return f; };
+  const land = figure(lattice, landscape(seeded(31)), { pace: 0.13, width: 11, stir: 0.05 });
+  const sheet = figure(sheets, page(seeded(52)), { pace: 0.1, width: 7, stir: 0.14, lit: 0.7 });
+  const code = codeDots(lite ? 7000 : 15000, time, seeded(63));
+  sheets.add(code);
+  const ring = figure(beacon, year(seeded(74)), { pace: 0.083, width: 13, stir: 0.1 });
+  const climb = figure(links, stairs(seeded(85)), { pace: 0.16, width: 7, stir: 0.012 });
 
-  const halos = [sheets, beacon, lattice, links].map((g) => {
+  for (const g of [sheets, beacon, lattice, links]) {
     const h = glowSprite(13, [new T.Vector3(0, 0, 0), new T.Vector3(0.085, 0.018, 0.05), new T.Vector3(0.06, 0.009, 0.05)]);
     h.material.depthTest = true;
-    h.position.set(g === beacon || g === links ? -0.8 : 0.8, 0.3, -3.4);
-    g.add(h);
-    return h;
-  });
+    h.position.copy(g.position).add(new T.Vector3(g.position.x > 0 ? -0.5 : 0.5, 0.2, -4.5));
+    h.onBeforeRender = () => { h.material.uniforms.uA.value = g.visible ? 1 : 0; };
+    light.add(h);
+  }
 
   /* --- Frame pipeline --------------------------------------------------- */
 
@@ -768,7 +840,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
       const d = slim ? 25 : 13.6, at = slim ? { sy: 0.42 } : { sx: 0.38, sy: 0.27 };
       return [{ z: Z.words + d, m: 2, ...at }, { z: Z.words + d - 2, m: 2.2, ...at }];
     }
-    const side = lead === 'beacon' || lead === 'links' ? -1 : 1, dist = (slim ? 21 : 12.4);
+    const side = lead === 'beacon' || lead === 'links' ? -1 : 1, dist = slim ? 21 : 12.4 * far;
     const at = slim ? { x: side * SIDE, sy: 0.4 } : { x: side * SIDE, sx: 0.5, sy: 0.1 };
     return [{ ...at, z: Z[lead] + dist, m: 3 }, { ...at, z: Z[lead] + dist * 0.8, m: 3 }];
   }
@@ -776,11 +848,11 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   let stops = [];
   function measure() {
     const slim = narrow();
-    const far = slim ? 1.55 : 1;
+    const far = slim ? 1.55 : clamp(1.5 * canvas.clientHeight / canvas.clientWidth, 1, 1.4); // squarer windows need more distance
     const y = window.scrollY, vh = window.innerHeight;
     const box = (sel) => { const e = root.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return { top: r.top + y, h: r.height }; };
     const list = [];
-    const add = (px, pose) => list.push({ px, x: 0, y: 0, sx: 0, sy: 0, m: 0, grow: 1, dim: 1, roll: 0, ...pose });
+    const add = (px, pose) => list.push({ px, x: 0, y: 0, sx: 0, sy: 0, m: 0, grow: 1, dim: 1, roll: 0, step: 5, ...pose });
     const hero = box('[data-stop="star"]'), why = box('[data-stop="words"]');
     if (lead) {
       const b = box('[data-hero]'), end = box('[data-stop="end"]');
@@ -789,16 +861,25 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
       const [first, then] = openingPoses(slim, far), last = end ? end.top - vh * 1.7 : document.documentElement.scrollHeight - vh;
       const gone = { ...then, sy: (first.sy || 0) + 2.4 }, past = { z: (Z[lead] ?? 0) - 6, m: 3, dim: 0.5, grow: then.grow ?? 1 };
       add(0, first);
-      add(b.top + b.h, gone);
-      add(b.top + b.h * 1.25, { ...past, sy: 2.4 });
-      add(b.top + b.h * 1.6, { ...past, z: past.z - 4 });
-      if (last > b.top + b.h * 1.7) add(last, { z: -152, m: 3, dim: 0.5, grow: 0 });
+      let left = b.top + b.h;
+      const climb = lead === 'links' && box('[data-climb]');
+      if (climb && climb.h > vh * 2) {
+        // The stairs go flat, then rise one by one beside the text (see initStory in main.js).
+        const run = climb.h - vh, up = (p, step) => add(climb.top + run * p, { ...first, sy: slim ? 0.42 : 0, z: first.z - step * 0.25, step });
+        add(climb.top - vh * 0.25, { ...first, sy: slim ? 0.42 : 0, step: 0 });
+        [[0.04, 1], [0.22, 1], [0.33, 2], [0.47, 2], [0.58, 3], [0.72, 3], [0.83, 4], [1, 4]].forEach(([p, n]) => up(p, n));
+        left = climb.top + climb.h;
+      }
+      add(left, { ...gone, step: 4 });
+      add(left + b.h * 0.25, { ...past, sy: 2.4, step: 4 });
+      add(left + b.h * 0.6, { ...past, z: past.z - 4 });
+      if (last > left + b.h * 0.7) add(last, { z: -152, m: 3, dim: 0.5, grow: 0 });
     } else if (hero) {
     add(0, { z: 13 });
     add(hero.top + hero.h * 0.45, { z: 8.4, roll: 0.05 });
     }
     if (why) {
-      const d = slim ? 23 : 13.5;
+      const d = slim ? 23 : 13.5 * far;
       add(why.top - vh * 0.35, { z: -2, m: 0.2, roll: 0.2 });
       add(why.top, { z: Z.words + d + 2, m: 1, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 });
       add(why.top + (why.h - vh) * 0.30, { z: Z.words + d, m: 1, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 });
@@ -834,7 +915,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     list.sort((p, q) => p.px - q.px);
     stops = list;
   }
-  const keys = ['x', 'y', 'z', 'sx', 'sy', 'm', 'grow', 'dim', 'roll'];
+  const keys = ['x', 'y', 'z', 'sx', 'sy', 'm', 'grow', 'dim', 'roll', 'step'];
   function poseAt(px) {
     if (!stops.length) return null;
     let i = 0;
@@ -906,50 +987,28 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     motes.material.uniforms.uGrow.value = now.z < -140 ? 1 : burst;
 
     sheets.visible = cast.sheets && near(Z.sheets); beacon.visible = cast.beacon && near(Z.beacon); lattice.visible = cast.lattice && near(Z.lattice); links.visible = cast.links && near(Z.links);
-    // Each sculpture starts as a closed stack and opens as the visitor arrives.
-    const opened = (z) => { const k = lead ? clamp((born - 0.2) / 2.6) : 1 - clamp((now.z - z - (narrow() ? 19.4 : 12.6)) / 9); return 1 - Math.pow(1 - k, 3); };
+    // Each figure gathers from loose pixels as the visitor arrives.
+    const opened = (z) => (lead ? clamp((born - 0.2) / 2.4) : 1 - clamp((now.z - z - (narrow() ? 19.6 : 12.8 * clamp(1.5 / camera.aspect, 1, 1.4))) / 8));
     const tilt = pointer.y * 0.12, swing = pointer.x * 0.18;
+    if (lattice.visible) {
+      land.open.value = opened(Z.lattice);
+      lattice.scale.setScalar(0.9);
+      lattice.rotation.set(-0.98 + tilt, 0, 0.62 + swing + Math.sin(clock * 0.14) * 0.16);
+    }
     if (sheets.visible) {
-      const u = opened(Z.sheets);
-      sheets.scale.setScalar(0.9);
-      sheets.rotation.set(0.2 + tilt, 0.4 + swing, -0.2);
-      rise.lay((k, o) => {
-        o.position.y = (k - 0.5) * 3.7 * u;
-        o.rotateOnAxis(UP, k * 4.7 * u + clock * 0.12);
-        o.rotateOnAxis(SIDEWAYS, mix(1.57, 0.35, u));
-        return [1.18, 0.3, 0, 0];
-      });
+      const side = -Math.sign(sheets.position.x), u = opened(Z.sheets);
+      sheet.open.value = clamp(u * 1.35); code.material.uniforms.uOpen.value = clamp(u * 1.5 - 0.5);
+      sheets.rotation.set(-0.1 + tilt, side * 0.36 + swing + Math.sin(clock * 0.22) * 0.07, side * -0.03);
     }
     if (beacon.visible) {
-      const u = opened(Z.beacon);
-      beacon.rotation.set(-0.75 + tilt, 0.2 + swing, 0.2);
-      round.lay((k, o) => {
-        const a = k * Math.PI * 2 * u + (1 - u) * 2;
-        o.position.set(Math.cos(a) * 1.5, Math.sin(a) * 1.5, 0);
-        o.rotateOnAxis(TOWARD, a);
-        o.rotateOnAxis(SIDEWAYS, Math.PI / 2);
-        o.rotateOnAxis(UP, 0.75);
-        return [0.82, 0.45, a + clock * 0.35, 0];
-      });
-    }
-    if (lattice.visible) {
-      const u = opened(Z.lattice);
-      lattice.rotation.set(0.1 + tilt, 0.35 + swing, 0);
-      iris.lay((k, o) => {
-        o.rotateOnAxis(TOWARD, k * 2.4 * u + clock * 0.1);
-        o.rotateOnAxis(SIDEWAYS, ((1 - k) * 1.5 + 0.1 * Math.sin(clock * 0.4 + k * 5)) * u);
-        return [0.42 + k * 1.95, 0, 0, 0];
-      });
+      ring.open.value = opened(Z.beacon);
+      beacon.rotation.set(0.5 + tilt, clock * 0.1 + swing, 0.2, 'ZXY');
     }
     if (links.visible) {
-      const u = opened(Z.links);
-      links.rotation.set(0.35 + tilt, 0.4 + swing, 0.5);
-      knot.lay((k, o) => {
-        o.position.y = (k - 0.5) * 1.6 * u;
-        o.rotateOnAxis(UP, k * 3.77 * u + clock * 0.08);
-        o.rotateOnAxis(SIDEWAYS, 0.7 * Math.sin(k * Math.PI * 2) * u + 0.2);
-        return [1.85, 0.28, k * Math.PI * 2 * u, 0];
-      });
+      climb.open.value = opened(Z.links);
+      climb.steps.value = now.step;
+      links.scale.setScalar(0.94);
+      links.rotation.set(-1.02 + tilt, 0, -0.5 + swing + Math.sin(clock * 0.16) * 0.08);
     }
 
     light.updateMatrixWorld(true);
