@@ -108,7 +108,7 @@ $CREDIT_DAYS = 30
 # key, label, url - the desktop navigation
 $NAV = @(
     @{ Key = 'consulting';   Label = 'Consulting';   Url = '/consulting.html'   }
-    @{ Key = 'build';        Label = 'Build';        Url = '/build.html'        }
+    @{ Key = 'build';        Label = 'What we build'; Url = '/build.html'        }
     @{ Key = 'platform';     Label = 'Platform';     Url = '/platform.html'     }
     @{ Key = 'how-it-works'; Label = 'How it works'; Url = '/how-it-works.html' }
     @{ Key = 'pricing';      Label = 'Pricing';      Url = '/pricing.html'      }

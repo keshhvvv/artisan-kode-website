@@ -59,6 +59,11 @@ AddCharset utf-8 .txt .css .js .mjs .xml .md .json
   <FilesMatch "^index\.(html|md)$">
     Header set Link "</md/index.md>; rel=alternate, </llms.txt>; rel=describedby, </llms-full.txt>; rel=alternate, </.well-known/ai-catalog.json>; rel=ai-catalog"
   </FilesMatch>
+  # Text for AI tools: free to read, but kept out of search results, where the
+  # real pages should show
+  <FilesMatch "(^llms(-full)?\.txt|\.md)$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
   <FilesMatch "^(server-card|server-card\.json|ai-catalog\.json|facts\.json)$">
     Header set Access-Control-Allow-Origin "*"
     Header set Cache-Control "public, max-age=3600"
