@@ -260,6 +260,37 @@
             "name": "International price"
           }
         ]
+      },
+      {
+        "@type": "Offer",
+        "name": "{{name:custom}}",
+        "description": "For four or more locations, an online shop, several automations that work together, or about 50 hours of work and up. A starting price; quoted in writing after the {{name:lens-audit}}.",
+        "url": "{{base}}/pricing.html#custom",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": [
+          {
+            "@type": "PriceSpecification",
+            "minPrice": "{{amount:custom}}",
+            "priceCurrency": "INR",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "PriceSpecification",
+            "minPrice": "{{usd:custom}}",
+            "priceCurrency": "USD",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       }
     ]
   }

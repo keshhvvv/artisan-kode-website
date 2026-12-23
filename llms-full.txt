@@ -551,11 +551,33 @@ Tax, where it applies. Domain and hosting, which you pay directly in your own na
 
 #### Quoted separately
 
-Larger websites, online shops and automations , on the same 50/50 terms.
+Custom work , from $2,500 international (India: ₹40,000), after the audit. One simple automation needs no audit.
 
 #### Never included
 
 A promise that an AI will name you. We promise the checks, the fixes and the report.
+
+### Bigger than a plan?
+
+Custom work starts at $2,500 international (India: ₹40,000). You get one written price before anything begins.
+We quote after the Lens Audit , so the price rests on what we found and not on a guess. The same 50% in advance and 50% on handover applies.
+Ask about custom work
+
+#### It is custom work when you have
+
+- Four or more locations
+- An online shop to build
+- Several automations that work together
+- Any job of about 50 hours or more
+
+#### What can change the price
+
+- How many locations you have
+- How many pages or products there are
+- How many languages you need
+- Which tools we have to connect
+- The state of your current website
+- A rush deadline
 
 ### Which one is me?
 
@@ -566,6 +588,7 @@ Customers find our rivals and not us | Launch Setup | $899 international (India:
 We need a proper website as well | Launch Plus | $1,799 international (India: ₹24,999)
 We are bigger, and want evidence before we spend | Lens Audit | $499 international (India: ₹9,999)
 It is all set up, and we want it to stay right | Orbit Partner | $349 international (India: ₹4,999) a month
+We have many locations, a shop, or several systems to connect | Lens Audit, then a custom quote | $499 international (India: ₹9,999), then from $2,500 international (India: ₹40,000)
 
 ### The commercial detail.
 
@@ -932,7 +955,7 @@ See what we automate Describe your situation
 
 ### Things we are usually asked for.
 
-Each is quoted per project after a conversation, because the price depends entirely on the tools you already use.
+One simple automation is quoted after a conversation. Several that work together are custom work , from $2,500 international (India: ₹40,000), quoted after the Lens Audit.
 
 #### Nothing goes unanswered
 
@@ -977,7 +1000,7 @@ We would rather automate a single task well and have you see the benefit within 
 Some tasks take four minutes a week. Automating them costs more than it saves, and we will tell you that rather than sell it.
 
 On pricing. Automation work is not in the fixed plans, because the cost depends on what you already run — your calendar, your billing, your phone system, your CRM if you have one.
-We will have a conversation, look at the actual tools, and give you a fixed figure before any work starts. Same terms as everything else: 50% to begin, 50% on handover. Any third-party subscription the automation needs is billed to you directly so you keep control of it.
+For one simple automation we have a conversation, look at the actual tools, and give you a fixed figure before any work starts. Same terms as everything else: 50% to begin, 50% on handover. Any third-party subscription the automation needs is billed to you directly so you keep control of it.
 
 ### What are you doing by hand every week?
 
@@ -1078,6 +1101,10 @@ It depends on the host you choose and we will set out the options before you com
 #### How does payment work?
 
 Fifty per cent in advance to begin, fifty per cent on handover. Monthly Orbit plans are billed month to month and can be stopped at any time with no notice period. Domain and hosting fees are paid by you directly, in your own name, so you keep control of them. We tell you what those cost before you commit to anything.
+
+#### When do I need a custom quote?
+
+When the job is bigger than our fixed plans: four or more locations, an online shop, several automations that work together, or about 50 hours of work and up. Custom work starts at $2,500 international (India: ₹40,000), and we quote it after the Lens Audit. The price depends on how many locations, pages or products and languages there are, the tools to connect, the state of your current website, and whether there is a rush deadline. One simple automation can be quoted without an audit.
 
 #### Why 50% in advance?
 

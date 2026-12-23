@@ -87,6 +87,8 @@ $PLANS = [ordered]@{
     'orbit-watch'   = @{ Name = 'Orbit Watch';    Amount = 2499;  Usd = 99;   Monthly = $true  }
     'orbit-partner' = @{ Name = 'Orbit Partner';  Amount = 4999;  Usd = 349;  Monthly = $true  }
     'orbit-growth'  = @{ Name = 'Orbit Growth';   Amount = 9999;  Usd = 699;  Monthly = $true  }
+    # A starting price: the page says "from", and the quote follows the audit.
+    'custom'        = @{ Name = 'Custom work';    Amount = 40000; Usd = 2500; Monthly = $false; From = $true }
 }
 
 # How long the audit fee stays creditable against Launch Setup or Launch Plus, in
@@ -297,8 +299,9 @@ function Get-PlanOptionsHtml {
         $p = $PLANS[$key]
         if ($p.Amount -eq 0) { '<option value="{0}">{1} (free)</option>' -f $key, $p.Name; continue }
         $per = if ($p.Monthly) { ' a month' } else { '' }
+        $from = if ($p.From) { 'from ' } else { '' }
         # An option cannot hold markup, so main.js puts the right price in.
-        '<option value="{0}" data-inr="{1}, {2}{4}" data-usd="{1}, {3}{4}">{1}, {5}{4}</option>' -f $key, $p.Name, (Format-Inr $p.Amount), (Format-Usd $p.Usd), $per, (Format-Price $p)
+        '<option value="{0}" data-inr="{1}, {6}{2}{4}" data-usd="{1}, {6}{3}{4}">{1}, {6}{5}{4}</option>' -f $key, $p.Name, (Format-Inr $p.Amount), (Format-Usd $p.Usd), $per, (Format-Price $p), $from
     }
     return ($rows -join "`n              ")
 }
@@ -382,7 +385,7 @@ function Get-SchemaJson {
 
     $paid = @($PLANS.Values | Where-Object { $_.Amount -gt 0 } | ForEach-Object { $_.Amount } | Sort-Object)
     $usd  = @($PLANS.Values | Where-Object { $_.Usd -gt 0 } | ForEach-Object { $_.Usd } | Sort-Object)
-    $priceRange = 'INR {0} - {1} in India; USD {2} - {3} international' -f (Format-Inr $paid[0]).Substring(1), (Format-Inr $paid[-1]).Substring(1), (Format-Usd $usd[0]).Substring(1), (Format-Usd $usd[-1]).Substring(1)
+    $priceRange = 'INR {0} - {1} and up in India; USD {2} - {3} and up international' -f (Format-Inr $paid[0]).Substring(1), (Format-Inr $paid[-1]).Substring(1), (Format-Usd $usd[0]).Substring(1), (Format-Usd $usd[-1]).Substring(1)
 
     $org = [ordered]@{
         '@type'       = 'ProfessionalService'

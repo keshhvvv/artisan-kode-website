@@ -261,6 +261,12 @@
 
 .terms-strip p { font-size: var(--fs-sm); color: var(--text-muted); }
 
+/* What counts as custom work, and what moves its price */
+.custom h3 { font-size: var(--fs-lg); color: var(--ivory); }
+.custom ul + h3 { margin-top: var(--sp-md); }
+.custom ul { margin-top: 0.75rem; }
+.custom li { padding-block: 0.6rem; border-top: 1px solid var(--line-faint); color: var(--text-soft); }
+
 /* --- Accordion / FAQ ----------------------------------------------------- */
 
 .faq { border-top: 1px solid var(--line-faint); }
