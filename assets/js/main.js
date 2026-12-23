@@ -397,7 +397,7 @@ function drawsInHardware() {
   return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
 }
 
-async function initWorld() {
+async function initWorld(opening) {
   const canvas = $('.world canvas');
   if (!canvas || !$('[data-hero], [data-stop]')) return;
   const html = document.documentElement;
@@ -409,14 +409,27 @@ async function initWorld() {
     // Words first: nothing 3D is fetched until the page has been painted.
     await new Promise((go) => { requestAnimationFrame(() => setTimeout(go, 0)); });
     // The dust spells words in the brand typeface, so that has to be ready.
+    await opening;
     const [{ mountWorld }] = await Promise.all([import('./world.js'), document.fonts.load('500 160px Jost', 'A\u20B9')]);
-    const world = mountWorld(canvas, { tier });
+    const world = mountWorld(canvas, { tier, dark: Boolean($('.has-story')) });
     if (!world) throw new Error('no webgl');
     window.artisanWorld = world;
     html.classList.add('has-world');
   } catch {
     html.classList.remove('wants-world', 'has-world');
   }
+}
+
+/* The short story above the home headline. It comes after the first paint, and
+   the page is laid out with its place already kept, so nothing moves. */
+async function initOpening() {
+  const scene = $('.arrive');
+  if (!scene) return;
+  await new Promise((go) => { requestAnimationFrame(() => setTimeout(go, 0)); });
+  try {
+    const { mountStory } = await import('./story.js');
+    mountStory(scene, { moving: !reduced.matches });
+  } catch { /* The headline stands on its own. */ }
 }
 
 /* Words that change while a scene is pinned. */
@@ -589,7 +602,8 @@ function boot() {
   initSheen();
   initMagnetic();
   initFaq();
-  initWorld();
+  const opening = initOpening();
+  initWorld(opening);
   initForms();
   const check = $('[data-check]');
   if (check) import('./check.js').then((m) => m.initCheck(check));

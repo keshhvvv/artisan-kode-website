@@ -79,7 +79,8 @@ _src/
 assets/
   css/              base, layout, components and world .css, joined by the build
                     into site.css, the only one the browser loads
-  js/               main.js (behaviour), world.js (the 3D world)
+  js/               main.js (behaviour), world.js (the 3D world),
+                    story.js (the short story above the home headline)
   fonts/            Jost and Inter, each with a small file for the rupee sign
   vendor/           three.js (only the parts used) and Lenis
   img/              the brand mark, wordmark, icons and share image
@@ -300,6 +301,14 @@ header and footer always comes from the logo file.
 
 The questions on `faq.html` also appear on the home, pricing, web development
 and AI search pages. Change an answer everywhere it appears.
+
+The opening story above the home headline is `assets/js/story.js`. Its words are
+at the top of that file, its timing just below (`BEATS`, about 13 seconds a
+loop) and its look at the end of `assets/css/world.css`. It is drawn by script
+on purpose, so the invented clinics never reach the HTML that crawlers read, and
+it never shows an AI naming the client. It pauses off screen, has a pause
+button, and stands still for people who ask for less motion. To take it out,
+remove the `initOpening()` call in `main.js`.
 
 The 3D world is `assets/js/world.js`. It starts lighter on graphics chips built
 into the processor, and gives up detail a step at a time if a device still
