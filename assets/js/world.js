@@ -228,8 +228,8 @@ function glowSprite(size, stops) {
 function wordTargets(count, narrow, rnd, own) {
   const cv = document.createElement('canvas');
   const lines = own || (narrow
-    ? ['Your Dental', 'Clinic', 'Sector 54', 'Open till 7']
-    : ['Your Dental Clinic', 'Sector 54, Gurugram', 'Open today until 7']);
+    ? ['Your', 'Business', 'Sector 54', 'Open till 7']
+    : ['Your Business', 'Sector 54, Gurugram', 'Open today until 7']);
   cv.width = 1900; cv.height = lines.length * 190 + 40;
   const c = cv.getContext('2d', { willReadFrequently: true });
   c.font = '500 160px Jost, sans-serif';

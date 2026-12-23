@@ -18,8 +18,8 @@ See the plans Book a free AI presence check
 A banner, a price list, your opening hours. When all of it is inside a picture, this is what a machine receives: a wall of coloured dots.
 
 AI has to read it.
-Before they pick a clinic, a salon or a studio, people now ask ChatGPT and Gemini as well as Google. Those answers can only use what can be read about you. We turn the picture into plain facts.
-The clinic is an illustration, not a real client.
+Before they choose a business, people now ask ChatGPT and Gemini as well as Google. Those answers can only use what can be read about you. We turn the picture into plain facts.
+The details are an illustration, not a real client.
 
 ### Three parts. One partner who stays.
 
@@ -112,7 +112,7 @@ No, and you should not trust anyone who says otherwise. AI assistants do not sel
 
 #### What do I get in the free check?
 
-We put three questions your customers would really ask to ChatGPT and Gemini, and send you screenshots of the answers with a short note on what stands out. You can also run a quick live check yourself on this website. Both are free, and there is no obligation.
+We put three questions your customers would really ask to ChatGPT and Gemini, and send you screenshots of the answers with a short note on what stands out. It is free, and there is no obligation.
 
 #### Do I have to buy all three parts?
 
@@ -368,8 +368,8 @@ Ask about monthly tracking Book a free AI presence check
 
 Page: https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html
 
-Book a free check and a person asks ChatGPT and Gemini what your customers would ask, then sends you the answers. In a hurry? Run a live check yourself, on this page, in about a minute.
-Run a live check now Book my free check
+Book a free check and a person asks ChatGPT and Gemini what your customers would ask, then sends you the answers. It is free, and there is no obligation.
+Book my free check
 
 ### Book your free check
 
@@ -406,7 +406,7 @@ The same questions asked again every month, with a one-page report.
 from ₹2,499 a month
 
 What the check cannot tell you. AI assistants give different answers to different people and change their answers over time. A check is a snapshot taken on one day, from one place, with one set of wordings.
-The live check asks through each company’s developer service, so the answers can differ from the ones in its own app. We always show you the exact questions, so you can repeat them yourself. What the check reliably shows is whether the underlying information about your business is complete, consistent and readable — and that is the part anyone can actually act on.
+We always show you the exact questions, so you can repeat them yourself. What the check reliably shows is whether the underlying information about your business is complete, consistent and readable — and that is the part anyone can actually act on.
 
 ---
 
@@ -675,7 +675,7 @@ Prices, services, timings and the address set as an image, or baked into a banne
 
 #### Nothing says what the business actually is
 
-A home page that says "Welcome to excellence" tells a machine nothing. "We are a dental clinic in Sector 54, Gurugram, open Monday to Saturday, offering root canal treatment, implants and braces" is a sentence an assistant can use.
+A home page that says "Welcome to excellence" tells a machine nothing. "We are an interior design studio in Sector 54, Gurugram, open Monday to Saturday, designing homes, offices and shops" is a sentence an assistant can use.
 
 #### There is no structured data at all
 
@@ -980,7 +980,7 @@ What people ask before they hire us, with the answers we would give across a tab
 
 #### What does the free AI Presence Check actually involve?
 
-Two things, both free. On this website you can run a live check in about a minute: it reads your website the way an AI crawler does, puts a customer's questions to ChatGPT and Gemini, and shows you their answers. Or you can book the Lens Snapshot: a person picks three questions your customers would really ask, asks ChatGPT and Gemini, and sends you screenshots with a short note. There is no obligation either way.
+It is called the Lens Snapshot. A person picks three questions your customers would really ask, puts them to ChatGPT and Gemini, and sends you screenshots of the answers with a short note on what stands out. It is free, and there is no obligation.
 
 #### What do you need from me to start?
 
@@ -1244,7 +1244,7 @@ Our work in Gurgaon Our work in Noida Prices Free AI Presence Check
 
 Page: https://curious-blueviolet-kudu-12.hostingersite.com/about.html
 
-Artisan Kode is a small team on Golf Course Road in Gurugram. We work with owners who are good at what they do and do not come up when people ask AI: clinics, salons, studios and other local businesses in Gurgaon and Noida.
+Artisan Kode is a small team on Golf Course Road in Gurugram. We work with owners who are good at what they do and do not come up when people ask AI: shops, studios, restaurants, suppliers, clinics and other local businesses in Gurgaon and Noida.
 
 ### Why the name
 
@@ -1329,27 +1329,13 @@ Artisan Kode is an AI presence consultancy run by Keshav Tyagi at Sector 54, Gol
 What you type into the enquiry form on this site: your name, business name, phone number, email address, and whatever you choose to write in the message or notes field. If you request an AI Presence Check, we also record our findings about your business's public online presence — information that is already published, not anything private.
 We do not run advertising trackers or third-party analytics on this site, and we do not set cookies for marketing. Your web host keeps ordinary server access logs, as every host does.
 
-### The live AI Presence Check
+### Questions we put to AI assistants
 
-When you run the live check, our server opens the website address you typed and reads its front page. It also sends the business name, what the business does and the city, inside the questions you see in your result, to the AI companies named there: OpenAI for ChatGPT, and Google for Gemini. They handle those questions under their own terms. When you book a check, an audit or monthly tracking, we put similar questions to the same assistants, and for an audit to Perplexity as well. We do not send them your name, phone number or email, because the live check never asks for them.
-We do not store what you typed or the answers. To stop misuse we count how many checks each visitor runs in a day, using a scrambled form of your internet address. The next day’s count replaces it.
-
-### A note on how the enquiry form works today
-
-Our business email address is still being set up. Until it is, the enquiry form does not transmit anything anywhere: it validates what you typed in your own browser and shows it back to you, so you can copy it or open it in your own mail application and send it yourself. Nothing leaves your device until you send it.
-Once the enquiry inbox is live this notice will be updated to name the form provider, and the form will submit directly.
-
-### Why we use it
-
-To reply to your enquiry, to carry out a free AI Presence Check you asked for, to prepare a quotation, and to carry out work you have engaged us for. We may contact you once to follow up on an enquiry you started. If you do not reply, we stop.
-
-### What we do not do
-
-We do not sell or rent your details. We do not pass them to anyone for their own marketing. We do not add you to a newsletter because you asked a question. We do not publish your business as a client, or use your name, logo or results as an example, without asking you first and getting a yes.
+For a check, an audit or monthly tracking we ask AI assistants the questions your customers would ask. Those questions carry your business name, what you do and your city. They go to OpenAI for ChatGPT and Google for Gemini, and for an audit to Perplexity as well, and each handles them under its own terms. We do not send them your own name, phone number or email.
 
 ### Who else sees it
 
-Our email provider and our web host, as a necessary part of delivering a message and serving a page. Where we are doing work for you, the platforms that work happens on — for example Google, for your Business Profile. If you run the live check, the AI companies described above. Nobody else, unless the law requires it.
+Our email provider and our web host, as a necessary part of delivering a message and serving a page. Where we are doing work for you, the platforms that work happens on — for example Google, for your Business Profile. The AI companies described above, for the questions we ask them. Nobody else, unless the law requires it.
 
 ### How long we keep it
 
