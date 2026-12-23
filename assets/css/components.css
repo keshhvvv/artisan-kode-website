@@ -673,3 +673,11 @@ a.pill:hover { border-color: var(--line-strong); color: var(--ivory); }
 @media (min-width: 800px) { .report__cols { grid-template-columns: 1fr 1fr; } }
 
 #request { scroll-margin-top: 4rem; }
+
+/* Rupees in India, dollars elsewhere. The page head sets data-currency; without
+   JavaScript both prices stay, labelled, the second in small type where the first is large. */
+[data-currency] .cur-both,
+[data-currency="inr"] .cur--usd,
+[data-currency="usd"] .cur--inr { display: none; }
+.cur-both { font: inherit; letter-spacing: inherit; color: inherit; }
+html:not([data-currency]) :is(.plan__price, .lead-offer__cost) :is(.cur-both, .cur--inr) { font-size: 1.25rem; letter-spacing: 0; }

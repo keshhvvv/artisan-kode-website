@@ -5,22 +5,14 @@
     "name": "Web development",
     "serviceType": "Website design and development",
     "url": "{{base}}/web-development.html",
-    "description": "Hand-built websites for businesses in Gurgaon and Noida. No page builder, no template, real text, fast on a phone, and handed over in your name.",
+    "description": "Hand-built websites. No page builder, no template, real text, fast on a phone, and handed over in your name.",
     "provider": {
       "@id": "{{base}}/#organisation"
     },
     "areaServed": [
       {
-        "@type": "City",
-        "name": "Gurugram"
-      },
-      {
-        "@type": "City",
-        "name": "Noida"
-      },
-      {
-        "@type": "AdministrativeArea",
-        "name": "Delhi NCR"
+        "@type": "Place",
+        "name": "Worldwide"
       }
     ],
     "offers": [
@@ -28,10 +20,32 @@
         "@type": "Offer",
         "name": "{{name:launch-plus}}",
         "description": "Everything in {{name:launch-setup}} with a website of up to five pages, more listings, an enquiry form and a WhatsApp button.",
-        "price": "{{amount:launch-plus}}",
-        "priceCurrency": "INR",
         "url": "{{base}}/pricing.html#launch-plus",
-        "availability": "https://schema.org/InStock"
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "{{amount:launch-plus}}",
+            "priceCurrency": "INR",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "{{usd:launch-plus}}",
+            "priceCurrency": "USD",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       }
     ]
   }

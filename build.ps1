@@ -36,7 +36,7 @@ $SITE = @{
     ContactName = 'Keshav Tyagi'
     ContactRole = ''              # e.g. 'Founder', once confirmed; left out of the site until then
     Street      = 'Sector 54, Golf Course Road'
-    City        = 'Gurugram'
+    City        = 'Gurgaon'
     Region      = 'Haryana'
     Postcode    = ''              # fill in once confirmed; left out of the site until then
     Country     = 'IN'
@@ -58,11 +58,15 @@ $SITE = @{
 #
 #   {{line:consult}}       the name of a part             Lens
 #   {{name:lens-audit}}    a plan's name                  Lens Audit
-#   {{price:lens-audit}}   its price for people           ₹9,999   (Free when 0)
-#   {{amount:lens-audit}}  its price for machines         9999
+#   {{price:lens-audit}}   its price for people           ₹9,999 in India, $499 elsewhere
+#                          (Free when 0)
+#   {{amount:lens-audit}}  its rupee price for machines   9999
+#   {{usd:lens-audit}}     its dollar price for machines  499
 #   {{per:orbit-watch}}    "a month" for monthly plans, empty otherwise
 #
-# Amounts are whole rupees, before GST.
+# Amount is whole rupees, for businesses in India. Usd is whole US dollars, for
+# everyone else. Both are before tax. The two are set separately, and the
+# dollar prices are higher on purpose; they are not a conversion.
 # ---------------------------------------------------------------------------
 
 # The three parts of the work. Menu labels stay Consulting, Build and Platform;
@@ -74,17 +78,18 @@ $LINES = [ordered]@{
 }
 
 $PLANS = [ordered]@{
-    'snapshot'      = @{ Name = 'Lens Snapshot';  Amount = 0;     Monthly = $false }
-    'lens-audit'    = @{ Name = 'Lens Audit';     Amount = 9999;  Monthly = $false }
-    'launch-basics' = @{ Name = 'Launch Basics';  Amount = 7999;  Monthly = $false }
-    'launch-setup'  = @{ Name = 'Launch Setup';   Amount = 14999; Monthly = $false }
-    'launch-plus'   = @{ Name = 'Launch Plus';    Amount = 24999; Monthly = $false }
-    'orbit-watch'   = @{ Name = 'Orbit Watch';    Amount = 2499;  Monthly = $true  }
-    'orbit-partner' = @{ Name = 'Orbit Partner';  Amount = 4999;  Monthly = $true  }
-    'orbit-growth'  = @{ Name = 'Orbit Growth';   Amount = 9999;  Monthly = $true  }
+    'snapshot'      = @{ Name = 'Lens Snapshot';  Amount = 0;     Usd = 0;    Monthly = $false }
+    'lens-audit'    = @{ Name = 'Lens Audit';     Amount = 9999;  Usd = 499;  Monthly = $false }
+    'launch-basics' = @{ Name = 'Launch Basics';  Amount = 7999;  Usd = 349;  Monthly = $false }
+    'launch-setup'  = @{ Name = 'Launch Setup';   Amount = 14999; Usd = 899;  Monthly = $false }
+    'launch-plus'   = @{ Name = 'Launch Plus';    Amount = 24999; Usd = 1799; Monthly = $false }
+    'orbit-watch'   = @{ Name = 'Orbit Watch';    Amount = 2499;  Usd = 99;   Monthly = $true  }
+    'orbit-partner' = @{ Name = 'Orbit Partner';  Amount = 4999;  Usd = 349;  Monthly = $true  }
+    'orbit-growth'  = @{ Name = 'Orbit Growth';   Amount = 9999;  Usd = 699;  Monthly = $true  }
 }
 
-# How long the audit fee stays creditable against a build, in days.
+# How long the audit fee stays creditable against Launch Setup or Launch Plus, in
+# days. It never applies to Launch Basics, which costs less than the audit.
 $CREDIT_DAYS = 30
 
 # key, label, url - the desktop navigation
@@ -107,10 +112,6 @@ $DRAWER_GROUPS = @(
         @{ Key = 'ai-search';      Label = 'SEO and AI search';      Url = '/ai-search-optimisation.html' }
         @{ Key = 'ai-automations'; Label = 'Automations';            Url = '/ai-automations.html'         }
     ) }
-    @{ Title = 'Where we work'; Items = @(
-        @{ Key = 'gurugram'; Label = 'Gurgaon'; Url = '/gurugram.html' }
-        @{ Key = 'noida';    Label = 'Noida';   Url = '/noida.html'    }
-    ) }
 )
 
 # slug = changefreq, priority. Pages absent from this table stay out of the
@@ -128,8 +129,6 @@ $SITEMAP = [ordered]@{
     'ai-search-optimisation' = @('monthly', '0.7')
     'ai-automations'         = @('monthly', '0.7')
     'faq'                    = @('monthly', '0.7')
-    'gurugram'               = @('monthly', '0.7')
-    'noida'                  = @('monthly', '0.7')
     'contact'                = @('yearly',  '0.7')
     'about'                  = @('yearly',  '0.6')
     'privacy'                = @('yearly',  '0.2')
@@ -160,15 +159,34 @@ function Format-Inr {
     return [string][char]0x20B9 + $s
 }
 
+function Format-Usd {
+    param([int]$Amount)
+    return '$' + $Amount.ToString('N0', [System.Globalization.CultureInfo]::InvariantCulture)
+}
+
+function Format-Price {
+    <# Both prices of a plan. On a page each sits in its own <data>, and the page
+       shows the one for the visitor (see [data-currency] in components.css).
+       Without JavaScript, and in plain text, both are read, each labelled:
+       $499 international (India: ₹9,999). #>
+    param($Plan, [switch]$Html)
+    if ($Plan.Amount -eq 0) { return 'Free' }
+    $inr = Format-Inr $Plan.Amount
+    $usd = Format-Usd $Plan.Usd
+    if (-not $Html) { return "$usd international (India: $inr)" }
+    return '<data class="cur cur--usd" value="{0}">{1}</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="{2}">{3}</data><small class="cur-both">)</small>' -f $Plan.Usd, $usd, $Plan.Amount, $inr
+}
+
 function Expand-PlanTokens {
-    <# Swaps {{line:x}}, {{name:x}}, {{price:x}}, {{amount:x}} and {{per:x}}
+    <# Swaps {{line:x}}, {{name:x}}, {{price:x}}, {{amount:x}},
+       {{usd:x}} and {{per:x}}
        for the values in $LINES and $PLANS. An unknown key stops the build, so
        a renamed plan can never leave a page saying {{price:old-name}}. #>
-    param([string]$Text, [string]$Where = '')
+    param([string]$Text, [string]$Where = '', [switch]$Html)
     if (-not $Text -or $Text.IndexOf('{{') -lt 0) { return $Text }
 
     $Text = $Text.Replace('{{credit_days}}', [string]$CREDIT_DAYS)
-    return [regex]::Replace($Text, '\{\{(line|name|price|amount|per):([a-z-]+)\}\}', {
+    return [regex]::Replace($Text, '\{\{(line|name|price|amount|usd|per):([a-z-]+)\}\}', {
         param($m)
         $kind = $m.Groups[1].Value; $key = $m.Groups[2].Value
         if ($kind -eq 'line') {
@@ -179,8 +197,9 @@ function Expand-PlanTokens {
         $p = $PLANS[$key]
         switch ($kind) {
             'name'   { return $p.Name }
-            'price'  { return (Format-Inr $p.Amount) }
+            'price'  { return (Format-Price $p -Html:$Html) }
             'amount' { return [string]$p.Amount }
+            'usd'    { return [string]$p.Usd }
             'per'    { if ($p.Monthly) { return 'a month' } else { return '' } }
         }
     })
@@ -190,20 +209,20 @@ function Read-Fragment {
     <# Splits a fragment into its front-matter hashtable and HTML body. #>
     param([string]$Path)
 
-    $raw = Expand-PlanTokens ([System.IO.File]::ReadAllText($Path)) $Path
+    $raw = [System.IO.File]::ReadAllText($Path)
     $meta = @{}
 
     if (-not $raw.StartsWith('---')) {
-        return @{ Meta = $meta; Body = $raw.Trim() }
+        return @{ Meta = $meta; Body = (Expand-PlanTokens $raw $Path -Html).Trim() }
     }
 
     $parts = $raw.Substring(3) -split '(?m)^---\s*$', 2
     if ($parts.Count -lt 2) {
-        return @{ Meta = $meta; Body = $raw.Trim() }
+        return @{ Meta = $meta; Body = (Expand-PlanTokens $raw $Path -Html).Trim() }
     }
 
     $lastKey = $null
-    foreach ($line in ($parts[0] -split "`r?`n")) {
+    foreach ($line in ((Expand-PlanTokens $parts[0] $Path) -split "`r?`n")) {
         if (-not $line.Trim()) { continue }
 
         # An indented line continues the previous key's value.
@@ -219,7 +238,7 @@ function Read-Fragment {
         $meta[$lastKey] = $line.Substring($idx + 1).Trim()
     }
 
-    return @{ Meta = $meta; Body = $parts[1].Trim() }
+    return @{ Meta = $meta; Body = (Expand-PlanTokens $parts[1] $Path -Html).Trim() }
 }
 
 function Get-NavHtml {
@@ -261,13 +280,10 @@ function Get-PlanOptionsHtml {
     <# The choices in the contact form's "What are you interested in". #>
     $rows = foreach ($key in $PLANS.Keys) {
         $p = $PLANS[$key]
-        $label = $p.Name
-        if ($p.Amount -eq 0) { $label += ' (free)' }
-        else {
-            $label += ', ' + (Format-Inr $p.Amount)
-            if ($p.Monthly) { $label += ' a month' }
-        }
-        '<option value="{0}">{1}</option>' -f $key, (ConvertTo-HtmlText $label)
+        if ($p.Amount -eq 0) { '<option value="{0}">{1} (free)</option>' -f $key, $p.Name; continue }
+        $per = if ($p.Monthly) { ' a month' } else { '' }
+        # An option cannot hold markup, so main.js puts the right price in.
+        '<option value="{0}" data-inr="{1}, {2}{4}" data-usd="{1}, {3}{4}">{1}, {5}{4}</option>' -f $key, $p.Name, (Format-Inr $p.Amount), (Format-Usd $p.Usd), $per, (Format-Price $p)
     }
     return ($rows -join "`n              ")
 }
@@ -319,7 +335,8 @@ function Get-CrumbsHtml {
 
 function ConvertTo-PlainText {
     param([string]$Html)
-    $text = [regex]::Replace($Html, '(?s)<svg.*?</svg>|<[^>]+>', ' ')
+    $text = [regex]::Replace($Html, '</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
+    $text = [regex]::Replace($text, '(?s)<svg.*?</svg>|<[^>]+>', ' ')
     $text = [System.Net.WebUtility]::HtmlDecode($text)
     return [regex]::Replace($text, '\s+', ' ').Trim()
 }
@@ -349,13 +366,14 @@ function Get-SchemaJson {
     $pageUrl = if ($Slug -eq 'index') { "$BASE/" } else { "$BASE/$Slug.html" }
 
     $paid = @($PLANS.Values | Where-Object { $_.Amount -gt 0 } | ForEach-Object { $_.Amount } | Sort-Object)
-    $priceRange = 'INR {0} - {1}' -f (Format-Inr $paid[0]).Substring(1), (Format-Inr $paid[-1]).Substring(1)
+    $usd  = @($PLANS.Values | Where-Object { $_.Usd -gt 0 } | ForEach-Object { $_.Usd } | Sort-Object)
+    $priceRange = 'INR {0} - {1} in India; USD {2} - {3} international' -f (Format-Inr $paid[0]).Substring(1), (Format-Inr $paid[-1]).Substring(1), (Format-Usd $usd[0]).Substring(1), (Format-Usd $usd[-1]).Substring(1)
 
     $org = [ordered]@{
         '@type'       = 'ProfessionalService'
         '@id'         = "$BASE/#organisation"
         'name'        = $SITE.Name
-        'description' = 'Artisan Kode is an AI presence partner for local businesses in Gurugram and Noida. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.'
+        'description' = 'Artisan Kode is an AI presence partner for businesses worldwide. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.'
         'slogan'      = 'Building your presence in the AI era.'
         'url'         = "$BASE/"
         'logo'        = "$BASE/assets/img/icon-512.png"
@@ -368,12 +386,7 @@ function Get-SchemaJson {
             'addressRegion'   = $SITE.Region
             'addressCountry'  = $SITE.Country
         }
-        'areaServed'  = @(
-            [ordered]@{ '@type' = 'City'; 'name' = 'Gurugram' }
-            [ordered]@{ '@type' = 'City'; 'name' = 'Noida' }
-            [ordered]@{ '@type' = 'City'; 'name' = 'Delhi' }
-            [ordered]@{ '@type' = 'AdministrativeArea'; 'name' = 'Delhi NCR' }
-        )
+        'areaServed'  = [ordered]@{ '@type' = 'Place'; 'name' = 'Worldwide' }
         'knowsAbout'  = @(
             'AI presence audits'
             'AI search visibility tracking'
@@ -384,7 +397,7 @@ function Get-SchemaJson {
             'Business process automation'
         )
         'priceRange'        = $priceRange
-        'currenciesAccepted'= 'INR'
+        'currenciesAccepted'= 'INR, USD'
         'paymentAccepted'   = 'Bank transfer, UPI'
     }
 
@@ -404,7 +417,7 @@ function Get-SchemaJson {
         'name'       = $SITE.Name
         'url'        = "$BASE/"
         'publisher'  = [ordered]@{ '@id' = "$BASE/#organisation" }
-        'inLanguage' = 'en-IN'
+        'inLanguage' = 'en'
     })
 
     $desc = ''
@@ -420,7 +433,7 @@ function Get-SchemaJson {
         'description' = $desc
         'isPartOf'    = [ordered]@{ '@id' = "$BASE/#website" }
         'about'       = [ordered]@{ '@id' = "$BASE/#organisation" }
-        'inLanguage'  = 'en-IN'
+        'inLanguage'  = 'en'
     })
 
     if ($Trail -and $Trail.Count -gt 1) {
@@ -499,7 +512,7 @@ function Build-Page {
         $to = $meta['redirect']
         return @"
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Moved | $($SITE.Name)</title>
@@ -542,7 +555,7 @@ function Build-Page {
 
     $out = $Shell.Replace('{{content}}', $frag.Body)
     $swaps = [ordered]@{
-        '{{lang}}'         = 'en-IN'
+        '{{lang}}'         = 'en'
         '{{title}}'        = (ConvertTo-HtmlText $fullTitle)
         '{{description}}'  = (ConvertTo-HtmlText $desc)
         '{{canonical}}'    = $canonical
@@ -686,7 +699,7 @@ function Write-LlmsFull {
         if (-not $f) { continue }
         $frag = Read-Fragment -Path $f.FullName
         $url  = if ($slug -eq 'index') { "$BASE/" } else { "$BASE/$slug.html" }
-        $b = [regex]::Replace($frag.Body, '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>', '')
+        $b = [regex]::Replace($frag.Body, '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>|</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
         $b = [regex]::Replace($b, '\s+', ' ')
         $b = [regex]::Replace($b, '<h1[^>]*>(.*?)</h1>', "`n`n## `$1`n`nPage: $url`n`n")
         $b = [regex]::Replace($b, '<h2[^>]*>(.*?)</h2>', "`n`n### `$1`n`n")

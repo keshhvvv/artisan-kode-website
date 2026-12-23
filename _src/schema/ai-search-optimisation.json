@@ -5,22 +5,14 @@
     "name": "AI search optimisation",
     "serviceType": "Search engine and generative engine optimisation",
     "url": "{{base}}/ai-search-optimisation.html",
-    "description": "SEO and AI search optimisation for Gurgaon and Noida: technical health, pages that answer real questions, and markup machines can read.",
+    "description": "SEO and AI search optimisation: technical health, pages that answer real questions, and markup machines can read.",
     "provider": {
       "@id": "{{base}}/#organisation"
     },
     "areaServed": [
       {
-        "@type": "City",
-        "name": "Gurugram"
-      },
-      {
-        "@type": "City",
-        "name": "Noida"
-      },
-      {
-        "@type": "AdministrativeArea",
-        "name": "Delhi NCR"
+        "@type": "Place",
+        "name": "Worldwide"
       }
     ],
     "offers": [
@@ -28,19 +20,63 @@
         "@type": "Offer",
         "name": "{{name:launch-setup}}",
         "description": "Google profile, a way to ask for reviews, consistent listings, a one-page website AI can read or the same work on an existing site, structured data, and a recheck after 30 days.",
-        "price": "{{amount:launch-setup}}",
-        "priceCurrency": "INR",
         "url": "{{base}}/pricing.html#launch-setup",
-        "availability": "https://schema.org/InStock"
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "{{amount:launch-setup}}",
+            "priceCurrency": "INR",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "{{usd:launch-setup}}",
+            "priceCurrency": "USD",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       },
       {
         "@type": "Offer",
         "name": "{{name:launch-plus}}",
         "description": "Everything in {{name:launch-setup}} with a website of up to five pages, more listings, an enquiry form and a WhatsApp button.",
-        "price": "{{amount:launch-plus}}",
-        "priceCurrency": "INR",
         "url": "{{base}}/pricing.html#launch-plus",
-        "availability": "https://schema.org/InStock"
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "{{amount:launch-plus}}",
+            "priceCurrency": "INR",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "{{usd:launch-plus}}",
+            "priceCurrency": "USD",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       }
     ]
   }

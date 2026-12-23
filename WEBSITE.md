@@ -1,7 +1,7 @@
 # Artisan Kode — website
 
-Static site for Artisan Kode, an AI presence partner for local businesses in
-Gurgaon and Noida. The offer has three parts: Consult (Lens), Build (Launch) and
+Static site for Artisan Kode, an AI presence partner for businesses
+worldwide, with its office in Gurgaon, India. The offer has three parts: Consult (Lens), Build (Launch) and
 Platform (Orbit). The four older service pages sit under Build.
 
 No domain has been bought. The site is prepared for a free
@@ -59,7 +59,7 @@ _src/
 assets/
   css/              base, layout, components and world .css, joined by the build
                     into site.css, the only one the browser loads
-  js/               main.js (behaviour), world.js (the 3D world),
+  js/               main.js (behaviour), world.js (the 3D world), star.js (footer star),
                     story.js (the short story above the home headline)
   fonts/            Jost and Inter, each with a small file for the rupee sign
   vendor/           three.js (only the parts used) and Lenis
@@ -239,6 +239,12 @@ If you add content later, keep both of these true.
 top of `build.ps1`.** Change a name or an amount there, run `build.ps1`, and
 every page, the contact form, the structured data and `llms.txt` follow.
 
+Each plan has two prices, set separately: `Amount` in rupees for businesses in
+India and `Usd` in dollars for everyone else. A visitor sees the one for their
+region, judged by their device's time zone, or dollars when that is unknown. Add
+`?currency=inr` or `?currency=usd` to an address to see either. Structured data
+and llms.txt list both, labelled.
+
 In `_src/` the pages say `{{name:lens-audit}}`, `{{price:lens-audit}}`,
 `{{per:orbit-watch}}` or `{{line:build}}` instead of the words. The build stops
 if a page asks for a plan that does not exist.
@@ -246,14 +252,14 @@ if a page asks for a plan that does not exist.
 | Key | Now |
 |---|---|
 | `snapshot` | Lens Snapshot, free |
-| `lens-audit` | Lens Audit, ₹9,999, taken off a build started within 30 days |
-| `launch-basics` / `launch-setup` / `launch-plus` | ₹7,999 / ₹14,999 / ₹24,999 |
-| `orbit-watch` / `orbit-partner` / `orbit-growth` | ₹2,499 / ₹4,999 / ₹9,999 a month |
+| `lens-audit` | Lens Audit, ₹9,999 or $499, taken off Launch Setup or Launch Plus started within 30 days |
+| `launch-basics` / `launch-setup` / `launch-plus` | ₹7,999 / ₹14,999 / ₹24,999, or $349 / $899 / $1,799 |
+| `orbit-watch` / `orbit-partner` / `orbit-growth` | ₹2,499 / ₹4,999 / ₹9,999, or $99 / $349 / $699, a month |
 
 What each plan includes is written on `pricing.html`, and again in short in
 `_src/schema/` and `_src/llms.txt`.
 
-Terms: 50% advance, 50% on handover. Monthly plans stop any month. Before GST.
+Terms: 50% advance, 50% on handover. Monthly plans stop any month. Before tax (GST in India).
 
 ### What the site says is tracked
 

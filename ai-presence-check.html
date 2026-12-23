@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,7 +13,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
 <meta property="og:site_name" content="Artisan Kode">
-<meta property="og:locale" content="en_IN">
+<meta property="og:locale" content="en_GB">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Find out what AI says about you">
 <meta property="og:description" content="Book a free check of what ChatGPT and Gemini say about your business. A person asks what your customers would ask and sends you the answers. No obligation.">
@@ -49,7 +49,12 @@
       : q('(max-width: 820px)').matches || weak ? 'lite' : 'full';
   }
   d.dataset.world = tier;
-  d.classList.add('js');
+    d.classList.add('js');
+  /* Prices: rupees in India, US dollars elsewhere. Judged by the device's time zone, so nothing is
+     looked up or sent. If it cannot be told, dollars. For testing, ?currency=inr|usd forces one. */
+  var money = (location.search.match(/[?&]currency=(inr|usd)\b/) || [])[1], zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+  d.dataset.currency = money || (/^Asia\/(Kolkata|Calcutta)$/.test(zone) ? 'inr' : 'usd');
   if (tier !== 'none') d.classList.add('wants-world');
 })(document.documentElement, function (s) { return matchMedia(s); });
 </script>
@@ -62,7 +67,7 @@
       "@type": "ProfessionalService",
       "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation",
       "name": "Artisan Kode",
-      "description": "Artisan Kode is an AI presence partner for local businesses in Gurugram and Noida. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.",
+      "description": "Artisan Kode is an AI presence partner for businesses worldwide. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.",
       "slogan": "Building your presence in the AI era.",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/",
       "logo": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/icon-512.png",
@@ -73,28 +78,14 @@
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Sector 54, Golf Course Road",
-        "addressLocality": "Gurugram",
+        "addressLocality": "Gurgaon",
         "addressRegion": "Haryana",
         "addressCountry": "IN"
       },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "Gurugram"
-        },
-        {
-          "@type": "City",
-          "name": "Noida"
-        },
-        {
-          "@type": "City",
-          "name": "Delhi"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Delhi NCR"
-        }
-      ],
+      "areaServed": {
+        "@type": "Place",
+        "name": "Worldwide"
+      },
       "knowsAbout": [
         "AI presence audits",
         "AI search visibility tracking",
@@ -104,8 +95,8 @@
         "Web development",
         "Business process automation"
       ],
-      "priceRange": "INR 2,499 - 24,999",
-      "currenciesAccepted": "INR",
+      "priceRange": "INR 2,499 - 24,999 in India; USD 99 - 1,799 international",
+      "currenciesAccepted": "INR, USD",
       "paymentAccepted": "Bank transfer, UPI"
     },
     {
@@ -116,7 +107,7 @@
       "publisher": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation"
       },
-      "inLanguage": "en-IN"
+      "inLanguage": "en"
     },
     {
       "@type": "WebPage",
@@ -130,7 +121,7 @@
       "about": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation"
       },
-      "inLanguage": "en-IN"
+      "inLanguage": "en"
     },
     {
       "@type": "BreadcrumbList",
@@ -160,16 +151,8 @@
     },
     "areaServed": [
       {
-        "@type": "City",
-        "name": "Gurugram"
-      },
-      {
-        "@type": "City",
-        "name": "Noida"
-      },
-      {
-        "@type": "AdministrativeArea",
-        "name": "Delhi NCR"
+        "@type": "Place",
+        "name": "Worldwide"
       }
     ],
     "offers": [
@@ -177,10 +160,32 @@
         "@type": "Offer",
         "name": "Lens Snapshot",
         "description": "Three questions a customer would really ask, put to ChatGPT and Gemini, with screenshots of the answers and a short note.",
-        "price": "0",
-        "priceCurrency": "INR",
         "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html",
-        "availability": "https://schema.org/InStock"
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "0",
+            "priceCurrency": "INR",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "0",
+            "priceCurrency": "USD",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       }
     ]
   }
@@ -242,13 +247,12 @@
   </nav>
   <div class="drawer__groups">
     <div class="drawer__group"><p class="drawer__title" id="drawer-g1">Inside Build</p><ul aria-labelledby="drawer-g1"><li><a href="/web-development.html">Websites</a></li><li><a href="/ai-presence.html">AI presence</a></li><li><a href="/ai-search-optimisation.html">SEO and AI search</a></li><li><a href="/ai-automations.html">Automations</a></li></ul></div>
-    <div class="drawer__group"><p class="drawer__title" id="drawer-g2">Where we work</p><ul aria-labelledby="drawer-g2"><li><a href="/gurugram.html">Gurgaon</a></li><li><a href="/noida.html">Noida</a></li></ul></div>
   </div>
   <div class="drawer__foot">
     <a class="btn btn--primary btn--block" href="/ai-presence-check.html">
       <span class="btn__label">Book your free AI presence check</span>
     </a>
-    <p class="form__note">Sector 54, Golf Course Road, Gurugram</p>
+    <p class="form__note">Sector 54, Golf Course Road, Gurgaon, India</p>
   </div>
 </div>
 
@@ -305,25 +309,18 @@
           <div class="form__row">
             <div class="field">
               <label class="field__label" for="phone">Phone or WhatsApp <span>*</span></label>
-              <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+91 ">
+              <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="With country code">
             </div>
             <div class="field">
               <label class="field__label" for="email">Email <span>*</span></label>
-              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@yourbusiness.in">
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@yourbusiness.com">
             </div>
           </div>
 
           <div class="form__row">
             <div class="field">
               <label class="field__label" for="city">Where you operate</label>
-              <select id="city" name="city">
-                <option value="">Choose one</option>
-                <option>Gurgaon / Gurugram</option>
-                <option>Noida / Greater Noida</option>
-                <option>Delhi</option>
-                <option>Elsewhere in Delhi NCR</option>
-                <option>Elsewhere in India</option>
-              </select>
+              <input type="text" id="city" name="city" placeholder="City and country">
             </div>
             <div class="field">
               <label class="field__label" for="sector">What the business does</label>
@@ -397,9 +394,9 @@
       <p class="lead lead--wide" data-reveal>Nothing, unless you want it to. If the check shows gaps, these are the next steps.</p></div>
     </div>
     <div class="others" data-reveal>
-      <a href="/consulting.html"><h3>Lens Audit</h3><p>Forty questions, four places, your rivals and a 90-day plan. Its price comes off a build.</p><p class="cost">₹9,999</p></a>
-      <a href="/build.html"><h3>Launch builds</h3><p>When the gaps are plain already, go straight to fixing them.</p><p class="cost"><small>from</small> ₹7,999</p></a>
-      <a href="/platform.html"><h3>Orbit monthly</h3><p>The same questions asked again every month, with a one-page report.</p><p class="cost"><small>from</small> ₹2,499 <small>a month</small></p></a>
+      <a href="/consulting.html"><h3>Lens Audit</h3><p>Forty questions, four places, your rivals and a 90-day plan. Its price comes off Launch Setup or Launch Plus.</p><p class="cost"><data class="cur cur--usd" value="499">$499</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="9999">₹9,999</data><small class="cur-both">)</small></p></a>
+      <a href="/build.html"><h3>Launch builds</h3><p>When the gaps are plain already, go straight to fixing them.</p><p class="cost"><small>from</small> <data class="cur cur--usd" value="349">$349</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="7999">₹7,999</data><small class="cur-both">)</small></p></a>
+      <a href="/platform.html"><h3>Orbit monthly</h3><p>The same questions asked again every month, with a one-page report.</p><p class="cost"><small>from</small> <data class="cur cur--usd" value="99">$99</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="2499">₹2,499</data><small class="cur-both">)</small> <small>a month</small></p></a>
     </div>
   </div>
 </section>
@@ -431,7 +428,7 @@
   <div class="shell">
     <div class="footer__top">
       <div class="footer__brand">
-        <p class="lead">Your AI presence partner in Gurgaon and Noida. We check what AI says about your business, fix what it reads, and report back every month.</p>
+        <p class="lead">Your AI presence partner, wherever you do business. We check what AI says about your business, fix what it reads, and report back every month.</p>
         <p class="footer__line">Building your presence in the AI era.</p>
       </div>
 
@@ -466,15 +463,14 @@
       <div class="footer__col">
         <h2>Where we work</h2>
         <ul>
-          <li><a href="/gurugram.html">Gurgaon / Gurugram</a></li>
-          <li><a href="/noida.html">Noida</a></li>
-          <li>Delhi NCR</li>
+          <li>Businesses worldwide</li>
+          <li>Office in Gurgaon, India</li>
         </ul>
         <h2 class="footer__second">Find us</h2>
         <ul>
           <li>Keshav Tyagi</li>
           <li>Sector 54, Golf Course Road</li>
-          <li>Gurugram</li>
+          <li>Gurgaon, India</li>
         </ul>
       </div>
     </div>
@@ -482,7 +478,7 @@
     <img class="footer__mark" src="/assets/img/wordmark.svg" width="472" height="90" alt="" loading="lazy">
 
     <div class="footer__bottom">
-      <p>&copy; <span data-year>2026</span> Artisan Kode. Built in Gurugram.</p>
+      <p>&copy; <span data-year>2026</span> Artisan Kode. Built in Gurgaon, India.</p>
       <nav aria-label="Legal">
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>

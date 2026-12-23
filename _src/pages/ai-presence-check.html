@@ -54,25 +54,18 @@ crumb: Free AI Presence Check
           <div class="form__row">
             <div class="field">
               <label class="field__label" for="phone">Phone or WhatsApp <span>*</span></label>
-              <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+91 ">
+              <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="With country code">
             </div>
             <div class="field">
               <label class="field__label" for="email">Email <span>*</span></label>
-              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@yourbusiness.in">
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@yourbusiness.com">
             </div>
           </div>
 
           <div class="form__row">
             <div class="field">
               <label class="field__label" for="city">Where you operate</label>
-              <select id="city" name="city">
-                <option value="">Choose one</option>
-                <option>Gurgaon / Gurugram</option>
-                <option>Noida / Greater Noida</option>
-                <option>Delhi</option>
-                <option>Elsewhere in Delhi NCR</option>
-                <option>Elsewhere in India</option>
-              </select>
+              <input type="text" id="city" name="city" placeholder="City and country">
             </div>
             <div class="field">
               <label class="field__label" for="sector">What the business does</label>
@@ -146,7 +139,7 @@ crumb: Free AI Presence Check
       <p class="lead lead--wide" data-reveal>Nothing, unless you want it to. If the check shows gaps, these are the next steps.</p></div>
     </div>
     <div class="others" data-reveal>
-      <a href="/consulting.html"><h3>{{name:lens-audit}}</h3><p>Forty questions, four places, your rivals and a 90-day plan. Its price comes off a build.</p><p class="cost">{{price:lens-audit}}</p></a>
+      <a href="/consulting.html"><h3>{{name:lens-audit}}</h3><p>Forty questions, four places, your rivals and a 90-day plan. Its price comes off {{name:launch-setup}} or {{name:launch-plus}}.</p><p class="cost">{{price:lens-audit}}</p></a>
       <a href="/build.html"><h3>{{line:build}} builds</h3><p>When the gaps are plain already, go straight to fixing them.</p><p class="cost"><small>from</small> {{price:launch-basics}}</p></a>
       <a href="/platform.html"><h3>{{line:platform}} monthly</h3><p>The same questions asked again every month, with a one-page report.</p><p class="cost"><small>from</small> {{price:orbit-watch}} <small>{{per:orbit-watch}}</small></p></a>
     </div>

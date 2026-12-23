@@ -11,16 +11,8 @@
     },
     "areaServed": [
       {
-        "@type": "City",
-        "name": "Gurugram"
-      },
-      {
-        "@type": "City",
-        "name": "Noida"
-      },
-      {
-        "@type": "AdministrativeArea",
-        "name": "Delhi NCR"
+        "@type": "Place",
+        "name": "Worldwide"
       }
     ],
     "offers": [
@@ -28,49 +20,100 @@
         "@type": "Offer",
         "name": "{{name:orbit-watch}}",
         "description": "Monthly report on how a business shows up in ChatGPT and Gemini answers: 15 questions, 3 rivals. No fixes included.",
-        "price": "{{amount:orbit-watch}}",
-        "priceCurrency": "INR",
         "url": "{{base}}/pricing.html#orbit-watch",
         "availability": "https://schema.org/InStock",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "{{amount:orbit-watch}}",
-          "priceCurrency": "INR",
-          "unitCode": "MON",
-          "valueAddedTaxIncluded": false
-        }
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "{{amount:orbit-watch}}",
+            "priceCurrency": "INR",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "{{usd:orbit-watch}}",
+            "priceCurrency": "USD",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       },
       {
         "@type": "Offer",
         "name": "{{name:orbit-partner}}",
         "description": "Weekly tracking of 25 questions on ChatGPT and Gemini against 5 rivals, a monthly report and call, and four fixes a month.",
-        "price": "{{amount:orbit-partner}}",
-        "priceCurrency": "INR",
         "url": "{{base}}/pricing.html#orbit-partner",
         "availability": "https://schema.org/InStock",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "{{amount:orbit-partner}}",
-          "priceCurrency": "INR",
-          "unitCode": "MON",
-          "valueAddedTaxIncluded": false
-        }
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "{{amount:orbit-partner}}",
+            "priceCurrency": "INR",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "{{usd:orbit-partner}}",
+            "priceCurrency": "USD",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       },
       {
         "@type": "Offer",
         "name": "{{name:orbit-growth}}",
         "description": "Everything in {{name:orbit-partner}} for up to two locations: 50 questions, two new website pages a month, ongoing listings work and a WhatsApp enquiry assistant.",
-        "price": "{{amount:orbit-growth}}",
-        "priceCurrency": "INR",
         "url": "{{base}}/pricing.html#orbit-growth",
         "availability": "https://schema.org/InStock",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "{{amount:orbit-growth}}",
-          "priceCurrency": "INR",
-          "unitCode": "MON",
-          "valueAddedTaxIncluded": false
-        }
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "{{amount:orbit-growth}}",
+            "priceCurrency": "INR",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "{{usd:orbit-growth}}",
+            "priceCurrency": "USD",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       }
     ]
   }

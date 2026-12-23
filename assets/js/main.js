@@ -583,6 +583,15 @@ function renderStatus(host, state, brief = '') {
   host.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center' });
 }
 
+/* --- Rupees or dollars --------------------------------------------------------- */
+
+/* The page head has already chosen one and CSS hides the other. Only the plan
+   list in the contact form needs a hand, because an option cannot hold markup. */
+function initCurrency() {
+  const money = document.documentElement.dataset.currency;
+  $$('option[data-inr]').forEach((o) => { o.textContent = o.dataset[money] || o.textContent; });
+}
+
 /* --- The star in the footer's wordmark --------------------------------------- */
 
 function initStar() {
@@ -621,6 +630,7 @@ function boot() {
   initOpening();
   initWorld();
   initForms();
+  initCurrency();
   initStar();
   initYear();
 }
