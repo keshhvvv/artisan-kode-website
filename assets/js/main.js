@@ -397,7 +397,7 @@ function drawsInHardware() {
   return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
 }
 
-async function initWorld(opening) {
+async function initWorld() {
   const canvas = $('.world canvas');
   if (!canvas || !$('[data-hero], [data-stop]')) return;
   const html = document.documentElement;
@@ -409,9 +409,8 @@ async function initWorld(opening) {
     // Words first: nothing 3D is fetched until the page has been painted.
     await new Promise((go) => { requestAnimationFrame(() => setTimeout(go, 0)); });
     // The dust spells words in the brand typeface, so that has to be ready.
-    await opening;
     const [{ mountWorld }] = await Promise.all([import('./world.js'), document.fonts.load('500 160px Jost', 'A\u20B9')]);
-    const world = mountWorld(canvas, { tier, dark: Boolean($('.has-story')) });
+    const world = mountWorld(canvas, { tier });
     if (!world) throw new Error('no webgl');
     window.artisanWorld = world;
     html.classList.add('has-world');
@@ -602,8 +601,8 @@ function boot() {
   initSheen();
   initMagnetic();
   initFaq();
-  const opening = initOpening();
-  initWorld(opening);
+  initOpening();
+  initWorld();
   initForms();
   initYear();
 }

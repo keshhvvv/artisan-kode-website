@@ -328,6 +328,19 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
   .person__card img { width: 88%; margin: -14% 0 -3% -18%; }
 }
 
+/* A breath of colour in the sky behind it, along the band of stars */
+.arrive__pin::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(46% 30% at 78% 20%, rgba(190, 60, 140, 0.2), transparent 100%),
+    radial-gradient(60% 34% at 46% 40%, rgba(128, 46, 132, 0.2), transparent 100%),
+    radial-gradient(40% 26% at 96% 8%, rgba(248, 206, 170, 0.1), transparent 100%);
+  pointer-events: none;
+}
+
 /* --- The opening story (assets/js/story.js) ---------------------------------------- */
 
 .arrive .arrive__pin { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; padding-top: var(--nav-h); }
@@ -358,7 +371,7 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 .story__ask { justify-self: end; padding-inline: 1.1rem; border-radius: 1.4rem 1.4rem 0.35rem 1.4rem; background: var(--ivory); color: #1C1329; font-weight: 500; }
 .story__ask::after { content: ''; width: 2px; height: 1.15em; margin-left: 2px; background: #BE3C8C; opacity: 0; }
 [data-beat='ask'] .story__ask::after { opacity: 1; }
-.story__now { font-family: var(--font-display); padding-inline: 1rem; justify-self: start; border-radius: 1rem; background: rgba(14, 10, 23, 0.82); font-size: 1.25em; letter-spacing: -0.01em; color: var(--peach); opacity: 0; translate: 0 0.6rem; }
+.story__now { font-family: var(--font-display); padding-inline: 1rem; justify-self: start; border-radius: 1rem; background: rgba(14, 10, 23, 0.82); font-size: 1.15em; letter-spacing: -0.01em; white-space: nowrap; color: var(--peach); opacity: 0; translate: 0 0.6rem; }
 [data-beat='fix'] .story__now { opacity: 1; translate: 0 0; transition-delay: 1100ms; }
 [data-beat='why'] .story__ask, [data-beat='fix'] .story__ask, [data-beat='rest'] .story__ask { opacity: 0; translate: 0 -0.6rem; }
 
@@ -439,22 +452,17 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 .story__pause::before { content: ''; width: 0.6rem; height: 0.7rem; border-inline: 3px solid currentColor; }
 .story__pause.is-paused::before { width: 0; border-block: 0.4rem solid transparent; border-inline: 0.65rem solid currentColor; border-right: 0; }
 
-/* Where the pictures stand in for the live star, they dim and light instead */
-.has-story .arrive__pin > .scene__still { transition: opacity 1200ms var(--ease-out); }
-.has-story:not([data-beat='fix']) .arrive__pin > .scene__still { opacity: 0.35; }
-
 @media (min-width: 1000px) {
-  /* Room to scatter: the pieces drift out towards the star */
+  /* Room to scatter: the pieces drift out into the sky */
   .story__facts li:nth-child(1) { --x: min(34rem, 38vw); --y: -4.5rem; --r: -7deg; }
   .story__facts li:nth-child(2) { --x: min(43rem, 44vw); --y: 0.5rem; --r: 6deg; }
   .story__facts li:nth-child(3) { --x: min(32rem, 37vw); --y: 1.5rem; --r: -5deg; }
 }
 @media (max-width: 999px) {
   .arrive .mega--long { font-size: clamp(1.75rem, 9.1vw, 6.5rem); }
-  .is-shining .story__card { opacity: 0; }
 }
 @media (min-width: 600px) and (max-width: 999px) { .story { justify-items: center; } }
 @media (max-width: 999px) and (max-height: 760px) { .arrive .arrive__acts .quiet { display: none; } }
 
-/* Too little room above the headline to tell it: leave the star alone */
+/* Too little room above the headline to tell it: leave the sky alone */
 @container (max-height: 11.5rem) { .story__show, .story__foot { display: none; } }
