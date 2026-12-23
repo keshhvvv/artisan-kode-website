@@ -1049,7 +1049,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   }
   function adapt(dt) {
     // The first frames after a change include compiling and settling.
-    if (settled || ++seen < 20 || dt > 0.4) return;
+    if (settled || (now && now.dim < 0.2) || ++seen < 20 || dt > 0.4) return;
     sum += dt;
     if (++count < 40) return;
     const mean = sum / count;
@@ -1061,9 +1061,11 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     if (rung < rungs.length - 1) take(rung + 1);
   }
 
-  let raf = 0, last = 0;
+  let raf = 0, last = 0, skip = false;
   function loop(t) {
     raf = requestAnimationFrame(loop);
+    // Behind the footer the scene is almost dark: every second frame is enough.
+    if (now && now.dim < 0.2) { skip = !skip; if (skip) return; } else skip = false;
     const dt = last ? (t - last) / 1000 : 0.016;
     last = t;
     adapt(dt);

@@ -38,8 +38,9 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/site.css">
-<script defer src="/assets/js/agent-tools.js"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=f7b6b1f91f">
+<link rel="modulepreload" href="/assets/vendor/lenis.mjs">
+<script defer src="/assets/js/agent-tools.js?v=f7b6b1f91f"></script>
 
 <script>
 /* Decide before anything is drawn whether this device gets the live 3D or the still pictures. */
@@ -57,8 +58,20 @@
   var money = (location.search.match(/[?&]currency=(inr|usd)\b/) || [])[1], zone = '';
   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
   d.dataset.currency = money || (/^Asia\/(Kolkata|Calcutta)$/.test(zone) ? 'inr' : 'usd');
-  if (tier !== 'none') d.classList.add('wants-world');
+  if (tier !== 'none') {
+    d.classList.add('wants-world');
+    /* Ask for the 3D early, so its two files do not wait for each other. */
+    (['/assets/js/world.js?v=f7b6b1f91f', '/assets/vendor/three.js']).forEach(function (u) {
+      var l = document.createElement('link');
+      l.rel = 'modulepreload'; l.href = u; l.fetchPriority = 'low';
+      document.head.appendChild(l);
+    });
+  }
 })(document.documentElement, function (s) { return matchMedia(s); });
+</script>
+
+<script type="speculationrules">
+{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.txt"}},{"not":{"href_matches":"/*.xml"}}]},"eagerness":"moderate"}]}
 </script>
 
 <script type="application/ld+json">
@@ -521,6 +534,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/main.js"></script>
+<script type="module" src="/assets/js/main.js?v=f7b6b1f91f"></script>
 </body>
 </html>

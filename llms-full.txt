@@ -371,19 +371,9 @@ Page: https://artisankode.com/ai-presence-check.html
 Book a free check and a person asks ChatGPT and Gemini what your customers would ask, then sends you the answers. It is free, and there is no obligation.
 Book my free check
 
-### Call to book your free check
+### Book your free check
 
-Tell us about your business in a few minutes. We pick three questions your customers would really ask, put them to ChatGPT and Gemini, and send you screenshots of the answers with a short note. Within one working day.
-+91 99589 83325 Monday to Saturday, 10:00–19:00 India time (UTC+5:30).
-
-#### Good to have ready
-
-- Your business name, as it appears on Google
-- What you do, and where you work
-- Your website, if you have one
-- Where you would like us to send the answers
-
-We use what you tell us to help you with this and for nothing else. See the privacy notice .
+We pick three questions your customers would really ask, put them to ChatGPT and Gemini, and send you screenshots of the answers with a short note. Within one working day.
 
 #### What you get back
 
@@ -1133,20 +1123,9 @@ Ask a question first Book a free AI presence check
 
 Page: https://artisankode.com/contact.html
 
-Call us and get a straight answer, including when the answer is that we are not the right people for it.
+A straight answer within one working day, including when the answer is that we are not the right people for it.
 
-### Call us
-
-Tell us what you need, or ask a question first. There is no obligation either way.
-+91 99589 83325 Monday to Saturday, 10:00–19:00 India time (UTC+5:30).
-
-#### Good to have ready
-
-- What your business does, and where
-- What you would like to change
-- Any date you are working towards
-
-We use what you tell us to help you with this and for nothing else. See the privacy notice .
+### Send an enquiry
 
 #### Artisan Kode
 
@@ -1159,6 +1138,8 @@ India
 Phone +91 99589 83325
 
 Hours Monday to Saturday, 10:00–19:00 India time
+
+Response time Within one working day
 
 ### Sector 54, Golf Course Road.
 
@@ -1265,6 +1246,10 @@ Artisan Kode is an AI presence consultancy at Sector 54, Golf Course Road, Gurga
 What you tell us when you contact us: your name, business name, phone number, email address, and whatever else you choose to share. If you request an AI Presence Check, we also record our findings about your business's public online presence — information that is already published, not anything private.
 We do not run advertising trackers or third-party analytics on this site, and we do not set cookies for marketing. Your web host keeps ordinary server access logs, as every host does.
 
+### When you use a form on this site
+
+What you type is saved in a private database on our own web hosting, and we read it through a page that needs a password. The hosting may be in another country than yours. To stop spam we also keep a scrambled form of your internet address, for one day.
+
 ### Questions we put to AI assistants
 
 For a check, an audit or monthly tracking we ask AI assistants the questions your customers would ask. Those questions carry your business name, what you do and your city. They go to OpenAI for ChatGPT and Google for Gemini, and for an audit to Perplexity as well, and each handles them under its own terms. We do not send them your own name, phone number or email.
@@ -1275,7 +1260,7 @@ Our email provider, phone network and web host, as a necessary part of deliverin
 
 ### How long we keep it
 
-Enquiries that do not become work: up to twelve months, then deleted. Client records: for the duration of the work and afterwards for as long as tax and accounting rules require. You can ask us to delete your details sooner and we will, except where we are legally required to keep a record of a transaction.
+Enquiries that do not become work: up to twelve months, then deleted. Our web host's backups can hold a copy for a few weeks longer. Client records: for the duration of the work and afterwards for as long as tax and accounting rules require. You can ask us to delete your details sooner and we will, except where we are legally required to keep a record of a transaction.
 
 ### Your choices
 

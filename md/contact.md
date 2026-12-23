@@ -1,20 +1,8 @@
 # Tell us what you need.
 
-Call us and get a straight answer, including when the answer is that we are not the right people for it.
+A straight answer within one working day, including when the answer is that we are not the right people for it.
 
-## Call us
-
-Tell us what you need, or ask a question first. There is no obligation either way.
-
-[+91 99589 83325](tel:+919958983325) Monday to Saturday, 10:00–19:00 India time (UTC+5:30).
-
-### Good to have ready
-
-- What your business does, and where
-- What you would like to change
-- Any date you are working towards
-
-We use what you tell us to help you with this and for nothing else. See the [privacy notice](https://artisankode.com/privacy.html).
+## Send an enquiry
 
 ### Artisan Kode
 
@@ -31,6 +19,9 @@ Phone
 
 Hours
 Monday to Saturday, 10:00–19:00 India time
+
+Response time
+Within one working day
 
 ## Sector 54, Golf Course Road.
 

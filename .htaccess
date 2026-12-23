@@ -23,6 +23,11 @@ AddCharset utf-8 .txt .css .js .mjs .xml .md .json
   RewriteRule ^mcp/?$ mcp.php [L]
   RewriteRule ^mcp/server-card$ .well-known/mcp/server-card [L]
 
+  # Enquiries: where the forms send, and the private page that shows them
+  RewriteRule ^enquiry/?$ enquiry.php [L]
+  RewriteRule ^enquiries/?$ enquiries.php [L]
+  RewriteRule ^inc/ - [F]
+
   # One address for every page: www goes to the plain name
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
@@ -40,7 +45,7 @@ AddCharset utf-8 .txt .css .js .mjs .xml .md .json
 </IfModule>
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript text/plain application/xml image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript text/plain text/markdown application/json application/xml image/svg+xml
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -64,7 +69,17 @@ AddCharset utf-8 .txt .css .js .mjs .xml .md .json
   <FilesMatch "\.(woff2|png|svg|webp|ico)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
-  <FilesMatch "\.(css|js|mjs)$">
-    Header set Cache-Control "public, max-age=3600"
+  # Pages: kept by the visitor's own browser for five minutes. Private, because
+  # a shared cache might mix up a page and its Markdown twin.
+  <FilesMatch "\.(html|md)$">
+    Header set Cache-Control "private, max-age=300"
+  </FilesMatch>
+  # A year: their addresses carry a ?v= mark that changes with their content
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # three.js and Lenis have no mark, so a month. Rename the file to replace it sooner
+  <FilesMatch "^(three\.js|lenis\.mjs)$">
+    Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
 </IfModule>

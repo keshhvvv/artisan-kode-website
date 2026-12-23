@@ -42,13 +42,14 @@ $SITE = @{
     Country     = 'IN'
 
     # The email is still a PLACEHOLDER: set it, set EmailIsPlaceholder to
-    # $false, give the two forms a data-endpoint, then rebuild. Until then the
-    # address appears nowhere, and the forms are left out so that nobody fills
-    # in one that cannot send. See WEBSITE.md, "Before the email exists".
+    # $false, then rebuild. Until then the address appears nowhere. The two
+    # forms save to our own database (enquiry.php); $false takes them off the
+    # site and puts the phone number in their place.
     Phone              = '+91 99589 83325'
     Email              = 'hello@artisankode.com'
     PhoneIsPlaceholder = $false
     EmailIsPlaceholder = $true
+    FormsOn            = $true
 }
 
 # ---------------------------------------------------------------------------
@@ -210,15 +211,17 @@ function Expand-PlanTokens {
 
 function Expand-Contact {
     <# Keeps one of two versions of a passage, depending on whether there is a
-       business email yet:
+       business email yet, and whether the forms are on:
          <!-- email --> ... <!-- /email -->         only once there is one
          <!-- no-email --> ... <!-- /no-email -->   only until then
+         <!-- form --> and <!-- no-form -->         the same, for FormsOn
        and fills in {{phone}} and {{phone_link}}. #>
     param([string]$Text)
-    $drop = if ($SITE.EmailIsPlaceholder) { 'email' } else { 'no-email' }
-    $keep = if ($SITE.EmailIsPlaceholder) { 'no-email' } else { 'email' }
-    $Text = [regex]::Replace($Text, "(?s)[ \t]*<!-- $drop -->.*?<!-- /$drop -->\r?\n?", '')
-    $Text = [regex]::Replace($Text, "[ \t]*<!-- /?$keep -->\r?\n?", '')
+    foreach ($pair in @(@('email', (-not $SITE.EmailIsPlaceholder)), @('form', $SITE.FormsOn))) {
+        $keep, $drop = if ($pair[1]) { $pair[0], "no-$($pair[0])" } else { "no-$($pair[0])", $pair[0] }
+        $Text = [regex]::Replace($Text, "(?s)[ \t]*<!-- $drop -->.*?<!-- /$drop -->\r?\n?", '')
+        $Text = [regex]::Replace($Text, "[ \t]*<!-- /?$keep -->\r?\n?", '')
+    }
     return $Text.Replace('{{phone}}', $SITE.Phone).Replace('{{phone_link}}', 'tel:' + ($SITE.Phone -replace '[^+0-9]', ''))
 }
 
@@ -581,6 +584,8 @@ function Build-Page {
         '{{og_title}}'     = (ConvertTo-HtmlText $ogTitle)
         '{{og_type}}'      = $ogType
         '{{markdown}}'     = $(if ($SITEMAP.Contains($slug)) { "<link rel=`"alternate`" type=`"text/markdown`" href=`"/md/$slug.md`" title=`"This page as Markdown`">`n" } else { '' })
+        '{{version}}'      = $VERSION
+        '{{world_files}}'  = $(if ($frag.Body -match 'data-hero|data-stop') { "['/assets/js/world.js?v=$VERSION', '/assets/vendor/three.js']" } else { '[]' })
         '{{base}}'         = $BASE
         '{{body_class}}'   = $bodyClass
         '{{nav}}'          = (Get-NavHtml   -Active $navKey)
@@ -830,9 +835,9 @@ function Write-ForAgents {
         hours = 'Monday to Saturday, 10:00 to 19:00 India time (UTC+5:30)'
         office = "$($SITE.Street), $($SITE.City), $($SITE.Region), India"
         works_with = 'Businesses worldwide'
-        free_check = "Call to book the free AI presence check. What it covers: $BASE/ai-presence-check.html"
+        free_check = if ($SITE.FormsOn) { "Book the free AI presence check with the form at $BASE/ai-presence-check.html, or call." } else { "Call to book the free AI presence check. What it covers: $BASE/ai-presence-check.html" }
     }
-    if ($SITE.EmailIsPlaceholder) { $contact['email'] = 'Not published yet. Please call.' } else { $contact['email'] = $SITE.Email }
+    if ($SITE.EmailIsPlaceholder) { $contact['email'] = 'Not published yet. Please use the form on the contact page, or call.' } else { $contact['email'] = $SITE.Email }
 
     $facts = [ordered]@{
         plans = @($plans)
@@ -897,6 +902,15 @@ if (-not $fragments) { throw 'No page fragments found in _src\pages\' }
 $utf8 = New-Object System.Text.UTF8Encoding $false
 $built = [System.Collections.ArrayList]@()
 
+# Browsers keep the stylesheet and scripts for a year. A change to any of them
+# changes this mark in their addresses, so every visitor gets the new ones.
+Write-Css
+$bytes = foreach ($f in @('assets/css/site.css') + @(Get-ChildItem (Join-Path $root 'assets/js') -Filter '*.js' | Sort-Object Name | ForEach-Object { "assets/js/$($_.Name)" })) {
+    [System.IO.File]::ReadAllText((Join-Path $root $f)).Replace("`r", '')
+}
+$sha = [System.Security.Cryptography.SHA256]::Create()
+$VERSION = -join ($sha.ComputeHash($utf8.GetBytes($bytes -join '')) | Select-Object -First 5 | ForEach-Object { $_.ToString('x2') })
+
 Write-Host ''
 foreach ($f in $fragments) {
     $slug = [System.IO.Path]::GetFileNameWithoutExtension($f.Name)
@@ -911,7 +925,6 @@ Write-Robots
 Write-Llms
 Write-LlmsFull -Fragments $fragments
 Write-ForAgents -Fragments $fragments
-Write-Css
 
 Write-Host ''
 Write-Host ("  {0} pages, sitemap.xml, robots.txt, llms.txt, llms-full.txt, site.css" -f $built.Count)

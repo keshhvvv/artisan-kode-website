@@ -619,21 +619,6 @@ a.pill:hover { border-color: var(--line-strong); color: var(--ivory); }
 
 /* --- Composed enquiry brief (form output) ------------------------------------------- */
 
-.brief-out {
-  margin: var(--sp-sm) 0 0;
-  padding: var(--sp-sm);
-  max-height: 16rem;
-  overflow: auto;
-  border: 1px solid var(--line-faint);
-  border-radius: var(--radius-md);
-  background: color-mix(in oklab, var(--surface-0) 70%, transparent);
-  font-size: var(--fs-sm);
-  line-height: 1.7;
-  color: var(--text-soft);
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
 .brief-actions {
   display: flex;
   flex-wrap: wrap;

@@ -105,6 +105,9 @@ unfounded, wherever it comes from.
 Keshav Tyagi, Artisan Kode, Sector 54, Golf Course Road, Gurgaon, Haryana, India. 
 
 - Phone: {{phone}}, Monday to Saturday, 10:00 to 19:00 India time (UTC+5:30)
+<!-- form -->
+- Forms: {{base}}/contact.html, and {{base}}/ai-presence-check.html to book the free check
+<!-- /form -->
 <!-- email -->
 - Email: {{email}}
 <!-- /email -->

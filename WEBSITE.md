@@ -133,16 +133,9 @@ Some things are deliberately unset. Each is marked in the code.
 ### 1. Before the email exists
 
 The phone number is real and set as `Phone` at the top of `build.ps1`. The
-business email is not there yet, so it appears nowhere, and the two forms
-(`contact.html`, `ai-presence-check.html`) are left out of the built pages: the
-phone number stands in their place. Both versions are in the source, between
-`<!-- email -->` and `<!-- no-email -->` marks.
-
-When the inbox exists:
-
-1. Set `Email` and change `EmailIsPlaceholder` to `$false` in `build.ps1`.
-2. Give both forms a `data-endpoint` (see 3), so that they really send.
-3. Rebuild. The forms, the address and the `email` in the structured data appear.
+business email is not there yet, so it appears nowhere. When the inbox exists,
+set `Email`, change `EmailIsPlaceholder` to `$false` and rebuild. Passages
+between `<!-- email -->` or `<!-- no-email -->` marks follow that switch.
 
 ### Going live
 
@@ -160,7 +153,7 @@ by hand: `md/` (every page as Markdown, also sent when an agent asks for
   holds no keys. It needs PHP, which Hostinger has; the local preview does not
   run it.
 - `assets/js/agent-tools.js` offers the same facts to an agent in the visitor's
-  browser (WebMCP). When the forms can send, a booking tool can be added there.
+  browser (WebMCP).
 
 ### 2. The domain
 
@@ -173,21 +166,34 @@ $BASE = 'https://artisankode.com'
 This feeds canonical URLs, the sitemap, `llms.txt` and the Open Graph image
 URL.
 
-### 3. The enquiry form
+### 3. The enquiry forms
 
-Without an endpoint a form **transmits nothing**: it only shows the enquiry as
-text to copy. Do not bring the forms back without one.
+The forms on `contact.html` and `ai-presence-check.html` send to `/enquiry`
+(`enquiry.php`), which checks each enquiry and saves it. The private page
+`/enquiries` (`enquiries.php`) shows them, behind a password. `inc/inbox.php`
+holds what the two share.
 
-To wire a real endpoint, add `data-endpoint` to the form in
-`_src/pages/contact.html`:
+- The database is one SQLite file, `enquiries-private/enquiries.sqlite`, in the
+  folder next to `public_html`. No web address leads to it, a deploy does not
+  touch it, and there is no database password to keep. Hostinger's account
+  backups include it.
+- Enquiries older than a year are deleted unless marked as Client, as the
+  privacy notice says.
+- Nobody is told by email when an enquiry arrives. Add that in `enquiry.php`
+  once the business inbox exists.
+- Forgotten password: make a long random code, put its SHA-256 in `SETUP` and a
+  near date in `SETUP_UNTIL` in `enquiries.php`, and deploy. Then
+  `/enquiries#setup=THE-CODE` works once. Never write the code itself in here.
+- To take the forms off the site, set `FormsOn` to `$false` in `build.ps1`; the
+  phone number takes their place.
+- `serve.ps1` runs no PHP, so locally a form says that it could not send.
 
-```html
-<form class="form" data-endpoint="https://your-endpoint.example/submit">
-```
+### Speed
 
-`main.js` then POSTs the fields as JSON instead. There is a `TO GO LIVE:`
-comment next to the handler with the details. A honeypot field
-(`company_website`) is already in place and checked.
+Pages load `site.css` and the scripts with a `?v=` mark that `build.ps1` makes
+from their content, so browsers can keep them for a year. **Rebuild after any
+change to a script or stylesheet**, or visitors keep the old one. Pages stay
+out of shared caches, because the same address can answer as Markdown.
 
 ### 4. Facts to confirm
 

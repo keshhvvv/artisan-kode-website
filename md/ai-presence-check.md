@@ -4,20 +4,9 @@ Book a free check and a person asks ChatGPT and Gemini what your customers would
 
 Book my free check
 
-## Call to book your free check
+## Book your free check
 
-Tell us about your business in a few minutes. We pick three questions your customers would really ask, put them to ChatGPT and Gemini, and send you screenshots of the answers with a short note. Within one working day.
-
-[+91 99589 83325](tel:+919958983325) Monday to Saturday, 10:00–19:00 India time (UTC+5:30).
-
-### Good to have ready
-
-- Your business name, as it appears on Google
-- What you do, and where you work
-- Your website, if you have one
-- Where you would like us to send the answers
-
-We use what you tell us to help you with this and for nothing else. See the [privacy notice](https://artisankode.com/privacy.html).
+We pick three questions your customers would really ask, put them to ChatGPT and Gemini, and send you screenshots of the answers with a short note. Within one working day.
 
 ### What you get back
 
