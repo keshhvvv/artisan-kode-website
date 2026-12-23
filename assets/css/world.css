@@ -6,6 +6,8 @@
 
 main, .footer { position: relative; z-index: 1; }
 .footer { margin-top: 0; border-top: 0; background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.86) 18rem); }
+/* On a phone the footer is short, so the star fades out before the words begin. */
+@media (max-width: 600px) { .footer { background: linear-gradient(180deg, rgba(6, 5, 11, 0), #06050B 4rem); } }
 
 .world { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .world canvas { width: 100%; height: 100%; max-width: none; opacity: 0; transition: opacity 500ms linear; }

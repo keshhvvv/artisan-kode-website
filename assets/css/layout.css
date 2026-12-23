@@ -428,9 +428,33 @@ body.is-locked { overflow: hidden; }
 }
 
 @media (max-width: 600px) {
-  .footer__col:nth-of-type(2),
-  .footer__col:nth-of-type(3),
-  .footer__col:nth-of-type(4) { grid-column: 1 / -1; }
+  /* Phones: how to reach us first, then the links in two columns. What the page
+     above or the menu already says is left out. */
+  .footer { padding-block: var(--sp-lg) var(--sp-sm); }
+  .footer__top { gap: var(--sp-md) var(--sp-sm); padding-bottom: var(--sp-md); }
+  .footer__brand .lead { display: none; }
+  .footer__line { margin-top: 0; max-width: none; }
 
-  .footer__bottom { flex-direction: column; align-items: flex-start; }
+  .footer__col:nth-of-type(4) { grid-column: 1 / -1; order: -1; }
+  .footer__brand { order: -2; }
+  .footer__col:nth-of-type(4) > :not(ul:last-child),
+  .footer__col:nth-of-type(4) li:first-child { display: none; }
+  .footer__col:nth-of-type(4) ul { display: block; }
+  .footer__col:nth-of-type(4) li + li ~ li { display: inline; }
+  .footer__col:nth-of-type(4) li:nth-child(3)::after { content: ","; }
+  .footer__col:nth-of-type(4) a { font-family: var(--font-display); font-size: var(--fs-lg); color: var(--ivory); }
+
+  .footer__col:nth-of-type(2) { grid-column: 1 / 7; }
+  .footer__col:nth-of-type(3) { grid-column: 7 / -1; }
+  .footer__col h2 { margin-bottom: 0.25rem; }
+  .footer__second { margin-top: 0.75rem; }
+  .footer__col ul { gap: 0; }
+  .footer__col:nth-of-type(3) ul:last-child { display: flex; flex-wrap: wrap; column-gap: 0.9rem; }
+  .footer__col a,
+  .footer__bottom a { display: inline-flex; align-items: center; min-height: 2.6rem; }
+
+  .footer__bottom { flex-direction: column; align-items: flex-start; gap: 0; padding-top: var(--sp-sm); }
+  .footer__bottom nav { row-gap: 0; }
+  .footer__bottom a[href$=".txt"],
+  .footer__bottom a[href$=".xml"] { display: none; }
 }
