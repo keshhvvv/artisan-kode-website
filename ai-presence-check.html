@@ -38,8 +38,9 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/site.css">
-<script defer src="/assets/js/agent-tools.js"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=f7b6b1f91f">
+<link rel="modulepreload" href="/assets/vendor/lenis.mjs">
+<script defer src="/assets/js/agent-tools.js?v=f7b6b1f91f"></script>
 
 <script>
 /* Decide before anything is drawn whether this device gets the live 3D or the still pictures. */
@@ -57,8 +58,20 @@
   var money = (location.search.match(/[?&]currency=(inr|usd)\b/) || [])[1], zone = '';
   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
   d.dataset.currency = money || (/^Asia\/(Kolkata|Calcutta)$/.test(zone) ? 'inr' : 'usd');
-  if (tier !== 'none') d.classList.add('wants-world');
+  if (tier !== 'none') {
+    d.classList.add('wants-world');
+    /* Ask for the 3D early, so its two files do not wait for each other. */
+    (['/assets/js/world.js?v=f7b6b1f91f', '/assets/vendor/three.js']).forEach(function (u) {
+      var l = document.createElement('link');
+      l.rel = 'modulepreload'; l.href = u; l.fetchPriority = 'low';
+      document.head.appendChild(l);
+    });
+  }
 })(document.documentElement, function (s) { return matchMedia(s); });
+</script>
+
+<script type="speculationrules">
+{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.txt"}},{"not":{"href_matches":"/*.xml"}}]},"eagerness":"moderate"}]}
 </script>
 
 <script type="application/ld+json">
@@ -284,22 +297,83 @@
     <div class="split">
 
       <div class="split__a">
-        <h2 data-reveal>Call to book your free check</h2>
+        <h2 data-reveal>Book your free check</h2>
         <p class="lead" data-reveal style="margin-top:var(--sp-sm)">
-          Tell us about your business in a few minutes. We pick three questions your customers would really ask, put them to ChatGPT and Gemini, and send you screenshots of the answers with a short note. Within one working day.
+          We pick three questions your customers would really ask, put them to
+            ChatGPT and Gemini, and send you screenshots of the answers with a
+            short note. Within one working day.
         </p>
-        <div class="call" data-reveal>
-          <a class="call__number" href="tel:+919958983325">+91 99589 83325</a>
-          <p>Monday to Saturday, 10:00&ndash;19:00 India time (UTC+5:30).</p>
-          <h3>Good to have ready</h3>
-          <ul>
-            <li>Your business name, as it appears on Google</li>
-            <li>What you do, and where you work</li>
-            <li>Your website, if you have one</li>
-            <li>Where you would like us to send the answers</li>
-          </ul>
-        </div>
-        <p class="form__note" data-reveal>We use what you tell us to help you with this and for nothing else. See the <a href="/privacy.html" style="color:var(--accent)">privacy notice</a>.</p>
+
+        <form class="form" data-brief method="post" action="/enquiry" data-endpoint="/enquiry" novalidate style="margin-top:var(--sp-md)" data-reveal>
+
+          <input type="hidden" name="form" value="check">
+          <div class="form__hp" aria-hidden="true">
+            <label for="company_website">Leave this field empty</label>
+            <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="name">Your name <span>*</span></label>
+              <input type="text" id="name" name="name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label class="field__label" for="business">Business name <span>*</span></label>
+              <input type="text" id="business" name="business" required autocomplete="organization" placeholder="As it appears on Google">
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="phone">Phone or WhatsApp <span>*</span></label>
+              <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="With country code">
+            </div>
+            <div class="field">
+              <label class="field__label" for="email">Email <span>*</span></label>
+              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@yourbusiness.com">
+            </div>
+          </div>
+
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="city">Where you operate</label>
+              <input type="text" id="city" name="city" placeholder="City and country">
+            </div>
+            <div class="field">
+              <label class="field__label" for="sector">What the business does</label>
+              <input type="text" id="sector" name="sector" placeholder="Interior design, packaging supply…">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="website">Website, if you have one</label>
+            <input type="url" id="website" name="website" inputmode="url" placeholder="https://">
+            <p class="field__hint">Leave blank if you do not have one — that is useful to know too.</p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="notes">Anything you would like us to look at</label>
+            <textarea id="notes" name="notes" placeholder="For example: customers say they cannot find us, or an AI tool gave someone the wrong phone number for us."></textarea>
+          </div>
+
+          <label class="form__consent">
+            <input type="checkbox" name="consent" required>
+            <span>I am happy for Artisan Kode to contact me about this enquiry.
+            See the <a href="/privacy.html" style="color:var(--accent)">privacy notice</a>.</span>
+          </label>
+
+          <div>
+            <button class="go" type="submit"><span>Book my free check</span></button>
+          </div>
+
+          <div data-form-status hidden></div>
+
+          <p class="form__note">
+            We use your details to carry out the check and reply to you, and for
+            nothing else. No newsletter, no list, no passing them on.
+            Would you rather talk? Call <a href="tel:+919958983325" style="color:var(--accent)">+91 99589 83325</a>.
+          </p>
+        </form>
       </div>
 
       <div class="split__b">
@@ -430,6 +504,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/main.js"></script>
+<script type="module" src="/assets/js/main.js?v=f7b6b1f91f"></script>
 </body>
 </html>

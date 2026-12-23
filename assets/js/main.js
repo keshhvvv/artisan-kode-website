@@ -8,6 +8,8 @@
    ========================================================================== */
 
 const LENIS_URL = '/assets/vendor/lenis.mjs';
+// This file's own ?v= mark, passed on to the files it loads (see build.ps1).
+const V = new URL(import.meta.url).search;
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const canHover = window.matchMedia('(hover: hover)');
@@ -409,7 +411,7 @@ async function initWorld() {
     // Words first: nothing 3D is fetched until the page has been painted.
     await new Promise((go) => { requestAnimationFrame(() => setTimeout(go, 0)); });
     // The dust spells words in the brand typeface, so that has to be ready.
-    const [{ mountWorld }] = await Promise.all([import('./world.js'), document.fonts.load('500 160px Jost', 'A\u20B9')]);
+    const [{ mountWorld }] = await Promise.all([import(`./world.js${V}`), document.fonts.load('500 160px Jost', 'A\u20B9')]);
     const world = mountWorld(canvas, { tier });
     if (!world) throw new Error('no webgl');
     window.artisanWorld = world;
@@ -426,7 +428,7 @@ async function initOpening() {
   if (!scene) return;
   await new Promise((go) => { requestAnimationFrame(() => setTimeout(go, 0)); });
   try {
-    const { mountStory } = await import('./story.js');
+    const { mountStory } = await import(`./story.js${V}`);
     mountStory(scene, { moving: !reduced.matches });
   } catch { /* The headline stands on its own. */ }
 }
@@ -467,20 +469,15 @@ function initStory() {
 
 /* --- Forms ----------------------------------------------------------------- */
 
-/* No backend is wired yet, because the business email and number are still to
-   come. Rather than fake a submission, the form validates, composes the brief,
-   and hands it over to be sent — with a copy button and a mail link.
-
-   TO GO LIVE: set data-endpoint on the <form> to your handler URL
-   (Web3Forms, Formspree, or your own /api/enquiry) and this will POST to it
-   instead. See WEBSITE.md. */
+/* A form posts to its data-endpoint (enquiry.php, which saves it). If that
+   fails, the visitor is told so and gets their own words back to copy. */
 
 function serialiseBrief(form) {
   const fd = new FormData(form);
   const lines = [];
 
   for (const [key, value] of fd.entries()) {
-    if (key === 'company_website' || key === 'consent' || !String(value).trim()) continue; // honeypot
+    if (key === 'company_website' || key === 'consent' || key === 'form' || !String(value).trim()) continue; // honeypot
     const field = form.querySelector(`[name="${CSS.escape(key)}"]`);
     const label = field?.closest('.field')?.querySelector('.field__label')?.textContent
       ?.replace(/\s*\*\s*$/, '').trim() || key;
@@ -507,93 +504,60 @@ function initForms() {
 
       if (!form.reportValidity()) return;
 
-      const endpoint = form.dataset.endpoint;
       const submit = form.querySelector('[type="submit"]');
-      const brief = serialiseBrief(form);
-
-      if (endpoint) {
-        submit?.setAttribute('disabled', '');
-        try {
-          const res = await fetch(endpoint, {
-            method: 'POST',
-            body: new FormData(form),
-            headers: { Accept: 'application/json' },
-          });
-          if (!res.ok) throw new Error(String(res.status));
-          form.reset();
-          renderStatus(status, 'sent');
-        } catch {
-          renderStatus(status, 'error', brief);
-        } finally {
-          submit?.removeAttribute('disabled');
-        }
-        return;
-      }
-
-      renderStatus(status, 'ready', brief);
+      submit?.setAttribute('disabled', '');
+      let error = 'We could not reach the website.';
+      try {
+        const res = await fetch(form.dataset.endpoint, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const answer = await res.json().catch(() => ({}));
+        error = answer.ok ? '' : answer.error || 'We could not save that.';
+      } catch { /* no connection: the message above stands */ }
+      submit?.removeAttribute('disabled');
+      renderStatus(status, form, error);
+      if (!error) form.reset();
     });
   });
 }
 
-function renderStatus(host, state, brief = '') {
+function renderStatus(host, form, error) {
   if (!host) return;
+  const box = document.createElement('div');
+  box.className = 'notice';
+  box.setAttribute('role', error ? 'alert' : 'status');
+  box.innerHTML = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${error ? 'M9 4v6M9 13.6v.1' : 'M3 9.5 7 13.5 15 5'}"/></svg><div><p><strong></strong> <span></span></p></div>`;
+  const [title, text] = [box.querySelector('strong'), box.querySelector('span')];
 
-  const subject = encodeURIComponent('AI Presence Check — new enquiry');
-  const body = encodeURIComponent(brief);
+  if (!error) {
+    title.textContent = 'Received.';
+    text.textContent = form.elements.form?.value === 'check'
+      ? 'We will send you your AI presence check within one working day.'
+      : 'We will reply within one working day.';
+  } else {
+    title.textContent = 'That did not send.';
+    text.textContent = `${error} Nothing you typed is lost. You can try again, or call us on `;
+    const call = $('.contact-row a[href^="tel:"], .form__note a[href^="tel:"], .footer a[href^="tel:"]');
+    if (call) { text.append(call.cloneNode(true), '.'); } else text.textContent = `${error} Nothing you typed is lost. Please try again.`;
 
-  if (state === 'sent') {
-    host.innerHTML = `
-      <div class="notice" role="status">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-          <path d="M3 9.5L7 13.5L15 5" stroke="currentColor" stroke-width="1.6"
-                stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div><p><strong>Received.</strong> We reply within one working day with
-        your AI Presence Check.</p></div>
-      </div>`;
-    host.hidden = false;
-    return;
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'btn btn--ghost btn--sm';
+    copy.innerHTML = '<span class="btn__label">Copy what I wrote</span>';
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(serialiseBrief(form)); copy.firstElementChild.textContent = 'Copied'; }
+      catch { copy.firstElementChild.textContent = 'Please copy it from the form'; }
+    });
+    const row = document.createElement('p');
+    row.className = 'brief-actions';
+    row.append(copy);
+    box.lastElementChild.append(row);
   }
 
-  const heading = state === 'error'
-    ? '<strong>That did not send.</strong> Copy your brief below and mail it to us directly.'
-    : '<strong>Your brief is ready to send.</strong> The enquiry inbox goes live with our business email — until then, copy this across or use the mail link.';
-
-  host.innerHTML = `
-    <div class="notice" role="status">
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-        <path d="M9 1.5V9l4.5 2.6" stroke="currentColor" stroke-width="1.6"
-              stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="9" cy="9" r="7.4" stroke="currentColor" stroke-width="1.4"/>
-      </svg>
-      <div>
-        <p>${heading}</p>
-        <pre class="brief-out" tabindex="0">${brief.replace(/[<>&]/g, (c) =>
-          ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' }[c]))}</pre>
-        <p class="brief-actions">
-          <button type="button" class="btn btn--ghost btn--sm" data-copy>
-            <span class="btn__label">Copy brief</span>
-          </button>
-          <a class="btn btn--ghost btn--sm" href="mailto:?subject=${subject}&body=${body}">
-            <span class="btn__label">Open in mail</span>
-          </a>
-        </p>
-      </div>
-    </div>`;
-
+  host.replaceChildren(box);
   host.hidden = false;
-
-  host.querySelector('[data-copy]')?.addEventListener('click', async (e) => {
-    const label = e.currentTarget.querySelector('.btn__label');
-    try {
-      await navigator.clipboard.writeText(brief);
-      label.textContent = 'Copied';
-      window.setTimeout(() => { label.textContent = 'Copy brief'; }, 2200);
-    } catch {
-      label.textContent = 'Select and copy above';
-    }
-  });
-
   host.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center' });
 }
 
@@ -615,7 +579,7 @@ function initStar() {
     if (!entry.isIntersecting) return;
     watch.disconnect();
     try {
-      const { mountStar } = await import('./star.js');
+      const { mountStar } = await import(`./star.js${V}`);
       if (!mark.complete) await mark.decode();
       mountStar(mark, { moving: !reduced.matches });
     } catch (_) { /* the flat star in the picture stays */ }

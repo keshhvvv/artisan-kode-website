@@ -38,8 +38,9 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/site.css">
-<script defer src="/assets/js/agent-tools.js"></script>
+<link rel="stylesheet" href="/assets/css/site.css?v=f7b6b1f91f">
+<link rel="modulepreload" href="/assets/vendor/lenis.mjs">
+<script defer src="/assets/js/agent-tools.js?v=f7b6b1f91f"></script>
 
 <script>
 /* Decide before anything is drawn whether this device gets the live 3D or the still pictures. */
@@ -57,8 +58,20 @@
   var money = (location.search.match(/[?&]currency=(inr|usd)\b/) || [])[1], zone = '';
   try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
   d.dataset.currency = money || (/^Asia\/(Kolkata|Calcutta)$/.test(zone) ? 'inr' : 'usd');
-  if (tier !== 'none') d.classList.add('wants-world');
+  if (tier !== 'none') {
+    d.classList.add('wants-world');
+    /* Ask for the 3D early, so its two files do not wait for each other. */
+    ([]).forEach(function (u) {
+      var l = document.createElement('link');
+      l.rel = 'modulepreload'; l.href = u; l.fetchPriority = 'low';
+      document.head.appendChild(l);
+    });
+  }
 })(document.documentElement, function (s) { return matchMedia(s); });
+</script>
+
+<script type="speculationrules">
+{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.txt"}},{"not":{"href_matches":"/*.xml"}}]},"eagerness":"moderate"}]}
 </script>
 
 <script type="application/ld+json">
@@ -249,6 +262,14 @@
         ordinary server access logs, as every host does.
       </p>
 
+      <h2>When you use a form on this site</h2>
+      <p>
+        What you type is saved in a private database on our own web hosting, and
+        we read it through a page that needs a password. The hosting may be in
+        another country than yours. To stop spam we also keep a scrambled form of
+        your internet address, for one day.
+      </p>
+
       <h2>Questions we put to AI assistants</h2>
       <p>
         For a check, an audit or monthly tracking we ask AI assistants the
@@ -271,6 +292,7 @@
       <h2>How long we keep it</h2>
       <p>
         Enquiries that do not become work: up to twelve months, then deleted.
+        Our web host's backups can hold a copy for a few weeks longer.
         Client records: for the duration of the work and afterwards for as long
         as tax and accounting rules require. You can ask us to delete your
         details sooner and we will, except where we are legally required to
@@ -390,6 +412,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/main.js"></script>
+<script type="module" src="/assets/js/main.js?v=f7b6b1f91f"></script>
 </body>
 </html>

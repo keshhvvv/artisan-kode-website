@@ -14,6 +14,10 @@ What you tell us when you contact us: your name, business name, phone number, em
 
 We do not run advertising trackers or third-party analytics on this site, and we do not set cookies for marketing. Your web host keeps ordinary server access logs, as every host does.
 
+## When you use a form on this site
+
+What you type is saved in a private database on our own web hosting, and we read it through a page that needs a password. The hosting may be in another country than yours. To stop spam we also keep a scrambled form of your internet address, for one day.
+
 ## Questions we put to AI assistants
 
 For a check, an audit or monthly tracking we ask AI assistants the questions your customers would ask. Those questions carry your business name, what you do and your city. They go to OpenAI for ChatGPT and Google for Gemini, and for an audit to Perplexity as well, and each handles them under its own terms. We do not send them your own name, phone number or email.
@@ -24,7 +28,7 @@ Our email provider, phone network and web host, as a necessary part of deliverin
 
 ## How long we keep it
 
-Enquiries that do not become work: up to twelve months, then deleted. Client records: for the duration of the work and afterwards for as long as tax and accounting rules require. You can ask us to delete your details sooner and we will, except where we are legally required to keep a record of a transaction.
+Enquiries that do not become work: up to twelve months, then deleted. Our web host's backups can hold a copy for a few weeks longer. Client records: for the duration of the work and afterwards for as long as tax and accounting rules require. You can ask us to delete your details sooner and we will, except where we are legally required to keep a record of a transaction.
 
 ## Your choices
 
