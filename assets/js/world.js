@@ -434,7 +434,7 @@ const lit = (color, power) => { const c = hex(color).multiplyScalar(power); retu
 
 /* --- The world ----------------------------------------------------------------- */
 
-export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
+export function mountWorld(canvas, { tier = 'full', root = document, dark = false } = {}) {
   const lite = tier === 'lite';
   let renderer;
   try {
@@ -793,6 +793,8 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
 
   const cast = { sheets: onStage('sheets'), beacon: onStage('beacon'), lattice: onStage('lattice'), links: onStage('links') };
   let clock = 0, now = null, born = 0;
+  // The opening star can be put out and lit again (assets/js/story.js).
+  let fire = dark ? 0 : 1, wantFire = fire;
 
   function frame(dt, px, snap = false) {
     clock += dt; born += dt;
@@ -806,7 +808,11 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
 
     // The big bang: a point of light, a breath, then everything at once.
     const bang = clamp((born - 0.35) / 2.6);
-    const grow = now.z < -140 ? now.grow : (1 - Math.pow(1 - bang, 4)) * now.grow;
+    fire += clamp(wantFire - fire, -dt / 1.1, dt / 1.5);
+    // Scrolling on lights it too, so nobody flies past a dark star.
+    const lit = Math.max(1 - Math.pow(1 - fire, 3), clamp(px / (window.innerHeight * 0.5)));
+    const burst = (1 - Math.pow(1 - bang, 4)) * now.grow;
+    const grow = now.z < -140 ? now.grow : burst * lit;
 
     camera.position.set(now.x + pointer.x * 0.55, now.y - pointer.y * 0.4, now.z);
     camera.rotation.set(-pointer.y * 0.018, pointer.x * 0.024, now.roll);
@@ -822,8 +828,8 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     fibre.material.uniforms.uGrow.value = grow;
     board.uniforms.uGrow.value = grow;
     fibre.visible = board.lines.visible = board.nodes.visible = grow > 0.03;
-    const flash = now.z < -140 ? Math.exp(-Math.pow((grow - 0.22) * 9, 2)) * 1.2 : Math.exp(-Math.pow((born - 0.6) * 3.2, 2)) * 2.2;
-    core.material.uniforms.uA.value = 0.62 + grow * 0.3 + flash;
+    const flash = now.z < -140 ? Math.exp(-Math.pow((grow - 0.22) * 9, 2)) * 1.2 : dark ? Math.exp(-Math.pow((lit - 0.3) * 6, 2)) * 1.6 : Math.exp(-Math.pow((born - 0.6) * 3.2, 2)) * 2.2;
+    core.material.uniforms.uA.value = 0.62 * mix(0.16, 1, lit) + grow * 0.3 + flash;
     core.scale.setScalar(mix(0.34, 1, grow) + flash * 0.4);
     const g = mix(0.16, 1, 1 - Math.pow(1 - clamp(grow * 1.6), 3));
     gem.scale.setScalar(g);
@@ -831,7 +837,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
 
     motes.visible = now.z > -100 && lead !== 'spark';
     motes.material.uniforms.uM.value = lead === 'words' ? Math.min(now.m, (now.m > 2 ? 2 : 1) + ease(clamp((born - 0.9) / 1.8))) : now.m;
-    motes.material.uniforms.uGrow.value = now.z < -140 ? 1 : grow;
+    motes.material.uniforms.uGrow.value = now.z < -140 ? 1 : burst;
 
     sheets.visible = cast.sheets && near(Z.sheets); beacon.visible = cast.beacon && near(Z.beacon); lattice.visible = cast.lattice && near(Z.lattice); links.visible = cast.links && near(Z.links);
     if (sheets.visible) {
@@ -926,7 +932,8 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
 
   return {
     // Render one exact moment: seconds since arrival, at the current scroll.
-    still(seconds) { cancelAnimationFrame(raf); clock = born = seconds; frame(0, window.scrollY, true); },
+    still(seconds) { cancelAnimationFrame(raf); clock = born = seconds; fire = wantFire; frame(0, window.scrollY, true); },
+    ignite(v) { wantFire = v; },
     get state() { return { rung, scale, inner, ...now }; },
   };
 }
