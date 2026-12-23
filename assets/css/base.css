@@ -88,8 +88,8 @@
   --sp-md:  clamp(1.5rem, 1.32rem + 0.90vw, 2.25rem);
   --sp-lg:  clamp(2.25rem, 1.86rem + 1.95vw, 4rem);
   --sp-xl:  clamp(3.5rem, 2.50rem + 5.00vw, 7rem);
-  --sp-2xl: clamp(5rem, 3.00rem + 10.00vw, 11rem);
-  --sp-3xl: clamp(7rem, 4.00rem + 15.00vw, 16rem);
+  --sp-2xl: clamp(4.5rem, 2.75rem + 7.5vw, 9rem);
+  --sp-3xl: clamp(6rem, 3.5rem + 11vw, 13rem);
 
   /* Structure */
   --gutter:    clamp(1.25rem, 0.80rem + 2.25vw, 3.5rem);
@@ -252,7 +252,23 @@ strong, b { font-weight: 600; color: var(--text); }
 
 .text-muted { color: var(--text-muted); }
 .text-soft  { color: var(--text-soft); }
+.text-sm    { font-size: var(--fs-sm); }
 .nowrap     { white-space: nowrap; }
+
+/* A link inside running text: always underlined, so it never relies on
+   colour alone to be found. */
+.link-inline {
+  color: var(--circuit);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, var(--circuit) 50%, transparent);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.link-inline:hover { color: var(--ivory); text-decoration-color: currentColor; }
+
+/* The heading at the top of a side panel */
+.panel-title { color: var(--ivory); }
 
 /* --- Scroll-reveal primitives ------------------------------------------ */
 

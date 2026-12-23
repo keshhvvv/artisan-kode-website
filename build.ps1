@@ -58,15 +58,19 @@ $NAV = @(
     @{ Key = 'contact';  Label = 'Contact';  Url = '/contact.html'  }
 )
 
-# Extra entries that only appear in the mobile drawer
-$DRAWER_EXTRA = @(
-    @{ Key = 'check';          Label = 'Free AI Presence Check'; Url = '/ai-presence-check.html'        }
-    @{ Key = 'web-dev';        Label = 'Web Development';        Url = '/web-development.html'          }
-    @{ Key = 'ai-presence';    Label = 'AI Presence';            Url = '/ai-presence.html'              }
-    @{ Key = 'ai-search';      Label = 'AI Search Optimisation'; Url = '/ai-search-optimisation.html'   }
-    @{ Key = 'ai-automations'; Label = 'AI Automations';         Url = '/ai-automations.html'           }
-    @{ Key = 'gurugram';       Label = 'Gurgaon';                Url = '/gurugram.html'                 }
-    @{ Key = 'noida';          Label = 'Noida';                  Url = '/noida.html'                    }
+# Smaller groups under the main links in the mobile drawer. The free check
+# is left out here: the drawer already ends with a button for it.
+$DRAWER_GROUPS = @(
+    @{ Title = 'Services'; Items = @(
+        @{ Key = 'web-dev';        Label = 'Web development';        Url = '/web-development.html'        }
+        @{ Key = 'ai-presence';    Label = 'AI presence';            Url = '/ai-presence.html'            }
+        @{ Key = 'ai-search';      Label = 'AI search optimisation'; Url = '/ai-search-optimisation.html' }
+        @{ Key = 'ai-automations'; Label = 'AI automations';         Url = '/ai-automations.html'         }
+    ) }
+    @{ Title = 'Where we work'; Items = @(
+        @{ Key = 'gurugram'; Label = 'Gurgaon'; Url = '/gurugram.html' }
+        @{ Key = 'noida';    Label = 'Noida';   Url = '/noida.html'    }
+    ) }
 )
 
 # slug = changefreq, priority. Pages absent from this table stay out of the
@@ -147,15 +151,27 @@ function Get-NavHtml {
 
 function Get-DrawerHtml {
     param([string]$Active)
-    $items = @($NAV) + @($DRAWER_EXTRA)
-    $n = 0
-    $rows = foreach ($item in $items) {
-        $n++
+    $rows = foreach ($item in $NAV) {
         $cur = ''
         if ($item.Key -eq $Active) { $cur = ' aria-current="page"' }
-        '<li><a href="{0}"{1}>{2}<span>{3:d2}</span></a></li>' -f $item.Url, $cur, $item.Label, $n
+        '<li><a href="{0}"{1}>{2}</a></li>' -f $item.Url, $cur, $item.Label
     }
     return ($rows -join "`n            ")
+}
+
+function Get-DrawerGroupsHtml {
+    param([string]$Active)
+    $n = 0
+    $groups = foreach ($group in $DRAWER_GROUPS) {
+        $n++
+        $links = foreach ($item in $group.Items) {
+            $cur = ''
+            if ($item.Key -eq $Active) { $cur = ' aria-current="page"' }
+            '<li><a href="{0}"{1}>{2}</a></li>' -f $item.Url, $cur, $item.Label
+        }
+        ('<div class="drawer__group"><p class="drawer__title" id="drawer-g{0}">{1}</p><ul aria-labelledby="drawer-g{0}">{2}</ul></div>' -f $n, $group.Title, ($links -join ''))
+    }
+    return ($groups -join "`n      ")
 }
 
 function Get-Crumbs {
@@ -361,6 +377,17 @@ function Build-Page {
                else { 'index, follow, max-image-preview:large, max-snippet:-1' }
 
     $out = $Shell.Replace('{{content}}', $frag.Body)
+
+    # Shared blocks: {{> name}} in a page is replaced by _src\partials\name.html,
+    # so a piece used on several pages (the sample report) is written once.
+    $out = [System.Text.RegularExpressions.Regex]::Replace($out, '\{\{>\s*([\w-]+)\s*\}\}',
+        [System.Text.RegularExpressions.MatchEvaluator] {
+            param($m)
+            $partial = Join-Path (Join-Path $src 'partials') ($m.Groups[1].Value + '.html')
+            if (-not (Test-Path $partial)) { throw "Missing partial: $partial" }
+            return ([System.IO.File]::ReadAllText($partial)).Trim()
+        })
+
     $swaps = [ordered]@{
         '{{lang}}'         = 'en-IN'
         '{{title}}'        = (ConvertTo-HtmlText $fullTitle)
@@ -373,6 +400,7 @@ function Build-Page {
         '{{body_class}}'   = $bodyClass
         '{{nav}}'          = (Get-NavHtml   -Active $navKey)
         '{{drawer}}'       = (Get-DrawerHtml -Active $navKey)
+        '{{drawer_groups}}' = (Get-DrawerGroupsHtml -Active $navKey)
         '{{crumbs}}'       = (Get-CrumbsHtml -Trail $trail)
         '{{schema}}'       = (Get-SchemaJson -Meta $meta -Slug $slug -Trail $trail)
         '{{year}}'         = (Get-Date).Year.ToString()

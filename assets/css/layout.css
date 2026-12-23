@@ -12,8 +12,14 @@
   padding-inline: var(--gutter);
 }
 
-.shell--narrow { max-width: 68rem; }
-.shell--tight  { max-width: 54rem; }
+/* Narrow columns keep the page's left edge: the container stays full width
+   and only its content is held to the narrower measure, so a short column
+   never floats off-centre against the headings above it. */
+.shell--narrow > * { max-width: 62rem; }
+.shell--tight  > * { max-width: 50rem; }
+/* …but running text keeps its own reading measure inside them */
+.shell--narrow > .prose,
+.shell--tight  > .prose { max-width: var(--max-text); }
 
 /* Full-bleed escape hatch inside a centred column */
 .bleed {
@@ -305,10 +311,33 @@ section { position: relative; }
 .drawer__list a:hover,
 .drawer__list a[aria-current='page'] { color: var(--ivory); }
 
-.drawer__list a span {
-  font-size: var(--fs-micro);
-  color: var(--text-faint);
+/* The service pages and cities, smaller, in two columns under the main links */
+.drawer__groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-md);
+  max-width: 34rem;
+  width: 100%;
+  margin: var(--sp-md) auto 0;
+  opacity: 0;
+  transition: opacity 520ms var(--ease-out) 320ms;
 }
+
+.drawer.is-open .drawer__groups { opacity: 1; }
+
+.drawer__title { font-size: var(--fs-micro); color: var(--text-faint); margin-bottom: 0.25rem; }
+
+.drawer__group a {
+  display: block;
+  padding-block: 0.55rem;
+  font-size: var(--fs-base);
+  color: var(--text-muted);
+  transition: color 200ms;
+}
+
+.drawer__group a:hover,
+.drawer__group a[aria-current='page'] { color: var(--ivory); }
+
 
 .drawer__foot {
   margin-top: var(--sp-lg);
@@ -357,7 +386,7 @@ body.is-locked { overflow: hidden; }
 .footer__col:nth-of-type(3) { grid-column: 8 / 10; }
 .footer__col:nth-of-type(4) { grid-column: 10 / 13; }
 
-.footer__col h4 {
+.footer__title {
   font-family: var(--font-body);
   letter-spacing: 0;
   font-size: var(--fs-micro);
@@ -366,7 +395,17 @@ body.is-locked { overflow: hidden; }
   margin-bottom: var(--sp-sm);
 }
 
-.footer__col ul { display: grid; gap: 0.6rem; }
+.footer__col ul { display: grid; gap: 0.1rem; }
+
+.footer__col a { display: inline-block; padding-block: 0.3rem; }
+.footer__col li:not(:has(a)) { padding-block: 0.3rem; }
+
+/* Thumb-sized rows on phones */
+@media (max-width: 699px) {
+  .footer__col a { padding-block: 0.6rem; }
+  .footer__col li:not(:has(a)) { padding-block: 0.45rem; }
+  .brand { min-height: 44px; }
+}
 
 .footer__col a,
 .footer__col li {
@@ -408,9 +447,10 @@ body.is-locked { overflow: hidden; }
 .footer__bottom nav {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--sp-sm) var(--sp-md);
+  gap: 0 var(--sp-md);
 }
 
+.footer__bottom a { display: inline-block; padding-block: 0.55rem; }
 .footer__bottom a:hover { color: var(--circuit); }
 
 @media (max-width: 960px) {

@@ -300,23 +300,6 @@ function initDrawer() {
   });
 }
 
-/* --- Card sheen ----------------------------------------------------------- */
-
-function initSheen() {
-  if (!canHover.matches || reduced.matches) return;
-
-  const cards = $$('.card');
-  if (!cards.length) return;
-
-  cards.forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
-      card.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
-    }, { passive: true });
-  });
-}
-
 /* --- Magnetic buttons ------------------------------------------------------ */
 
 function initMagnetic() {
@@ -602,7 +585,6 @@ function boot() {
   initNav();
   initDrawer();
   initReveals();
-  initSheen();
   initMagnetic();
   initFaq();
   initReader();

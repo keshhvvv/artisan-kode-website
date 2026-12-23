@@ -6,6 +6,9 @@ optimisation and AI automations for businesses in Gurgaon and Noida.
 No domain has been bought. The site is prepared for a free
 temporary Hostinger address. See [Before it goes live](#before-it-goes-live).
 
+**Direction in progress:** Artisan Kode is becoming a consulting-led AI
+presence platform. See `BRAND-DIRECTION.md` before changing copy or prices.
+
 ---
 
 ## Run it
@@ -49,7 +52,8 @@ Only these: the 16 generated site pages (`index.html`, `services.html`,
 `favicon.ico`, `site.webmanifest`, `.htaccess`, `robots.txt`, `sitemap.xml`
 and `llms.txt`.
 
-Leave out everything else: `_src/`, the `.ps1` scripts, this file, and the
+Leave out everything else: `_src/`, the `.ps1` scripts, this file,
+`BRAND-DIRECTION.md`, and the
 brand kit sitting in the root (`README.md`, `artisan-kode-tokens.css`,
 `animated/`, `card/`, `icons/`, `logo/`, `print/`, `social/`, `web/`, the
 `star-network-anatomy*` files and the `.py` scripts). Do **not** upload "every
@@ -64,6 +68,9 @@ brand kit, not the site.
 _src/
   shell.html        the one page template everything is wrapped in
   pages/*.html      page content + front matter (title, description, ...)
+  partials/*.html   blocks shared by several pages; {{> name}} in a page
+                    pulls in partials/name.html (report.html is the sample
+                    AI Presence Check write-up on the home and check pages)
   schema/*.json     extra schema.org nodes, spliced into that page's @graph
   llms.txt          plain-language summary for AI tools
 assets/
@@ -294,3 +301,22 @@ are tinted with the same palette:
 
 Add `?glass=full`, `?glass=lite` or `?glass=none` to any address to preview
 each quality level.
+
+### Page pieces worth knowing
+
+- **Sample report** (`_src/partials/report.html`, `.report` in components.css):
+  the free check's write-up as a sheet of the brand's paper, for a made-up
+  clinic. It must keep its caption, "An illustration of the write-up, not a
+  real client."
+- **Hero rail** (`.hero__rail`): the four services along the foot of the home
+  hero, from tablet width up.
+- **First step** (`.first-step`): the free check, set apart above the paid
+  packages on the plans page.
+- **Tables that restack on phones**: give the table `class="table table--stack"`
+  and `style="--cols:N"`, and give every data cell a `data-label` naming its
+  column. Under 640px each row becomes a small labelled card.
+- **Phone menu**: the five main pages large, then the service pages and the
+  two cities in two small groups. Both lists are set in `build.ps1`
+  (`$NAV`, `$DRAWER_GROUPS`).
+- **Narrow columns** (`.shell--narrow`, `.shell--tight`) keep the page's left
+  edge; text blocks inside them keep their own reading width.
