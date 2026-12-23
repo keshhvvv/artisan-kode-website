@@ -4,6 +4,10 @@ What people ask before they hire us, with the answers we would give across a tab
 
 ## Before you start
 
+### What is Artisan Kode?
+
+Artisan Kode is an AI presence partner for businesses worldwide, based in Gurugram, India. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and we are not connected with other companies that have similar names.
+
 ### What does the free AI Presence Check actually involve?
 
 It is called the Lens Snapshot. A person picks three questions your customers would really ask, puts them to ChatGPT and Gemini, and sends you screenshots of the answers with a short note on what stands out. It is free, and there is no obligation.
