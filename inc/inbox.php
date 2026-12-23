@@ -10,6 +10,7 @@
 
 const HOSTS = ['artisankode.com', '127.0.0.1', 'localhost'];
 const KEEP_DAYS = 365;          // what the privacy notice promises
+const INBOX = 'hello@artisankode.com';   // told when an enquiry arrives
 
 ini_set('display_errors', '0');
 header('Cache-Control: no-store');
@@ -70,6 +71,25 @@ function hits(string $kind, int $seconds, ?string $who = null): int {
 
 function hit(string $kind): void {
     run('INSERT INTO hits (kind, who, at) VALUES (?, ?, ?)', [$kind, visitor(), time()]);
+}
+
+/*
+ * Tells the inbox that an enquiry came in. The web server sends it, so no mailbox
+ * password is needed. It names who wrote and leaves the rest on the private page,
+ * where old enquiries delete themselves. A failure never loses the enquiry.
+ */
+function tell(string $form, string $name, string $business): void {
+    $who = $business === '' ? $name : "$name, $business";
+    $what = $form === 'check' ? 'Free check request' : 'New enquiry';
+    $text = "$what from $who.\n\nRead it and reply within 24 hours:\nhttps://artisankode.com/enquiries\n";
+    $sent = @mail(INBOX, mb_encode_mimeheader("$what: $who", 'UTF-8', 'B', "\r\n", 9), chunk_split(base64_encode($text)), [
+        'From' => 'Artisan Kode website <' . INBOX . '>',
+        'MIME-Version' => '1.0',
+        'Content-Type' => 'text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding' => 'base64',
+        'Auto-Submitted' => 'auto-generated',
+    ], '-f' . INBOX);
+    if (!$sent) { error_log('enquiry saved, but the alert email was not sent'); }
 }
 
 /* A request that changes something has to come from this website's own pages. */
