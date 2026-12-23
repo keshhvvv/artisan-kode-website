@@ -267,11 +267,11 @@ function dust(count, narrow, time, rnd, own) {
   g.setAttribute('aFar', new T.BufferAttribute(d, 3));
   g.setAttribute('aR', new T.BufferAttribute(r, 4));
   const m = new T.ShaderMaterial({
-    uniforms: { uT: time, uM: { value: 0 }, uPx: { value: 1 }, uGrow: { value: 0 }, uFit: { value: narrow ? 1.35 : 1 } },
+    uniforms: { uT: time, uM: { value: 0 }, uPx: { value: 1 }, uGrow: { value: 0 }, uShow: { value: 1 }, uFit: { value: narrow ? 1.35 : 1 } },
     transparent: true, depthWrite: false, blending: T.AdditiveBlending,
     vertexShader: /* glsl */`
       attribute vec3 aPix, aWord, aFar; attribute vec4 aR;
-      uniform float uT, uM, uPx, uGrow, uFit; varying vec3 vC;
+      uniform float uT, uM, uPx, uGrow, uShow, uFit; varying vec3 vC;
       vec3 swirl(vec3 p, float k) {
         return vec3(sin(p.y * .9 + uT * .5 + k), cos(p.x * .7 - uT * .4 + k * 1.7), sin(p.x * .8 + p.y * .6 + uT * .3)) ;
       }
@@ -304,7 +304,7 @@ function dust(count, narrow, time, rnd, own) {
         c *= 1. + fly * 2.;
         float size = mix(.013 + pow(aR.w, 7.) * .045, .036 * uFit, m1); size = mix(size, .024 * uFit, m2); size = mix(size, .012 + pow(aR.w, 6.) * .04, m3);
         float s = uPx * size / dist;
-        vC = c * clamp(s / 1.4, .05, 1.) * smoothstep(.4, 2.4, dist) * smoothstep(46., 22., dist);
+        vC = c * clamp(s / 1.4, .05, 1.) * smoothstep(.4, 2.4, dist) * smoothstep(46., 22., dist) * uShow;
         gl_PointSize = max(s, 1.4);
         gl_Position = projectionMatrix * v;
       }`,
@@ -434,7 +434,7 @@ const lit = (color, power) => { const c = hex(color).multiplyScalar(power); retu
 
 /* --- The world ----------------------------------------------------------------- */
 
-export function mountWorld(canvas, { tier = 'full', root = document, dark = false } = {}) {
+export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   const lite = tier === 'lite';
   let renderer;
   try {
@@ -494,6 +494,36 @@ export function mountWorld(canvas, { tier = 'full', root = document, dark = fals
     motesNarrow = narrow();
     motes = dust(lite ? 13000 : 32000, motesNarrow, time, seeded(77), spelled);
     light.add(motes);
+  }
+
+  /* The home page opens on a night sky: a few small stars cut like the brand's. */
+  let glints = null;
+  if (!lead && root.querySelector('[data-stop="star"]')) {
+    const own = seeded(41), n = 210, pos = new Float32Array(n * 3), r = new Float32Array(n * 2);
+    for (let i = 0; i < n; i++) {
+      // Two in three keep to a band that rises to the right, as the Milky Way does.
+      const band = i % 3 > 0, x = (own() - 0.5) * 34;
+      const y = band ? x * 0.3 + 1.6 + (own() + own() + own() - 1.5) * 4.4 : (own() - 0.5) * 18;
+      pos.set([x, y, -14 + own() * 15], i * 3);
+      r.set([own(), band ? own() * 0.86 : own()], i * 2);
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(pos, 3));
+    g.setAttribute('aR', new T.BufferAttribute(r, 2));
+    glints = new T.Points(g, new T.ShaderMaterial({
+      uniforms: { uPx: board.uniforms.uPx, uT: time, uGlow: { value: 0 }, uIn: { value: 0 } }, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
+      vertexShader: `attribute vec2 aR; uniform float uPx, uT, uGlow, uIn; varying vec3 vC;
+        void main(){ vec3 p = position + vec3(sin(uT * .05 + aR.x * 40.) * .35, cos(uT * .04 + aR.y * 40.) * .25, 0.);
+          vec4 v = modelViewMatrix * vec4(p, 1.); float d = -v.z;
+          float beat = .5 + .5 * sin(uT * (.35 + aR.y * .7) + aR.x * 60.);
+          vC = mix(vec3(1., .84, .72), vec3(.88, .80, 1.), step(.55, aR.x)) * (.22 + .78 * beat * beat) * mix(.55, 1.15, uGlow) * uIn * smoothstep(2., 6., d);
+          gl_PointSize = clamp(uPx * (.12 + pow(aR.y, 5.) * .5) * mix(.85, 1.15, uGlow) / d, 5., 90.); gl_Position = projectionMatrix * v; }`,
+      fragmentShader: `varying vec3 vC; void main(){ vec2 q = abs(gl_PointCoord * 2. - 1.);
+          float ray = max(0., 1. - q.x * 9. - q.y) + max(0., 1. - q.y * 9. - q.x), r = length(q);
+          gl_FragColor = vec4(vC * (ray * 1.1 + smoothstep(.16, 0., r) + pow(max(0., 1. - r), 3.) * .1), 1.); }`,
+    }));
+    glints.frustumCulled = false;
+    light.add(glints);
   }
 
   /* A thin, still sky the whole way along, so there is always depth to fly through. */
@@ -735,8 +765,8 @@ export function mountWorld(canvas, { tier = 'full', root = document, dark = fals
       add(b.top + b.h * 1.6, { ...past, z: past.z - 4 });
       if (last > b.top + b.h * 1.7) add(last, { z: -152, m: 3, dim: 0.5, grow: 0 });
     } else if (hero) {
-    add(0, slim ? { z: 19, sy: 0.3 } : { z: 13, sx: 0.36, sy: 0.3 });
-    add(hero.top + hero.h * 0.45, slim ? { z: 13, sy: 0.24, roll: 0.05 } : { z: 8.4, sx: 0.22, sy: 0.16, roll: 0.08 });
+    add(0, { z: 13 });
+    add(hero.top + hero.h * 0.45, { z: 8.4, roll: 0.05 });
     }
     if (why) {
       const d = slim ? 23 : 13.5;
@@ -793,8 +823,9 @@ export function mountWorld(canvas, { tier = 'full', root = document, dark = fals
 
   const cast = { sheets: onStage('sheets'), beacon: onStage('beacon'), lattice: onStage('lattice'), links: onStage('links') };
   let clock = 0, now = null, born = 0;
-  // The opening star can be put out and lit again (assets/js/story.js).
-  let fire = dark ? 0 : 1, wantFire = fire;
+  // The home page opens on a quiet sky that brightens once in each round of the
+  // story in front of it (assets/js/story.js).
+  let glow = 0, wantGlow = 0;
 
   function frame(dt, px, snap = false) {
     clock += dt; born += dt;
@@ -808,11 +839,8 @@ export function mountWorld(canvas, { tier = 'full', root = document, dark = fals
 
     // The big bang: a point of light, a breath, then everything at once.
     const bang = clamp((born - 0.35) / 2.6);
-    fire += clamp(wantFire - fire, -dt / 1.1, dt / 1.5);
-    // Scrolling on lights it too, so nobody flies past a dark star.
-    const lit = Math.max(1 - Math.pow(1 - fire, 3), clamp(px / (window.innerHeight * 0.5)));
     const burst = (1 - Math.pow(1 - bang, 4)) * now.grow;
-    const grow = now.z < -140 ? now.grow : burst * lit;
+    const grow = now.z < -140 ? now.grow : burst;
 
     camera.position.set(now.x + pointer.x * 0.55, now.y - pointer.y * 0.4, now.z);
     camera.rotation.set(-pointer.y * 0.018, pointer.x * 0.024, now.roll);
@@ -823,19 +851,28 @@ export function mountWorld(canvas, { tier = 'full', root = document, dark = fals
 
     star.position.z = now.z < -140 ? Z.end : Z.star;
     const near = (z, ahead = 30) => z < now.z + 3.5 && z > now.z - ahead;
-    star.visible = near(star.position.z, 34) || Math.abs(now.z) < 9;
+    star.visible = (near(star.position.z, 34) || Math.abs(now.z) < 9) && !(glints && now.z > -100);
     star.rotation.set(Math.sin(clock * 0.16) * 0.05, Math.sin(clock * 0.12) * 0.1, clock * 0.008);
     fibre.material.uniforms.uGrow.value = grow;
     board.uniforms.uGrow.value = grow;
     fibre.visible = board.lines.visible = board.nodes.visible = grow > 0.03;
-    const flash = now.z < -140 ? Math.exp(-Math.pow((grow - 0.22) * 9, 2)) * 1.2 : dark ? Math.exp(-Math.pow((lit - 0.3) * 6, 2)) * 1.6 : Math.exp(-Math.pow((born - 0.6) * 3.2, 2)) * 2.2;
-    core.material.uniforms.uA.value = 0.62 * mix(0.16, 1, lit) + grow * 0.3 + flash;
+    const flash = now.z < -140 ? Math.exp(-Math.pow((grow - 0.22) * 9, 2)) * 1.2 : Math.exp(-Math.pow((born - 0.6) * 3.2, 2)) * 2.2;
+    core.material.uniforms.uA.value = 0.62 + grow * 0.3 + flash;
     core.scale.setScalar(mix(0.34, 1, grow) + flash * 0.4);
     const g = mix(0.16, 1, 1 - Math.pow(1 - clamp(grow * 1.6), 3));
     gem.scale.setScalar(g);
     gem.rotation.set(0.1 + Math.sin(clock * 0.3) * 0.12 + pointer.y * 0.2, 0.12 + Math.sin(clock * 0.21) * 0.3 + pointer.x * 0.35, 0);
 
-    motes.visible = now.z > -100 && lead !== 'spark';
+    // On the home page the dust only gathers as the visitor scrolls to the words.
+    const show = glints ? clamp((px / window.innerHeight - 0.4) / 0.8) : 1;
+    motes.visible = now.z > -100 && lead !== 'spark' && show > 0;
+    motes.material.uniforms.uShow.value = show;
+    if (glints) {
+      glow += clamp(wantGlow - glow, -dt / 1.2, dt / 1.6);
+      glints.visible = now.z > -30;
+      glints.material.uniforms.uGlow.value = ease(glow);
+      glints.material.uniforms.uIn.value = ease(clamp(born / 1.2));
+    }
     motes.material.uniforms.uM.value = lead === 'words' ? Math.min(now.m, (now.m > 2 ? 2 : 1) + ease(clamp((born - 0.9) / 1.8))) : now.m;
     motes.material.uniforms.uGrow.value = now.z < -140 ? 1 : burst;
 
@@ -932,8 +969,8 @@ export function mountWorld(canvas, { tier = 'full', root = document, dark = fals
 
   return {
     // Render one exact moment: seconds since arrival, at the current scroll.
-    still(seconds) { cancelAnimationFrame(raf); clock = born = seconds; fire = wantFire; frame(0, window.scrollY, true); },
-    ignite(v) { wantFire = v; },
+    still(seconds) { cancelAnimationFrame(raf); clock = born = seconds; glow = wantGlow; frame(0, window.scrollY, true); },
+    brighten(v) { wantGlow = v; },
     get state() { return { rung, scale, inner, ...now }; },
   };
 }

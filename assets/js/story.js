@@ -1,7 +1,8 @@
 /* ==========================================================================
    Artisan Kode — The opening story
    A silent loop above the home headline. Someone asks an AI for a local
-   business and one is left out. We see why, its facts are put right, the star lights.
+   business and one is left out. We see why, its facts are put right, and the sky
+   behind brightens.
 
    It is drawn here and not in the HTML, so that no crawler or screen reader
    takes the invented businesses for real ones. It never shows the business being
@@ -52,8 +53,7 @@ const STORIES = [
 const BEATS = [[0, 'ask'], [1.8, 'answer'], [3.4, 'missing'], [5.0, 'why'], [7.0, 'fix'], [12.0, 'rest']];
 const LENGTH = 12.8;
 const TYPED = [0.3, 1.5];
-const LIT = [7.0, 12.0];
-const SHINE = 10; // On a phone the card steps aside here, so the star is seen whole.
+const BRIGHT = [7.0, 12.0];
 
 const el = (tag, cls, text) => {
   const e = document.createElement(tag);
@@ -110,15 +110,14 @@ export function mountStory(scene, { moving = true } = {}) {
   tell(STORIES[part]);
 
   function show() {
-    // On a very short screen the panel has no room (see the CSS): just the lit star.
+    // On a very short screen the panel has no room (see the CSS): just the sky.
     const now = fits ? BEATS.findLast(([from]) => t >= from)[1] : 'fix';
     if (now !== beat) { beat = now; scene.dataset.beat = beat; }
-    scene.classList.toggle('is-shining', t >= SHINE && t < LIT[1]);
     const { question } = STORIES[part];
     const done = Math.min(Math.max((t - TYPED[0]) / (TYPED[1] - TYPED[0]), 0), 1);
     const text = question.slice(0, Math.round(question.length * done));
     if (typed.textContent !== text) typed.textContent = text;
-    window.artisanWorld?.ignite(!fits || (t >= LIT[0] && t < LIT[1]) ? 1 : 0);
+    window.artisanWorld?.brighten(!fits || (t >= BRIGHT[0] && t < BRIGHT[1]) ? 1 : 0);
   }
 
   new ResizeObserver(() => { fits = panel.clientHeight > 0; show(); }).observe(stage);
