@@ -192,6 +192,7 @@ function initNav() {
   const nav = $('.nav');
   if (!nav) return;
 
+  const footer = $('.footer');
   let last = window.scrollY;
   let ticking = false;
 
@@ -203,7 +204,11 @@ function initNav() {
     if (!drawerOpen) {
       // Hide going down past the fold, reveal on any upward move.
       const goingDown = y > last && y > 320;
-      nav.classList.toggle('is-hidden', goingDown);
+      // On a phone the footer fills the screen and has every link, so the bar
+      // stays away there, even when the page bounces at the end.
+      const atFooter = window.innerWidth <= 600 && footer
+        && footer.getBoundingClientRect().top < window.innerHeight * 0.4;
+      nav.classList.toggle('is-hidden', goingDown || atFooter);
     }
 
     last = y;

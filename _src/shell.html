@@ -135,33 +135,32 @@
 <footer class="footer">
   <div class="shell">
     <div class="footer__top">
-      <div class="footer__brand">
-        <p class="lead">A consultancy for businesses everywhere. We check what AI says about your business, fix what it reads, and report back every month.</p>
+      <div class="footer__reach">
         <p class="footer__line">Building your presence in the AI era.</p>
+        <a class="footer__call" href="{{phone_link}}">{{phone}}</a>
+        <!-- email -->
+        <a class="footer__mail" href="mailto:{{email}}">{{email}}</a>
+        <!-- /email -->
       </div>
 
       <div class="footer__col">
-        <h2>What we do</h2>
+        <h2>Services</h2>
         <ul>
           <li><a href="/consulting.html">Consulting</a></li>
-          <li><a href="/build.html">What we build</a></li>
-          <li><a href="/platform.html">Platform</a></li>
-          <li><a href="/how-it-works.html">How it works</a></li>
-          <li><a href="/pricing.html">Pricing</a></li>
-          <li><a href="/ai-presence-check.html">Free AI presence check</a></li>
-        </ul>
-      </div>
-
-      <div class="footer__col">
-        <h2>Inside Build</h2>
-        <ul>
           <li><a href="/web-development.html">Websites</a></li>
           <li><a href="/ai-presence.html">AI presence</a></li>
           <li><a href="/ai-search-optimisation.html">SEO and AI search</a></li>
           <li><a href="/ai-automations.html">Automations</a></li>
+          <li><a href="/platform.html">Platform</a></li>
         </ul>
-        <h2 class="footer__second">Studio</h2>
+      </div>
+
+      <div class="footer__col">
+        <h2>Explore</h2>
         <ul>
+          <li><a href="/build.html">What we build</a></li>
+          <li><a href="/how-it-works.html">How it works</a></li>
+          <li><a href="/pricing.html">Pricing</a></li>
           <li><a href="/about.html">About</a></li>
           <li><a href="/faq.html">FAQ</a></li>
           <li><a href="/contact.html">Contact</a></li>
@@ -169,18 +168,18 @@
       </div>
 
       <div class="footer__col">
-        <h2>Where we work</h2>
+        <h2>Follow</h2>
         <ul>
-          <li>Businesses worldwide</li>
+          {{profile_items}}
         </ul>
-        <h2 class="footer__second">Reach us</h2>
+      </div>
+
+      <div class="footer__col">
+        <h2>Location and hours</h2>
         <ul>
-          <li>{{contact_name}}</li>
-          <li><a href="{{phone_link}}">{{phone}}</a></li>
-          <li>Open 24/7 for queries</li>
           <li>{{street}}</li>
           <li>{{city}}, {{region}} {{postcode}}</li>
-          {{profile_items}}
+          <li>Open 24/7 for queries</li>
         </ul>
       </div>
     </div>
