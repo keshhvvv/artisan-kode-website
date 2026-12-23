@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>Artisan Kode | AI Presence Partner in Gurgaon &amp; Noida</title>
-<meta name="description" content="Your AI presence partner in Gurgaon and Noida. We check what ChatGPT and Gemini say about your business, fix what they read, and track it every month.">
+<title>Artisan Kode | Your AI Presence Partner, Worldwide</title>
+<meta name="description" content="Your AI presence partner, wherever you do business. We check what ChatGPT and Gemini say about your business, fix what they read, and track it every month.">
 <link rel="canonical" href="https://curious-blueviolet-kudu-12.hostingersite.com/">
 
 <meta name="theme-color" content="#06050B">
@@ -13,10 +13,10 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
 <meta property="og:site_name" content="Artisan Kode">
-<meta property="og:locale" content="en_IN">
+<meta property="og:locale" content="en_GB">
 <meta property="og:type" content="website">
 <meta property="og:title" content="When customers ask AI, are you in the answer?">
-<meta property="og:description" content="Your AI presence partner in Gurgaon and Noida. We check what ChatGPT and Gemini say about your business, fix what they read, and track it every month.">
+<meta property="og:description" content="Your AI presence partner, wherever you do business. We check what ChatGPT and Gemini say about your business, fix what they read, and track it every month.">
 <meta property="og:url" content="https://curious-blueviolet-kudu-12.hostingersite.com/">
 <meta property="og:image" content="https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="Artisan Kode">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="When customers ask AI, are you in the answer?">
-<meta name="twitter:description" content="Your AI presence partner in Gurgaon and Noida. We check what ChatGPT and Gemini say about your business, fix what they read, and track it every month.">
+<meta name="twitter:description" content="Your AI presence partner, wherever you do business. We check what ChatGPT and Gemini say about your business, fix what they read, and track it every month.">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -49,7 +49,12 @@
       : q('(max-width: 820px)').matches || weak ? 'lite' : 'full';
   }
   d.dataset.world = tier;
-  d.classList.add('js');
+    d.classList.add('js');
+  /* Prices: rupees in India, US dollars elsewhere. Judged by the device's time zone, so nothing is
+     looked up or sent. If it cannot be told, dollars. For testing, ?currency=inr|usd forces one. */
+  var money = (location.search.match(/[?&]currency=(inr|usd)\b/) || [])[1], zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+  d.dataset.currency = money || (/^Asia\/(Kolkata|Calcutta)$/.test(zone) ? 'inr' : 'usd');
   if (tier !== 'none') d.classList.add('wants-world');
 })(document.documentElement, function (s) { return matchMedia(s); });
 </script>
@@ -62,7 +67,7 @@
       "@type": "ProfessionalService",
       "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation",
       "name": "Artisan Kode",
-      "description": "Artisan Kode is an AI presence partner for local businesses in Gurugram and Noida. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.",
+      "description": "Artisan Kode is an AI presence partner for businesses worldwide. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.",
       "slogan": "Building your presence in the AI era.",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/",
       "logo": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/icon-512.png",
@@ -73,28 +78,14 @@
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Sector 54, Golf Course Road",
-        "addressLocality": "Gurugram",
+        "addressLocality": "Gurgaon",
         "addressRegion": "Haryana",
         "addressCountry": "IN"
       },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "Gurugram"
-        },
-        {
-          "@type": "City",
-          "name": "Noida"
-        },
-        {
-          "@type": "City",
-          "name": "Delhi"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Delhi NCR"
-        }
-      ],
+      "areaServed": {
+        "@type": "Place",
+        "name": "Worldwide"
+      },
       "knowsAbout": [
         "AI presence audits",
         "AI search visibility tracking",
@@ -104,8 +95,8 @@
         "Web development",
         "Business process automation"
       ],
-      "priceRange": "INR 2,499 - 24,999",
-      "currenciesAccepted": "INR",
+      "priceRange": "INR 2,499 - 24,999 in India; USD 99 - 1,799 international",
+      "currenciesAccepted": "INR, USD",
       "paymentAccepted": "Bank transfer, UPI"
     },
     {
@@ -116,21 +107,21 @@
       "publisher": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation"
       },
-      "inLanguage": "en-IN"
+      "inLanguage": "en"
     },
     {
       "@type": "WebPage",
       "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#page",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/",
-      "name": "Artisan Kode | AI Presence Partner in Gurgaon & Noida",
-      "description": "Your AI presence partner in Gurgaon and Noida. We check what ChatGPT and Gemini say about your business, fix what they read, and track it every month.",
+      "name": "Artisan Kode | Your AI Presence Partner, Worldwide",
+      "description": "Your AI presence partner, wherever you do business. We check what ChatGPT and Gemini say about your business, fix what they read, and track it every month.",
       "isPartOf": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#website"
       },
       "about": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation"
       },
-      "inLanguage": "en-IN"
+      "inLanguage": "en"
     },
     {
       "@type": "FAQPage",
@@ -182,94 +173,255 @@
         "@type": "Offer",
         "name": "Lens Snapshot",
         "description": "Three questions a customer would really ask, put to ChatGPT and Gemini, with screenshots of the answers and a short note.",
-        "price": "0",
-        "priceCurrency": "INR",
         "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html",
-        "availability": "https://schema.org/InStock"
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "0",
+            "priceCurrency": "INR",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "0",
+            "priceCurrency": "USD",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       },
       {
         "@type": "Offer",
         "name": "Lens Audit",
-        "description": "Forty customer questions on Google, ChatGPT, Gemini and Perplexity, compared with rivals, with the sites the answers draw on, wrong facts traced to their source and a written 90-day plan. The fee comes off a build started within 30 days.",
-        "price": "9999",
-        "priceCurrency": "INR",
+        "description": "Forty customer questions on Google, ChatGPT, Gemini and Perplexity, compared with rivals, with the sites the answers draw on, wrong facts traced to their source and a written 90-day plan. The fee comes off Launch Setup or Launch Plus started within 30 days.",
         "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#lens-audit",
-        "availability": "https://schema.org/InStock"
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "9999",
+            "priceCurrency": "INR",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "499",
+            "priceCurrency": "USD",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       },
       {
         "@type": "Offer",
         "name": "Launch Basics",
         "description": "Google Business Profile claimed, verified and completed, with the right categories, services, hours and areas.",
-        "price": "7999",
-        "priceCurrency": "INR",
         "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#launch-basics",
-        "availability": "https://schema.org/InStock"
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "7999",
+            "priceCurrency": "INR",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "349",
+            "priceCurrency": "USD",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       },
       {
         "@type": "Offer",
         "name": "Launch Setup",
         "description": "Google profile, a way to ask for reviews, consistent listings, a one-page website AI can read or the same work on an existing site, structured data, and a recheck after 30 days.",
-        "price": "14999",
-        "priceCurrency": "INR",
         "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#launch-setup",
-        "availability": "https://schema.org/InStock"
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "14999",
+            "priceCurrency": "INR",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "899",
+            "priceCurrency": "USD",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       },
       {
         "@type": "Offer",
         "name": "Launch Plus",
         "description": "Everything in Launch Setup with a website of up to five pages, more listings, an enquiry form and a WhatsApp button.",
-        "price": "24999",
-        "priceCurrency": "INR",
         "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#launch-plus",
-        "availability": "https://schema.org/InStock"
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "24999",
+            "priceCurrency": "INR",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "1799",
+            "priceCurrency": "USD",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       },
       {
         "@type": "Offer",
         "name": "Orbit Watch",
         "description": "Monthly report on how a business shows up in ChatGPT and Gemini answers: 15 questions, 3 rivals. No fixes included.",
-        "price": "2499",
-        "priceCurrency": "INR",
         "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#orbit-watch",
         "availability": "https://schema.org/InStock",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "2499",
-          "priceCurrency": "INR",
-          "unitCode": "MON",
-          "valueAddedTaxIncluded": false
-        }
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "2499",
+            "priceCurrency": "INR",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "99",
+            "priceCurrency": "USD",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       },
       {
         "@type": "Offer",
         "name": "Orbit Partner",
         "description": "Weekly tracking of 25 questions on ChatGPT and Gemini against 5 rivals, a monthly report and call, and four fixes a month.",
-        "price": "4999",
-        "priceCurrency": "INR",
         "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#orbit-partner",
         "availability": "https://schema.org/InStock",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "4999",
-          "priceCurrency": "INR",
-          "unitCode": "MON",
-          "valueAddedTaxIncluded": false
-        }
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "4999",
+            "priceCurrency": "INR",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "349",
+            "priceCurrency": "USD",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       },
       {
         "@type": "Offer",
         "name": "Orbit Growth",
         "description": "Everything in Orbit Partner for up to two locations: 50 questions, two new website pages a month, ongoing listings work and a WhatsApp enquiry assistant.",
-        "price": "9999",
-        "priceCurrency": "INR",
         "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#orbit-growth",
         "availability": "https://schema.org/InStock",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "9999",
-          "priceCurrency": "INR",
-          "unitCode": "MON",
-          "valueAddedTaxIncluded": false
-        }
+        "priceSpecification": [
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "9999",
+            "priceCurrency": "INR",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Country",
+              "name": "India"
+            },
+            "name": "India price"
+          },
+          {
+            "@type": "UnitPriceSpecification",
+            "price": "699",
+            "priceCurrency": "USD",
+            "unitCode": "MON",
+            "valueAddedTaxIncluded": false,
+            "eligibleRegion": {
+              "@type": "Place",
+              "name": "Everywhere outside India"
+            },
+            "name": "International price"
+          }
+        ]
       }
     ]
   }
@@ -331,13 +483,12 @@
   </nav>
   <div class="drawer__groups">
     <div class="drawer__group"><p class="drawer__title" id="drawer-g1">Inside Build</p><ul aria-labelledby="drawer-g1"><li><a href="/web-development.html">Websites</a></li><li><a href="/ai-presence.html">AI presence</a></li><li><a href="/ai-search-optimisation.html">SEO and AI search</a></li><li><a href="/ai-automations.html">Automations</a></li></ul></div>
-    <div class="drawer__group"><p class="drawer__title" id="drawer-g2">Where we work</p><ul aria-labelledby="drawer-g2"><li><a href="/gurugram.html">Gurgaon</a></li><li><a href="/noida.html">Noida</a></li></ul></div>
   </div>
   <div class="drawer__foot">
     <a class="btn btn--primary btn--block" href="/ai-presence-check.html">
       <span class="btn__label">Book your free AI presence check</span>
     </a>
-    <p class="form__note">Sector 54, Golf Course Road, Gurugram</p>
+    <p class="form__note">Sector 54, Golf Course Road, Gurgaon, India</p>
   </div>
 </div>
 
@@ -354,7 +505,7 @@
       </h1>
       <div class="arrive__foot">
         <p class="lead">
-          Artisan Kode is your AI presence partner in Gurgaon and Noida. We
+          Artisan Kode is your AI presence partner, wherever you do business. We
           check what ChatGPT and Gemini say about your business, fix what they
           read, and keep an eye on it every month.
         </p>
@@ -455,11 +606,10 @@
         <h3>Lens Audit</h3>
         <p class="lead-offer__why">The full picture, and a plan you can act on.</p>
         <p>Forty customer questions put to Google, ChatGPT, Gemini and
-        Perplexity, your rivals side by side, and a written 90-day plan. Start a
-        build within 30 days and the fee comes off its price.</p>
+        Perplexity, your rivals side by side, and a written 90-day plan. Start Launch Setup or Launch Plus within 30 days and the fee comes off its price.</p>
         <p><a class="quiet" href="/pricing.html#lens-audit">Everything it includes</a></p>
       </div>
-      <p class="lead-offer__cost">₹9,999</p>
+      <p class="lead-offer__cost"><data class="cur cur--usd" value="499">$499</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="9999">₹9,999</data><small class="cur-both">)</small></p>
     </div>
 
     <div class="others">
@@ -471,17 +621,17 @@
       <a href="/pricing.html#build">
         <h3>Launch builds</h3>
         <p>Google profile, reviews, listings and a website AI can read. Three sizes.</p>
-        <p class="cost"><small>from</small> ₹7,999</p>
+        <p class="cost"><small>from</small> <data class="cur cur--usd" value="349">$349</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="7999">₹7,999</data><small class="cur-both">)</small></p>
       </a>
       <a href="/pricing.html#platform">
         <h3>Orbit monthly</h3>
         <p>Your AI answers tracked, with a one-page report every month. Fixes included from Orbit Partner up.</p>
-        <p class="cost"><small>from</small> ₹2,499 <small>a month</small></p>
+        <p class="cost"><small>from</small> <data class="cur cur--usd" value="99">$99</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="2499">₹2,499</data><small class="cur-both">)</small> <small>a month</small></p>
       </a>
     </div>
 
     <p class="price__note">
-      Builds and audits are paid 50% to start and 50% at handover. GST is added
+      Builds and audits are paid 50% to start and 50% at handover. Tax is added
       where it applies. <a class="quiet" href="/pricing.html">Compare every plan</a>
     </p>
   </div>
@@ -593,7 +743,7 @@
   <div class="shell">
     <div class="footer__top">
       <div class="footer__brand">
-        <p class="lead">Your AI presence partner in Gurgaon and Noida. We check what AI says about your business, fix what it reads, and report back every month.</p>
+        <p class="lead">Your AI presence partner, wherever you do business. We check what AI says about your business, fix what it reads, and report back every month.</p>
         <p class="footer__line">Building your presence in the AI era.</p>
       </div>
 
@@ -628,15 +778,14 @@
       <div class="footer__col">
         <h2>Where we work</h2>
         <ul>
-          <li><a href="/gurugram.html">Gurgaon / Gurugram</a></li>
-          <li><a href="/noida.html">Noida</a></li>
-          <li>Delhi NCR</li>
+          <li>Businesses worldwide</li>
+          <li>Office in Gurgaon, India</li>
         </ul>
         <h2 class="footer__second">Find us</h2>
         <ul>
           <li>Keshav Tyagi</li>
           <li>Sector 54, Golf Course Road</li>
-          <li>Gurugram</li>
+          <li>Gurgaon, India</li>
         </ul>
       </div>
     </div>
@@ -644,7 +793,7 @@
     <img class="footer__mark" src="/assets/img/wordmark.svg" width="472" height="90" alt="" loading="lazy">
 
     <div class="footer__bottom">
-      <p>&copy; <span data-year>2026</span> Artisan Kode. Built in Gurugram.</p>
+      <p>&copy; <span data-year>2026</span> Artisan Kode. Built in Gurgaon, India.</p>
       <nav aria-label="Legal">
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>

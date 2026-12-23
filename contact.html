@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<title>Contact Artisan Kode, Sector 54 Gurugram | Artisan Kode</title>
-<meta name="description" content="Contact Artisan Kode, your AI presence partner at Sector 54, Golf Course Road, Gurugram, about an audit, a build or monthly tracking. Reply in one working day.">
+<title>Contact Artisan Kode | Artisan Kode</title>
+<meta name="description" content="Ask Artisan Kode about an audit, a build or monthly tracking, from anywhere in the world. Office at Sector 54, Golf Course Road, Gurgaon, India.">
 <link rel="canonical" href="https://curious-blueviolet-kudu-12.hostingersite.com/contact.html">
 
 <meta name="theme-color" content="#06050B">
@@ -13,10 +13,10 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
 <meta property="og:site_name" content="Artisan Kode">
-<meta property="og:locale" content="en_IN">
+<meta property="og:locale" content="en_GB">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Talk to us">
-<meta property="og:description" content="Contact Artisan Kode, your AI presence partner at Sector 54, Golf Course Road, Gurugram, about an audit, a build or monthly tracking. Reply in one working day.">
+<meta property="og:description" content="Ask Artisan Kode about an audit, a build or monthly tracking, from anywhere in the world. Office at Sector 54, Golf Course Road, Gurgaon, India.">
 <meta property="og:url" content="https://curious-blueviolet-kudu-12.hostingersite.com/contact.html">
 <meta property="og:image" content="https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="Artisan Kode">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Talk to us">
-<meta name="twitter:description" content="Contact Artisan Kode, your AI presence partner at Sector 54, Golf Course Road, Gurugram, about an audit, a build or monthly tracking. Reply in one working day.">
+<meta name="twitter:description" content="Ask Artisan Kode about an audit, a build or monthly tracking, from anywhere in the world. Office at Sector 54, Golf Course Road, Gurgaon, India.">
 
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
@@ -49,7 +49,12 @@
       : q('(max-width: 820px)').matches || weak ? 'lite' : 'full';
   }
   d.dataset.world = tier;
-  d.classList.add('js');
+    d.classList.add('js');
+  /* Prices: rupees in India, US dollars elsewhere. Judged by the device's time zone, so nothing is
+     looked up or sent. If it cannot be told, dollars. For testing, ?currency=inr|usd forces one. */
+  var money = (location.search.match(/[?&]currency=(inr|usd)\b/) || [])[1], zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+  d.dataset.currency = money || (/^Asia\/(Kolkata|Calcutta)$/.test(zone) ? 'inr' : 'usd');
   if (tier !== 'none') d.classList.add('wants-world');
 })(document.documentElement, function (s) { return matchMedia(s); });
 </script>
@@ -62,7 +67,7 @@
       "@type": "ProfessionalService",
       "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation",
       "name": "Artisan Kode",
-      "description": "Artisan Kode is an AI presence partner for local businesses in Gurugram and Noida. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.",
+      "description": "Artisan Kode is an AI presence partner for businesses worldwide. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.",
       "slogan": "Building your presence in the AI era.",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/",
       "logo": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/icon-512.png",
@@ -73,28 +78,14 @@
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Sector 54, Golf Course Road",
-        "addressLocality": "Gurugram",
+        "addressLocality": "Gurgaon",
         "addressRegion": "Haryana",
         "addressCountry": "IN"
       },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "Gurugram"
-        },
-        {
-          "@type": "City",
-          "name": "Noida"
-        },
-        {
-          "@type": "City",
-          "name": "Delhi"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Delhi NCR"
-        }
-      ],
+      "areaServed": {
+        "@type": "Place",
+        "name": "Worldwide"
+      },
       "knowsAbout": [
         "AI presence audits",
         "AI search visibility tracking",
@@ -104,8 +95,8 @@
         "Web development",
         "Business process automation"
       ],
-      "priceRange": "INR 2,499 - 24,999",
-      "currenciesAccepted": "INR",
+      "priceRange": "INR 2,499 - 24,999 in India; USD 99 - 1,799 international",
+      "currenciesAccepted": "INR, USD",
       "paymentAccepted": "Bank transfer, UPI"
     },
     {
@@ -116,21 +107,21 @@
       "publisher": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation"
       },
-      "inLanguage": "en-IN"
+      "inLanguage": "en"
     },
     {
       "@type": "ContactPage",
       "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/contact.html#page",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/contact.html",
-      "name": "Contact Artisan Kode, Sector 54 Gurugram",
-      "description": "Contact Artisan Kode, your AI presence partner at Sector 54, Golf Course Road, Gurugram, about an audit, a build or monthly tracking. Reply in one working day.",
+      "name": "Contact Artisan Kode",
+      "description": "Ask Artisan Kode about an audit, a build or monthly tracking, from anywhere in the world. Office at Sector 54, Golf Course Road, Gurgaon, India.",
       "isPartOf": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#website"
       },
       "about": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation"
       },
-      "inLanguage": "en-IN"
+      "inLanguage": "en"
     },
     {
       "@type": "BreadcrumbList",
@@ -206,13 +197,12 @@
   </nav>
   <div class="drawer__groups">
     <div class="drawer__group"><p class="drawer__title" id="drawer-g1">Inside Build</p><ul aria-labelledby="drawer-g1"><li><a href="/web-development.html">Websites</a></li><li><a href="/ai-presence.html">AI presence</a></li><li><a href="/ai-search-optimisation.html">SEO and AI search</a></li><li><a href="/ai-automations.html">Automations</a></li></ul></div>
-    <div class="drawer__group"><p class="drawer__title" id="drawer-g2">Where we work</p><ul aria-labelledby="drawer-g2"><li><a href="/gurugram.html">Gurgaon</a></li><li><a href="/noida.html">Noida</a></li></ul></div>
   </div>
   <div class="drawer__foot">
     <a class="btn btn--primary btn--block" href="/ai-presence-check.html">
       <span class="btn__label">Book your free AI presence check</span>
     </a>
-    <p class="form__note">Sector 54, Golf Course Road, Gurugram</p>
+    <p class="form__note">Sector 54, Golf Course Road, Gurgaon, India</p>
   </div>
 </div>
 
@@ -221,7 +211,7 @@
     </nav>
 
 <main id="main">
-<section class="scene opening" data-hero="words" data-words="Namaste.">
+<section class="scene opening" data-hero="words" data-words="Hello.">
   <div class="scene__still scene__still--far"><img src="/assets/img/still-star.webp" alt="" loading="lazy" width="1600" height="1000"></div>
   <div class="shell opening__inner">
     <h1 class="vast">Tell us what you need.</h1>
@@ -262,7 +252,7 @@
           <div class="form__row">
             <div class="field">
               <label class="field__label" for="c-phone">Phone or WhatsApp <span>*</span></label>
-              <input type="tel" id="c-phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+91 ">
+              <input type="tel" id="c-phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="With country code">
             </div>
             <div class="field">
               <label class="field__label" for="c-email">Email <span>*</span></label>
@@ -275,13 +265,13 @@
             <select id="c-package" name="package">
               <option value="">Not sure yet</option>
               <option value="snapshot">Lens Snapshot (free)</option>
-              <option value="lens-audit">Lens Audit, ₹9,999</option>
-              <option value="launch-basics">Launch Basics, ₹7,999</option>
-              <option value="launch-setup">Launch Setup, ₹14,999</option>
-              <option value="launch-plus">Launch Plus, ₹24,999</option>
-              <option value="orbit-watch">Orbit Watch, ₹2,499 a month</option>
-              <option value="orbit-partner">Orbit Partner, ₹4,999 a month</option>
-              <option value="orbit-growth">Orbit Growth, ₹9,999 a month</option>
+              <option value="lens-audit" data-inr="Lens Audit, ₹9,999" data-usd="Lens Audit, $499">Lens Audit, $499 international (India: ₹9,999)</option>
+              <option value="launch-basics" data-inr="Launch Basics, ₹7,999" data-usd="Launch Basics, $349">Launch Basics, $349 international (India: ₹7,999)</option>
+              <option value="launch-setup" data-inr="Launch Setup, ₹14,999" data-usd="Launch Setup, $899">Launch Setup, $899 international (India: ₹14,999)</option>
+              <option value="launch-plus" data-inr="Launch Plus, ₹24,999" data-usd="Launch Plus, $1,799">Launch Plus, $1,799 international (India: ₹24,999)</option>
+              <option value="orbit-watch" data-inr="Orbit Watch, ₹2,499 a month" data-usd="Orbit Watch, $99 a month">Orbit Watch, $99 international (India: ₹2,499) a month</option>
+              <option value="orbit-partner" data-inr="Orbit Partner, ₹4,999 a month" data-usd="Orbit Partner, $349 a month">Orbit Partner, $349 international (India: ₹4,999) a month</option>
+              <option value="orbit-growth" data-inr="Orbit Growth, ₹9,999 a month" data-usd="Orbit Growth, $699 a month">Orbit Growth, $699 international (India: ₹9,999) a month</option>
               <option value="website">A larger website</option>
               <option value="automation">Automations</option>
               <option value="other">Something else</option>
@@ -328,8 +318,8 @@
             </div>
 
             <div class="contact-row">
-              <dt>Studio</dt>
-              <dd>Sector 54, Golf Course Road<br>Gurugram, Haryana<br>India</dd>
+              <dt>Office</dt>
+              <dd>Sector 54, Golf Course Road<br>Gurgaon, Haryana<br>India</dd>
             </div>
 
             <div class="contact-row">
@@ -381,20 +371,19 @@
       <div class="section-head__body">
         <h2 data-reveal>Sector 54, Golf Course Road.</h2>
         <p class="lead lead--wide" data-reveal>
-          We are on Golf Course Road in Gurugram, close to the Sector 54
-          Chowk metro station on the Rapid Metro line. We work mainly with businesses
-          within half an hour of here, across Gurgaon and into Noida.
+          This is our office in Gurgaon, India, close to the Sector 54 Chowk metro
+          station. We work with businesses worldwide, by call, message and email,
+          so you never need to visit to work with us.
         </p>
         <p class="lead lead--wide" data-reveal>
-          Visits are by appointment — it is a small studio, not a walk-in
-          office. Send the form and we will arrange a time.
+          If you are nearby, visits are by appointment. If you are in another time
+          zone, say so in the form and we will agree a time for a call.
         </p>
       </div>
     </div>
 
     <div class="pills" data-reveal>
-      <a class="pill" href="/gurugram.html">Our work in Gurgaon</a>
-      <a class="pill" href="/noida.html">Our work in Noida</a>
+      <a class="pill" href="/how-it-works.html">How it works</a>
       <a class="pill" href="/pricing.html">Prices</a>
       <a class="pill" href="/ai-presence-check.html">Free AI Presence Check</a>
     </div>
@@ -406,7 +395,7 @@
   <div class="shell">
     <div class="footer__top">
       <div class="footer__brand">
-        <p class="lead">Your AI presence partner in Gurgaon and Noida. We check what AI says about your business, fix what it reads, and report back every month.</p>
+        <p class="lead">Your AI presence partner, wherever you do business. We check what AI says about your business, fix what it reads, and report back every month.</p>
         <p class="footer__line">Building your presence in the AI era.</p>
       </div>
 
@@ -441,15 +430,14 @@
       <div class="footer__col">
         <h2>Where we work</h2>
         <ul>
-          <li><a href="/gurugram.html">Gurgaon / Gurugram</a></li>
-          <li><a href="/noida.html">Noida</a></li>
-          <li>Delhi NCR</li>
+          <li>Businesses worldwide</li>
+          <li>Office in Gurgaon, India</li>
         </ul>
         <h2 class="footer__second">Find us</h2>
         <ul>
           <li>Keshav Tyagi</li>
           <li>Sector 54, Golf Course Road</li>
-          <li>Gurugram</li>
+          <li>Gurgaon, India</li>
         </ul>
       </div>
     </div>
@@ -457,7 +445,7 @@
     <img class="footer__mark" src="/assets/img/wordmark.svg" width="472" height="90" alt="" loading="lazy">
 
     <div class="footer__bottom">
-      <p>&copy; <span data-year>2026</span> Artisan Kode. Built in Gurugram.</p>
+      <p>&copy; <span data-year>2026</span> Artisan Kode. Built in Gurgaon, India.</p>
       <nav aria-label="Legal">
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>

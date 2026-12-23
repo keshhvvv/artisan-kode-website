@@ -1,6 +1,6 @@
 /* ==========================================================================
    Artisan Kode — The opening story
-   A silent loop above the home headline. Someone asks an AI for a local
+   A silent loop above the home headline. Someone asks an AI for a
    business and one is left out. We see why, its facts are put right, and the sky
    behind brightens.
 
@@ -9,41 +9,42 @@
    named by the AI, because nobody can promise that.
    ========================================================================== */
 
-/* One of these plays each time round. The names are invented. */
+/* One of these plays each time round. The names are invented, and
+   the cities are spread out because the clients are. */
 const STORIES = [
   {
-    question: 'Best interior designer in Gurgaon?',
+    question: 'Best interior designer in London?',
     named: ['Teak & Linen Studio', 'Plumbline Rooms', 'Quiet Corner Interiors'],
     facts: [
       ['Two old phone numbers online', 'One phone number everywhere'],
-      ['Prices inside a picture', 'Room design from \u20B945,000'],
+      ['Prices inside a picture', 'Room design from \u00A3450'],
       ['Reviews without a reply', 'Every review answered'],
     ],
   },
   {
-    question: 'Good family restaurant in Noida?',
+    question: 'Good family restaurant in Dubai?',
     named: ['Copper Ladle Kitchen', 'Table Nineteen', 'Saffron Step'],
     facts: [
       ['Three different opening hours', 'Open till 11 pm, every day'],
-      ['Menu inside a picture', 'Family thali from \u20B9350'],
+      ['Menu inside a picture', 'Family menu from AED 90'],
       ['Reviews without a reply', 'Every review answered'],
     ],
   },
   {
-    question: 'Who supplies packaging boxes in NCR?',
+    question: 'Who supplies packaging boxes in Mumbai?',
     named: ['Brown Kite Boxes', 'Tall Crate Packaging', 'Fold & Tuck Cartons'],
     facts: [
       ['Old address on two listings', 'One address everywhere'],
       ['Price list inside a PDF', 'Printed boxes from \u20B918'],
-      ['No word on delivery areas', 'Delivers across Delhi NCR'],
+      ['No word on delivery areas', 'Delivers across India'],
     ],
   },
   {
-    question: 'Best dentist near Golf Course Road?',
+    question: 'Best dentist in Sydney?',
     named: ['Pearl & Pine Dental', 'Molar House', 'Little Fern Dentistry'],
     facts: [
       ['Three different opening hours', 'Open till 8 pm, Monday to Saturday'],
-      ['Prices inside a picture', 'Root canal from \u20B96,000'],
+      ['Prices inside a picture', 'Root canal from $900'],
       ['Reviews without a reply', 'Every review answered'],
     ],
   },

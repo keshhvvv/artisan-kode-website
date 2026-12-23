@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -13,7 +13,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 
 <meta property="og:site_name" content="Artisan Kode">
-<meta property="og:locale" content="en_IN">
+<meta property="og:locale" content="en_GB">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Questions, answered in full">
 <meta property="og:description" content="Plain answers about the free AI presence check, the audit, builds, monthly tracking, prices, and what nobody can promise.">
@@ -49,7 +49,12 @@
       : q('(max-width: 820px)').matches || weak ? 'lite' : 'full';
   }
   d.dataset.world = tier;
-  d.classList.add('js');
+    d.classList.add('js');
+  /* Prices: rupees in India, US dollars elsewhere. Judged by the device's time zone, so nothing is
+     looked up or sent. If it cannot be told, dollars. For testing, ?currency=inr|usd forces one. */
+  var money = (location.search.match(/[?&]currency=(inr|usd)\b/) || [])[1], zone = '';
+  try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+  d.dataset.currency = money || (/^Asia\/(Kolkata|Calcutta)$/.test(zone) ? 'inr' : 'usd');
   if (tier !== 'none') d.classList.add('wants-world');
 })(document.documentElement, function (s) { return matchMedia(s); });
 </script>
@@ -62,7 +67,7 @@
       "@type": "ProfessionalService",
       "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation",
       "name": "Artisan Kode",
-      "description": "Artisan Kode is an AI presence partner for local businesses in Gurugram and Noida. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.",
+      "description": "Artisan Kode is an AI presence partner for businesses worldwide. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.",
       "slogan": "Building your presence in the AI era.",
       "url": "https://curious-blueviolet-kudu-12.hostingersite.com/",
       "logo": "https://curious-blueviolet-kudu-12.hostingersite.com/assets/img/icon-512.png",
@@ -73,28 +78,14 @@
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Sector 54, Golf Course Road",
-        "addressLocality": "Gurugram",
+        "addressLocality": "Gurgaon",
         "addressRegion": "Haryana",
         "addressCountry": "IN"
       },
-      "areaServed": [
-        {
-          "@type": "City",
-          "name": "Gurugram"
-        },
-        {
-          "@type": "City",
-          "name": "Noida"
-        },
-        {
-          "@type": "City",
-          "name": "Delhi"
-        },
-        {
-          "@type": "AdministrativeArea",
-          "name": "Delhi NCR"
-        }
-      ],
+      "areaServed": {
+        "@type": "Place",
+        "name": "Worldwide"
+      },
       "knowsAbout": [
         "AI presence audits",
         "AI search visibility tracking",
@@ -104,8 +95,8 @@
         "Web development",
         "Business process automation"
       ],
-      "priceRange": "INR 2,499 - 24,999",
-      "currenciesAccepted": "INR",
+      "priceRange": "INR 2,499 - 24,999 in India; USD 99 - 1,799 international",
+      "currenciesAccepted": "INR, USD",
       "paymentAccepted": "Bank transfer, UPI"
     },
     {
@@ -116,7 +107,7 @@
       "publisher": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation"
       },
-      "inLanguage": "en-IN"
+      "inLanguage": "en"
     },
     {
       "@type": "WebPage",
@@ -130,7 +121,7 @@
       "about": {
         "@id": "https://curious-blueviolet-kudu-12.hostingersite.com/#organisation"
       },
-      "inLanguage": "en-IN"
+      "inLanguage": "en"
     },
     {
       "@type": "BreadcrumbList",
@@ -178,10 +169,10 @@
         },
         {
           "@type": "Question",
-          "name": "Do you work with businesses outside Gurgaon and Noida?",
+          "name": "Do you work with businesses outside India?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. We are based in Sector 54 on Golf Course Road in Gurugram and most of our work is across Delhi NCR, where we can meet you in person. The work itself does not require it, so we take clients elsewhere in India too — we will just do more of it over calls."
+            "text": "Yes, we work with businesses worldwide. Our office is at Sector 54, Golf Course Road, Gurgaon, India, and the work itself is done online, over calls, messages and email."
           }
         },
         {
@@ -197,7 +188,7 @@
           "name": "What does the paid audit add to the free check?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Forty questions instead of three, asked on Google, ChatGPT, Gemini and Perplexity. It compares you with your rivals, lists the sites the answers lean on, traces wrong facts to their source, and ends in a written 90-day plan. It costs ₹9,999, taken off a build you start within 30 days."
+            "text": "Forty questions instead of three, asked on Google, ChatGPT, Gemini and Perplexity. It compares you with your rivals, lists the sites the answers lean on, traces wrong facts to their source, and ends in a written 90-day plan. It costs $499 international (India: ₹9,999), taken off Launch Setup or Launch Plus if you start it within 30 days."
           }
         },
         {
@@ -253,7 +244,7 @@
           "name": "Should I block AI crawlers to protect my content?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For a local business trying to be found, almost certainly not — blocking them removes you from the answers you want to appear in. It is a reasonable debate for publishers whose content is the product. We will set it up either way, and tell you which we would choose and why."
+            "text": "For a business trying to be found, almost certainly not — blocking them removes you from the answers you want to appear in. It is a reasonable debate for publishers whose content is the product. We will set it up either way, and tell you which we would choose and why."
           }
         },
         {
@@ -293,7 +284,7 @@
           "name": "What does hosting cost?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on the host you choose and we will set out the options before you commit. Because our sites are static files rather than a database-driven application, they run on very cheap hosting, and in some cases on free tiers that are entirely adequate for a local business. You pay the host directly, in your own name."
+            "text": "It depends on the host you choose and we will set out the options before you commit. Because our sites are static files rather than a database-driven application, they run on very cheap hosting, and in some cases on free tiers that are entirely adequate for a small business. You pay the host directly, in your own name."
           }
         },
         {
@@ -314,10 +305,10 @@
         },
         {
           "@type": "Question",
-          "name": "Is GST included in these prices?",
+          "name": "Is tax included in these prices?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Prices are before GST. Any tax that applies is shown on your quotation and invoice before you pay anything, so the total is never a surprise."
+            "text": "No. Prices are before tax, which in India means GST. Any tax that applies is shown on your quotation and invoice before you pay anything, so the total is never a surprise."
           }
         },
         {
@@ -333,7 +324,7 @@
           "name": "Are there any recurring fees?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "None to us unless you choose a monthly Orbit plan. You will pay your domain registrar annually and your host on their own schedule, both directly and in your own name. Our sites are static files, so hosting is inexpensive and sometimes free at the scale a local business needs."
+            "text": "None to us unless you choose a monthly Orbit plan. You will pay your domain registrar annually and your host on their own schedule, both directly and in your own name. Our sites are static files, so hosting is inexpensive and sometimes free at the scale a small business needs."
           }
         },
         {
@@ -404,13 +395,12 @@
   </nav>
   <div class="drawer__groups">
     <div class="drawer__group"><p class="drawer__title" id="drawer-g1">Inside Build</p><ul aria-labelledby="drawer-g1"><li><a href="/web-development.html">Websites</a></li><li><a href="/ai-presence.html">AI presence</a></li><li><a href="/ai-search-optimisation.html">SEO and AI search</a></li><li><a href="/ai-automations.html">Automations</a></li></ul></div>
-    <div class="drawer__group"><p class="drawer__title" id="drawer-g2">Where we work</p><ul aria-labelledby="drawer-g2"><li><a href="/gurugram.html">Gurgaon</a></li><li><a href="/noida.html">Noida</a></li></ul></div>
   </div>
   <div class="drawer__foot">
     <a class="btn btn--primary btn--block" href="/ai-presence-check.html">
       <span class="btn__label">Book your free AI presence check</span>
     </a>
-    <p class="form__note">Sector 54, Golf Course Road, Gurugram</p>
+    <p class="form__note">Sector 54, Golf Course Road, Gurgaon, India</p>
   </div>
 </div>
 
@@ -463,10 +453,10 @@
         </div>
         <div class="faq__item">
           <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="q-4">
-            Do you work with businesses outside Gurgaon and Noida?
+            Do you work with businesses outside India?
             <span class="faq__icon" aria-hidden="true"></span></button></h3>
           <div class="faq__a" id="q-4"><div><p>
-            Yes. We are based in Sector 54 on Golf Course Road in Gurugram and most of our work is across Delhi NCR, where we can meet you in person. The work itself does not require it, so we take clients elsewhere in India too — we will just do more of it over calls.
+            Yes, we work with businesses worldwide. Our office is at Sector 54, Golf Course Road, Gurgaon, India, and the work itself is done online, over calls, messages and email.
           </p></div></div>
         </div>
       </div>
@@ -488,7 +478,7 @@
           What does the paid audit add to the free check?
           <span class="faq__icon" aria-hidden="true"></span></button></h3>
         <div class="faq__a" id="t-2"><div><p>
-          Forty questions instead of three, asked on Google, ChatGPT, Gemini and Perplexity. It compares you with your rivals, lists the sites the answers lean on, traces wrong facts to their source, and ends in a written 90-day plan. It costs ₹9,999, taken off a build you start within 30 days.
+          Forty questions instead of three, asked on Google, ChatGPT, Gemini and Perplexity. It compares you with your rivals, lists the sites the answers lean on, traces wrong facts to their source, and ends in a written 90-day plan. It costs <data class="cur cur--usd" value="499">$499</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="9999">₹9,999</data><small class="cur-both">)</small>, taken off Launch Setup or Launch Plus if you start it within 30 days.
         </p></div></div>
       </div>
       <div class="faq__item">
@@ -550,7 +540,7 @@
             Should I block AI crawlers to protect my content?
             <span class="faq__icon" aria-hidden="true"></span></button></h3>
           <div class="faq__a" id="q-8"><div><p>
-            For a local business trying to be found, almost certainly not — blocking them removes you from the answers you want to appear in. It is a reasonable debate for publishers whose content is the product. We will set it up either way, and tell you which we would choose and why.
+            For a business trying to be found, almost certainly not — blocking them removes you from the answers you want to appear in. It is a reasonable debate for publishers whose content is the product. We will set it up either way, and tell you which we would choose and why.
           </p></div></div>
         </div>
         <div class="faq__item">
@@ -596,7 +586,7 @@
             What does hosting cost?
             <span class="faq__icon" aria-hidden="true"></span></button></h3>
           <div class="faq__a" id="q-13"><div><p>
-            It depends on the host you choose and we will set out the options before you commit. Because our sites are static files rather than a database-driven application, they run on very cheap hosting, and in some cases on free tiers that are entirely adequate for a local business. You pay the host directly, in your own name.
+            It depends on the host you choose and we will set out the options before you commit. Because our sites are static files rather than a database-driven application, they run on very cheap hosting, and in some cases on free tiers that are entirely adequate for a small business. You pay the host directly, in your own name.
           </p></div></div>
         </div>
       </div>
@@ -623,10 +613,10 @@
         </div>
         <div class="faq__item">
           <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="q-16">
-            Is GST included in these prices?
+            Is tax included in these prices?
             <span class="faq__icon" aria-hidden="true"></span></button></h3>
           <div class="faq__a" id="q-16"><div><p>
-            No. Prices are before GST. Any tax that applies is shown on your quotation and invoice before you pay anything, so the total is never a surprise.
+            No. Prices are before tax, which in India means GST. Any tax that applies is shown on your quotation and invoice before you pay anything, so the total is never a surprise.
           </p></div></div>
         </div>
         <div class="faq__item">
@@ -642,7 +632,7 @@
             Are there any recurring fees?
             <span class="faq__icon" aria-hidden="true"></span></button></h3>
           <div class="faq__a" id="q-18"><div><p>
-            None to us unless you choose a monthly Orbit plan. You will pay your domain registrar annually and your host on their own schedule, both directly and in your own name. Our sites are static files, so hosting is inexpensive and sometimes free at the scale a local business needs.
+            None to us unless you choose a monthly Orbit plan. You will pay your domain registrar annually and your host on their own schedule, both directly and in your own name. Our sites are static files, so hosting is inexpensive and sometimes free at the scale a small business needs.
           </p></div></div>
         </div>
         <div class="faq__item">
@@ -678,7 +668,7 @@
   <div class="shell">
     <div class="footer__top">
       <div class="footer__brand">
-        <p class="lead">Your AI presence partner in Gurgaon and Noida. We check what AI says about your business, fix what it reads, and report back every month.</p>
+        <p class="lead">Your AI presence partner, wherever you do business. We check what AI says about your business, fix what it reads, and report back every month.</p>
         <p class="footer__line">Building your presence in the AI era.</p>
       </div>
 
@@ -713,15 +703,14 @@
       <div class="footer__col">
         <h2>Where we work</h2>
         <ul>
-          <li><a href="/gurugram.html">Gurgaon / Gurugram</a></li>
-          <li><a href="/noida.html">Noida</a></li>
-          <li>Delhi NCR</li>
+          <li>Businesses worldwide</li>
+          <li>Office in Gurgaon, India</li>
         </ul>
         <h2 class="footer__second">Find us</h2>
         <ul>
           <li>Keshav Tyagi</li>
           <li>Sector 54, Golf Course Road</li>
-          <li>Gurugram</li>
+          <li>Gurgaon, India</li>
         </ul>
       </div>
     </div>
@@ -729,7 +718,7 @@
     <img class="footer__mark" src="/assets/img/wordmark.svg" width="472" height="90" alt="" loading="lazy">
 
     <div class="footer__bottom">
-      <p>&copy; <span data-year>2026</span> Artisan Kode. Built in Gurugram.</p>
+      <p>&copy; <span data-year>2026</span> Artisan Kode. Built in Gurgaon, India.</p>
       <nav aria-label="Legal">
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>

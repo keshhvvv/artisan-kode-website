@@ -323,7 +323,7 @@ function glassMaterial(shared, side, o = {}) {
     uniforms: {
       tBack: shared.tBack, uRes: shared.uRes, uT: shared.uT,
       uBend: { value: o.bend ?? 0.16 }, uTint: { value: o.tint ?? new T.Vector3(0.78, 0.62, 0.86) },
-      uSpill: { value: o.spill ?? 1 }, uSplit: { value: o.split ?? 0.2 }, uEdge: { value: o.edge ?? 0 }, uBackFace: { value: side === T.BackSide ? 1 : 0 },
+      uSpill: { value: o.spill ?? 1 }, uSplit: { value: o.split ?? 0.2 }, uEdge: { value: o.edge ?? 0 }, uShine: { value: o.shine ?? 1 }, uBackFace: { value: side === T.BackSide ? 1 : 0 },
     },
     vertexShader: /* glsl */`
       attribute vec3 aCut; varying vec3 vN, vP, vCut;
@@ -338,7 +338,7 @@ function glassMaterial(shared, side, o = {}) {
         gl_Position = projectionMatrix * viewMatrix * w;
       }`,
     fragmentShader: /* glsl */`
-      uniform sampler2D tBack; uniform vec2 uRes; uniform float uBend, uSpill, uSplit, uEdge, uBackFace; uniform vec3 uTint;
+      uniform sampler2D tBack; uniform vec2 uRes; uniform float uBend, uSpill, uSplit, uEdge, uShine, uBackFace; uniform vec3 uTint;
       varying vec3 vN, vP, vCut;
       // A dark studio: thin white strips, one broad pink wall, a purple floor.
       float strip(vec3 d, vec3 c, vec3 u, float w, float h) {
@@ -375,7 +375,7 @@ function glassMaterial(shared, side, o = {}) {
         through /= vec3(1.79, 2.45, 1.79);
         vec3 R = reflect(-V, N);
         vec3 film = .5 + .5 * cos(6.283 * (vec3(0., .33, .67) + nv * 1.4 + .15));
-        vec3 light = studio(R) * mix(vec3(1.), film * 1.5, .32);
+        vec3 light = studio(R) * uShine * mix(vec3(1.), film * 1.5, .32);
         float rim = pow(1. - nv, 2.6);
         vec3 c = through * uTint * uSpill * (1. - f * .7);
         c += light * (f * 1.5 + .035);
@@ -420,6 +420,18 @@ function block(w, h, d, bevel = 0.03, sides = 0) {
   const g = new T.ExtrudeGeometry(s, { depth: h - bevel * 2, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 12 });
   g.rotateX(-Math.PI / 2);
   g.translate(0, -h / 2 + bevel, 0);
+  return g;
+}
+
+/* One stone of an arch: a slice of a ring, centred on its own middle line. */
+function wedge(r0, r1, angle, depth, bevel = 0.045) {
+  const half = angle / 2, gap = 0.012, s = new T.Shape();
+  const a0 = half - (bevel + gap) / r0, a1 = half - (bevel + gap) / r1;
+  s.absarc(0, 0, r1 - bevel, -a1, a1, false);
+  s.absarc(0, 0, r0 + bevel, a0, -a0, true);
+  s.closePath();
+  const g = new T.ExtrudeGeometry(s, { depth: depth - bevel * 2, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 14 });
+  g.translate(0, 0, -depth / 2 + bevel);
   return g;
 }
 
@@ -554,45 +566,56 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   /* Four structures along the flight path. */
   const at = (z, side) => { const g = new T.Group(); g.position.set(side * SIDE, 0, z); light.add(g); return g; };
 
+  /* Build: an arch, stone by stone, with the star in the doorway. */
+  const litStar = (size, power, halo) => {
+    const g = new T.Group(), m = new T.Mesh(starGeometry(), lit(PEACH, power));
+    m.material.side = T.DoubleSide;
+    m.scale.setScalar(size);
+    g.add(m, glowSprite(3.6, [new T.Vector3(1.2, 0.8, 0.5), new T.Vector3(0.5, 0.17, 0.18), new T.Vector3(0.09, 0.02, 0.06)].map((v) => v.multiplyScalar(halo))));
+    return g;
+  };
   const sheets = at(Z.sheets, sideOf('sheets'));
-  const pages = [0, 1, 2, 3].map((i) => {
-    const p = new T.Group();
-    sheets.add(p);
-    glass(block(2.7, 3.5, 0.09, 0.02), p, { bend: 0.05 });
-    const rows = [
-      [[0, 1.3, 2.1, 0.05, 1], [-0.45, 0.72, 1.2, 0.3, 0], [-0.6, 0.3, 0.9, 0.06, 1], [-0.76, -0.12, 0.56, 0.16, 0], [0, -1.05, 2.1, 0.7, 2]],
-      [[-0.72, 0.55, 0.64, 0.86, 1], [0, 0.55, 0.64, 0.86, 2], [0.72, 0.55, 0.64, 0.86, 1], [0, -0.35, 2.08, 0.04, 0], [0, -0.6, 2.08, 0.04, 0]],
-      [[-0.5, 0.95, 1.1, 0.06, 0], [-0.42, 0.75, 1.26, 0.06, 1], [-0.55, 0.55, 1.0, 0.06, 1], [0.62, 0.35, 0.72, 1.3, 2], [-0.5, -0.9, 1.1, 0.06, 1]],
-      [[0, 1.2, 2.1, 0.04, 2], [0, -1.2, 2.1, 0.04, 2], [-0.7, 0, 0.62, 1.3, 1]],
-    ][i];
-    rows.forEach(([x, y, w, h, tone]) => {
-      const m = new T.Mesh(new T.BoxGeometry(w, h, 0.01), tones[tone]);
-      m.position.set(x, y, -0.075);
-      p.add(m);
-    });
-    return p;
-  });
-
-  const beacon = at(Z.beacon, sideOf('beacon'));
-  glass(block(1.25, 4.4, 0, 0.03, 6), beacon, { bend: 0.12 });
-  const wick = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 4.1, 12), lit(PEACH, 3.2));
-  beacon.add(wick);
-  for (let i = 0; i < 13; i++) {
-    const m = new T.Mesh(block(0.94, 0.02, 0, 0.004, 6), [tones[1], tones[2], tones[2]][i % 3]);
-    m.position.y = -1.95 + i * 0.325;
-    beacon.add(m);
+  const arch = new T.Group();
+  arch.position.y = 0.45;
+  sheets.add(arch);
+  const R0 = 1.02, R1 = 1.7, MID = (R0 + R1) / 2, STONES = 7;
+  const stones = [];
+  const stone = (geo, x, y, out, late) => {
+    const g = new T.Group();
+    arch.add(g);
+    glass(geo, g, { bend: 0.1, shine: 0.16 });
+    stones.push({ g, x, y, out, late, turn: 0 });
+  };
+  for (let i = 0; i < STONES; i++) {
+    const a = (i + 0.5) / STONES * Math.PI, key = i === (STONES - 1) / 2;
+    stone(wedge(R0 - (key ? 0.07 : 0), R1 + (key ? 0.16 : 0), Math.PI / STONES, key ? 0.98 : 0.8), 0, 0, [Math.cos(a), Math.sin(a)], 0.3 + (key ? 0.5 : 0.35 * Math.sin(a)));
+    stones[i].turn = a;
   }
-  const hoops = [0, 1, 2].map((i) => glass(new T.TorusGeometry(1.35 + i * 0.5, 0.085 - i * 0.015, 20, 110), beacon, { bend: 0.12 }));
-  const waves = [0, 1, 2, 3].map(() => {
-    const m = new T.Mesh(new T.TorusGeometry(1, 0.0045, 6, 140), new T.ShaderMaterial({
-      uniforms: { uA: { value: 1 } }, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
-      vertexShader: 'void main(){ gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-      fragmentShader: 'uniform float uA; void main(){ gl_FragColor = vec4(vec3(1.2, .38, .62) * uA, 1.); }',
-    }));
-    m.rotation.x = Math.PI / 2;
-    m.position.y = -2.3;
-    beacon.add(m);
-    return m;
+  for (const side of [-1, 1]) for (let k = 0; k < 2; k++) stone(block(R1 - R0, 1.14, 0.8, 0.045), side * MID, -0.6 - k * 1.18, [side * 0.8, -0.25], 0.12 * (1 - k));
+  stone(block(4.3, 0.2, 1.5, 0.05), 0, -2.5, [0, -0.7], 0);
+  // One line of light runs through every stone and holds them together.
+  const seam = new T.Group();
+  arch.add(seam);
+  seam.add(new T.Mesh(new T.TorusGeometry(MID, 0.024, 8, 90, Math.PI), lit(PEACH, 2.2)));
+  for (const side of [-1, 1]) { const m = new T.Mesh(new T.CylinderGeometry(0.024, 0.024, 2.34, 8), lit(PEACH, 2.2)); m.position.set(side * MID, -1.17, 0); seam.add(m); }
+  const guest = litStar(0.3, 3, 0.7);
+  guest.position.y = -0.75;
+  arch.add(guest);
+
+  /* Platform: an orbit. The star at the centre of a glass world, and a ring of
+     twelve lights, one for each month, that a brighter one keeps going round. */
+  const beacon = at(Z.beacon, sideOf('beacon'));
+  glass(new T.SphereGeometry(1.32, 72, 48), beacon, { bend: 0.1, shine: 0.3, split: 0.12, tint: new T.Vector3(0.72, 0.5, 0.78) });
+  const heart = litStar(0.25, 1.5, 0.35);
+  beacon.add(heart);
+  const orbit = new T.Group();
+  beacon.add(orbit);
+  orbit.add(new T.Mesh(new T.TorusGeometry(2.25, 0.014, 8, 180), lit(PINK, 0.75)), new T.Mesh(new T.TorusGeometry(1.78, 0.008, 6, 160), lit(PURPLE, 1.2)));
+  const months = Array.from({ length: 12 }, (_, i) => {
+    const m = new T.Mesh(new T.SphereGeometry(0.1, 20, 14), lit(PEACH, 1)), a = i / 12 * Math.PI * 2;
+    m.position.set(Math.cos(a) * 2.25, Math.sin(a) * 2.25, 0);
+    orbit.add(m);
+    return { m, base: m.material.uniforms.uC.value.clone() };
   });
 
   const lattice = at(Z.lattice, sideOf('lattice'));
@@ -602,10 +625,9 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     if (x + y + z >= 2) continue;
     const g = new T.Group();
     lattice.add(g);
-    glass(cube, g, { bend: 0.09 });
+    glass(cube, g, { bend: 0.09, shine: 0.5 });
     const found = x === 1 && y === 0 && z === 0;
-    g.add(found ? new T.Mesh(new T.OctahedronGeometry(0.3), lit(PEACH, 4)) : new T.Mesh(seed, tones[1]));
-    if (found) g.add(glowSprite(4.4, [new T.Vector3(1.2, 0.8, 0.5), new T.Vector3(0.6, 0.2, 0.2), new T.Vector3(0.1, 0.02, 0.06)]));
+    g.add(found ? litStar(0.15, 3, 1) : new T.Mesh(seed, tones[1]));
     cells.push({ g, home: [x, y, z], found });
   }
 
@@ -878,14 +900,28 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
 
     sheets.visible = cast.sheets && near(Z.sheets); beacon.visible = cast.beacon && near(Z.beacon); lattice.visible = cast.lattice && near(Z.lattice); links.visible = cast.links && near(Z.links);
     if (sheets.visible) {
-      sheets.rotation.set(0.14, 0.42 + Math.sin(clock * 0.2) * 0.12, 0.03);
-      const open = 0.72 + Math.sin(clock * 0.4) * 0.08 + clamp((Z.sheets + 24 - now.z) / 14) * 0.25;
-      pages.forEach((p, i) => { const k = i - 1.5; p.position.set(k * -0.2, k * -0.16, k * open); });
+      sheets.rotation.set(0.1, (sheets.position.x > 0 ? -0.42 : 0.42) + Math.sin(clock * 0.2) * 0.1, 0);
+      // The stones come together as the visitor arrives, the keystone last.
+      const reach = lead ? 0 : clamp((now.z - Z.sheets - (narrow() ? 19.6 : 12.8)) / 8);
+      const apart = lead ? 1 - clamp(born / 2.4) : reach;
+      stones.forEach(({ g, x, y, out, late, turn }) => {
+        const k = 1 - ease(clamp((1 - apart) * 1.9 - late * 0.9)), far = k * 1.5;
+        g.position.set(x + out[0] * far, y + out[1] * far, 0);
+        g.rotation.z = turn + k * 0.25 * (out[0] || 0.3);
+      });
+      seam.visible = apart < 0.45;
+      guest.rotation.y = Math.sin(clock * 0.5) * 0.45;
+      guest.position.y = -0.75 + Math.sin(clock * 0.8) * 0.05;
     }
     if (beacon.visible) {
-      beacon.rotation.set(0.2, clock * 0.1, 0.05);
-      hoops.forEach((h, i) => { h.position.y = 1.25 - i * 0.85 + Math.sin(clock * 0.6 + i) * 0.08; h.rotation.set(Math.PI / 2 + Math.sin(clock * 0.4 + i * 1.4) * 0.14, Math.cos(clock * 0.33 + i) * 0.1, 0); });
-      waves.forEach((w, i) => { const k = (clock * 0.12 + i / 4) % 1; w.scale.setScalar(0.7 + k * 3.3); w.material.uniforms.uA.value = (1 - k) * (1 - k); });
+      beacon.rotation.set(0.12, 0, beacon.position.x > 0 ? 0.3 : -0.3);
+      heart.rotation.set(0, Math.sin(clock * 0.4) * 0.5, -beacon.rotation.z);
+      orbit.rotation.set(-1.22, Math.sin(clock * 0.25) * 0.06, clock * 0.05);
+      months.forEach(({ m, base }, i) => {
+        const gone = ((clock * 1.1 - i) % 12 + 12) % 12, on = Math.exp(-gone * 0.55);
+        m.material.uniforms.uC.value.copy(base).multiplyScalar(0.55 + on * 3.6);
+        m.scale.setScalar(0.85 + on * 0.6);
+      });
     }
     if (lattice.visible) {
       lattice.scale.setScalar(0.84);
