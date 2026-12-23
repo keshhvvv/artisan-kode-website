@@ -1,6 +1,6 @@
 # Automate the dull parts, keep the judgement.
 
-Every small business runs on a handful of tasks somebody does by hand every day because it has never been worth the trouble to change. Those are the ones worth automating — not the parts that need you.
+Our AI automation services for small business take over the handful of tasks somebody still does by hand every day. Those are the ones worth automating, not the parts that need you.
 
 See what we automate [Describe your situation](https://artisankode.com/contact.html)
 

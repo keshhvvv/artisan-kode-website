@@ -1,6 +1,6 @@
 # Two kinds of search. One body of work.
 
-Search engines send people to pages. AI assistants read pages and answer on your behalf. The good news is that almost everything which helps the second also helps the first — clear writing, clean structure, honest detail and a fast site.
+Our AI SEO services cover both. Search engines send people to pages. AI assistants read pages and answer on your behalf. Almost everything that helps the second also helps the first: clear writing, honest detail and a fast site.
 
 [See prices](https://artisankode.com/pricing.html) [Free visibility check](https://artisankode.com/ai-presence-check.html)
 
@@ -41,6 +41,10 @@ Schema for the business, its services and prices, breadcrumbs and FAQs — then 
 Rankings and impressions from Search Console, and a repeatable set of assistant prompts run before and after, recorded verbatim. Assistant answers vary, so we treat them as a sample rather than a score — and we say so instead of dressing it up as a metric.
 
 ## Common questions.
+
+### What do SEO, GEO and AEO mean?
+
+SEO, search engine optimisation, helps your pages show up in Google's results. AEO, answer engine optimisation, means writing pages so a direct answer can be lifted from them, by Google or by an assistant. GEO, generative engine optimisation, means making the facts about your business easy for tools such as ChatGPT and Gemini to find, trust and use. The three overlap so much that we do them as one job, and nobody can promise that an assistant will name you.
 
 ### Is "AI SEO" a real thing or a repackaged service?
 

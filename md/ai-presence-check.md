@@ -1,6 +1,6 @@
 # Find out what AI says about you.
 
-Book a free check and a person asks ChatGPT and Gemini what your customers would ask, then sends you the answers. It is free, and there is no obligation.
+Book a free AI visibility check for your business. A person asks ChatGPT and Gemini what your customers would ask, then sends you the answers. There is no obligation.
 
 Book my free check
 

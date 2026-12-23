@@ -1,6 +1,6 @@
 # See where you stand.
 
-Before anyone builds anything, find out what Google, ChatGPT, Gemini and Perplexity say when your customers ask. We look, compare you with your rivals, and write down what to fix and in what order.
+An AI visibility audit shows what Google, ChatGPT, Gemini and Perplexity say when your customers ask. We look, compare you with your rivals, and write down what to fix first, before anyone builds anything.
 
 Lens Audit, $499 international (India: ₹9,999) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 

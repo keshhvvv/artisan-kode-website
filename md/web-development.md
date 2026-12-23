@@ -1,6 +1,6 @@
 # Hand-built, not assembled.
 
-A bought theme loaded with plugins is slow on a phone and looks like everyone else's. We write each site by hand, so it carries only what your business needs and stays easy to change.
+We build custom coded websites for small businesses in Gurugram and worldwide, without page builders or bought WordPress themes. Each site carries only what your business needs, so it opens fast on a phone and stays easy to change.
 
 [Launch Plus, $1,799 international (India: ₹24,999)](https://artisankode.com/pricing.html#launch-plus) [Talk about a build](https://artisankode.com/contact.html)
 
