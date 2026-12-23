@@ -11,6 +11,9 @@ AddCharset utf-8 .txt .css .js .mjs .xml
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Hostinger keeps its Git folder beside the pages; nobody should open it
+  RewriteRule (^|/)\.git - [F]
+
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
