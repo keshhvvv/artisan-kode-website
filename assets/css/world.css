@@ -363,7 +363,7 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 [data-beat='answer'] .story__named li:nth-child(2) { transition-delay: 600ms; }
 [data-beat='answer'] .story__named li:nth-child(3) { transition-delay: 950ms; }
 
-/* Your clinic: left at the bottom in the dark, then lifted to the top */
+/* Your business: left at the bottom in the dark, then lifted to the top */
 .story__you {
   position: absolute;
   inset: 0.4rem 0.4rem auto;

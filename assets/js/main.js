@@ -605,8 +605,6 @@ function boot() {
   const opening = initOpening();
   initWorld(opening);
   initForms();
-  const check = $('[data-check]');
-  if (check) import('./check.js').then((m) => m.initCheck(check));
   initYear();
 }
 

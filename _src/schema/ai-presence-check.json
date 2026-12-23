@@ -5,7 +5,7 @@
     "name": "{{name:snapshot}}",
     "serviceType": "Free AI presence check",
     "url": "{{base}}/ai-presence-check.html",
-    "description": "A free check of what ChatGPT and Gemini say about a business: a live check on the page, or three customer questions asked by a person with screenshots of the answers.",
+    "description": "A free check of what ChatGPT and Gemini say about a business: three customer questions asked by a person, with screenshots of the answers.",
     "provider": {
       "@id": "{{base}}/#organisation"
     },

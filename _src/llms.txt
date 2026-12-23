@@ -25,8 +25,7 @@ clients elsewhere in India.
 ## Plans and prices (Indian rupees, before GST)
 
 - **{{name:snapshot}}: {{price:snapshot}}.** Three questions a customer would really ask, put to
-  ChatGPT and Gemini, with screenshots. A quick live check can also be run on
-  the website.
+  ChatGPT and Gemini, with screenshots.
 - **{{name:lens-audit}}: {{price:lens-audit}}.** 40 questions on Google, ChatGPT, Gemini and Perplexity,
   rivals compared, sources listed, and a written 90-day plan. The fee comes off
   a build started within {{credit_days}} days.
@@ -70,8 +69,7 @@ unfounded, wherever it comes from.
 - [Platform]({{base}}/platform.html): monthly tracking, with a sample report.
 - [How it works]({{base}}/how-it-works.html): check, audit, build, track.
 - [Pricing]({{base}}/pricing.html): every plan, price and term.
-- [Free AI presence check]({{base}}/ai-presence-check.html): book a check, or
-  run a live one.
+- [Free AI presence check]({{base}}/ai-presence-check.html): what you get, and how to book.
 - [Websites]({{base}}/web-development.html): how we build sites.
 - [AI presence]({{base}}/ai-presence.html): Google profile and listings.
 - [SEO and AI search]({{base}}/ai-search-optimisation.html): being readable.

@@ -40,29 +40,9 @@ the HTML: the site uses ES modules, which browsers refuse to load over
 
 ---
 
-## The live AI Presence Check
-
-`/ai-presence-check.html` runs a real check for a visitor. The page part is
-`assets/js/check.js`; the server part is `api/check.php`, which needs PHP (any
-Hostinger plan has it). It reads the visitor's website, then puts two questions
-each to ChatGPT and Gemini and shows the answers.
-
-- **Keys.** Copy `tools/check-config.sample.php` to the server as
-  `artisan-check/config.php`, in the folder *above* `public_html`, and paste the
-  keys there. Never put a key in this folder or in git. With no key, the website
-  reading still works and the page says the assistants are switched off.
-- **Limits.** The same file sets checks per visitor (2 a day) and for everybody
-  (40 a day). Set a monthly budget with OpenAI and Google as well.
-- **Gemini's answers carry no verdict of ours** and are shown with Google's
-  search suggestions, because Google's terms ask for that.
-- **In a preview** (`localhost`) there is no PHP, so the page shows a made-up
-  example from `assets/js/check-sample.js`, and says so.
-
----
-
 ## What to upload to the host
 
-Only the public files: every `.html` in this folder, `assets/`, `api/`,
+Only the public files: every `.html` in this folder, `assets/`,
 `.htaccess`, `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `favicon.ico` and
 `site.webmanifest`. Leave out `_src/`, `tools/`, the `.ps1` scripts and this file.
 
@@ -246,8 +226,8 @@ actually use.
 There are also no invented clients, logos, testimonials or results anywhere.
 `about.html` says outright that the studio is new and that testimonials will
 not be made up. The figures on the web development page are commitments the studio sets
-itself, never claimed outcomes. The clinic on the homepage is labelled as an
-illustration.
+itself, never claimed outcomes. The businesses in the homepage's opening
+story and the business spelled out in dust are labelled as illustrations.
 
 If you add content later, keep both of these true.
 
@@ -304,8 +284,8 @@ and AI search pages. Change an answer everywhere it appears.
 
 The opening story above the home headline is `assets/js/story.js`. Its words are
 at the top of that file, its timing just below (`BEATS`, about 13 seconds a
-loop) and its look at the end of `assets/css/world.css`. It is drawn by script
-on purpose, so the invented clinics never reach the HTML that crawlers read, and
+loop; four kinds of business take turns, listed in `STORIES`) and its look at the end of `assets/css/world.css`. It is drawn by script
+on purpose, so the invented businesses never reach the HTML that crawlers read, and
 it never shows an AI naming the client. It pauses off screen, has a pause
 button, and stands still for people who ask for less motion. To take it out,
 remove the `initOpening()` call in `main.js`.

@@ -1,0 +1,35 @@
+<section class="section section--tight" id="check">
+  <div class="shell">
+    <div class="check" data-check>
+      <form class="form check__form" data-check-form novalidate>
+        <h2 class="check__title">Or run one yourself, now</h2>
+        <div class="check__fields">
+          <div class="field">
+            <label class="field__label" for="c-business">Business name</label>
+            <input type="text" id="c-business" name="business" required minlength="2" maxlength="80" autocomplete="organization" placeholder="As it appears on Google">
+          </div>
+          <div class="field">
+            <label class="field__label" for="c-trade">What a customer would search for</label>
+            <input type="text" id="c-trade" name="trade" required minlength="2" maxlength="60" placeholder="Dental clinic">
+          </div>
+          <div class="field">
+            <label class="field__label" for="c-city">City</label>
+            <input type="text" id="c-city" name="city" required minlength="2" maxlength="50" autocomplete="address-level2" list="c-cities" placeholder="Gurgaon">
+            <datalist id="c-cities"><option value="Gurgaon"></option><option value="Noida"></option><option value="Greater Noida"></option><option value="Delhi"></option><option value="Faridabad"></option><option value="Ghaziabad"></option></datalist>
+          </div>
+          <div class="field">
+            <label class="field__label" for="c-website">Website, if you have one</label>
+            <input type="text" id="c-website" name="website" maxlength="200" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.in">
+          </div>
+        </div>
+        <div class="check__go">
+          <button class="btn btn--primary btn--lg" type="submit"><span class="btn__label">Run the check</span></button>
+          <p class="form__note">The name, trade and city go to the AI companies named in your result, as part of the questions. We do not keep what you type. <a href="/privacy.html">Privacy notice</a></p>
+        </div>
+        <noscript><p class="form__note">The live check needs JavaScript. You can still ask us for a check with the form further down.</p></noscript>
+      </form>
+      <div class="check__result" data-check-result tabindex="-1" hidden></div>
+    </div>
+  </div>
+</section>
+
