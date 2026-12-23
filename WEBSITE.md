@@ -144,6 +144,12 @@ When the inbox exists:
 2. Give both forms a `data-endpoint` (see 3), so that they really send.
 3. Rebuild. The forms, the address and the `email` in the structured data appear.
 
+### Going live
+
+The site is live on the free Hostinger address. Hostinger follows the
+`hostinger` branch: **every push to it is public within seconds**. Push work in
+progress to `main` only.
+
 ### 2. The domain
 
 `build.ps1` has:
