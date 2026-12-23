@@ -294,6 +294,10 @@ it never shows an AI naming the client. It pauses off screen, has a pause
 button, and stands still for people who ask for less motion. To take it out,
 remove the `initOpening()` call in `main.js`.
 
+The star over the "i" in the large footer wordmark is `assets/js/star.js`: a small
+2D canvas laid over the picture, no WebGL. If `wordmark.svg` ever changes, update
+`HEART` and the star's outline there, and `.footer__star` in `layout.css`.
+
 The 3D world is `assets/js/world.js`. It starts lighter on graphics chips built
 into the processor, and gives up detail a step at a time if a device still
 cannot keep up. Add `?world=full`, `?world=lite` or `?world=none` to any address

@@ -583,6 +583,23 @@ function renderStatus(host, state, brief = '') {
   host.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'center' });
 }
 
+/* --- The star in the footer's wordmark --------------------------------------- */
+
+function initStar() {
+  const mark = $('.footer__mark');
+  if (!mark || !('IntersectionObserver' in window)) return;
+  const watch = new IntersectionObserver(async ([entry]) => {
+    if (!entry.isIntersecting) return;
+    watch.disconnect();
+    try {
+      const { mountStar } = await import('./star.js');
+      if (!mark.complete) await mark.decode();
+      mountStar(mark, { moving: !reduced.matches });
+    } catch (_) { /* the flat star in the picture stays */ }
+  }, { rootMargin: '500px' });
+  watch.observe(mark);
+}
+
 /* --- Footer year ------------------------------------------------------------ */
 
 function initYear() {
@@ -604,6 +621,7 @@ function boot() {
   initOpening();
   initWorld();
   initForms();
+  initStar();
   initYear();
 }
 

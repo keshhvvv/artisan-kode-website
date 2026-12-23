@@ -378,6 +378,26 @@ body.is-locked { overflow: hidden; }
 
 /* The name, as wide as the page */
 .footer__mark { width: calc(100% + 8.4%); max-width: none; margin: 0 -4.2% var(--sp-sm); }
+
+/* star.js lays a 3D star over the flat one (centre 123,17 of 472 x 90) and cuts
+   the flat one out of the picture. */
+.footer__name { position: relative; width: calc(100% + 8.4%); margin: 0 -4.2% var(--sp-sm); }
+.footer__name .footer__mark { display: block; width: 100%; margin: 0; }
+.footer__name.is-live .footer__mark {
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 23.3% 0, 28.6% 0, 28.6% 36.4%, 23.3% 36.4%, 23.3% 0);
+}
+.footer__star {
+  position: absolute;
+  left: 26.06%;
+  top: 18.89%;
+  width: 12.712%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.footer__star:active { cursor: grabbing; }
 .footer { overflow-x: clip; }
 
 .footer__bottom {
