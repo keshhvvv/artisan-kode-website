@@ -60,7 +60,7 @@
     {
       name: 'get_contact_details',
       title: 'Contact details',
-      description: 'How to reach Artisan Kode: phone number, opening hours, contact person and office address, and how to book the free AI presence check. This tool does not book anything or send a message.',
+      description: 'How to reach Artisan Kode: phone number, opening hours, contact person and where we are based, and how to book the free AI presence check. This tool does not book anything or send a message.',
       inputSchema: { type: 'object', properties: {}, additionalProperties: false },
       annotations: { readOnlyHint: true },
       async execute() { return text((await load()).contact); },

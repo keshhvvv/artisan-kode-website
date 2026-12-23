@@ -88,8 +88,8 @@
     "business": "Artisan Kode",
     "contact_person": "Keshav Tyagi",
     "phone": "+91 99589 83325",
-    "hours": "Monday to Saturday, 10:00 to 19:00 India time (UTC+5:30)",
-    "office": "Sector 54, Golf Course Road, Gurgaon, Haryana, India",
+    "hours": "Open 24/7 for queries",
+    "based_in": "Sector 54, Gurugram, Haryana, India",
     "works_with": "Businesses worldwide",
     "free_check": "Book the free AI presence check with the form at https://artisankode.com/ai-presence-check.html, or call.",
     "email": "Not published yet. Please use the form on the contact page, or call.",
@@ -174,13 +174,13 @@
       "id": "contact",
       "url": "https://artisankode.com/contact.html",
       "markdown": "https://artisankode.com/md/contact.md",
-      "about": "Ask Artisan Kode about an audit, a build or monthly tracking, from anywhere in the world. Office at Sector 54, Golf Course Road, Gurgaon, India."
+      "about": "Ask Artisan Kode about an audit, a build or monthly tracking, from anywhere in the world. Open 24/7 for queries. Based in Sector 54, Gurugram, India."
     },
     {
       "id": "about",
       "url": "https://artisankode.com/about.html",
       "markdown": "https://artisankode.com/md/about.md",
-      "about": "Artisan Kode is a small AI presence partner for businesses worldwide, based in Gurgaon, India. Meet Keshav Tyagi, how we work and what we refuse to promise."
+      "about": "Artisan Kode is a small AI presence partner for businesses worldwide, based in Gurugram, India. Meet Keshav Tyagi, how we work and what we refuse to promise."
     },
     {
       "id": "privacy",

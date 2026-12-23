@@ -198,8 +198,7 @@ out of shared caches, because the same address can answer as Markdown.
 ### 4. Facts to confirm
 
 These were written as drafts and need a yes from the business: 7-10 working
-days per build, replies within one working day, hours of Monday to Saturday
-10:00-19:00, no-notice cancellation of the monthly plans, and the PIN code
+days per build, replies within one working day, no-notice cancellation of the monthly plans, and the PIN code
 (`Postcode` in `build.ps1`, blank and hidden until filled in).
 
 ### 5. Legal pages

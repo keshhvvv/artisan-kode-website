@@ -6,7 +6,7 @@ Last updated: 2026
 
 ## 1. Who these cover
 
-These terms apply to work carried out by Artisan Kode, Sector 54, Golf Course Road, Gurgaon, Haryana, India, for a client who has accepted a written scope and paid the advance. Your individual scope document takes precedence over anything general here.
+These terms apply to work carried out by Artisan Kode, Sector 54, Gurugram, Haryana, India, for a client who has accepted a written scope and paid the advance. Your individual scope document takes precedence over anything general here.
 
 ## 2. Scope
 
@@ -64,7 +64,7 @@ We will not name you as a client, show your work as an example, or publish resul
 
 ## 13. Governing law
 
-These terms are governed by the laws of India, with the courts of Gurgaon, Haryana having jurisdiction.
+These terms are governed by the laws of India, with the courts of Gurugram, Haryana having jurisdiction.
 
 ## 14. Contact
 

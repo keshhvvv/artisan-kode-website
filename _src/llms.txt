@@ -5,8 +5,9 @@
 > every month.
 
 Artisan Kode is a small, consulting-led company. Contact: Keshav Tyagi. We work
-with businesses worldwide. Our office is at Sector 54, Golf Course Road, Gurgaon,
-Haryana, India (the city is also written Gurugram).
+with businesses worldwide. We are based in Sector 54, Gurugram, Haryana, India
+(the city is also written Gurgaon). There is no office to visit: the work is done
+online and by phone. Open 24/7 for queries.
 
 ## What we do, in three parts
 
@@ -102,9 +103,9 @@ unfounded, wherever it comes from.
 
 ## Contact
 
-Keshav Tyagi, Artisan Kode, Sector 54, Golf Course Road, Gurgaon, Haryana, India. 
+Keshav Tyagi, Artisan Kode, Sector 54, Gurugram, Haryana, India.
 
-- Phone: {{phone}}, Monday to Saturday, 10:00 to 19:00 India time (UTC+5:30)
+- Phone: {{phone}}, open 24/7 for queries
 {{profile_lines}}
 <!-- form -->
 - Forms: {{base}}/contact.html, and {{base}}/ai-presence-check.html to book the free check

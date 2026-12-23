@@ -35,8 +35,8 @@ $SITE = @{
     Name        = 'Artisan Kode'
     ContactName = 'Keshav Tyagi'
     ContactRole = ''              # e.g. 'Founder', once confirmed; left out of the site until then
-    Street      = 'Sector 54, Golf Course Road'
-    City        = 'Gurgaon'
+    Street      = 'Sector 54'
+    City        = 'Gurugram'
     Region      = 'Haryana'
     Postcode    = ''              # fill in once confirmed; left out of the site until then
     Country     = 'IN'
@@ -438,7 +438,18 @@ function Get-SchemaJson {
 
     # Contact details are published only once they are real.
     if (-not $SITE.EmailIsPlaceholder) { $org['email']     = $SITE.Email }
-    if (-not $SITE.PhoneIsPlaceholder) { $org['telephone'] = $SITE.Phone }
+    if (-not $SITE.PhoneIsPlaceholder) {
+        $org['telephone'] = $SITE.Phone
+        # Questions are answered at any hour. This is about the phone, not a place to visit.
+        $org['contactPoint'] = [ordered]@{
+            '@type' = 'ContactPoint'; 'contactType' = 'customer service'; 'telephone' = $SITE.Phone; 'areaServed' = 'Worldwide'
+            'hoursAvailable' = [ordered]@{
+                '@type' = 'OpeningHoursSpecification'
+                'dayOfWeek' = @('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')
+                'opens' = '00:00'; 'closes' = '23:59'
+            }
+        }
+    }
     if ($PROFILES.Count) { $org['sameAs'] = @($PROFILES.Values) }
 
     $graph = [System.Collections.ArrayList]@()
@@ -844,8 +855,8 @@ function Write-ForAgents {
 
     $contact = [ordered]@{
         business = $SITE.Name; contact_person = $SITE.ContactName; phone = $SITE.Phone
-        hours = 'Monday to Saturday, 10:00 to 19:00 India time (UTC+5:30)'
-        office = "$($SITE.Street), $($SITE.City), $($SITE.Region), India"
+        hours = 'Open 24/7 for queries'
+        based_in = "$($SITE.Street), $($SITE.City), $($SITE.Region), India"
         works_with = 'Businesses worldwide'
         free_check = if ($SITE.FormsOn) { "Book the free AI presence check with the form at $BASE/ai-presence-check.html, or call." } else { "Call to book the free AI presence check. What it covers: $BASE/ai-presence-check.html" }
     }

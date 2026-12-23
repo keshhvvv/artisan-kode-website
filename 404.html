@@ -37,9 +37,9 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/site.css?v=57bbb6973d">
+<link rel="stylesheet" href="/assets/css/site.css?v=e08112d3f9">
 <link rel="modulepreload" href="/assets/vendor/lenis.mjs">
-<script defer src="/assets/js/agent-tools.js?v=57bbb6973d"></script>
+<script defer src="/assets/js/agent-tools.js?v=e08112d3f9"></script>
 
 <script>
 /* Decide before anything is drawn whether this device gets the live 3D or the still pictures. */
@@ -60,7 +60,7 @@
   if (tier !== 'none') {
     d.classList.add('wants-world');
     /* Ask for the 3D early, so its two files do not wait for each other. */
-    (['/assets/js/world.js?v=57bbb6973d', '/assets/vendor/three.js']).forEach(function (u) {
+    (['/assets/js/world.js?v=e08112d3f9', '/assets/vendor/three.js']).forEach(function (u) {
       var l = document.createElement('link');
       l.rel = 'modulepreload'; l.href = u; l.fetchPriority = 'low';
       document.head.appendChild(l);
@@ -91,8 +91,8 @@
       },
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Sector 54, Golf Course Road",
-        "addressLocality": "Gurgaon",
+        "streetAddress": "Sector 54",
+        "addressLocality": "Gurugram",
         "addressRegion": "Haryana",
         "addressCountry": "IN"
       },
@@ -113,6 +113,26 @@
       "currenciesAccepted": "INR, USD",
       "paymentAccepted": "Bank transfer, UPI",
       "telephone": "+91 99589 83325",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+91 99589 83325",
+        "areaServed": "Worldwide",
+        "hoursAvailable": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      },
       "sameAs": [
         "https://www.instagram.com/artisankode/"
       ]
@@ -220,7 +240,7 @@
     <a class="btn btn--primary btn--block" href="/ai-presence-check.html">
       <span class="btn__label">Book your free AI presence check</span>
     </a>
-    <p class="form__note">Sector 54, Golf Course Road, Gurgaon, India</p>
+    <p class="form__note">Sector 54, Gurugram, Haryana</p>
   </div>
 </div>
 
@@ -342,14 +362,14 @@
         <h2>Where we work</h2>
         <ul>
           <li>Businesses worldwide</li>
-          <li>Office in Gurgaon, India</li>
         </ul>
-        <h2 class="footer__second">Find us</h2>
+        <h2 class="footer__second">Reach us</h2>
         <ul>
           <li>Keshav Tyagi</li>
           <li><a href="tel:+919958983325">+91 99589 83325</a></li>
-          <li>Sector 54, Golf Course Road</li>
-          <li>Gurgaon, India</li>
+          <li>Open 24/7 for queries</li>
+          <li>Sector 54</li>
+          <li>Gurugram, Haryana</li>
           <li class="footer__social"><a href="https://www.instagram.com/artisankode/" rel="me">Instagram</a></li>
         </ul>
       </div>
@@ -358,7 +378,7 @@
     <img class="footer__mark" src="/assets/img/wordmark.svg" width="472" height="90" alt="" loading="lazy">
 
     <div class="footer__bottom">
-      <p>&copy; <span data-year>2026</span> Artisan Kode. Built in Gurgaon, India.</p>
+      <p>&copy; <span data-year>2026</span> Artisan Kode. Built in Gurugram, India.</p>
       <nav aria-label="Legal">
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>
@@ -370,6 +390,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/main.js?v=57bbb6973d"></script>
+<script type="module" src="/assets/js/main.js?v=e08112d3f9"></script>
 </body>
 </html>
