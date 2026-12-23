@@ -94,7 +94,7 @@ async function show(host, who, ask, preview) {
   }
 
   const next = el('p', 'check__next');
-  const link = el('a', 'btn btn--ghost', 'Ask for a detailed check');
+  const link = el('a', 'btn btn--ghost', 'Book a free check by a person');
   link.href = '#request';
   link.addEventListener('click', () => {
     // Carry over what has already been typed.

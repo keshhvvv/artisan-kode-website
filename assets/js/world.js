@@ -17,8 +17,9 @@
 
 import * as T from '/assets/vendor/three.js';
 
-const Z = { star: 0, words: -34, sheets: -64, beacon: -88, lattice: -112, links: -136, end: -196 };
+const DEPTH = { star: 0, words: -34, sheets: -64, beacon: -88, lattice: -112, links: -136, end: -196 };
 const SIDE = 3.1; // structures stand this far off the flight path
+const STANDS = ['sheets', 'beacon', 'lattice', 'links'];
 
 const hex = (h) => new T.Color(h).convertSRGBToLinear();
 const PEACH = '#F8CEAA', PINK = '#E26296', MAGENTA = '#BE3C8C', PURPLE = '#802E84', CIRCUIT = '#EFE6FF';
@@ -242,7 +243,7 @@ function wordTargets(count, narrow, rnd, own) {
   const k = Math.min((narrow ? 5.3 : 6.4) / w, (narrow ? 4.4 : 4.1) / (lines.length * 190)), width = w * k, out = new Float32Array(count * 3);
   for (let i = 0; i < count; i++) {
     const h = Math.floor(rnd() * hits.length / 2) * 2;
-    out.set([(hits[h] + rnd() * 2) * k - width / 2, (cv.height / 2 - hits[h + 1] - rnd() * 2) * k, Z.words + (rnd() - 0.5) * 0.1], i * 3);
+    out.set([(hits[h] + rnd() * 2) * k - width / 2, (cv.height / 2 - hits[h + 1] - rnd() * 2) * k, DEPTH.words + (rnd() - 0.5) * 0.1], i * 3);
   }
   return out;
 }
@@ -255,9 +256,9 @@ function dust(count, narrow, time, rnd, own) {
   for (let i = 0; i < count; i++) {
     const t = rnd() * Math.PI * 2, rad = 2.5 + Math.pow(rnd(), 0.7) * 13;
     a.set([Math.cos(t) * rad, Math.sin(t) * rad * 0.75, (rnd() - 0.5) * 11], i * 3);
-    b.set([((i % cols) / cols - 0.5) * pw, (0.5 - Math.floor(i / cols) / rows) * ph, Z.words], i * 3);
+    b.set([((i % cols) / cols - 0.5) * pw, (0.5 - Math.floor(i / cols) / rows) * ph, DEPTH.words], i * 3);
     const t2 = rnd() * Math.PI * 2, r2 = 3.2 + rnd() * 11;
-    d.set([Math.cos(t2) * r2, Math.sin(t2) * r2 * 0.7, Z.words - 6 - rnd() * 46], i * 3);
+    d.set([Math.cos(t2) * r2, Math.sin(t2) * r2 * 0.7, DEPTH.words - 6 - rnd() * 46], i * 3);
     r.set([rnd(), rnd(), rnd(), rnd()], i * 4);
   }
   g.setAttribute('position', new T.BufferAttribute(a, 3));
@@ -449,6 +450,14 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   const spelled = opening?.dataset.words?.split('|');
   const onStage = (n) => (lead ? lead === n : !!root.querySelector(`[data-stop="${n}"]`));
 
+  // The four structures stand along the flight path in the order the page names
+  // them, on alternating sides.
+  const row = [...new Set([...root.querySelectorAll('[data-stop]')].map((e) => e.dataset.stop))].filter((n) => STANDS.includes(n));
+  const order = lead ? STANDS : [...row, ...STANDS.filter((n) => !row.includes(n))];
+  const Z = { ...DEPTH };
+  order.forEach((n, i) => { Z[n] = DEPTH[STANDS[i]]; });
+  const sideOf = (n) => (order.indexOf(n) % 2 ? -1 : 1);
+
   const rnd = seeded(5417);
   const narrow = () => canvas.clientWidth / canvas.clientHeight < 0.95;
   const shared = { tBack: { value: null }, uRes: { value: new T.Vector2(1, 1) }, uT: { value: 0 } };
@@ -515,7 +524,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   /* Four structures along the flight path. */
   const at = (z, side) => { const g = new T.Group(); g.position.set(side * SIDE, 0, z); light.add(g); return g; };
 
-  const sheets = at(Z.sheets, 1);
+  const sheets = at(Z.sheets, sideOf('sheets'));
   const pages = [0, 1, 2, 3].map((i) => {
     const p = new T.Group();
     sheets.add(p);
@@ -534,7 +543,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     return p;
   });
 
-  const beacon = at(Z.beacon, -1);
+  const beacon = at(Z.beacon, sideOf('beacon'));
   glass(block(1.25, 4.4, 0, 0.03, 6), beacon, { bend: 0.12 });
   const wick = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 4.1, 12), lit(PEACH, 3.2));
   beacon.add(wick);
@@ -556,7 +565,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     return m;
   });
 
-  const lattice = at(Z.lattice, 1);
+  const lattice = at(Z.lattice, sideOf('lattice'));
   const cube = block(0.92, 0.92, 0.92, 0.05), seed = new T.BoxGeometry(0.07, 0.07, 0.07);
   const cells = [];
   for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
@@ -570,7 +579,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     cells.push({ g, home: [x, y, z], found });
   }
 
-  const links = at(Z.links, -1);
+  const links = at(Z.links, sideOf('links'));
   const loops = [-1, 0, 1].map((i) => {
     const h = new T.Group();
     links.add(h);
@@ -737,10 +746,10 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
       add(why.top + (why.h - vh) * 0.72, { z: Z.words + d - 0.6, m: 2, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 });
       add(why.top + why.h - vh, { z: Z.words + d - 1, m: 2.02, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 });
     }
-    ['sheets', 'beacon', 'lattice', 'links'].forEach((n, i) => {
+    order.forEach((n) => {
       const b = box(`[data-stop="${n}"]`);
       if (!b) return;
-      const s = i % 2 ? -1 : 1, dist = 12.4 * far;
+      const s = sideOf(n), dist = 12.4 * far;
       const pose = slim ? { x: s * SIDE, sy: 0.36 } : { x: s * 0.4, sx: 0 };
       add(b.top + b.h / 2 - vh / 2 - vh * 0.12, { ...pose, z: Z[n] + dist + 0.5, m: 3 });
       add(b.top + b.h / 2 - vh / 2 + vh * 0.12, { ...pose, z: Z[n] + dist - 0.7, m: 3 });

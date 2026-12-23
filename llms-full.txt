@@ -6,179 +6,647 @@ Short version: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
 ---
 
 
-## Built by hand. Found by machines.
+## When customers ask AI, are you in the answer?
 
 Page: https://curious-blueviolet-kudu-12.hostingersite.com/
 
-Artisan Kode is a web studio in Gurugram. We build fast websites for businesses in Gurgaon and Noida, then make sure Google and AI assistants can find, read and trust them.
-See prices Get your free AI Presence Check
+Artisan Kode is your AI presence partner in Gurgaon and Noida. We check what ChatGPT and Gemini say about your business, fix what they read, and keep an eye on it every month.
+See the plans Book a free AI presence check
 
-### People see your website.
+### People see your business.
 
 A banner, a price list, your opening hours. When all of it is inside a picture, this is what a machine receives: a wall of coloured dots.
 
-Machines have to read it.
-Your customers search on Google, and now they also ask ChatGPT and Gemini. Both can only repeat what they manage to read about you. We turn the picture into plain facts they can use.
+AI has to read it.
+Before they pick a clinic, a salon or a studio, people now ask ChatGPT and Gemini as well as Google. Those answers can only use what can be read about you. We turn the picture into plain facts.
 The clinic is an illustration, not a real client.
 
-### Web development
+### Three parts. One partner who stays.
 
-Hand-built sites with no page builder underneath and no template you have seen on forty other businesses. Real text, clear structure, quick to load on a phone.
-How we build websites
+First we find out where you stand. Then we fix what needs fixing. Then we watch it with you, month after month. Start with the first part alone.
 
-### AI presence
+### Consult
 
-Your Google Business Profile, listings and website made complete and consistent, so Google and AI assistants can describe you correctly: who you are, where you are and what you sell.
-What AI presence covers
+See where you stand.
+We ask the questions your customers ask and show you who gets named, where you are missing, and which sites the answers lean on. You get a plan of what to fix, in order.
+How consulting works
 
-### SEO and AI search
+### Build
 
-Pages that answer the questions your customers really ask, marked up so machines can parse them. The aim is to be the clearest answer among everyone in your category.
-How AI search optimisation works
+Get built for AI.
+Your website, Google profile and listings, set up so your real hours, services and details are easy for AI to read and repeat correctly. Automations too, when they save you time.
+What we build
 
-### AI automations
+### Platform
 
-Enquiry routing, follow-ups, quotes, reminders and reports, linked together and running on their own. Built around how you already work.
-What we can automate
+Stay in view, every month.
+One page on your phone each month: where you showed up in AI answers, what changed, what your rivals did, and what we fixed for you.
+See a sample report
 
-### Fixed prices, written down.
+### Start where you are.
 
-You know the number before we start. Pay 50% in advance and 50% on handover.
+Begin with the free check. If it shows gaps, you know the price of closing them before anything starts.
 
-#### AI Presence Setup
+#### Lens Audit
 
-Where we suggest most businesses start.
-Everything in Google Basics, plus structured data, answer pages for real customer questions, directory clean-up, an llms.txt file and a before-and-after record of what assistants say about you.
+The full picture, and a plan you can act on.
+Forty customer questions put to Google, ChatGPT, Gemini and Perplexity, your rivals side by side, and a written 90-day plan. Start a build within 30 days and the fee comes off its price.
 Everything it includes
 
-₹14,999
+₹9,999
 
-#### AI Presence Check
+#### Lens Snapshot
 
-What Google and the main AI assistants say about you today, and what to fix first.
+Three real customer questions on ChatGPT and Gemini, with screenshots of what they say.
 Free
 
-#### Google Basics
+#### Launch builds
 
-Your Google Business Profile set up, verified and completed, with matching details across listings.
-₹7,999
+Google profile, reviews, listings and a website AI can read. Three sizes.
+from ₹7,999
 
-#### AI Presence Plus
+#### Orbit monthly
 
-Everything in Setup, plus a hand-built website of up to five pages, handed over in your name.
-₹24,999
+Your AI answers tracked, with a one-page report every month. Fixes included from Orbit Partner up.
+from ₹2,499 a month
 
-#### Monthly AI Care
-
-A monthly re-check, profile updates, one new answer page and a one-page report. Stop any month.
-₹4,999 a month
-
-Domain and hosting are paid by you, in your own name. Larger websites, online shops and automations are quoted per project on the same 50/50 terms. Compare every package
+Builds and audits are paid 50% to start and 50% at handover. GST is added where it applies. Compare every plan
 
 ### We will never promise that an AI will name you.
 
-Nobody can. AI assistants do not take instructions from agencies, and their answers change from week to week. What we can do is make your business accurate, consistent and easy to verify wherever it appears, so that when an assistant builds an answer, yours is among the information it can use.
+Nobody can. AI assistants do not take instructions from agencies, and their answers change from week to week. What we do promise is real checks, honest fixes, and a report every month that shows what moved and what did not.
 
-### From first check to handover.
+### How we work together.
 
 -
 
 #### Check
 
-We look you up on Google and ask the AI assistants, then send you what we found. Free. If nothing needs doing, we say so.
+A free look at what ChatGPT and Gemini say when your customers ask. If nothing needs doing, we say so.
 
 -
 
-#### Agree
+#### Audit
 
-One page: what we are building, what it costs, what we need from you and the handover date. 50% to start.
+The deeper version: more questions, four places to look, your rivals, and a plan in order of what matters.
 
 -
 
 #### Build
 
-Profile, listings and website, done by hand. You see it in progress and can ask for changes.
+We fix the profile, the listings and the website, by hand, in your name.
 
 -
 
-#### Hand over
+#### Track
 
-Domain, hosting, logins and files, all in your name, with a short walkthrough. The remaining 50% is due here.
+Every month we ask again, report what changed and work on the next fix.
+
+Each step in detail
 
 ### Questions, answered in full.
 
 #### Can you guarantee ChatGPT or Gemini will recommend my business?
 
-No, and you should not trust anyone who says otherwise. AI assistants do not sell placements and do not take instructions from agencies. Their answers vary by phrasing, by user and by week. What we do is make your business accurate, consistent and machine-readable everywhere it appears, so that when an assistant builds an answer about businesses like yours, yours is among the information it can actually use.
+No, and you should not trust anyone who says otherwise. AI assistants do not sell placements and do not take instructions from agencies. Their answers vary by phrasing, by user and by week. What we do is make your business accurate, consistent and readable everywhere it appears, track how you show up, and keep improving it.
 
-#### What does the free AI Presence Check actually involve?
+#### What do I get in the free check?
 
-There are two parts, both free. The live check on this website takes about a minute: it reads your website the way an AI crawler does, puts a customer's questions to AI assistants and shows you their answers. If you want more, a person looks your business up the way a customer would. We check what Google shows and what your Business Profile is missing, ask the major AI assistants about your business and about your category in your area, note where your name, address and phone number disagree across the web, and test your current site on a mid-range phone. You get a plain-language summary with an ordered list of fixes. It is free, there is no obligation, and the list is yours to act on with or without us.
+We put three questions your customers would really ask to ChatGPT and Gemini, and send you screenshots of the answers with a short note on what stands out. You can also run a quick live check yourself on this website. Both are free, and there is no obligation.
 
-#### How long does a project take?
+#### Do I have to buy all three parts?
 
-A typical build runs seven to ten working days from the day we have your content and access, with two to three weeks end to end once review rounds are counted. Google Basics alone is usually three to five working days. Google's own profile verification can add time and is outside our control — we will tell you if that is likely.
+No. Each part works alone. You can take the audit and give the plan to someone else, or go straight to a build, or only have us track your answers each month.
 
 #### How does payment work?
 
-Fifty per cent in advance to begin, fifty per cent on handover. Monthly AI Care is billed month to month and can be stopped at any time with no notice period. Domain and hosting fees are paid by you directly, in your own name, so you keep control of them. We tell you what those cost before you commit to anything.
+Audits and builds are paid fifty per cent in advance and fifty per cent on handover. Monthly Orbit plans are billed month to month and can be stopped at any time. Domain and hosting fees are paid by you directly, in your own name.
 
 Read every question and answer
 
-### Find out what the internet says about you.
+### Find out what AI says about you.
 
-Tell us your business name and area. We send back a plain answer about where you stand on Google and in AI tools, free.
-Get your free AI Presence Check
+Tell us your business name and area. We ask the questions your customers ask, and show you the answers. Free.
+Book a free AI presence check
 
 ---
 
 
-## Four things, done properly.
+## See where you stand.
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/services.html
+Page: https://curious-blueviolet-kudu-12.hostingersite.com/consulting.html
 
-We are deliberately narrow. These four overlap, and doing them together is what makes any one of them work. A beautiful site nobody can find is decoration; a perfect Google profile pointing at a slow site wastes the click.
-See prices Start with the free check
+Before anyone builds anything, find out what Google, ChatGPT, Gemini and Perplexity say when your customers ask. We look, compare you with your rivals, and write down what to fix and in what order.
+Lens Audit, ₹9,999 Book a free AI presence check
 
-### The four services
+### Two ways to look.
 
-#### Web Development
+Start with the free one. It tells you whether the full audit is worth your money.
 
-Hand-written sites with no page builder underneath. Real text in the HTML, headings that mean something, and a page that loads in under two seconds on a mid-range phone on mobile data. Yours completely at handover — domain, hosting and files.
-How we build
+What the free Snapshot and the paid audit include | Lens Snapshot | Lens Audit
+Price | Free | ₹9,999, taken off a build started within 30 days
+Customer questions we ask | 3 | 40
+Where we ask them | ChatGPT and Gemini | Google, ChatGPT, Gemini and Perplexity
+Your rivals | Whoever the answers name | Compared with you, question by question
+The sites AI leans on in your area | — | Listed, with whether you are on them
+Wrong facts about you | If one shows up | Looked for, and traced to where they come from
+What you receive | Screenshots and a short note | A written report and a 90-day plan
 
-#### AI Presence
+### What the audit answers.
 
-The core offer. A complete, verified Google Business Profile, your details made consistent everywhere they appear, structured data that states plainly who you are and what you sell, and pages written so a machine can quote them accurately.
-What AI presence means
+A person does this work, using the same apps your customers use. You see every question and every answer, word for word.
 
-#### AI Search Optimisation
+#### Who gets named when people ask?
 
-Classic SEO — technical health, page speed, titles, internal links — plus the newer work of answering real questions in full and marking those answers up so both Google and AI assistants can parse them.
-How search is changing
+We write forty questions the way your customers would say them, by service, by sector and by need, and note which businesses come up in each answer.
 
-#### AI Automations
+#### What do they say about you?
 
-The repetitive work handed to software. Enquiries routed and answered, follow-ups that actually go out, quotes drafted from a template, reminders, and the weekly report you keep meaning to do. Built around how you already work.
+Asked by name, can each assistant describe you? We check the hours, address, services and prices it gives against the real ones.
+
+#### Where do the answers come from?
+
+Assistants often show their sources. We list the directories, profiles and pages that keep appearing for your trade in your area, and mark where you are missing.
+
+#### Can a machine read you at all?
+
+We go through your website and Google Business Profile for the things that stop a machine: facts inside pictures, blocked crawlers, missing services, details that disagree.
+
+#### What should you do first?
+
+A 90-day plan in order of effect, with the reason for each step. It is yours. Do it yourself, hand it to somebody else, or ask us to build it.
+
+What an audit cannot tell you. Assistants give different answers to different people, and change them over time. An audit is an honest sample taken over a few days, not a ranking. It does not predict that any assistant will name you, and neither do we.
+
+### About the audit.
+
+#### Who is the full audit for?
+
+Businesses with more at stake in one decision: several services, more than one location, strong rivals, or a website that already exists and is not pulling its weight. For a single small shop, the free Snapshot and a Launch plan are usually enough, and we will say so.
+
+#### How does the credit work?
+
+If you start a Launch plan within 30 days of receiving the audit, what you paid for the audit comes off the price of that plan.
+
+#### Do I have to hire you afterwards?
+
+No. The plan is written so that anyone competent can follow it, including a different agency.
+
+#### What do you need from me?
+
+Your business name, your services and the areas you serve, two or three rivals you care about, and the questions customers ask you most. We do not need any passwords for an audit.
+
+### Look first. Decide after.
+
+The free check comes first. If you want the full picture, the audit follows from it.
+Ask for the full audit Book a free AI presence check
+
+---
+
+
+## Get built for AI.
+
+Page: https://curious-blueviolet-kudu-12.hostingersite.com/build.html
+
+An assistant can only repeat what it can read. We set up your website, Google profile and listings so the facts about your business are complete, correct and the same everywhere.
+Build plans from ₹7,999 Book a free AI presence check
+
+### What we build.
+
+Four kinds of work. Your check or audit decides which of them you need. Often it is one or two.
+
+#### Websites
+
+Written by hand, with no page builder underneath. Your services, prices and hours are real text that customers and machines can both read, on pages that open quickly on a phone.
+How we build websites
+
+#### AI presence
+
+A complete Google Business Profile, a way of asking for reviews, and one name, address and phone number across every listing.
+What AI presence covers
+
+#### SEO and AI search
+
+Pages that answer what customers really ask, marked up so that Google and AI assistants can parse them.
+How AI search works
+
+#### Automations
+
+Being found brings enquiries. We link up the replies, follow-ups, reminders and quotes so none of them wait for a free moment. Quoted per project.
 What we automate
 
-### Where to start.
+### Three sizes.
 
-You do not have to buy all four. Start with the one you need.
+Fixed prices, half to start and half at handover. Had an audit in the last 30 days? Its fee comes off.
 
-Which Artisan Kode service suits which situation If this sounds like you | Start here | Typical cost
-No Google listing, or one you have never claimed | Google Basics | ₹7,999
-You have a site, but nobody finds you and AI tools have never heard of you | AI Presence Setup | ₹14,999
-No website at all, or one you are embarrassed to send people to | AI Presence Plus | ₹24,999
-Sorted already, but it keeps drifting out of date | Monthly AI Care | ₹4,999/mo
-Something larger — e-commerce, a custom build, automation across your tools | Talk to us first | Quoted per project
+#### Launch Basics
 
-All prices in Indian rupees. 50% in advance, 50% on handover. Domain and hosting fees are paid by you directly and are not included above.
+Your Google Business Profile, set up and complete.
+₹7,999
 
-### Let the free check decide it.
+#### Launch Setup
 
-We look at where you actually stand and tell you what is worth doing first — which is sometimes less than you expected.
-Get your free AI Presence Check
+Google profile, reviews, listings and a one-page site AI can read. The one we suggest for most.
+₹14,999
+
+#### Launch Plus
+
+Everything in Setup, with a fuller website and more listings.
+₹24,999
+
+### True of every build.
+
+#### It is yours
+
+Domain, hosting, Google profile and files, all in your name from the start. Leave whenever you like and nothing stops working.
+
+#### It is checked before and after
+
+We record what ChatGPT and Gemini say about you before we start and check again later, with the same questions, so you can see for yourself what changed.
+
+#### It is honest
+
+We publish only what is true about your business. No bought reviews, no invented awards, no hidden text written for robots.
+
+### Know what to build first.
+
+The free check shows which gaps are real, so you only pay to close those.
+Ask about a build Book a free AI presence check
+
+---
+
+
+## Stay in view, every month.
+
+Page: https://curious-blueviolet-kudu-12.hostingersite.com/platform.html
+
+AI answers move. We keep asking ChatGPT and Gemini the questions your customers ask, and every month you get one page that says where you showed up, what changed and what we do next.
+See a sample report Book a free AI presence check
+
+### One page. Read it in a minute.
+
+This is the shape of the monthly report. The business and every figure in it are made up, to show you the layout.
+
+#### Example Dental Studio, Gurgaon
+
+Sample report. Not a real business.
+11 of 50 answers named you
+Last month it was 8 of 50. Answers vary from day to day, so read the direction over several months, not one jump.
+
+ChatGPT 7 of 25 answers
+
+Gemini 4 of 25 answers
+
+#### Who else was named
+
+- Rival A 19
+- Rival B 14
+- You 11
+- Rival C 6
+
+#### Wrong facts found
+
+Gemini gave your old Sunday hours. The source is a directory page from 2023. Correction sent.
+
+#### Done this month
+
+Added prices for three treatments, corrected two listings, replied to six reviews.
+
+#### Next month
+
+A page on root canal cost, because four of the questions ask about it and your site does not answer.
+
+### How the tracking works.
+
+#### We agree the questions
+
+The ones your customers would really type or say, about your trade, your area and your business by name. The list stays the same from month to month so the results can be compared.
+
+#### We ask, and keep the answers
+
+Each question goes to ChatGPT and Gemini. We note who was named, what was said about you, and which sources were shown.
+
+#### You get the report
+
+A one-page PDF on WhatsApp. There is no login and nothing to learn. Ask for the answers behind any figure and we send them.
+
+#### We fix the next thing
+
+From Orbit Partner up, fixes are part of the plan: a corrected listing, a clearer page, a missing service. On Orbit Watch you get the report and decide yourself.
+
+What we track today. The monthly plans cover ChatGPT and Gemini. Google’s AI answers and Perplexity are checked in the Lens Audit , and are not in the monthly tracking yet.
+What we promise. Regular tracking, steady improvement of what we control, and a straight report. Not that an assistant will name you, because nobody can promise that.
+
+### Three monthly plans.
+
+Billed month to month. Stop any month, with no notice period.
+
+#### Orbit Watch
+
+The monthly report on its own. 15 questions, 3 rivals.
+₹2,499 a month
+
+#### Orbit Partner
+
+Tracked weekly, 25 questions, 5 rivals, a monthly call and four fixes a month.
+₹4,999 a month
+
+#### Orbit Growth
+
+Up to two locations, 50 questions, and two new pages for your website each month.
+₹9,999 a month
+
+### First, see today’s answers.
+
+Tracking starts from a first reading. The free check is that reading.
+Ask about monthly tracking Book a free AI presence check
+
+---
+
+
+## Find out what AI says about you.
+
+Page: https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html
+
+Book a free check and a person asks ChatGPT and Gemini what your customers would ask, then sends you the answers. In a hurry? Run a live check yourself, on this page, in about a minute.
+Run a live check now Book my free check
+
+### Book your free check
+
+We pick three questions your customers would really ask, put them to ChatGPT and Gemini, and send you screenshots of the answers with a short note. Within one working day.
+
+#### What you get back
+
+- Three questions chosen for your trade and area
+- Screenshots of what ChatGPT and Gemini answered
+- Whether you were named, who else was, and anything wrong about you
+- The one thing we would fix first
+
+#### What it is not
+
+It is not a pretext for a pressure call. If the honest answer is that your basics are fine and you should spend your money elsewhere, that is what we will write.
+
+### What comes after.
+
+Nothing, unless you want it to. If the check shows gaps, these are the next steps.
+
+#### Lens Audit
+
+Forty questions, four places, your rivals and a 90-day plan. Its price comes off a build.
+₹9,999
+
+#### Launch builds
+
+When the gaps are plain already, go straight to fixing them.
+from ₹7,999
+
+#### Orbit monthly
+
+The same questions asked again every month, with a one-page report.
+from ₹2,499 a month
+
+What the check cannot tell you. AI assistants give different answers to different people and change their answers over time. A check is a snapshot taken on one day, from one place, with one set of wordings.
+The live check asks through each company’s developer service, so the answers can differ from the ones in its own app. We always show you the exact questions, so you can repeat them yourself. What the check reliably shows is whether the underlying information about your business is complete, consistent and readable — and that is the part anyone can actually act on.
+
+---
+
+
+## Start where you are.
+
+Page: https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html
+
+Lens shows where you stand, Launch fixes it, and Orbit keeps watch. Every price is here, and you know yours before anything starts.
+See the build plans Book a free AI presence check
+
+### Lens: see where you stand.
+
+Start with the free one. About consulting
+
+#### Lens Snapshot
+
+Three questions, two assistants, screenshots to you.
+Free
+
+- Three questions your customers would really ask
+- Asked on ChatGPT and Gemini
+- Screenshots of the answers, and a short note
+- No obligation
+Book a free AI presence check
+
+#### Lens Audit
+
+The full picture and a plan. Best for bigger or busier businesses.
+₹9,999
+
+- 40 customer questions on Google, ChatGPT, Gemini and Perplexity
+- Your rivals, compared question by question
+- The sites AI leans on for your trade and area
+- Wrong facts about you, traced to their source
+- A written 90-day plan, in order
+- Taken off a Launch plan started within 30 days
+Ask for the audit
+
+### Launch: get built for AI.
+
+Paid once. Half to start, half at handover. About our builds
+
+#### Launch Basics
+
+Your Google profile, done properly.
+₹7,999
+
+- Google Business Profile claimed, verified and completed
+- The right categories, services, hours and areas
+- Photos and description added
+- Ownership in your name
+Ask about Launch Basics
+Where we suggest most businesses start building
+
+#### Launch Setup
+
+Everything AI reads about you, set up together.
+₹14,999
+
+- Everything in Launch Basics
+- A simple way to ask customers for reviews
+- Your main listings, with one name, address and number
+- A one-page website AI can read, or the same work on the site you have
+- Structured data, crawler rules and llms.txt
+- A recheck after 30 days, with the same questions
+Ask about Launch Setup
+
+#### Launch Plus
+
+Setup, with room to say more.
+₹24,999
+
+- Everything in Launch Setup
+- A fuller website of up to five pages
+- Pages that answer your customers’ common questions
+- More listings, chosen for your trade
+- Enquiry form and a WhatsApp button
+Ask about Launch Plus
+
+### Orbit: stay in view.
+
+Paid monthly. Stop any month. Tracks ChatGPT and Gemini. About the tracking
+
+#### Orbit Watch
+
+The report on its own. You do the fixing.
+₹2,499 a month
+
+- 15 customer questions
+- You and 3 rivals
+- One-page monthly report
+- No fixes included
+Ask about Orbit Watch
+Tracking and fixing together
+
+#### Orbit Partner
+
+We watch, we tell you, and we keep improving it.
+₹4,999 a month
+
+- 25 customer questions, tracked every week
+- You and 5 rivals
+- One-page monthly report, and a call to go through it
+- Four fixes a month, chosen from what the tracking shows
+Ask about Orbit Partner
+
+#### Orbit Growth
+
+For more than one location, or more to win.
+₹9,999 a month
+
+- Everything in Orbit Partner
+- 50 customer questions, up to two locations
+- Two new pages for your website each month
+- Ongoing work on your listings
+- A WhatsApp assistant for common enquiries
+Ask about Orbit Growth
+
+#### Payment
+
+Audits and builds: 50% in advance, 50% on handover. Orbit plans: monthly, stop any time.
+
+#### Not included
+
+GST, where it applies. Domain and hosting, which you pay directly in your own name.
+
+#### Quoted separately
+
+Larger websites, online shops and automations , on the same 50/50 terms.
+
+#### Never included
+
+A promise that an AI will name you. We promise the checks, the fixes and the report.
+
+### Which one is me?
+
+Which plan suits which situation If this sounds like you | Start here | Price
+I have no idea what AI says about us | Lens Snapshot | Free
+Our Google listing is missing, half done or not ours | Launch Basics | ₹7,999
+Customers find our rivals and not us | Launch Setup | ₹14,999
+We need a proper website as well | Launch Plus | ₹24,999
+We are bigger, and want evidence before we spend | Lens Audit | ₹9,999
+It is all set up, and we want it to stay right | Orbit Partner | ₹4,999 a month
+
+### The commercial detail.
+
+#### How does the audit credit work?
+
+Start a Launch plan within 30 days of receiving your audit, and what you paid for the audit comes off the price of that plan.
+
+#### Why 50% in advance?
+
+It is a small studio and the work starts immediately: access, research, writing. The advance commits both sides. The remaining 50% is due at handover, when you can see exactly what you are paying for.
+
+#### Is GST included in these prices?
+
+No. Prices are before GST. Any tax that applies is shown on your quotation and invoice before you pay anything, so the total is never a surprise.
+
+#### What if I want to stop midway?
+
+You can. You will not owe the second instalment, and we hand over whatever has been completed. The advance covers work already done and is not refundable, which is why we agree the scope in writing first. Monthly plans simply stop.
+
+#### Do I need a monthly plan?
+
+No. A build is complete on its own, and nothing we make stops working without one. A monthly plan is for owners who want to see how the answers change and have somebody keep improving them.
+
+#### Do you offer a guarantee on results?
+
+We guarantee that the work in your scope will be completed properly, and we fix anything we got wrong. We do not guarantee rankings, enquiry volumes, or that an AI assistant will name you. Nobody controls those, and a guarantee on them would be dishonest.
+
+### Not sure? Start free.
+
+The check tells you which of these you need. Sometimes the answer is none of them yet.
+Ask a question first Book a free AI presence check
+
+---
+
+
+## One step leads to the next.
+
+Page: https://curious-blueviolet-kudu-12.hostingersite.com/how-it-works.html
+
+Check, audit, build, track. You decide at the end of each step whether to take the next one, and you keep what you have either way.
+See every price Book a free AI presence check
+
+### The four steps
+
+-
+
+#### Check
+
+You tell us your business, your trade and your area. We ask ChatGPT and Gemini three questions your customers would ask, and send you the screenshots with a short note.
+Free. Within one working day.
+
+-
+
+#### Audit
+
+Forty questions across Google, ChatGPT, Gemini and Perplexity, compared with your rivals, and a 90-day plan in order. Skip this if the check already makes the answer obvious.
+Lens Audit, ₹9,999. Taken off a build started within 30 days. Consulting
+
+-
+
+#### Build
+
+You get one page first: what we are building, what it costs, what we need from you and the handover date. Then we do the work, and you see it in progress.
+₹7,999, ₹14,999 or ₹24,999. Usually 7 to 10 working days once we have your details. Build
+
+-
+
+#### Track
+
+We ask the same questions again every month, send you one page on what changed, and work on the next fix. Stop any month.
+From ₹2,499 a month. Platform
+
+### What we need from you.
+
+For the check, only your business name, what you do and where.
+For a build, your details as you want them published, a list of services, any prices you are happy to show, photographs if you have them, and access to your domain and Google Business Profile if they exist.
+No photos and no written copy? Say so. We work with what you have.
+
+### What to expect, and when.
+
+#### Google moves first
+
+Corrected profile details can show within days. Google’s own verification can take longer, and is outside our control.
+
+#### AI answers follow slowly
+
+Each assistant refreshes its sources on its own schedule. Think in months, and expect some of them to move before others.
+
+#### Nothing is guaranteed to stick
+
+Answers shift, rivals improve, details go out of date. That is why the last step is tracking and not a finish line.
+
+### Step one is free.
+
+It takes you two minutes to ask, and commits you to nothing.
+Ask a question first Book a free AI presence check
 
 ---
 
@@ -187,8 +655,8 @@ Get your free AI Presence Check
 
 Page: https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html
 
-When someone asks Google — or ChatGPT, Gemini or Perplexity — for a business like yours in Gurgaon or Noida, something gets named. AI presence is the work of making sure your business is complete, correct and consistent enough to be in that conversation.
-AI Presence Setup — ₹14,999 Check where you stand, free
+When someone asks Google — or ChatGPT, Gemini or Perplexity — for a business like yours in Gurgaon or Noida, some businesses get named. AI presence is the work of making sure your business is complete, correct and consistent enough to be in that conversation.
+Launch Setup, ₹14,999 Check where you stand, free
 
 Read this before you buy anything from anyone. No one can make an AI assistant name your business. These systems do not sell placements and do not take instructions from agencies. Their answers change by phrasing, by user and by week.
 What can be done is everything upstream of the answer: make your details correct, consistent and machine-readable, so that your business is part of the information an assistant can draw on. That is what we sell. We do not sell a guaranteed mention, because nobody can.
@@ -237,7 +705,7 @@ A robots.txt that welcomes AI crawlers rather than accidentally blocking them, a
 
 #### Before and after
 
-We record what the major assistants say about your business before we start and again at handover, with the exact prompts, so you can see what changed rather than take our word for it.
+We record what ChatGPT and Gemini say about your business before we start, then ask the same questions again 30 days after handover, so you can see what changed rather than take our word for it.
 
 ### What changes, and what might not.
 
@@ -257,181 +725,8 @@ We record what the major assistants say about your business before we start and 
 
 ### See what they say about you now.
 
-We will check Google and the major assistants and send you the result, with the gaps worth closing first.
-See all prices Get your free AI Presence Check
-
----
-
-
-## Find out what the internet says about you.
-
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html
-
-Run the check here, in about a minute. We read your website the way an AI crawler does, put a customer’s questions to AI assistants, and show you their answers on this page. Free, with no sign-up.
-Check my business
-
-### Or have a person look
-
-The live check reads one page and asks two questions. We go further: your Google profile, the directories that list you, and what to fix first. This is free too. Four fields are all we need.
-
-#### What you get back
-
-- What Google shows for your business, and what your profile is missing
-- Whether the major AI assistants can describe you, and what they get wrong
-- Where your name, address and phone disagree across the web
-- How your current site behaves on a mid-range phone
-- An ordered list of what to fix, most useful first
-
-#### What it is not
-
-It is not the live check in an email, and it is not a pretext for a pressure call. If the honest answer is that your basics are fine and you should spend your money elsewhere, that is what we will write.
-
-### When a person looks: four steps, about a day.
-
-#### You send the form
-
-Name, business, a way to reach you, and anything specific you want looked at. Two minutes.
-
-#### We look you up
-
-Google and Maps, your profile, your site, the directories that list you, and a set of prompts put to the major AI assistants — both about your business by name and about your category in your area.
-
-#### We write it up plainly
-
-What we found, what is wrong, and what we would fix first. Written so you can hand it to anyone — including a different agency.
-
-#### You decide
-
-Do it yourself, give it to someone else, or ask us for a quote. All three are fine. We will follow up once, and leave it there.
-
-What the check cannot tell you. AI assistants give different answers to different people and change their answers over time. A check is a snapshot taken on one day, from one place, with one set of wordings.
-The live check asks through each company’s developer service, so the answers can differ from the ones in its own app. We always show you the exact questions, so you can repeat them yourself. What the check reliably shows is whether the underlying information about your business is complete, consistent and readable — and that is the part anyone can actually act on.
-
----
-
-
-## Fixed prices, written down.
-
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html
-
-You will know the number before anything starts. No hourly billing, no scope that quietly grows, and no retainer required to get going. Fifty per cent in advance, fifty per cent on handover.
-
-### Packages
-
-#### Google Basics
-
-Get the fundamentals right on Google.
-₹7,999
-
-- Google Business Profile claimed, verified and completed
-- Primary and secondary categories chosen properly
-- Services, hours, areas and attributes filled in
-- Name, address and phone made consistent across listings
-- A review request process you will actually use
-- Ownership handed to you
-Enquire
-Recommended
-
-#### AI Presence Setup
-
-The full foundation, Google and AI together.
-₹14,999
-
-- Everything in Google Basics
-- Schema markup for your business, services and prices
-- Up to six answer pages for real customer questions
-- Directory and citation clean-up
-- llms.txt and crawler rules that welcome AI tools
-- Before-and-after record of what assistants say about you
-Enquire
-
-#### AI Presence Plus
-
-Setup, plus the website to put it on.
-₹24,999
-
-- Everything in AI Presence Setup
-- A hand-built website of up to five pages
-- Copy written for your customers, not keyword-stuffed
-- Enquiry form and WhatsApp handoff
-- Mobile-first, under two seconds on mobile data
-- Domain, hosting and files all in your name
-Enquire
-
-#### Monthly AI Care
-
-Keep it current once it is live.
-₹4,999 / month
-
-- Monthly re-check across Google and the major assistants
-- Profile posts, photos and detail updates
-- One new or rewritten answer page each month
-- Review monitoring and reply drafts
-- A plain one-page report — no dashboard to log into
-- Cancel any month, no notice period
-Enquire
-
-#### Payment
-
-50% in advance to begin, 50% on handover. Monthly AI Care is billed month to month and can be stopped at any time.
-
-#### Not included
-
-Domain registration and hosting, paid by you directly in your own name. We tell you what they cost before you commit.
-
-#### Larger projects
-
-Custom sites, e-commerce and automation work are quoted per project after a conversation. Same 50/50 terms.
-
-#### Free first
-
-The AI Presence Check costs nothing and carries no obligation. It is the best place to start.
-
-### What is in which.
-
-Feature comparison across Artisan Kode packages Included | Basics
-₹7,999 | Setup
-₹14,999 | Plus
-₹24,999 | Care
-₹4,999/mo
-Google Business Profile set up and verified | Yes | Yes | Yes | Maintained
-Name, address, phone consistency | Yes | Yes | Yes | Monitored
-Review request process | Yes | Yes | Yes | Monitored
-Schema / structured data | — | Yes | Yes | Kept current
-Answer pages | — | Up to 6 | Up to 6 | 1 per month
-Citation clean-up | — | Yes | Yes | Ongoing
-llms.txt and crawler rules | — | Yes | Yes | Kept current
-Before-and-after assistant record | — | Yes | Yes | Monthly
-Website build | — | — | Up to 5 pages | —
-Enquiry form and WhatsApp handoff | — | — | Yes | —
-Everything handed over in your name | Yes | Yes | Yes | Already yours
-
-### The commercial detail.
-
-#### Why 50% in advance?
-
-It is a small studio and the work starts immediately — profile access, research, writing. The advance commits both sides. The remaining 50% is due at handover, when you can see exactly what you are paying for, which keeps the incentive where it should be.
-
-#### Is GST included in these prices?
-
-Prices shown are the service fee. Any applicable taxes will be stated clearly on your quotation and invoice before you pay anything, so the total is never a surprise. Ask and we will confirm your exact figure in writing.
-
-#### What if I want to stop midway?
-
-You can. You will not owe the second instalment, and we will hand over whatever has been completed — profile access, files, drafts — so you are not left with nothing. The advance covers work already done and is not refundable, which is why we agree the scope in writing first.
-
-#### Are there any recurring fees?
-
-None to us unless you choose Monthly AI Care. You will pay your domain registrar annually and your host on their own schedule, both directly and in your own name. Our sites are static files, so hosting is inexpensive and sometimes free at the scale a local business needs.
-
-#### Do you offer a guarantee on results?
-
-We guarantee the work listed in your scope will be completed properly, and we will fix anything we got wrong. We do not guarantee rankings, enquiry volumes, or that an AI assistant will name you — nobody controls those, and a guarantee on them would be dishonest.
-
-### Start with the free check.
-
-It tells you which of these you actually need — occasionally the answer is none of them yet.
-Ask a question first Get your free AI Presence Check
+We ask ChatGPT and Gemini what your customers would ask, and send you what they say.
+See all prices Book a free AI presence check
 
 ---
 
@@ -441,7 +736,7 @@ Ask a question first Get your free AI Presence Check
 Page: https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html
 
 A bought theme loaded with plugins is slow on a phone and looks like everyone else's. We write each site by hand, so it carries only what your business needs and stays easy to change.
-Site & presence — ₹24,999 Talk about a build
+Launch Plus, ₹24,999 Talk about a build
 
 < 2s
 Target load on a mid-range phone on mobile data
@@ -605,8 +900,8 @@ Each page carries structured data for the studio, the service, its price, the qu
 
 ### Start by finding out where you stand.
 
-The free check covers both halves — what Google shows, and what the assistants say.
-Get your free AI Presence Check
+The free check shows what the assistants say. The full audit adds Google, Perplexity and your rivals.
+Book a free AI presence check
 
 ---
 
@@ -664,125 +959,13 @@ We would rather automate a single task well and have you see the benefit within 
 
 Some tasks take four minutes a week. Automating them costs more than it saves, and we will tell you that rather than sell it.
 
-On pricing. Automation work is not in the fixed packages, because the cost depends on what you already run — your calendar, your billing, your phone system, your CRM if you have one.
+On pricing. Automation work is not in the fixed plans, because the cost depends on what you already run — your calendar, your billing, your phone system, your CRM if you have one.
 We will have a conversation, look at the actual tools, and give you a fixed figure before any work starts. Same terms as everything else: 50% to begin, 50% on handover. Any third-party subscription the automation needs is billed to you directly so you keep control of it.
 
 ### What are you doing by hand every week?
 
 Tell us the task. We will say whether it is worth automating, what it would cost, and how long it would take.
 Tell us about it
-
----
-
-
-## A Gurgaon studio, working in Gurgaon.
-
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/gurugram.html
-
-We are based in Sector 54, on Golf Course Road. We work mainly with businesses a short drive away, which means we can meet you, see the business and photograph it properly rather than working entirely over email.
-Prices Free check for your Gurgaon business
-
-### Across the city.
-
-Gurgaon is really several cities stacked together, and what works for a Cyber City B2B firm is not what works for a clinic in Sector 14.
-
-Golf Course Road Golf Course Extension Sohna Road Cyber City & Udyog Vihar MG Road Sushant Lok DLF Phases 1–5 Sector 14 & old Gurgaon New Gurgaon & Dwarka Expressway Manesar
-
-### What actually matters here.
-
-#### Sector numbers are the search term
-
-People do not search for "south Gurugram". They search for Sector 56, or Sushant Lok, or near Huda City Centre. Your profile and pages need to use the names your customers actually type, which are rarely the official ones.
-
-#### Gurgaon or Gurugram
-
-Both are in daily use, more than eight years after the renaming. Your content should handle both naturally, without reading like it was written for a search engine. The same applies to the spelling of every sector and landmark around you.
-
-#### Addresses that make sense
-
-Tower, floor, block, sector — Gurgaon addresses defeat both couriers and crawlers. We make sure your address is written one way everywhere, and that your map pin actually lands at your door rather than the main gate.
-
-#### A genuinely competitive market
-
-In most categories here you are competing with businesses that have hundreds of reviews and have been optimising for years. That is an argument for getting the fundamentals exactly right, not for buying a package that promises to leapfrog them.
-
-### Working with us in Gurgaon.
-
-#### Do you meet clients in person in Gurgaon?
-
-Yes, by appointment. We are in Sector 54 on Golf Course Road, near Sector 54 Chowk metro, and we are happy to come to you anywhere in Gurgaon for the first conversation and for photographs. Later rounds are usually faster over a call.
-
-#### How much does a website cost in Gurgaon?
-
-Ours are fixed: AI Presence Plus at ₹24,999 includes a hand-built site of up to five pages together with the full Google and AI presence setup. Presence work alone starts at ₹7,999 for Google Basics and ₹14,999 for AI Presence Setup. Larger or custom builds are quoted per project. All with 50% in advance and 50% on handover.
-
-#### Can you fix a Google listing someone else set up badly?
-
-Usually yes. Common problems are a profile claimed under an agency's account, a wrong category, a misplaced map pin, or duplicate listings competing with each other. Recovering access can take time because Google controls that process, and we will tell you honestly how long it is likely to take before you commit.
-
-#### Do you only work with Gurgaon businesses?
-
-No. We work across Noida, Delhi and the rest of NCR, and take remote clients elsewhere in India. Gurgaon simply gets the shortest travel time, so in-person work is easiest here.
-
-### See how your business looks from the outside.
-
-A free check of what Google and the AI assistants say about your Gurgaon business, with an ordered list of what to fix.
-Based in Noida instead? Get your free AI Presence Check
-
----
-
-
-## Noida businesses, properly findable.
-
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/noida.html
-
-We are based in Gurugram and work regularly across Noida — the IT belt around Sectors 62 and 63, the retail sectors, the Expressway corridor and Greater Noida West. Same fixed prices, same terms.
-Prices Free check for your Noida business
-
-### Across Noida.
-
-Sector 62 & 63 Sector 18 & 16 Noida Expressway Sector 125–142 Film City & Sector 16A Sector 1–12 Greater Noida West Knowledge Park Alpha & Beta
-
-### What is different about Noida.
-
-#### Noida and Greater Noida are not one market
-
-They are different places with different customers, and Greater Noida West is different again. A profile and a set of pages that try to cover all three vaguely will lose to one that is specific about where you actually serve.
-
-#### Sector numbers do the work
-
-Almost every search here carries a sector number. Those numbers need to appear naturally in your profile, your service areas and your pages — written the way customers write them, not stuffed in.
-
-#### A lot of B2B
-
-The IT and manufacturing belt means many businesses here sell to other businesses. That changes what the site needs to say: capability, capacity, certifications and lead times rather than offers and opening hours.
-
-#### Customers cross the river both ways
-
-Plenty of Noida businesses serve Delhi and Ghaziabad, and some serve Gurgaon. Your service areas should reflect that honestly. Claiming the whole of NCR when you only cover two sectors tends to backfire.
-
-### Working with us from Noida.
-
-#### You are in Gurugram — does that matter for a Noida business?
-
-Not for the work itself. Google ranks your business on your own address and profile, not your agency's, and none of the AI presence work depends on where we sit. It matters only for meeting in person: we come to Noida for the first conversation and for photography, and run the rest over calls. If you would rather do everything remotely, that is fine too.
-
-#### Do you charge Noida clients differently?
-
-No. The same published prices apply: Google Basics ₹7,999, AI Presence Setup ₹14,999, AI Presence Plus ₹24,999 and Monthly AI Care ₹4,999 a month, all with 50% in advance and 50% on handover. Travel is not charged separately.
-
-#### We sell to other businesses, not consumers. Is this still relevant?
-
-Often more so. B2B buyers increasingly start with an AI assistant when building a shortlist of suppliers, and that assistant can only consider companies whose capabilities are written down somewhere it can read. If your capacity, certifications and product range exist only in a PDF brochure or a sales deck, you are invisible to that process.
-
-#### Can you work with our existing website?
-
-Usually yes. AI Presence Setup is designed to improve a site you already have — markup, answer pages, crawler rules and consistency. If the existing site is so slow or so badly built that it undermines the work, we will say so and let you decide whether to rebuild.
-
-### Find out where your Noida business stands.
-
-Free, no obligation, and the list of fixes is yours either way.
-Based in Gurgaon instead? Get your free AI Presence Check
 
 ---
 
@@ -797,7 +980,7 @@ What people ask before they hire us, with the answers we would give across a tab
 
 #### What does the free AI Presence Check actually involve?
 
-There are two parts, both free. The live check on this website takes about a minute: it reads your website the way an AI crawler does, puts a customer's questions to AI assistants and shows you their answers. If you want more, a person looks your business up the way a customer would. We check what Google shows and what your Business Profile is missing, ask the major AI assistants about your business and about your category in your area, note where your name, address and phone number disagree across the web, and test your current site on a mid-range phone. You get a plain-language summary with an ordered list of fixes. It is free, there is no obligation, and the list is yours to act on with or without us.
+Two things, both free. On this website you can run a live check in about a minute: it reads your website the way an AI crawler does, puts a customer's questions to ChatGPT and Gemini, and shows you their answers. Or you can book the Lens Snapshot: a person picks three questions your customers would really ask, asks ChatGPT and Gemini, and sends you screenshots with a short note. There is no obligation either way.
 
 #### What do you need from me to start?
 
@@ -805,17 +988,39 @@ Your business details as you want them published, a list of your services, any p
 
 #### How long does a project take?
 
-A typical build runs seven to ten working days from the day we have your content and access, with two to three weeks end to end once review rounds are counted. Google Basics alone is usually three to five working days. Google's own profile verification can add time and is outside our control — we will tell you if that is likely.
+A typical build runs seven to ten working days from the day we have your content and access, with two to three weeks end to end once review rounds are counted. Launch Basics alone is usually three to five working days. Google's own profile verification can add time and is outside our control — we will tell you if that is likely.
 
 #### Do you work with businesses outside Gurgaon and Noida?
 
 Yes. We are based in Sector 54 on Golf Course Road in Gurugram and most of our work is across Delhi NCR, where we can meet you in person. The work itself does not require it, so we take clients elsewhere in India too — we will just do more of it over calls.
 
+### The audit and monthly tracking
+
+#### What is an AI presence partner?
+
+Somebody who looks after how your business shows up when people ask AI. We find out where you stand, fix the website, profile and listings those answers draw on, and check every month what has changed.
+
+#### What does the paid audit add to the free check?
+
+Forty questions instead of three, asked on Google, ChatGPT, Gemini and Perplexity. It compares you with your rivals, lists the sites the answers lean on, traces wrong facts to their source, and ends in a written 90-day plan. It costs ₹9,999, taken off a build you start within 30 days.
+
+#### What does the monthly tracking cover?
+
+ChatGPT and Gemini. We ask the same agreed questions, note who is named and what is said, and send you a one-page report. Google's AI answers and Perplexity are part of the audit, and are not in the monthly tracking yet.
+
+#### Is there a dashboard I log into?
+
+No. The report comes to your phone as a one-page PDF. If you want to see the answers behind a figure, ask and we send them.
+
+#### What if the numbers go down?
+
+We tell you. Answers move for reasons nobody outside those companies controls. The report shows the fall, what we think caused it, and what we will do next. One month means little, so look at the direction over several.
+
 ### Google and AI assistants
 
 #### Can you guarantee ChatGPT or Gemini will recommend my business?
 
-No, and you should not trust anyone who says otherwise. AI assistants do not sell placements and do not take instructions from agencies. Their answers vary by phrasing, by user and by week. What we do is make your business accurate, consistent and machine-readable everywhere it appears, so that when an assistant builds an answer about businesses like yours, yours is among the information it can actually use.
+No, and you should not trust anyone who says otherwise. AI assistants do not sell placements and do not take instructions from agencies. Their answers vary by phrasing, by user and by week. What we do is make your business accurate, consistent and readable everywhere it appears, track how you show up, and keep improving it.
 
 #### Is "AI SEO" a real thing or a repackaged service?
 
@@ -855,7 +1060,7 @@ It depends on the host you choose and we will set out the options before you com
 
 #### How does payment work?
 
-Fifty per cent in advance to begin, fifty per cent on handover. Monthly AI Care is billed month to month and can be stopped at any time with no notice period. Domain and hosting fees are paid by you directly, in your own name, so you keep control of them. We tell you what those cost before you commit to anything.
+Fifty per cent in advance to begin, fifty per cent on handover. Monthly Orbit plans are billed month to month and can be stopped at any time with no notice period. Domain and hosting fees are paid by you directly, in your own name, so you keep control of them. We tell you what those cost before you commit to anything.
 
 #### Why 50% in advance?
 
@@ -863,7 +1068,7 @@ It is a small studio and the work starts immediately — profile access, researc
 
 #### Is GST included in these prices?
 
-Prices shown are the service fee. Any applicable taxes will be stated clearly on your quotation and invoice before you pay anything, so the total is never a surprise. Ask and we will confirm your exact figure in writing.
+No. Prices are before GST. Any tax that applies is shown on your quotation and invoice before you pay anything, so the total is never a surprise.
 
 #### What if I want to stop midway?
 
@@ -871,7 +1076,7 @@ You can. You will not owe the second instalment, and we will hand over whatever 
 
 #### Are there any recurring fees?
 
-None to us unless you choose Monthly AI Care. You will pay your domain registrar annually and your host on their own schedule, both directly and in your own name. Our sites are static files, so hosting is inexpensive and sometimes free at the scale a local business needs.
+None to us unless you choose a monthly Orbit plan. You will pay your domain registrar annually and your host on their own schedule, both directly and in your own name. Our sites are static files, so hosting is inexpensive and sometimes free at the scale a local business needs.
 
 #### Do you offer a guarantee on results?
 
@@ -879,8 +1084,120 @@ We guarantee the work listed in your scope will be completed properly, and we wi
 
 ### Start with the free check.
 
-It answers the most useful question of all: what Google and AI assistants say about your business today.
-Ask a question first Get your free AI Presence Check
+It answers the most useful question of all: what AI says about your business today.
+Ask a question first Book a free AI presence check
+
+---
+
+
+## Your AI presence partner in Gurgaon.
+
+Page: https://curious-blueviolet-kudu-12.hostingersite.com/gurugram.html
+
+We check what AI says about your business, fix what it reads, and track it every month. We are in Sector 54, on Golf Course Road, and work mainly with businesses a short drive away, which means we can meet you, see the business and photograph it properly rather than working entirely over email.
+Prices Free check for your Gurgaon business
+
+### Across the city.
+
+Gurgaon is really several cities stacked together, and what works for a Cyber City B2B firm is not what works for a clinic in Sector 14.
+
+Golf Course Road Golf Course Extension Sohna Road Cyber City & Udyog Vihar MG Road Sushant Lok DLF Phases 1–5 Sector 14 & old Gurgaon New Gurgaon & Dwarka Expressway Manesar
+
+### What actually matters here.
+
+#### Sector numbers are the search term
+
+People do not search for "south Gurugram". They search for Sector 56, or Sushant Lok, or near Huda City Centre. Your profile and pages need to use the names your customers actually type, which are rarely the official ones.
+
+#### Gurgaon or Gurugram
+
+Both are in daily use, more than eight years after the renaming. Your content should handle both naturally, without reading like it was written for a search engine. The same applies to the spelling of every sector and landmark around you.
+
+#### Addresses that make sense
+
+Tower, floor, block, sector — Gurgaon addresses defeat both couriers and crawlers. We make sure your address is written one way everywhere, and that your map pin actually lands at your door rather than the main gate.
+
+#### A genuinely competitive market
+
+In most categories here you are competing with businesses that have hundreds of reviews and have been optimising for years. That is an argument for getting the fundamentals exactly right, not for buying a package that promises to leapfrog them.
+
+### Working with us in Gurgaon.
+
+#### Do you meet clients in person in Gurgaon?
+
+Yes, by appointment. We are in Sector 54 on Golf Course Road, near Sector 54 Chowk metro, and we are happy to come to you anywhere in Gurgaon for the first conversation and for photographs. Later rounds are usually faster over a call.
+
+#### How much does this cost in Gurgaon?
+
+The first check is free. Builds are fixed: Launch Basics for your Google profile is ₹7,999, Launch Setup with a one-page website is ₹14,999, and Launch Plus with a website of up to five pages is ₹24,999. The full Lens Audit is ₹9,999, and monthly tracking starts at ₹2,499. Audits and builds are paid 50% in advance and 50% on handover, plus GST where it applies.
+
+#### Can you fix a Google listing someone else set up badly?
+
+Usually yes. Common problems are a profile claimed under an agency's account, a wrong category, a misplaced map pin, or duplicate listings competing with each other. Recovering access can take time because Google controls that process, and we will tell you honestly how long it is likely to take before you commit.
+
+#### Do you only work with Gurgaon businesses?
+
+No. We work across Noida, Delhi and the rest of NCR, and take remote clients elsewhere in India. Gurgaon simply gets the shortest travel time, so in-person work is easiest here.
+
+### See how your business looks from the outside.
+
+A free check of what ChatGPT and Gemini say when your Gurgaon customers ask.
+Based in Noida instead? Book a free AI presence check
+
+---
+
+
+## Your AI presence partner in Noida.
+
+Page: https://curious-blueviolet-kudu-12.hostingersite.com/noida.html
+
+We check what AI says about your business, fix what it reads, and track it every month. We are based in Gurugram and cover Noida too: the IT belt around Sectors 62 and 63, the retail sectors, the Expressway corridor and Greater Noida West. Same fixed prices, same terms.
+Prices Free check for your Noida business
+
+### Across Noida.
+
+Sector 62 & 63 Sector 18 & 16 Noida Expressway Sector 125–142 Film City & Sector 16A Sector 1–12 Greater Noida West Knowledge Park Alpha & Beta
+
+### What is different about Noida.
+
+#### Noida and Greater Noida are not one market
+
+They are different places with different customers, and Greater Noida West is different again. A profile and a set of pages that try to cover all three vaguely will lose to one that is specific about where you actually serve.
+
+#### Sector numbers do the work
+
+Almost every search here carries a sector number. Those numbers need to appear naturally in your profile, your service areas and your pages — written the way customers write them, not stuffed in.
+
+#### A lot of B2B
+
+The IT and manufacturing belt means many businesses here sell to other businesses. That changes what the site needs to say: capability, capacity, certifications and lead times rather than offers and opening hours.
+
+#### Customers cross the river both ways
+
+Plenty of Noida businesses serve Delhi and Ghaziabad, and some serve Gurgaon. Your service areas should reflect that honestly. Claiming the whole of NCR when you only cover two sectors tends to backfire.
+
+### Working with us from Noida.
+
+#### You are in Gurugram — does that matter for a Noida business?
+
+Not for the work itself. Google ranks your business on your own address and profile, not your agency's, and none of the AI presence work depends on where we sit. It matters only for meeting in person: we come to Noida for the first conversation and for photography, and run the rest over calls. If you would rather do everything remotely, that is fine too.
+
+#### Do you charge Noida clients differently?
+
+No. The same published prices apply: the Lens Audit is ₹9,999, builds are ₹7,999, ₹14,999 or ₹24,999, and monthly tracking starts at ₹2,499. Travel is not charged separately.
+
+#### We sell to other businesses, not consumers. Is this still relevant?
+
+Often more so. B2B buyers increasingly start with an AI assistant when building a shortlist of suppliers, and that assistant can only consider companies whose capabilities are written down somewhere it can read. If your capacity, certifications and product range exist only in a PDF brochure or a sales deck, you are invisible to that process.
+
+#### Can you work with our existing website?
+
+Usually yes. Launch Setup can improve the site you already have instead of adding a new one: markup, answer pages, crawler rules and consistency. If the existing site is so slow or so badly built that it undermines the work, we will say so and let you decide whether to rebuild.
+
+### Find out where your Noida business stands.
+
+Free, with no obligation.
+Based in Gurgaon instead? Book a free AI presence check
 
 ---
 
@@ -923,16 +1240,20 @@ Our work in Gurgaon Our work in Noida Prices Free AI Presence Check
 ---
 
 
-## A small studio, on purpose.
+## A partner, not a supplier.
 
 Page: https://curious-blueviolet-kudu-12.hostingersite.com/about.html
 
-Artisan Kode is a web and AI presence studio on Golf Course Road in Gurugram. We work with businesses across Gurgaon, Noida and the wider NCR — mostly the kind with a handful of staff and no one whose job is the website.
+Artisan Kode is a small team on Golf Course Road in Gurugram. We work with owners who are good at what they do and do not come up when people ask AI: clinics, salons, studios and other local businesses in Gurgaon and Noida.
 
 ### Why the name
 
 An artisan makes things by hand, one at a time, and puts their name on the result. Most websites are not made that way any more — they are assembled from a theme and a stack of plugins, and it shows in how they load and how they read.
-We write ours. The craft part is not nostalgia: a hand-built page is smaller, faster, easier for a machine to parse and still editable in five years. The kode half is the point too — this is a technical business, not a design-only one.
+We write ours, and we bring the same care to what AI reads about you. The craft part is not nostalgia: a hand-built page is smaller, faster, easier for a machine to parse and still editable in five years. The kode half is the point too — this is a technical business, not a design-only one.
+
+### What a partner does
+
+A supplier builds the thing you asked for and leaves. We start by finding out what you need, tell you when it is less than you expected, and stay to see whether it worked. That is why the work has three parts: consult , build and track every month .
 
 ### What we are reacting to
 
@@ -987,7 +1308,7 @@ If that is not enough to go on, the free check costs you nothing and commits you
 ### Have a look at where you stand.
 
 Free, and useful whether or not you ever hire us.
-Get your free AI Presence Check
+Book a free AI presence check
 
 ---
 
@@ -1001,7 +1322,7 @@ Last updated: 2026
 
 ### Who we are
 
-Artisan Kode is a web and AI presence studio run by Keshav Tyagi at Sector 54, Golf Course Road, Gurugram, Haryana , India. We are the people responsible for the information described here.
+Artisan Kode is an AI presence consultancy run by Keshav Tyagi at Sector 54, Golf Course Road, Gurugram, Haryana , India. We are the people responsible for the information described here.
 
 ### What we collect
 
@@ -1010,7 +1331,7 @@ We do not run advertising trackers or third-party analytics on this site, and we
 
 ### The live AI Presence Check
 
-When you run the live check, our server opens the website address you typed and reads its front page. It also sends the business name, what the business does and the city, inside the questions you see in your result, to the AI companies named there: OpenAI for ChatGPT, and Google for Gemini. They handle those questions under their own terms. We do not send them your name, phone number or email, because the live check never asks for them.
+When you run the live check, our server opens the website address you typed and reads its front page. It also sends the business name, what the business does and the city, inside the questions you see in your result, to the AI companies named there: OpenAI for ChatGPT, and Google for Gemini. They handle those questions under their own terms. When you book a check, an audit or monthly tracking, we put similar questions to the same assistants, and for an audit to Perplexity as well. We do not send them your name, phone number or email, because the live check never asks for them.
 We do not store what you typed or the answers. To stop misuse we count how many checks each visitor runs in a day, using a scrambled form of your internet address. The next day’s count replaces it.
 
 ### A note on how the enquiry form works today
@@ -1072,8 +1393,9 @@ Before any work begins you receive a written scope: what we are doing, what it c
 
 ### 3. Payment
 
-Fifty per cent of the agreed fee is payable in advance and work begins once it is received. The remaining fifty per cent is payable on handover. Monthly AI Care is billed monthly in advance and may be cancelled at any time with no notice period; cancelling stops the next bill and does not refund the current month.
-Prices are in Indian rupees. Any applicable taxes are shown on your quotation and invoice. Domain registration and hosting fees are not included and are paid by you directly to those providers.
+Fifty per cent of the agreed fee is payable in advance and work begins once it is received. The remaining fifty per cent is payable on handover. Monthly Orbit plans are billed monthly in advance and may be cancelled at any time with no notice period; cancelling stops the next bill and does not refund the current month.
+If you start a Launch plan within 30 days of receiving a Lens Audit, the fee you paid for the audit is taken off the price of that plan. The credit can only be used once and is not paid out in cash.
+Prices are in Indian rupees and before GST. Any applicable taxes are shown on your quotation and invoice. Domain registration and hosting fees are not included and are paid by you directly to those providers.
 
 ### 4. What you need to give us
 
