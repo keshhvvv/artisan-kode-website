@@ -58,6 +58,7 @@ $SITE = @{
 $PROFILES = [ordered]@{
     'Instagram' = 'https://www.instagram.com/artisankode/'
     'LinkedIn'  = 'https://www.linkedin.com/company/artisankode'
+    'Crunchbase' = 'https://www.crunchbase.com/organization/artisan-kode'
 }
 
 # ---------------------------------------------------------------------------
