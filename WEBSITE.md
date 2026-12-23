@@ -150,6 +150,21 @@ The site is live on the free Hostinger address. Hostinger follows the
 `hostinger` branch: **every push to it is public within seconds**. Push work in
 progress to `main` only.
 
+### For AI agents
+
+`build.ps1` writes these from the pages and the price table; do not edit them
+by hand: `md/` (every page as Markdown, also sent when an agent asks for
+`Accept: text/markdown`), `agents/facts.json`, `.well-known/`.
+
+- `mcp.php` is a small read-only MCP server at `/mcp`. It stores nothing and
+  holds no keys. It needs PHP, which Hostinger has; the local preview does not
+  run it.
+- `assets/js/agent-tools.js` offers the same facts to an agent in the visitor's
+  browser (WebMCP). When the forms can send, a booking tool can be added there.
+- On a free `hostingersite.com` address Hostinger answers `/robots.txt` itself
+  and shuts Googlebot out. Our own robots.txt is served once the site has its
+  own domain.
+
 ### 2. The domain
 
 `build.ps1` has:

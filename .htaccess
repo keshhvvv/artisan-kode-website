@@ -7,7 +7,8 @@ AddType text/javascript .js .mjs
 AddType font/woff2 .woff2
 AddType application/manifest+json .webmanifest
 AddType image/webp .webp
-AddCharset utf-8 .txt .css .js .mjs .xml
+AddType text/markdown .md
+AddCharset utf-8 .txt .css .js .mjs .xml .md .json
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -17,6 +18,17 @@ AddCharset utf-8 .txt .css .js .mjs .xml
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # The MCP server and its card
+  RewriteRule ^mcp/?$ mcp.php [L]
+  RewriteRule ^mcp/server-card$ .well-known/mcp/server-card [L]
+
+  # The same page as Markdown, for an agent that asks for it
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^(index\.html)?$ md/index.md [L]
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{DOCUMENT_ROOT}/md/$1.md -f
+  RewriteRule ^([a-z-]+)\.html$ md/$1.md [L]
 
   # Pages that moved
   RewriteRule ^services\.html$ /build.html [L,R=301]
@@ -30,6 +42,21 @@ AddCharset utf-8 .txt .css .js .mjs .xml
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # The same address can answer as a page or as Markdown
+  <FilesMatch "\.(html|md)$">
+    Header append Vary Accept
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"alternate\"; type=\"text/plain\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/json\""
+  </FilesMatch>
+  <FilesMatch "^index\.(html|md)$">
+    Header set Link "</md/index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </llms-full.txt>; rel=\"alternate\"; type=\"text/plain\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/json\""
+  </FilesMatch>
+  <FilesMatch "^(server-card|server-card\.json|ai-catalog\.json|facts\.json)$">
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <FilesMatch "^server-card$">
+    Header set Content-Type "application/mcp-server-card+json"
+  </FilesMatch>
   <FilesMatch "\.(woff2|png|svg|webp|ico)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>

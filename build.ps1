@@ -388,7 +388,7 @@ function Get-SchemaJson {
     $priceRange = 'INR {0} - {1} and up in India; USD {2} - {3} and up international' -f (Format-Inr $paid[0]).Substring(1), (Format-Inr $paid[-1]).Substring(1), (Format-Usd $usd[0]).Substring(1), (Format-Usd $usd[-1]).Substring(1)
 
     $org = [ordered]@{
-        '@type'       = 'ProfessionalService'
+        '@type'       = 'LocalBusiness'
         '@id'         = "$BASE/#organisation"
         'name'        = $SITE.Name
         'description' = 'Artisan Kode is an AI presence partner for businesses worldwide. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.'
@@ -580,6 +580,7 @@ function Build-Page {
         '{{robots}}'       = $robots
         '{{og_title}}'     = (ConvertTo-HtmlText $ogTitle)
         '{{og_type}}'      = $ogType
+        '{{markdown}}'     = $(if ($SITEMAP.Contains($slug)) { "<link rel=`"alternate`" type=`"text/markdown`" href=`"/md/$slug.md`" title=`"This page as Markdown`">`n" } else { '' })
         '{{base}}'         = $BASE
         '{{body_class}}'   = $bodyClass
         '{{nav}}'          = (Get-NavHtml   -Active $navKey)
@@ -695,6 +696,8 @@ Allow: /
 
 Sitemap: $BASE/sitemap.xml
 "@
+    # What our text may be used for. A crawler reads only its own group, so each has it.
+    $txt = [regex]::Replace($txt, '(?m)^Allow: /(?=\r?$)', "Allow: /`nContent-Signal: search=yes, ai-input=yes, ai-train=yes")
     [System.IO.File]::WriteAllText((Join-Path $root 'robots.txt'), $txt, (New-Object System.Text.UTF8Encoding $false))
 }
 
@@ -735,6 +738,140 @@ function Write-LlmsFull {
     [System.IO.File]::WriteAllText((Join-Path $root 'llms-full.txt'), $sb.ToString() + "`n", (New-Object System.Text.UTF8Encoding $false))
 }
 
+function Get-PageMarkdown {
+    <# One page as Markdown, links included. #>
+    param($Fragment, [string]$Url)
+    $b = [regex]::Replace($Fragment.Body, '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>|</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
+    $b = [regex]::Replace($b, '\s+', ' ')
+    # Links that hold only words. A card that is one big link keeps its text.
+    $b = [regex]::Replace($b, '<a [^>]*?href="([^"]+)"[^>]*>((?:(?!</a>|<h\d|<p[ >]|<div).)*)</a>', {
+        param($m)
+        $label = [regex]::Replace($m.Groups[2].Value, '<[^>]+>', '').Trim()
+        $href  = $m.Groups[1].Value
+        if ($href.StartsWith('#')) { return $label }
+        if ($href.StartsWith('/')) { $href = $BASE + $href }
+        return "[$label]($href)"
+    })
+    $b = [regex]::Replace($b, '<h1[^>]*>(.*?)</h1>', "`n`n# `$1`n`n")
+    $b = [regex]::Replace($b, '<h2[^>]*>(.*?)</h2>', "`n`n## `$1`n`n")
+    $b = [regex]::Replace($b, '<h[34][^>]*>(.*?)</h[34]>', "`n`n### `$1`n`n")
+    $b = [regex]::Replace($b, '<li[^>]*>', "`n- ")
+    $b = [regex]::Replace($b, '</thead>', '|MDHEAD|')
+    $b = [regex]::Replace($b, '</t[hd]>\s*<t[hd][^>]*>', ' | ')
+    $b = [regex]::Replace($b, '<tr[^>]*>\s*<t[hd][^>]*>', "`n| ")
+    $b = [regex]::Replace($b, '</t[hd]>\s*</tr>', ' |')
+    $b = [regex]::Replace($b, '</(p|ul|ol|table)>', "`n`n")
+    $b = [regex]::Replace($b, '</(dd|dt|div)>|<br\s*/?>', "`n")
+    $b = [regex]::Replace($b, '<[^>]+>', ' ')
+    $b = [System.Net.WebUtility]::HtmlDecode($b)
+    $b = $b.Replace(' {{postcode}}', '')
+    $b = $b.Replace('{{contact_name}}', $SITE.ContactName).Replace('{{contact_role}}', $SITE.ContactRole).Replace('{{street}}', $SITE.Street).Replace('{{city}}', $SITE.City).Replace('{{region}}', $SITE.Region).Replace('{{email}}', $SITE.Email)
+    # The line under a table's header, with as many cells as the header has
+    $b = [regex]::Replace($b, '(?m)^ *(\|[^\n]*?\|) *\|MDHEAD\|\s*', {
+        param($m)
+        $cells = ($m.Groups[1].Value.ToCharArray() | Where-Object { $_ -eq '|' }).Count - 1
+        return $m.Groups[1].Value + "`n|" + (' --- |' * $cells) + "`n"
+    })
+    $b = [regex]::Replace($b, '[ \t]+', ' ')
+    $b = [regex]::Replace($b, ' ?\n ?', "`n")
+    $b = [regex]::Replace($b, '(?m)^(- .*)\n+(?=- )', "`$1`n")
+    $b = [regex]::Replace($b, '\n{3,}', "`n`n").Trim()
+    $left = [regex]::Match($b, '\{\{[a-z_:-]+\}\}|MDHEAD')
+    if ($left.Success) { throw "The Markdown of $Url still has $($left.Value) in it" }
+    return "$b`n`n---`n`nPage: $Url`nMore about Artisan Kode: $BASE/llms.txt`n"
+}
+
+function Write-ForAgents {
+    <# What AI agents ask for: every page as Markdown (md/), the facts behind the
+       tools (agents/facts.json, read by mcp.php and agent-tools.js), and the
+       cards that say where the MCP server is (.well-known/). #>
+    param($Fragments)
+    $enc = New-Object System.Text.UTF8Encoding $false
+    $save = {
+        param($Path, $Text)
+        $full = Join-Path $root $Path
+        [void][System.IO.Directory]::CreateDirectory([System.IO.Path]::GetDirectoryName($full))
+        [System.IO.File]::WriteAllText($full, $Text.Replace("`r`n", "`n"), $enc)
+    }
+
+    $pages = foreach ($slug in $SITEMAP.Keys) {
+        $f = $Fragments | Where-Object { $_.BaseName -eq $slug }
+        if (-not $f) { continue }
+        $frag = Read-Fragment -Path $f.FullName
+        $url  = if ($slug -eq 'index') { "$BASE/" } else { "$BASE/$slug.html" }
+        & $save "md/$slug.md" (Get-PageMarkdown -Fragment $frag -Url $url)
+        [ordered]@{ id = $slug; url = $url; markdown = "$BASE/md/$slug.md"; about = [string]$frag.Meta['description'] }
+    }
+
+    # What each plan includes is written once, in the pricing page's structured data
+    $offerPath = Join-Path $src 'schema/pricing.json'
+    $catalog = (Expand-PlanTokens ([System.IO.File]::ReadAllText($offerPath)) $offerPath).Replace('{{base}}', $BASE) | ConvertFrom-Json
+    $offers = @{}
+    foreach ($o in @($catalog)[0].itemListElement) { $offers[$o.name] = $o }
+    $plans = foreach ($key in $PLANS.Keys) {
+        $p = $PLANS[$key]
+        $o = $offers[$p.Name]
+        if (-not $o) { throw "schema/pricing.json has no offer called $($p.Name)" }
+        $say = {
+            param($Text)
+            if ($p.Amount -eq 0) { return 'Free' }
+            $before = if ($p.From) { 'From ' } else { '' }
+            $after  = if ($p.Monthly) { ' a month' } else { '' }
+            return "$before$Text$after"
+        }
+        [ordered]@{
+            name = $p.Name; includes = $o.description; url = $o.url
+            price = [ordered]@{ india = (& $say (Format-Inr $p.Amount)); outside_india = (& $say (Format-Usd $p.Usd)) }
+        }
+    }
+
+    $contact = [ordered]@{
+        business = $SITE.Name; contact_person = $SITE.ContactName; phone = $SITE.Phone
+        hours = 'Monday to Saturday, 10:00 to 19:00 India time (UTC+5:30)'
+        office = "$($SITE.Street), $($SITE.City), $($SITE.Region), India"
+        works_with = 'Businesses worldwide'
+        free_check = "Call to book the free AI presence check. What it covers: $BASE/ai-presence-check.html"
+    }
+    if ($SITE.EmailIsPlaceholder) { $contact['email'] = 'Not published yet. Please call.' } else { $contact['email'] = $SITE.Email }
+
+    $facts = [ordered]@{
+        plans = @($plans)
+        terms = 'Prices are before tax. Audits and builds: 50% in advance, 50% on handover. Monthly plans can be stopped at any time. Domain and hosting fees are paid by the client directly, in their own name.'
+        no_guarantee = 'Artisan Kode does not promise that any AI assistant will name or recommend a client.'
+        contact = $contact
+        pages = @($pages)
+    }
+    & $save 'agents/facts.json' (($facts | ConvertTo-Json -Depth 8) + "`n")
+
+    $parts = ([uri]$BASE).Host.Split('.'); [array]::Reverse($parts)
+    $card = [ordered]@{
+        '$schema'   = 'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json'
+        name        = ($parts -join '.') + '/website'
+        version     = '1.0.0'
+        title       = 'Artisan Kode'
+        description = 'Read-only: Artisan Kode plans, prices, contact details and pages.'
+        websiteUrl  = "$BASE/"
+        remotes     = @([ordered]@{ type = 'streamable-http'; url = "$BASE/mcp"; supportedProtocolVersions = @('2026-07-28', '2025-11-25', '2025-06-18', '2025-03-26') })
+    }
+    & $save '.well-known/mcp/server-card' (($card | ConvertTo-Json -Depth 8) + "`n")
+    # The older place and shape (SEP-1649), which some checkers still look for
+    $old = [ordered]@{}
+    foreach ($k in $card.Keys) { $old[$k] = $card[$k] }
+    $old['serverInfo']   = [ordered]@{ name = 'artisan-kode-website'; title = 'Artisan Kode'; version = '1.0.0' }
+    $old['transport']    = [ordered]@{ type = 'streamable-http'; endpoint = "$BASE/mcp" }
+    $old['capabilities'] = [ordered]@{ tools = [ordered]@{ listChanged = $false } }
+    & $save '.well-known/mcp/server-card.json' (($old | ConvertTo-Json -Depth 8) + "`n")
+    $list = [ordered]@{
+        specVersion = '0.9'
+        entries = @([ordered]@{
+            identifier = 'urn:air:' + ([uri]$BASE).Host + ':website:mcp'
+            type = 'application/mcp-server-card+json'
+            url = "$BASE/mcp/server-card"
+        })
+    }
+    & $save '.well-known/ai-catalog.json' (($list | ConvertTo-Json -Depth 8) + "`n")
+}
+
 function Write-Css {
     <# One stylesheet for the browser, made from the readable files. #>
     $all = foreach ($n in 'base', 'layout', 'components', 'world') {
@@ -773,6 +910,7 @@ Write-Sitemap -Slugs $built
 Write-Robots
 Write-Llms
 Write-LlmsFull -Fragments $fragments
+Write-ForAgents -Fragments $fragments
 Write-Css
 
 Write-Host ''
