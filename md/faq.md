@@ -18,7 +18,7 @@ A typical build runs seven to ten working days from the day we have your content
 
 ### Do you work with businesses outside India?
 
-Yes, we work with businesses worldwide. Our office is at Sector 54, Golf Course Road, Gurgaon, India, and the work itself is done online, over calls, messages and email.
+Yes, we work with businesses worldwide. We are based in Sector 54, Gurugram, India, and the work itself is done online, over calls, messages and email.
 
 ## The audit and monthly tracking
 

@@ -6,7 +6,7 @@ Last updated: 2026
 
 ## Who we are
 
-Artisan Kode is an AI presence consultancy at Sector 54, Golf Course Road, Gurgaon, Haryana, India. We are the people responsible for the information described here.
+Artisan Kode is an AI presence consultancy at Sector 54, Gurugram, Haryana, India. We are the people responsible for the information described here.
 
 ## What we collect
 
@@ -44,7 +44,7 @@ If this notice changes materially, we will update the date at the top. The versi
 
 ## Contact
 
-Questions about this notice go to Keshav Tyagi at Artisan Kode, Sector 54, Golf Course Road, Gurgaon — or call [+91 99589 83325](tel:+919958983325).
+Questions about this notice go to Keshav Tyagi at Artisan Kode, Sector 54, Gurugram, Haryana — or call [+91 99589 83325](tel:+919958983325).
 
 This is a plain-language notice, not legal advice. It describes honestly what we do. If Artisan Kode takes on clients or data subjects in jurisdictions with specific requirements, this notice should be reviewed by a qualified professional before being relied on as a compliance document.
 

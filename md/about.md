@@ -1,6 +1,6 @@
 # A partner, not a supplier.
 
-Artisan Kode is a small team based in Gurgaon, India, working with businesses worldwide. We work with owners who are good at what they do and do not come up when people ask AI: shops, studios, restaurants, suppliers, clinics and more.
+Artisan Kode is a small team based in Gurugram, India, working with businesses worldwide. We work with owners who are good at what they do and do not come up when people ask AI: shops, studios, restaurants, suppliers, clinics and more.
 
 ## Meet Keshav Tyagi.
 
@@ -35,8 +35,8 @@ Keshav Tyagi
 [+91 99589 83325](tel:+919958983325)
 
 Based in
-Sector 54, Golf Course Road
-Gurgaon, India
+Sector 54, Gurugram
+Haryana, India
 
 Works with
 Businesses worldwide
