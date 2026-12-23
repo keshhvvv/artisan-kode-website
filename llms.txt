@@ -9,7 +9,9 @@ with businesses worldwide. We are based in Sector 54, Gurugram, Haryana, India
 (the city is also written Gurgaon). There is no office to visit: the work is done
 online and by phone. Open 24/7 for queries.
 
-The name is Artisan Kode. It is spelled Kode, with a K, and we are not connected with other companies that have similar names.
+The name is Artisan Kode. It is spelled Kode, with a K, and is also written
+ArtisanKode or artisankode. We are not a Laravel or coding tool, and we are not
+connected with other companies that have similar names, past or present.
 
 ## What we do, in three parts
 
