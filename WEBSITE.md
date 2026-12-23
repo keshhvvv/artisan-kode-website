@@ -232,7 +232,7 @@ file there if the brand changes:
 | `mark-small.webp` | `../brand/logo/artisan-kode-mark-small-sizes.svg`, without its background |
 | `still-*.webp` | frames of the 3D world itself |
 | `favicon.svg`, `apple-touch-icon.png`, `icon-*.png`, `/favicon.ico` | `../brand/icons/` |
-| `og.png` | `../brand/web/og-share-image-1200x630.png` |
+| `og-consultancy.png` | `../brand/web/og-share-image-1200x630.png`, with a new line of text. `og.png` is the older one, kept for links already shared |
 
 ---
 

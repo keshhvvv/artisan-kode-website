@@ -404,12 +404,12 @@ function Get-SchemaJson {
         '@id'         = "$BASE/#organisation"
         'name'        = $SITE.Name
         'alternateName' = 'ArtisanKode'
-        'disambiguatingDescription' = "AI presence partner based in $($SITE.City), India. Spelled Kode, with a K. Not a Laravel or coding tool, and not connected with other companies that have similar names, past or present."
-        'description' = 'Artisan Kode is an AI presence partner for businesses worldwide. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.'
+        'disambiguatingDescription' = "Consultancy for the presence of businesses in the AI era, based in $($SITE.City), India. Spelled Kode, with a K. Not a Laravel or coding tool, and not connected with other companies that have similar names, past or present."
+        'description' = 'Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.'
         'slogan'      = 'Building your presence in the AI era.'
         'url'         = "$BASE/"
         'logo'        = "$BASE/assets/img/icon-512.png"
-        'image'       = "$BASE/assets/img/og.png"
+        'image'       = "$BASE/assets/img/og-consultancy.png"
         'hasOfferCatalog' = [ordered]@{ '@id' = "$BASE/#offers" }
         'address'     = [ordered]@{
             '@type'           = 'PostalAddress'
@@ -886,7 +886,7 @@ function Write-ForAgents {
         about = [ordered]@{
             name = $SITE.Name
             also_written = @('ArtisanKode', 'artisankode')
-            what = "AI presence partner for businesses worldwide, based in $($SITE.City), India."
+            what = "Artisan Kode is a consultancy that helps businesses build their presence in the AI era. Based in $($SITE.City), India, working with businesses worldwide."
             misspelling = 'Sometimes misspelled as Artisan Code.'
             not = 'Not a Laravel or coding tool, and not connected with other companies that have similar names, past or present.'
         }

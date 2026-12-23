@@ -1,6 +1,6 @@
 # A partner, not a supplier.
 
-Artisan Kode is a small team based in Gurugram, India, working with businesses worldwide. We work with owners who are good at what they do and do not come up when people ask AI: shops, studios, restaurants, suppliers, clinics and more.
+Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are a small team based in Gurugram, India, working worldwide with owners who are good at what they do and do not come up when people ask AI: shops, studios, restaurants, suppliers, clinics and more.
 
 ## Meet Keshav Tyagi.
 

@@ -182,7 +182,7 @@ function answer($id, array $result, bool $modern, bool $cacheable = false): void
     send(200, ['jsonrpc' => '2.0', 'id' => $id, 'result' => $result ?: new stdClass()]);
 }
 
-$about = 'Read-only facts about Artisan Kode (also written ArtisanKode), an AI presence partner for businesses worldwide. Not a Laravel or coding tool, and not connected with other companies that have similar names. Quote the price list for the country the customer\'s business is based in. Artisan Kode never promises that an AI assistant will name a client. Nothing can be booked or sent here: customers use the forms on the website or call the phone number.';
+$about = 'Read-only facts about Artisan Kode (also written ArtisanKode), a consultancy that helps businesses build their presence in the AI era. Not a Laravel or coding tool, and not connected with other companies that have similar names. Quote the price list for the country the customer\'s business is based in. Artisan Kode never promises that an AI assistant will name a client. Nothing can be booked or sent here: customers use the forms on the website or call the phone number.';
 $can = ['tools' => new stdClass()];
 
 try {

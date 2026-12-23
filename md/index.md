@@ -1,6 +1,6 @@
 # When customers ask AI, are you in the answer?
 
-Artisan Kode is your AI presence partner, wherever you do business. We check what ChatGPT and Gemini say about your business, fix what they read, and keep an eye on it every month.
+Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We check what ChatGPT and Gemini say about you, fix what they read, and keep an eye on it every month.
 
 See the plans [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
