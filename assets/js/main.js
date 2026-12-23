@@ -534,8 +534,8 @@ function renderStatus(host, form, error) {
   if (!error) {
     title.textContent = 'Received.';
     text.textContent = form.elements.form?.value === 'check'
-      ? 'We will send you your AI presence check within one working day.'
-      : 'We will reply within one working day.';
+      ? 'We will send you your AI presence check within 24 hours.'
+      : 'We will reply within 24 hours.';
   } else {
     title.textContent = 'That did not send.';
     text.textContent = `${error} Nothing you typed is lost. You can try again, or call us on `;

@@ -6,7 +6,7 @@ Book my free check
 
 ## Book your free check
 
-We pick three questions your customers would really ask, put them to ChatGPT and Gemini, and send you screenshots of the answers with a short note. Within one working day.
+We pick three questions your customers would really ask, put them to ChatGPT and Gemini, and send you screenshots of the answers with a short note. Within 24 hours.
 
 ### What you get back
 
