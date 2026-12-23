@@ -2,11 +2,11 @@
 
 Every small business runs on a handful of tasks somebody does by hand every day because it has never been worth the trouble to change. Those are the ones worth automating — not the parts that need you.
 
-See what we automate [Describe your situation](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html)
+See what we automate [Describe your situation](https://artisankode.com/contact.html)
 
 ## Things we are usually asked for.
 
-One simple automation is quoted after a conversation. Several that work together are [custom work](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#custom), from $2,500 international (India: ₹40,000), quoted after the Lens Audit.
+One simple automation is quoted after a conversation. Several that work together are [custom work](https://artisankode.com/pricing.html#custom), from $2,500 international (India: ₹40,000), quoted after the Lens Audit.
 
 ### Nothing goes unanswered
 
@@ -58,9 +58,9 @@ For one simple automation we have a conversation, look at the actual tools, and 
 
 Tell us the task. We will say whether it is worth automating, what it would cost, and how long it would take.
 
-[Tell us about it](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html)
+[Tell us about it](https://artisankode.com/contact.html)
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/ai-automations.html
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/ai-automations.html
+More about Artisan Kode: https://artisankode.com/llms.txt

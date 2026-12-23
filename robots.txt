@@ -61,4 +61,4 @@ User-agent: Bytespider
 Allow: /
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
-Sitemap: https://curious-blueviolet-kudu-12.hostingersite.com/sitemap.xml
+Sitemap: https://artisankode.com/sitemap.xml

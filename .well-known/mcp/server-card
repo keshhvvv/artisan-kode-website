@@ -1,14 +1,14 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
-  "name": "com.hostingersite.curious-blueviolet-kudu-12/website",
+  "name": "com.artisankode/website",
   "version": "1.0.0",
   "title": "Artisan Kode",
   "description": "Read-only: Artisan Kode plans, prices, contact details and pages.",
-  "websiteUrl": "https://curious-blueviolet-kudu-12.hostingersite.com/",
+  "websiteUrl": "https://artisankode.com/",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/mcp",
+      "url": "https://artisankode.com/mcp",
       "supportedProtocolVersions": [
         "2026-07-28",
         "2025-11-25",

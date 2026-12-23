@@ -46,5 +46,5 @@ This is a plain-language notice, not legal advice. It describes honestly what we
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/privacy.html
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/privacy.html
+More about Artisan Kode: https://artisankode.com/llms.txt

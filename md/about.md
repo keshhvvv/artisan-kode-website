@@ -8,7 +8,7 @@ Keshav is your contact at Artisan Kode, wherever your business is.
 
 Bring your business as it is: what you do, where you are, and what you wish customers could find out about you. You get a straight answer on where you stand, the price in writing before any work starts, and a plain no if you do not need us.
 
-[Contact us](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html)
+[Contact us](https://artisankode.com/contact.html)
 
 ## Why the name
 
@@ -18,7 +18,7 @@ We write ours, and we bring the same care to what AI reads about you. The craft 
 
 ## What a partner does
 
-A supplier builds the thing you asked for and leaves. We start by finding out what you need, tell you when it is less than you expected, and stay to see whether it worked. That is why the work has three parts: [consult](https://curious-blueviolet-kudu-12.hostingersite.com/consulting.html), [build](https://curious-blueviolet-kudu-12.hostingersite.com/build.html) and [track every month](https://curious-blueviolet-kudu-12.hostingersite.com/platform.html).
+A supplier builds the thing you asked for and leaves. We start by finding out what you need, tell you when it is less than you expected, and stay to see whether it worked. That is why the work has three parts: [consult](https://artisankode.com/consulting.html), [build](https://artisankode.com/build.html) and [track every month](https://artisankode.com/platform.html).
 
 ## What we are reacting to
 
@@ -44,7 +44,7 @@ Businesses worldwide
 Terms
 50% advance, 50% on handover
 
-[Get in touch](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html)
+[Get in touch](https://artisankode.com/contact.html)
 
 ## Five commitments.
 
@@ -82,9 +82,9 @@ If that is not enough to go on, the free check costs you nothing and commits you
 
 Free, and useful whether or not you ever hire us.
 
-[Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+[Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/about.html
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/about.html
+More about Artisan Kode: https://artisankode.com/llms.txt

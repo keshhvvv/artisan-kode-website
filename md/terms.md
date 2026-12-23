@@ -68,11 +68,11 @@ These terms are governed by the laws of India, with the courts of Gurgaon, Harya
 
 ## 14. Contact
 
-Questions about these terms go to Keshav Tyagi at Artisan Kode on [+91 99589 83325](tel:+919958983325) or through our [contact page](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html).
+Questions about these terms go to Keshav Tyagi at Artisan Kode on [+91 99589 83325](tel:+919958983325) or through our [contact page](https://artisankode.com/contact.html).
 
 These terms are written in plain language and are not legal advice. They set out honestly how Artisan Kode intends to work. Before relying on them as a contract, have them reviewed by a qualified professional in your jurisdiction.
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/terms.html
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/terms.html
+More about Artisan Kode: https://artisankode.com/llms.txt

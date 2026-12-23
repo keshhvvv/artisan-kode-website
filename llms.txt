@@ -73,31 +73,31 @@ unfounded, wherever it comes from.
 
 ## Pages
 
-- [Home](https://curious-blueviolet-kudu-12.hostingersite.com/): what we do and who we are.
-- [Consulting](https://curious-blueviolet-kudu-12.hostingersite.com/consulting.html): the audit and plan.
-- [Build](https://curious-blueviolet-kudu-12.hostingersite.com/build.html): everything we build.
-- [Platform](https://curious-blueviolet-kudu-12.hostingersite.com/platform.html): monthly tracking, with a sample report.
-- [How it works](https://curious-blueviolet-kudu-12.hostingersite.com/how-it-works.html): check, audit, build, track.
-- [Pricing](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html): every plan, price and term.
-- [Free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html): what you get, and how to book.
-- [Websites](https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html): how we build sites.
-- [AI presence](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html): Google profile and listings.
-- [SEO and AI search](https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html): being readable.
-- [Automations](https://curious-blueviolet-kudu-12.hostingersite.com/ai-automations.html): repetitive work, handed over.
-- [FAQ](https://curious-blueviolet-kudu-12.hostingersite.com/faq.html): questions and full answers.
+- [Home](https://artisankode.com/): what we do and who we are.
+- [Consulting](https://artisankode.com/consulting.html): the audit and plan.
+- [Build](https://artisankode.com/build.html): everything we build.
+- [Platform](https://artisankode.com/platform.html): monthly tracking, with a sample report.
+- [How it works](https://artisankode.com/how-it-works.html): check, audit, build, track.
+- [Pricing](https://artisankode.com/pricing.html): every plan, price and term.
+- [Free AI presence check](https://artisankode.com/ai-presence-check.html): what you get, and how to book.
+- [Websites](https://artisankode.com/web-development.html): how we build sites.
+- [AI presence](https://artisankode.com/ai-presence.html): Google profile and listings.
+- [SEO and AI search](https://artisankode.com/ai-search-optimisation.html): being readable.
+- [Automations](https://artisankode.com/ai-automations.html): repetitive work, handed over.
+- [FAQ](https://artisankode.com/faq.html): questions and full answers.
 
-- [About](https://curious-blueviolet-kudu-12.hostingersite.com/about.html): who we are and how we work.
-- [Contact](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html): how to reach us.
+- [About](https://artisankode.com/about.html): who we are and how we work.
+- [Contact](https://artisankode.com/contact.html): how to reach us.
 
 ## The whole site as text
 
-- [llms-full.txt](https://curious-blueviolet-kudu-12.hostingersite.com/llms-full.txt): every page in one plain Markdown file.
+- [llms-full.txt](https://artisankode.com/llms-full.txt): every page in one plain Markdown file.
 
 ## For AI agents
 
 - Any page as Markdown: ask for it with `Accept: text/markdown`, or add its name
-  to https://curious-blueviolet-kudu-12.hostingersite.com/md/, for example https://curious-blueviolet-kudu-12.hostingersite.com/md/pricing.md.
-- MCP server, read-only, no sign-in: https://curious-blueviolet-kudu-12.hostingersite.com/mcp. Plans, prices, contact
+  to https://artisankode.com/md/, for example https://artisankode.com/md/pricing.md.
+- MCP server, read-only, no sign-in: https://artisankode.com/mcp. Plans, prices, contact
   details and pages. It cannot book or send anything.
 
 ## Contact

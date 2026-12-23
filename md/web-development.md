@@ -2,7 +2,7 @@
 
 A bought theme loaded with plugins is slow on a phone and looks like everyone else's. We write each site by hand, so it carries only what your business needs and stays easy to change.
 
-[Launch Plus, $1,799 international (India: ₹24,999)](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#launch-plus) [Talk about a build](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html)
+[Launch Plus, $1,799 international (India: ₹24,999)](https://artisankode.com/pricing.html#launch-plus) [Talk about a build](https://artisankode.com/contact.html)
 
 < 2s
 
@@ -87,9 +87,9 @@ It depends on the host you choose and we will set out the options before you com
 
 A conversation first, a fixed price second, and nothing starts until you have both in writing.
 
-[Or get the free check first](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html) [Start a conversation](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html)
+[Or get the free check first](https://artisankode.com/ai-presence-check.html) [Start a conversation](https://artisankode.com/contact.html)
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/web-development.html
+More about Artisan Kode: https://artisankode.com/llms.txt

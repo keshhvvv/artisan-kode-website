@@ -2,7 +2,7 @@
 
 Search engines send people to pages. AI assistants read pages and answer on your behalf. The good news is that almost everything which helps the second also helps the first — clear writing, clean structure, honest detail and a fast site.
 
-[See prices](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html) [Free visibility check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+[See prices](https://artisankode.com/pricing.html) [Free visibility check](https://artisankode.com/ai-presence-check.html)
 
 ## What changes when a machine answers first.
 
@@ -68,23 +68,23 @@ Turn JavaScript off and the 3D disappears, but each price, answer and address is
 
 ### AI crawlers are invited by name
 
-Our [robots.txt](https://curious-blueviolet-kudu-12.hostingersite.com/robots.txt) lists the crawlers behind ChatGPT, Claude, Gemini, Copilot, Perplexity and others, and lets each of them read everything.
+Our [robots.txt](https://artisankode.com/robots.txt) lists the crawlers behind ChatGPT, Claude, Gemini, Copilot, Perplexity and others, and lets each of them read everything.
 
 ### A summary written for assistants
 
-[llms.txt](https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt) states who we are, what we charge and what we do not claim. [llms-full.txt](https://curious-blueviolet-kudu-12.hostingersite.com/llms-full.txt) is the whole site as plain text. Not every assistant reads these files yet, and they cost nothing to provide.
+[llms.txt](https://artisankode.com/llms.txt) states who we are, what we charge and what we do not claim. [llms-full.txt](https://artisankode.com/llms-full.txt) is the whole site as plain text. Not every assistant reads these files yet, and they cost nothing to provide.
 
 ### Facts labelled for machines
 
-Each page carries structured data for the studio, the service, its price, the questions answered on it and where it sits in the site, plus a [sitemap](https://curious-blueviolet-kudu-12.hostingersite.com/sitemap.xml) of every page.
+Each page carries structured data for the studio, the service, its price, the questions answered on it and where it sits in the site, plus a [sitemap](https://artisankode.com/sitemap.xml) of every page.
 
 ## Start by finding out where you stand.
 
 The free check shows what the assistants say. The full audit adds Google, Perplexity and your rivals.
 
-[Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+[Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/ai-search-optimisation.html
+More about Artisan Kode: https://artisankode.com/llms.txt

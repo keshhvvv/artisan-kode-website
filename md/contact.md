@@ -14,12 +14,12 @@ Tell us what you need, or ask a question first. There is no obligation either wa
 - What you would like to change
 - Any date you are working towards
 
-We use what you tell us to help you with this and for nothing else. See the [privacy notice](https://curious-blueviolet-kudu-12.hostingersite.com/privacy.html).
+We use what you tell us to help you with this and for nothing else. See the [privacy notice](https://artisankode.com/privacy.html).
 
 ### Artisan Kode
 
 Contact
-[Keshav Tyagi](https://curious-blueviolet-kudu-12.hostingersite.com/about.html#keshav)
+[Keshav Tyagi](https://artisankode.com/about.html#keshav)
 
 Office
 Sector 54, Golf Course Road
@@ -38,9 +38,9 @@ This is our office in Gurgaon, India, close to the Sector 54 Chowk metro station
 
 If you are nearby, visits are by appointment. If you are in another time zone, tell us and we will agree a time that suits you.
 
-[How it works](https://curious-blueviolet-kudu-12.hostingersite.com/how-it-works.html) [Prices](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html) [Free AI Presence Check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+[How it works](https://artisankode.com/how-it-works.html) [Prices](https://artisankode.com/pricing.html) [Free AI Presence Check](https://artisankode.com/ai-presence-check.html)
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/contact.html
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/contact.html
+More about Artisan Kode: https://artisankode.com/llms.txt

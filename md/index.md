@@ -2,7 +2,7 @@
 
 Artisan Kode is your AI presence partner, wherever you do business. We check what ChatGPT and Gemini say about your business, fix what they read, and keep an eye on it every month.
 
-See the plans [Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+See the plans [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ## People see your business.
 
@@ -24,7 +24,7 @@ See where you stand.
 
 We ask the questions your customers ask and show you who gets named, where you are missing, and which sites the answers lean on. You get a plan of what to fix, in order.
 
-[How consulting works](https://curious-blueviolet-kudu-12.hostingersite.com/consulting.html)
+[How consulting works](https://artisankode.com/consulting.html)
 
 ## Build
 
@@ -32,7 +32,7 @@ Get built for AI.
 
 Your website, Google profile and listings, set up so your real hours, services and details are easy for AI to read and repeat correctly. Automations too, when they save you time.
 
-[What we build](https://curious-blueviolet-kudu-12.hostingersite.com/build.html)
+[What we build](https://artisankode.com/build.html)
 
 ## Platform
 
@@ -40,7 +40,7 @@ Stay in view, every month.
 
 One page on your phone each month: where you showed up in AI answers, what changed, what your rivals did, and what we fixed for you.
 
-[See a sample report](https://curious-blueviolet-kudu-12.hostingersite.com/platform.html)
+[See a sample report](https://artisankode.com/platform.html)
 
 ## Start where you are.
 
@@ -52,7 +52,7 @@ The full picture, and a plan you can act on.
 
 Forty customer questions put to Google, ChatGPT, Gemini and Perplexity, your rivals side by side, and a written 90-day plan. Start Launch Setup or Launch Plus within 30 days and the fee comes off its price.
 
-[Everything it includes](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#lens-audit)
+[Everything it includes](https://artisankode.com/pricing.html#lens-audit)
 
 $499 international (India: ₹9,999)
 
@@ -74,7 +74,7 @@ Your AI answers tracked, with a one-page report every month. Fixes included from
 
 from $99 international (India: ₹2,499) a month
 
-Builds and audits are paid 50% to start and 50% at handover. Tax is added where it applies. [Compare every plan](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html)
+Builds and audits are paid 50% to start and 50% at handover. Tax is added where it applies. [Compare every plan](https://artisankode.com/pricing.html)
 
 ## We will never promise that an AI will name you.
 
@@ -106,13 +106,13 @@ We fix the profile, the listings and the website, by hand, in your name.
 
 Every month we ask again, report what changed and work on the next fix.
 
-[Each step in detail](https://curious-blueviolet-kudu-12.hostingersite.com/how-it-works.html)
+[Each step in detail](https://artisankode.com/how-it-works.html)
 
 ## You speak to Keshav Tyagi.
 
 Tell Keshav what your business does, and you hear back within one working day.
 
-[Meet Keshav](https://curious-blueviolet-kudu-12.hostingersite.com/about.html#keshav)
+[Meet Keshav](https://artisankode.com/about.html#keshav)
 
 ## Questions, answered in full.
 
@@ -132,15 +132,15 @@ No. Each part works alone. You can take the audit and give the plan to someone e
 
 Audits and builds are paid fifty per cent in advance and fifty per cent on handover. Monthly Orbit plans are billed month to month and can be stopped at any time. Domain and hosting fees are paid by you directly, in your own name.
 
-[Read every question and answer](https://curious-blueviolet-kudu-12.hostingersite.com/faq.html)
+[Read every question and answer](https://artisankode.com/faq.html)
 
 ## Find out what AI says about you.
 
 Tell us your business name and area. We ask the questions your customers ask, and show you the answers. Free.
 
-[Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+[Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/
+More about Artisan Kode: https://artisankode.com/llms.txt

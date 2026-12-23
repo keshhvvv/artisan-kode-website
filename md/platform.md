@@ -2,7 +2,7 @@
 
 AI answers move. We keep asking ChatGPT and Gemini the questions your customers ask, and every month you get one page that says where you showed up, what changed and what we do next.
 
-See a sample report [Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+See a sample report [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ## One page. Read it in a minute.
 
@@ -59,7 +59,7 @@ A one-page PDF, on WhatsApp or by email. There is no login and nothing to learn.
 
 From Orbit Partner up, fixes are part of the plan: a corrected listing, a clearer page, a missing service. On Orbit Watch you get the report and decide yourself.
 
-What we track today. The monthly plans cover ChatGPT and Gemini. Google’s AI answers and Perplexity are checked in the [Lens Audit](https://curious-blueviolet-kudu-12.hostingersite.com/consulting.html), and are not in the monthly tracking yet.
+What we track today. The monthly plans cover ChatGPT and Gemini. Google’s AI answers and Perplexity are checked in the [Lens Audit](https://artisankode.com/consulting.html), and are not in the monthly tracking yet.
 
 What we promise. Regular tracking, steady improvement of what we control, and a straight report. Not that an assistant will name you, because nobody can promise that.
 
@@ -89,9 +89,9 @@ $699 international (India: ₹9,999) a month
 
 Tracking starts from a first reading. The free check is that reading.
 
-[Ask about monthly tracking](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html?package=orbit-partner) [Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+[Ask about monthly tracking](https://artisankode.com/contact.html?package=orbit-partner) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/platform.html
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/platform.html
+More about Artisan Kode: https://artisankode.com/llms.txt
