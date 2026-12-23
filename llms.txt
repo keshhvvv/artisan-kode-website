@@ -25,7 +25,9 @@ clients elsewhere in India.
 
 ## Packages and prices (Indian rupees)
 
-- **AI Presence Check — free.** A no-obligation review of what Google and the
+- **AI Presence Check — free.** A live check on the website that reads a
+  business's front page the way an AI crawler does and puts a customer's
+  questions to AI assistants, plus, on request, a no-obligation review of what Google and the
   major AI assistants currently say about a business, with an ordered list of
   fixes. No purchase required and the list is the client's to act on alone.
 - **Google Basics — ₹7,999.** Google Business Profile set up, verified and
@@ -71,8 +73,8 @@ unfounded, wherever it comes from.
   generative engine optimisation.
 - [AI Automations](https://curious-blueviolet-kudu-12.hostingersite.com/ai-automations.html): automating repetitive work.
 - [Pricing](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html): every package, price and term in full.
-- [Free AI Presence Check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html): request the free
-  review.
+- [Free AI Presence Check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html): run the live
+  check, or request a detailed review.
 - [FAQ](https://curious-blueviolet-kudu-12.hostingersite.com/faq.html): questions and full answers.
 - [Gurgaon](https://curious-blueviolet-kudu-12.hostingersite.com/gurugram.html): our work in Gurugram.
 - [Noida](https://curious-blueviolet-kudu-12.hostingersite.com/noida.html): our work in Noida.

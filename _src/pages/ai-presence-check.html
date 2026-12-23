@@ -1,6 +1,6 @@
 ---
 title: Free AI Presence Check for Your Business
-description: Free check of what Google and the major AI assistants say about your business in Gurgaon or Noida, with an ordered list of what to fix first.
+description: Run a free live check: we read your website the way an AI crawler does, ask AI assistants about your business, and show you what to fix first.
 og_title: Find out what the internet says about you
 nav: check
 crumb: Free AI Presence Check
@@ -12,22 +12,60 @@ crumb: Free AI Presence Check
     <h1 class="vast">Find out what the internet says about you.</h1>
     <div class="opening__foot">
       <p class="lead">
-      Before you spend a rupee, find out where you actually stand. We look your
-      business up the way a customer would — on Google, and by asking the major
-      AI assistants directly — and send you what we find in plain language.
+      Run the check here, in about a minute. We read your website the way an
+      AI crawler does, put a customer&rsquo;s questions to AI assistants, and
+      show you their answers on this page. Free, with no sign-up.
       </p>
+      <a class="go" href="#check"><span>Check my business</span><span class="go__star"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 59 29.1 32 32 5l2.9 27ZM51.2 43.1 30.6 34.3 12.8 20.9l20.6 8.8ZM12.8 43.1l17.8-13.4 20.6-8.8-17.8 13.4ZM43.3 32 32 34.5 20.7 32 32 29.5Z"/><circle cx="32" cy="32" r="4.4"/></svg></span></a>
     </div>
   </div>
 </section>
 
-<section class="section section--tight">
+<section class="section section--tight" id="check">
+  <div class="shell">
+    <div class="check" data-check>
+      <form class="form check__form" data-check-form novalidate>
+        <h2 class="check__title">Check your business now</h2>
+        <div class="check__fields">
+          <div class="field">
+            <label class="field__label" for="c-business">Business name</label>
+            <input type="text" id="c-business" name="business" required minlength="2" maxlength="80" autocomplete="organization" placeholder="As it appears on Google">
+          </div>
+          <div class="field">
+            <label class="field__label" for="c-trade">What a customer would search for</label>
+            <input type="text" id="c-trade" name="trade" required minlength="2" maxlength="60" placeholder="Dental clinic">
+          </div>
+          <div class="field">
+            <label class="field__label" for="c-city">City</label>
+            <input type="text" id="c-city" name="city" required minlength="2" maxlength="50" autocomplete="address-level2" list="c-cities" placeholder="Gurgaon">
+            <datalist id="c-cities"><option value="Gurgaon"></option><option value="Noida"></option><option value="Greater Noida"></option><option value="Delhi"></option><option value="Faridabad"></option><option value="Ghaziabad"></option></datalist>
+          </div>
+          <div class="field">
+            <label class="field__label" for="c-website">Website, if you have one</label>
+            <input type="text" id="c-website" name="website" maxlength="200" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.in">
+          </div>
+        </div>
+        <div class="check__go">
+          <button class="btn btn--primary btn--lg" type="submit"><span class="btn__label">Run the check</span></button>
+          <p class="form__note">The name, trade and city go to the AI companies named in your result, as part of the questions. We do not keep what you type. <a href="/privacy.html">Privacy notice</a></p>
+        </div>
+        <noscript><p class="form__note">The live check needs JavaScript. You can still ask us for a check with the form further down.</p></noscript>
+      </form>
+      <div class="check__result" data-check-result tabindex="-1" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" id="request">
   <div class="shell">
     <div class="split">
 
       <div class="split__a">
-        <h2 data-reveal>Request your check</h2>
+        <h2 data-reveal>Or have a person look</h2>
         <p class="lead" data-reveal style="margin-top:var(--sp-sm)">
-          Four fields are all we need. The rest helps us be more specific.
+          The live check reads one page and asks two questions. We go further:
+          your Google profile, the directories that list you, and what to fix
+          first. This is free too. Four fields are all we need.
         </p>
 
         <form class="form" data-brief novalidate style="margin-top:var(--sp-md)" data-reveal>
@@ -96,7 +134,7 @@ crumb: Free AI Presence Check
 
           <div>
             <button class="btn btn--primary btn--lg" type="submit" data-magnetic>
-              <span class="btn__label">Request my free check</span>
+              <span class="btn__label">Ask for a detailed check</span>
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
@@ -127,7 +165,7 @@ crumb: Free AI Presence Check
 
           <h3 style="color:var(--ivory)">What it is not</h3>
           <p class="card__body">
-            It is not an automated PDF from a tool, and it is not a pretext for a
+            It is not the live check in an email, and it is not a pretext for a
             pressure call. If the honest answer is that your basics are fine and
             you should spend your money elsewhere, that is what we will write.
           </p>
@@ -141,7 +179,7 @@ crumb: Free AI Presence Check
 <section class="section">
   <div class="shell">
     <div class="section-head">
-      <div class="section-head__body"><h2 data-reveal>Four steps, about a day.</h2></div>
+      <div class="section-head__body"><h2 data-reveal>When a person looks: four steps, about a day.</h2></div>
     </div>
 
     <div class="steps">
@@ -196,8 +234,9 @@ crumb: Free AI Presence Check
         different answers to different people and change their answers over
         time. A check is a snapshot taken on one day, from one place, with one
         set of wordings.</p>
-        <p>We will show you the exact prompts we used so you can repeat them
-        yourself. What the check reliably shows is whether the underlying
+        <p>The live check asks through each company&rsquo;s developer service, so
+        the answers can differ from the ones in its own app. We always show you
+        the exact questions, so you can repeat them yourself. What the check reliably shows is whether the underlying
         information about your business is complete, consistent and readable —
         and that is the part anyone can actually act on.</p>
       </div>

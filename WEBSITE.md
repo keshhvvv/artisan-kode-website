@@ -39,11 +39,31 @@ the HTML: the site uses ES modules, which browsers refuse to load over
 
 ---
 
+## The live AI Presence Check
+
+`/ai-presence-check.html` runs a real check for a visitor. The page part is
+`assets/js/check.js`; the server part is `api/check.php`, which needs PHP (any
+Hostinger plan has it). It reads the visitor's website, then puts two questions
+each to ChatGPT and Gemini and shows the answers.
+
+- **Keys.** Copy `tools/check-config.sample.php` to the server as
+  `artisan-check/config.php`, in the folder *above* `public_html`, and paste the
+  keys there. Never put a key in this folder or in git. With no key, the website
+  reading still works and the page says the assistants are switched off.
+- **Limits.** The same file sets checks per visitor (2 a day) and for everybody
+  (40 a day). Set a monthly budget with OpenAI and Google as well.
+- **Gemini's answers carry no verdict of ours** and are shown with Google's
+  search suggestions, because Google's terms ask for that.
+- **In a preview** (`localhost`) there is no PHP, so the page shows a made-up
+  example from `assets/js/check-sample.js`, and says so.
+
+---
+
 ## What to upload to the host
 
-Only the generated files: every `.html` in this folder, `assets/`,
+Only the public files: every `.html` in this folder, `assets/`, `api/`,
 `.htaccess`, `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `favicon.ico` and
-`site.webmanifest`. Leave out `_src/`, the `.ps1` scripts and this file.
+`site.webmanifest`. Leave out `_src/`, `tools/`, the `.ps1` scripts and this file.
 
 ---
 
@@ -265,18 +285,9 @@ Jost for headlines, Inter for body. Sentence case everywhere. The name in the
 header and footer always comes from the logo file.
 
 The questions on `faq.html` also appear on the home, pricing, web development
-and AI search pages. Change an answer everywhere it appears, and in
-`_src/schema/faq.json`.
+and AI search pages. Change an answer everywhere it appears.
 
-The glass models (`assets/js/glass.js`), chosen with `data-glass` in the HTML:
-
-| Name | Used for | Idea |
-|---|---|---|
-| `skyline` | Home (closing), Services, About, area pages | Golf Course Road as a glass maquette |
-| `sheets` | Web development | The layers of a web page |
-| `beacon` | AI presence, free check | A lit core that can be seen from outside |
-| `lattice` | AI search, FAQ | One lit answer among many blocks |
-| `links` | AI automations | Connected steps that run on their own |
-
-Add `?glass=full`, `?glass=lite` or `?glass=none` to any address to preview
-each quality level.
+The 3D world is `assets/js/world.js`. It starts lighter on graphics chips built
+into the processor, and gives up detail a step at a time if a device still
+cannot keep up. Add `?world=full`, `?world=lite` or `?world=none` to any address
+to see each version.

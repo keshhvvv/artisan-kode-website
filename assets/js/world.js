@@ -12,8 +12,7 @@
      3. bloom      bright areas spill light, at falling resolutions
      4. finish     tone, a trace of lens fringing, vignette, fine grain
 
-   setView(name) and still(...) exist so any moment can be rendered by hand;
-   the pictures used for reduced motion are made that way.
+   still(...) exists so any moment can be rendered by hand; the pictures used for reduced motion are made that way.
    ========================================================================== */
 
 import * as T from '/assets/vendor/three.js';
@@ -597,7 +596,15 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
 
   const HALF = T.HalfFloatType;
   const target = (o = {}) => new T.WebGLRenderTarget(4, 4, { type: HALF, depthBuffer: false, ...o });
-  const main = target({ depthBuffer: true, samples: lite ? 0 : 4 });
+  /* Rungs of detail, finest first. A graphics chip built into the processor
+     starts on the second: measured on a Radeon laptop at 1536 x 864, the first
+     takes 36 ms a frame at the star and the second 12 ms. */
+  const dpr = devicePixelRatio || 1;
+  const rungs = lite
+    ? [{ scale: Math.min(dpr, 1.5), samples: 0, inner: true }]
+    : [{ scale: Math.min(dpr, 1.5), samples: 4, inner: true }, { scale: Math.min(dpr, 1), samples: 2, inner: true }];
+  rungs.push({ scale: Math.min(dpr, 1), samples: 0, inner: true }, { scale: Math.min(dpr, 0.8), samples: 0, inner: false }, { scale: 0.6, samples: 0, inner: false });
+  const main = target({ depthBuffer: true, samples: rungs[0].samples });
   const copy = target();
   const LEVELS = 5;
   const down = Array.from({ length: LEVELS }, () => target());
@@ -655,8 +662,8 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
       gl_FragColor = vec4(page + c * (1. - page), 1.); }`,
   { t: { value: main.texture }, b: { value: up[0].texture }, uT: time, uFade: { value: 1 }, uAsp: { value: 1 } });
 
-  let scale = lite ? Math.min(devicePixelRatio || 1, 1.5) : Math.min(devicePixelRatio || 1, 1.5);
-  let W = 1, H = 1, inner = true;
+  let scale = rungs[0].scale, inner = true;
+  let W = 1, H = 1;
 
   function resize() {
     W = canvas.clientWidth; H = canvas.clientHeight;
@@ -862,19 +869,31 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     pEnd.run(null);
   }
 
-  /* Watch the real frame rate. A page capped at 30 by a battery saver is
-     healthy, so only frames slower than that count. */
-  let slow = 0, seen = 0;
-  function adapt(dt) {
-    if (++seen < 30) return;
-    slow = dt > 0.042 ? slow + 1 : Math.max(slow - 1, 0);
-    if (slow < 20) return;
-    slow = 0;
-    if (scale > 1) scale = 1;
-    else if (inner) inner = false;
-    else if (scale > 0.6) scale -= 0.2;
-    else return;
+  /* Watch the real frame rate and give up detail, one rung at a time, until it
+     is smooth. A screen capped at 30 by a battery saver gains nothing from
+     that, so if two rungs down brings no more speed, the detail comes back. */
+  let rung = 0, seen = 0, sum = 0, count = 0, before = 0, held = 0, settled = false;
+  const pace = () => { sum = count = 0; seen = 0; };
+  function take(n) {
+    rung = n;
+    const r = rungs[n];
+    scale = r.scale; inner = r.inner;
+    if (main.samples !== r.samples) { main.samples = r.samples; main.dispose(); }
     resize();
+    pace();
+  }
+  function adapt(dt) {
+    // The first frames after a change include compiling and settling.
+    if (settled || ++seen < 20 || dt > 0.4) return;
+    sum += dt;
+    if (++count < 40) return;
+    const mean = sum / count;
+    pace();
+    if (mean < 0.0195) { before = 0; return; }
+    if (before && mean > before * 0.92) {
+      if (rung - held >= 2 || rung === rungs.length - 1) { settled = true; take(held); return; }
+    } else { before = mean; held = rung; }
+    if (rung < rungs.length - 1) take(rung + 1);
   }
 
   let raf = 0, last = 0;
@@ -888,7 +907,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   function sync() { cancelAnimationFrame(raf); last = 0; if (!document.hidden) raf = requestAnimationFrame(loop); }
 
   makeDust();
-  resize();
+  take(!lite && builtIn(renderer.getContext()) ? 1 : 0);
   const ro = new ResizeObserver(resize);
   ro.observe(canvas);
   ro.observe(document.body);
@@ -899,8 +918,15 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   return {
     // Render one exact moment: seconds since arrival, at the current scroll.
     still(seconds) { cancelAnimationFrame(raf); clock = born = seconds; frame(0, window.scrollY, true); },
-    get state() { return { scale, inner, ...now }; },
+    get state() { return { rung, scale, inner, ...now }; },
   };
+}
+
+/* Graphics that share the processor's memory: smooth only with less to draw. */
+function builtIn(gl) {
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+  return /intel(?!.*\barc\b)|radeon(\(tm\)| \(tm\))? (graphics|vega \d+ (mobile )?graphics)|adreno|mali/i.test(name);
 }
 
 const tones = [lit(PEACH, 1.5), lit(PINK, 1.0), lit(PURPLE, 1.1)];
