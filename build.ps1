@@ -49,40 +49,86 @@ $SITE = @{
     EmailIsPlaceholder = $true
 }
 
+# ---------------------------------------------------------------------------
+# Plans and prices - the ONE place to change a name or a price
+#
+# Pages, structured data, llms.txt and the contact form all read these through
+# tokens, so a change here reaches every page on the next build:
+#
+#   {{line:consult}}       the name of a part             Lens
+#   {{name:lens-audit}}    a plan's name                  Lens Audit
+#   {{price:lens-audit}}   its price for people           ₹9,999   (Free when 0)
+#   {{amount:lens-audit}}  its price for machines         9999
+#   {{per:orbit-watch}}    "a month" for monthly plans, empty otherwise
+#
+# Amounts are whole rupees, before GST.
+# ---------------------------------------------------------------------------
+
+# The three parts of the work. Menu labels stay Consulting, Build and Platform;
+# these are the names the plans carry.
+$LINES = [ordered]@{
+    consult  = 'Lens'
+    build    = 'Launch'
+    platform = 'Orbit'
+}
+
+$PLANS = [ordered]@{
+    'snapshot'      = @{ Name = 'Lens Snapshot';  Amount = 0;     Monthly = $false }
+    'lens-audit'    = @{ Name = 'Lens Audit';     Amount = 9999;  Monthly = $false }
+    'launch-basics' = @{ Name = 'Launch Basics';  Amount = 7999;  Monthly = $false }
+    'launch-setup'  = @{ Name = 'Launch Setup';   Amount = 14999; Monthly = $false }
+    'launch-plus'   = @{ Name = 'Launch Plus';    Amount = 24999; Monthly = $false }
+    'orbit-watch'   = @{ Name = 'Orbit Watch';    Amount = 2499;  Monthly = $true  }
+    'orbit-partner' = @{ Name = 'Orbit Partner';  Amount = 4999;  Monthly = $true  }
+    'orbit-growth'  = @{ Name = 'Orbit Growth';   Amount = 9999;  Monthly = $true  }
+}
+
+# How long the audit fee stays creditable against a build, in days.
+$CREDIT_DAYS = 30
+
 # key, label, url - the desktop navigation
 $NAV = @(
-    @{ Key = 'services'; Label = 'Services'; Url = '/services.html' }
-    @{ Key = 'pricing';  Label = 'Pricing';  Url = '/pricing.html'  }
-    @{ Key = 'faq';      Label = 'FAQ';      Url = '/faq.html'      }
-    @{ Key = 'about';    Label = 'About';    Url = '/about.html'    }
-    @{ Key = 'contact';  Label = 'Contact';  Url = '/contact.html'  }
+    @{ Key = 'consulting';   Label = 'Consulting';   Url = '/consulting.html'   }
+    @{ Key = 'build';        Label = 'Build';        Url = '/build.html'        }
+    @{ Key = 'platform';     Label = 'Platform';     Url = '/platform.html'     }
+    @{ Key = 'how-it-works'; Label = 'How it works'; Url = '/how-it-works.html' }
+    @{ Key = 'pricing';      Label = 'Pricing';      Url = '/pricing.html'      }
+    @{ Key = 'about';        Label = 'About';        Url = '/about.html'        }
+    @{ Key = 'faq';          Label = 'FAQ';          Url = '/faq.html'          }
+    @{ Key = 'contact';      Label = 'Contact';      Url = '/contact.html'      }
 )
 
-# Extra entries that only appear in the mobile drawer
-$DRAWER_EXTRA = @(
-    @{ Key = 'check';          Label = 'Free AI Presence Check'; Url = '/ai-presence-check.html'        }
-    @{ Key = 'web-dev';        Label = 'Web Development';        Url = '/web-development.html'          }
-    @{ Key = 'ai-presence';    Label = 'AI Presence';            Url = '/ai-presence.html'              }
-    @{ Key = 'ai-search';      Label = 'AI Search Optimisation'; Url = '/ai-search-optimisation.html'   }
-    @{ Key = 'ai-automations'; Label = 'AI Automations';         Url = '/ai-automations.html'           }
-    @{ Key = 'gurugram';       Label = 'Gurgaon';                Url = '/gurugram.html'                 }
-    @{ Key = 'noida';          Label = 'Noida';                  Url = '/noida.html'                    }
+# Smaller links under the main list in the phone menu
+$DRAWER_GROUPS = @(
+    @{ Title = 'Inside Build'; Items = @(
+        @{ Key = 'web-dev';        Label = 'Websites';               Url = '/web-development.html'        }
+        @{ Key = 'ai-presence';    Label = 'AI presence';            Url = '/ai-presence.html'            }
+        @{ Key = 'ai-search';      Label = 'SEO and AI search';      Url = '/ai-search-optimisation.html' }
+        @{ Key = 'ai-automations'; Label = 'Automations';            Url = '/ai-automations.html'         }
+    ) }
+    @{ Title = 'Where we work'; Items = @(
+        @{ Key = 'gurugram'; Label = 'Gurgaon'; Url = '/gurugram.html' }
+        @{ Key = 'noida';    Label = 'Noida';   Url = '/noida.html'    }
+    ) }
 )
 
 # slug = changefreq, priority. Pages absent from this table stay out of the
-# sitemap (404, for example).
+# sitemap (404 and redirects, for example).
 $SITEMAP = [ordered]@{
     'index'                  = @('weekly',  '1.0')
-    'services'               = @('monthly', '0.9')
-    'ai-presence'            = @('monthly', '0.9')
+    'consulting'             = @('monthly', '0.9')
+    'build'                  = @('monthly', '0.9')
+    'platform'               = @('monthly', '0.9')
     'ai-presence-check'      = @('monthly', '0.9')
     'pricing'                = @('monthly', '0.9')
-    'web-development'        = @('monthly', '0.8')
-    'ai-search-optimisation' = @('monthly', '0.8')
-    'ai-automations'         = @('monthly', '0.8')
+    'how-it-works'           = @('monthly', '0.8')
+    'ai-presence'            = @('monthly', '0.8')
+    'web-development'        = @('monthly', '0.7')
+    'ai-search-optimisation' = @('monthly', '0.7')
+    'ai-automations'         = @('monthly', '0.7')
+    'faq'                    = @('monthly', '0.7')
     'gurugram'               = @('monthly', '0.7')
     'noida'                  = @('monthly', '0.7')
-    'faq'                    = @('monthly', '0.7')
     'contact'                = @('yearly',  '0.7')
     'about'                  = @('yearly',  '0.6')
     'privacy'                = @('yearly',  '0.2')
@@ -99,11 +145,51 @@ function ConvertTo-HtmlText {
     return $Text.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;').Replace('"', '&quot;')
 }
 
+function Format-Inr {
+    <# 14999 -> ₹14,999 and 149999 -> ₹1,49,999, the Indian way of grouping. #>
+    param([int]$Amount)
+    if ($Amount -eq 0) { return 'Free' }
+    $s = [string]$Amount
+    if ($s.Length -gt 3) {
+        $head = $s.Substring(0, $s.Length - 3)
+        $tail = $s.Substring($s.Length - 3)
+        $head = [regex]::Replace($head, '(\d)(?=(\d{2})+$)', '$1,')
+        $s = "$head,$tail"
+    }
+    return [string][char]0x20B9 + $s
+}
+
+function Expand-PlanTokens {
+    <# Swaps {{line:x}}, {{name:x}}, {{price:x}}, {{amount:x}} and {{per:x}}
+       for the values in $LINES and $PLANS. An unknown key stops the build, so
+       a renamed plan can never leave a page saying {{price:old-name}}. #>
+    param([string]$Text, [string]$Where = '')
+    if (-not $Text -or $Text.IndexOf('{{') -lt 0) { return $Text }
+
+    $Text = $Text.Replace('{{credit_days}}', [string]$CREDIT_DAYS)
+    return [regex]::Replace($Text, '\{\{(line|name|price|amount|per):([a-z-]+)\}\}', {
+        param($m)
+        $kind = $m.Groups[1].Value; $key = $m.Groups[2].Value
+        if ($kind -eq 'line') {
+            if (-not $LINES.Contains($key)) { throw "Unknown part '$key' in $Where" }
+            return $LINES[$key]
+        }
+        if (-not $PLANS.Contains($key)) { throw "Unknown plan '$key' in $Where" }
+        $p = $PLANS[$key]
+        switch ($kind) {
+            'name'   { return $p.Name }
+            'price'  { return (Format-Inr $p.Amount) }
+            'amount' { return [string]$p.Amount }
+            'per'    { if ($p.Monthly) { return 'a month' } else { return '' } }
+        }
+    })
+}
+
 function Read-Fragment {
     <# Splits a fragment into its front-matter hashtable and HTML body. #>
     param([string]$Path)
 
-    $raw = [System.IO.File]::ReadAllText($Path)
+    $raw = Expand-PlanTokens ([System.IO.File]::ReadAllText($Path)) $Path
     $meta = @{}
 
     if (-not $raw.StartsWith('---')) {
@@ -147,13 +233,42 @@ function Get-NavHtml {
 
 function Get-DrawerHtml {
     param([string]$Active)
-    $items = @($NAV) + @($DRAWER_EXTRA)
-    $rows = foreach ($item in $items) {
+    $rows = foreach ($item in $NAV) {
         $cur = ''
         if ($item.Key -eq $Active) { $cur = ' aria-current="page"' }
         '<li><a href="{0}"{1}>{2}</a></li>' -f $item.Url, $cur, $item.Label
     }
     return ($rows -join "`n            ")
+}
+
+function Get-DrawerGroupsHtml {
+    param([string]$Active)
+    $n = 0
+    $groups = foreach ($group in $DRAWER_GROUPS) {
+        $n++
+        $links = foreach ($item in $group.Items) {
+            $cur = ''
+            if ($item.Key -eq $Active) { $cur = ' aria-current="page"' }
+            '<li><a href="{0}"{1}>{2}</a></li>' -f $item.Url, $cur, $item.Label
+        }
+        ('<div class="drawer__group"><p class="drawer__title" id="drawer-g{0}">{1}</p><ul aria-labelledby="drawer-g{0}">{2}</ul></div>' -f $n, $group.Title, ($links -join ''))
+    }
+    return ($groups -join "`n    ")
+}
+
+function Get-PlanOptionsHtml {
+    <# The choices in the contact form's "What are you interested in". #>
+    $rows = foreach ($key in $PLANS.Keys) {
+        $p = $PLANS[$key]
+        $label = $p.Name
+        if ($p.Amount -eq 0) { $label += ' (free)' }
+        else {
+            $label += ', ' + (Format-Inr $p.Amount)
+            if ($p.Monthly) { $label += ' a month' }
+        }
+        '<option value="{0}">{1}</option>' -f $key, (ConvertTo-HtmlText $label)
+    }
+    return ($rows -join "`n              ")
 }
 
 function Get-Crumbs {
@@ -232,11 +347,15 @@ function Get-SchemaJson {
 
     $pageUrl = if ($Slug -eq 'index') { "$BASE/" } else { "$BASE/$Slug.html" }
 
+    $paid = @($PLANS.Values | Where-Object { $_.Amount -gt 0 } | ForEach-Object { $_.Amount } | Sort-Object)
+    $priceRange = 'INR {0} - {1}' -f (Format-Inr $paid[0]).Substring(1), (Format-Inr $paid[-1]).Substring(1)
+
     $org = [ordered]@{
         '@type'       = 'ProfessionalService'
         '@id'         = "$BASE/#organisation"
         'name'        = $SITE.Name
-        'description' = 'Artisan Kode is a web development and AI presence studio in Gurugram. We build fast websites and get local businesses found on Google and described accurately in AI assistant answers.'
+        'description' = 'Artisan Kode is an AI presence partner for local businesses in Gurugram and Noida. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.'
+        'slogan'      = 'Building your presence in the AI era.'
         'url'         = "$BASE/"
         'logo'        = "$BASE/assets/img/icon-512.png"
         'image'       = "$BASE/assets/img/og.png"
@@ -256,14 +375,15 @@ function Get-SchemaJson {
             [ordered]@{ '@type' = 'AdministrativeArea'; 'name' = 'Delhi NCR' }
         )
         'knowsAbout'  = @(
-            'Web development'
-            'Search engine optimisation'
+            'AI presence audits'
+            'AI search visibility tracking'
             'Generative engine optimisation'
+            'Search engine optimisation'
             'Google Business Profile optimisation'
-            'AI search visibility'
+            'Web development'
             'Business process automation'
         )
-        'priceRange'        = 'INR 4,999 - 24,999'
+        'priceRange'        = $priceRange
         'currenciesAccepted'= 'INR'
         'paymentAccepted'   = 'Bank transfer, UPI'
     }
@@ -339,7 +459,7 @@ function Get-SchemaJson {
     # the graph as raw JSON, which keeps those files readable and hand-editable.
     $extraPath = Join-Path $src "schema/$Slug.json"
     if (Test-Path $extraPath) {
-        $extraRaw = ([System.IO.File]::ReadAllText($extraPath)).Replace('{{base}}', $BASE).Trim()
+        $extraRaw = (Expand-PlanTokens ([System.IO.File]::ReadAllText($extraPath)) $extraPath).Replace('{{base}}', $BASE).Trim()
         if ($extraRaw.StartsWith('[')) {
             $extraRaw = $extraRaw.Substring(1, $extraRaw.Length - 2).Trim()
         }
@@ -371,6 +491,27 @@ function Build-Page {
     $slug = [System.IO.Path]::GetFileNameWithoutExtension($Path)
     $frag = Read-Fragment -Path $Path
     $meta = $frag.Meta
+
+    # A page that has moved: a small forwarding page for the local preview and
+    # any host that ignores .htaccess, where the real 301 lives.
+    if ($meta.ContainsKey('redirect') -and $meta['redirect']) {
+        $to = $meta['redirect']
+        return @"
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Moved | $($SITE.Name)</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="$BASE$to">
+<meta http-equiv="refresh" content="0; url=$to">
+</head>
+<body>
+<p>This page has moved to <a href="$to">$BASE$to</a>.</p>
+</body>
+</html>
+"@
+    }
 
     $trail     = Get-Crumbs -Meta $meta -Slug $slug
     $canonical = if ($slug -eq 'index') { "$BASE/" } else { "$BASE/$slug.html" }
@@ -411,6 +552,8 @@ function Build-Page {
         '{{body_class}}'   = $bodyClass
         '{{nav}}'          = (Get-NavHtml   -Active $navKey)
         '{{drawer}}'       = (Get-DrawerHtml -Active $navKey)
+        '{{drawer_groups}}'= (Get-DrawerGroupsHtml -Active $navKey)
+        '{{plan_options}}' = (Get-PlanOptionsHtml)
         '{{crumbs}}'       = (Get-CrumbsHtml -Trail $trail)
         '{{schema}}'       = (Get-SchemaJson -Meta $meta -Slug $slug -Trail $trail -Body $frag.Body)
         '{{year}}'         = (Get-Date).Year.ToString()
@@ -429,6 +572,9 @@ function Build-Page {
     foreach ($key in $swaps.Keys) {
         $out = $out.Replace($key, [string]$swaps[$key])
     }
+
+    $left = [regex]::Match($out, '\{\{[a-z_:-]+\}\}')
+    if ($left.Success) { throw "$slug.html still has $($left.Value) in it after the build" }
 
     return $out
 }
@@ -523,7 +669,7 @@ Sitemap: $BASE/sitemap.xml
 function Write-Llms {
     $srcFile = Join-Path $src 'llms.txt'
     if (-not (Test-Path $srcFile)) { return }
-    $txt = ([System.IO.File]::ReadAllText($srcFile)).Replace('{{base}}', $BASE)
+    $txt = (Expand-PlanTokens ([System.IO.File]::ReadAllText($srcFile)) $srcFile).Replace('{{base}}', $BASE)
     [System.IO.File]::WriteAllText((Join-Path $root 'llms.txt'), $txt, (New-Object System.Text.UTF8Encoding $false))
 }
 

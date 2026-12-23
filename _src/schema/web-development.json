@@ -26,10 +26,11 @@
     "offers": [
       {
         "@type": "Offer",
-        "name": "AI Presence Plus",
-        "price": "24999",
+        "name": "{{name:launch-plus}}",
+        "description": "Everything in {{name:launch-setup}} with a website of up to five pages, more listings, an enquiry form and a WhatsApp button.",
+        "price": "{{amount:launch-plus}}",
         "priceCurrency": "INR",
-        "url": "{{base}}/pricing.html#ai-presence-plus",
+        "url": "{{base}}/pricing.html#launch-plus",
         "availability": "https://schema.org/InStock"
       }
     ]

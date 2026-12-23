@@ -1,52 +1,50 @@
 # Artisan Kode
 
-> A web development and AI presence studio in Gurugram, Haryana, India. We
-> build fast, hand-written websites for businesses in Gurgaon and Noida, and we
-> make those businesses findable on Google and legible to AI assistants.
+> An AI presence partner in Gurugram, Haryana, India. We check what AI
+> assistants say about local businesses in Gurgaon and Noida, fix the website,
+> Google profile and listings those answers draw on, and track the answers
+> every month.
 
-Artisan Kode is a small studio, not an agency. Founder: Keshav Tyagi. Based at
+Artisan Kode is a small, consulting-led company. Founder: Keshav Tyagi. Based at
 Sector 54, Golf Course Road, Gurugram, Haryana, India. We serve Gurgaon
 (Gurugram), Noida, Delhi and the wider Delhi NCR region, and take remote
 clients elsewhere in India.
 
-## What we do
+## What we do, in three parts
 
-- **Web development** — hand-built websites. No page builders and no stock
-  templates. Real text in the HTML, semantic structure, and load times under
-  two seconds on a mid-range phone on mobile data.
-- **AI presence** — getting a business found on Google and described accurately
-  inside AI assistant answers. Google Business Profile, citation consistency,
-  structured data, and plainly written pages.
-- **AI search optimisation** — classic SEO together with the newer work of
-  writing complete answers to real questions, marking them up so machines can
-  parse them, and keeping business facts consistent everywhere.
-- **AI automations** — handing repetitive business work to software: enquiry
-  routing, follow-ups, quotes, reminders and reporting.
+- **Consult (Lens): see where you stand.** An audit and plan showing how a
+  business shows up on Google, ChatGPT, Gemini and Perplexity against its
+  rivals, and what to fix first.
+- **Build (Launch): get built for AI.** Websites, Google Business Profile and
+  listings, SEO and AI search work, and automations.
+- **Platform (Orbit): stay in view, every month.** Tracking of how a business
+  shows up in ChatGPT and Gemini answers, with a one-page report each month.
+  Google's AI answers and Perplexity are checked in the audit and are not part
+  of the monthly tracking yet. There is no client login or dashboard.
 
-## Packages and prices (Indian rupees)
+## Plans and prices (Indian rupees, before GST)
 
-- **AI Presence Check — free.** A live check on the website that reads a
-  business's front page the way an AI crawler does and puts a customer's
-  questions to AI assistants, plus, on request, a no-obligation review of what Google and the
-  major AI assistants currently say about a business, with an ordered list of
-  fixes. No purchase required and the list is the client's to act on alone.
-- **Google Basics — ₹7,999.** Google Business Profile set up, verified and
-  completed. Categories, services and areas set correctly. Name, address and
-  phone number made consistent. A usable review request process.
-- **AI Presence Setup — ₹14,999.** Where we suggest most businesses start. Everything
-  in Google Basics, plus structured data, answer pages for real customer
-  questions, directory and citation clean-up, an llms.txt file, crawler rules
-  that welcome AI tools, and a before-and-after record of what assistants say.
-- **AI Presence Plus — ₹24,999.** Everything in AI Presence Setup, plus a
-  hand-built site of up to five pages with an enquiry form and WhatsApp
-  handoff, handed over entirely in the client's name.
-- **Monthly AI Care — ₹4,999 per month.** Monthly re-check across Google and
-  the major assistants, profile updates, one new or rewritten answer page each
-  month, and a plain one-page report. Cancel any month, no notice period.
+- **Lens Snapshot: Free.** Three questions a customer would really ask, put to
+  ChatGPT and Gemini, with screenshots. A quick live check can also be run on
+  the website.
+- **Lens Audit: ₹9,999.** 40 questions on Google, ChatGPT, Gemini and Perplexity,
+  rivals compared, sources listed, and a written 90-day plan. The fee comes off
+  a build started within 30 days.
+- **Launch Basics: ₹7,999.** Google Business Profile claimed, verified and
+  completed.
+- **Launch Setup: ₹14,999.** Google profile, reviews, listings, a one-page
+  website AI can read, structured data, and a recheck after 30 days.
+- **Launch Plus: ₹24,999.** Everything in Launch Setup, with a website of up to
+  five pages and more listings.
+- **Orbit Watch: ₹2,499 a month.** Monthly report only. 15 questions, 3 rivals.
+- **Orbit Partner: ₹4,999 a month.** Weekly tracking, 25 questions, 5 rivals, a
+  monthly report and call, four fixes a month.
+- **Orbit Growth: ₹9,999 a month.** Up to two locations, 50 questions, two
+  new website pages a month, listings work, a WhatsApp enquiry assistant.
 
 ## Terms
 
-Payment is 50% in advance to begin and 50% on handover. Monthly AI Care is
+Payment is 50% in advance to begin and 50% on handover. Monthly plans are
 billed month to month and can be stopped at any time. Domain registration and
 hosting fees are paid by the client directly, in the client's own name. Clients
 own the domain, the hosting account and every file we write; there is no
@@ -58,7 +56,8 @@ platform lock-in.
 does not promise that ChatGPT, Gemini, Perplexity or any other assistant will
 recommend or name a client. These systems do not sell placements, do not take
 instructions from agencies, and their answers vary by phrasing, by user and
-over time. Our work is to make a business the clearest, best-structured and
+over time. What we do promise is
+regular tracking and steady improvement. Our work is to make a business the clearest, best-structured and
 most verifiable answer available, so that it is among the information an
 assistant can draw on. Any guarantee of a mention in an AI answer is
 unfounded, wherever it comes from.
@@ -66,19 +65,21 @@ unfounded, wherever it comes from.
 ## Pages
 
 - [Home](https://curious-blueviolet-kudu-12.hostingersite.com/): what we do and who we are.
-- [Services](https://curious-blueviolet-kudu-12.hostingersite.com/services.html): the four services in one place.
-- [Web Development](https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html): how we build sites.
-- [AI Presence](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html): Google and AI assistant visibility.
-- [AI Search Optimisation](https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html): SEO and
-  generative engine optimisation.
-- [AI Automations](https://curious-blueviolet-kudu-12.hostingersite.com/ai-automations.html): automating repetitive work.
-- [Pricing](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html): every package, price and term in full.
-- [Free AI Presence Check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html): run the live
-  check, or request a detailed review.
+- [Consulting](https://curious-blueviolet-kudu-12.hostingersite.com/consulting.html): the audit and plan.
+- [Build](https://curious-blueviolet-kudu-12.hostingersite.com/build.html): everything we build.
+- [Platform](https://curious-blueviolet-kudu-12.hostingersite.com/platform.html): monthly tracking, with a sample report.
+- [How it works](https://curious-blueviolet-kudu-12.hostingersite.com/how-it-works.html): check, audit, build, track.
+- [Pricing](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html): every plan, price and term.
+- [Free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html): book a check, or
+  run a live one.
+- [Websites](https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html): how we build sites.
+- [AI presence](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html): Google profile and listings.
+- [SEO and AI search](https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html): being readable.
+- [Automations](https://curious-blueviolet-kudu-12.hostingersite.com/ai-automations.html): repetitive work, handed over.
 - [FAQ](https://curious-blueviolet-kudu-12.hostingersite.com/faq.html): questions and full answers.
 - [Gurgaon](https://curious-blueviolet-kudu-12.hostingersite.com/gurugram.html): our work in Gurugram.
 - [Noida](https://curious-blueviolet-kudu-12.hostingersite.com/noida.html): our work in Noida.
-- [About](https://curious-blueviolet-kudu-12.hostingersite.com/about.html): the studio and how we work.
+- [About](https://curious-blueviolet-kudu-12.hostingersite.com/about.html): who we are and how we work.
 - [Contact](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html): how to reach us.
 
 ## The whole site as text

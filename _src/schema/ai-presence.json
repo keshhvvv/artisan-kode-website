@@ -26,33 +26,21 @@
     "offers": [
       {
         "@type": "Offer",
-        "name": "Google Basics",
-        "price": "7999",
+        "name": "{{name:launch-basics}}",
+        "description": "Google Business Profile claimed, verified and completed, with the right categories, services, hours and areas.",
+        "price": "{{amount:launch-basics}}",
         "priceCurrency": "INR",
-        "url": "{{base}}/pricing.html#google-basics",
+        "url": "{{base}}/pricing.html#launch-basics",
         "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
-        "name": "AI Presence Setup",
-        "price": "14999",
+        "name": "{{name:launch-setup}}",
+        "description": "Google profile, a way to ask for reviews, consistent listings, a one-page website AI can read or the same work on an existing site, structured data, and a recheck after 30 days.",
+        "price": "{{amount:launch-setup}}",
         "priceCurrency": "INR",
-        "url": "{{base}}/pricing.html#ai-presence-setup",
+        "url": "{{base}}/pricing.html#launch-setup",
         "availability": "https://schema.org/InStock"
-      },
-      {
-        "@type": "Offer",
-        "name": "Monthly AI Care",
-        "price": "4999",
-        "priceCurrency": "INR",
-        "url": "{{base}}/pricing.html#monthly-ai-care",
-        "availability": "https://schema.org/InStock",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "4999",
-          "priceCurrency": "INR",
-          "unitCode": "MON"
-        }
       }
     ]
   }

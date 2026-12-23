@@ -26,10 +26,20 @@
     "offers": [
       {
         "@type": "Offer",
-        "name": "AI Presence Setup",
-        "price": "14999",
+        "name": "{{name:launch-setup}}",
+        "description": "Google profile, a way to ask for reviews, consistent listings, a one-page website AI can read or the same work on an existing site, structured data, and a recheck after 30 days.",
+        "price": "{{amount:launch-setup}}",
         "priceCurrency": "INR",
-        "url": "{{base}}/pricing.html#ai-presence-setup",
+        "url": "{{base}}/pricing.html#launch-setup",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "{{name:launch-plus}}",
+        "description": "Everything in {{name:launch-setup}} with a website of up to five pages, more listings, an enquiry form and a WhatsApp button.",
+        "price": "{{amount:launch-plus}}",
+        "priceCurrency": "INR",
+        "url": "{{base}}/pricing.html#launch-plus",
         "availability": "https://schema.org/InStock"
       }
     ]

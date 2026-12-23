@@ -1,7 +1,8 @@
 # Artisan Kode — website
 
-Static site for Artisan Kode: web development, AI presence, AI search
-optimisation and AI automations for businesses in Gurgaon and Noida.
+Static site for Artisan Kode, an AI presence partner for local businesses in
+Gurgaon and Noida. The offer has three parts: Consult (Lens), Build (Launch) and
+Platform (Orbit). The four older service pages sit under Build.
 
 No domain has been bought. The site is prepared for a free
 temporary Hostinger address. See [Before it goes live](#before-it-goes-live).
@@ -204,7 +205,7 @@ comment next to the handler with the details. A honeypot field
 
 These were written as drafts and need a yes from the business: 7-10 working
 days per build, replies within one working day, hours of Monday to Saturday
-10:00-19:00, no-notice cancellation of Monthly AI Care, and the PIN code
+10:00-19:00, no-notice cancellation of the monthly plans, and the PIN code
 (`Postcode` in `build.ps1`, blank and hidden until filled in).
 
 ### 5. Legal pages
@@ -251,22 +252,35 @@ If you add content later, keep both of these true.
 
 ---
 
-## Prices
+## Prices and plan names
 
-Set in `_src/pages/pricing.html` and `index.html`, and mirrored in the
-structured data in `_src/schema/index.json` and in
-`_src/llms.txt`. **Change all of them together** or the page and the schema
-will disagree.
+**All of them live in one place: `$LINES`, `$PLANS` and `$CREDIT_DAYS` near the
+top of `build.ps1`.** Change a name or an amount there, run `build.ps1`, and
+every page, the contact form, the structured data and `llms.txt` follow.
 
-| | |
+In `_src/` the pages say `{{name:lens-audit}}`, `{{price:lens-audit}}`,
+`{{per:orbit-watch}}` or `{{line:build}}` instead of the words. The build stops
+if a page asks for a plan that does not exist.
+
+| Key | Now |
 |---|---|
-| AI Presence Check | Free |
-| Google Basics | ₹7,999 |
-| AI Presence Setup | ₹14,999 — the lead offer |
-| AI Presence Plus | ₹24,999 |
-| Monthly AI Care | ₹4,999 / month |
+| `snapshot` | Lens Snapshot, free |
+| `lens-audit` | Lens Audit, ₹9,999, taken off a build started within 30 days |
+| `launch-basics` / `launch-setup` / `launch-plus` | ₹7,999 / ₹14,999 / ₹24,999 |
+| `orbit-watch` / `orbit-partner` / `orbit-growth` | ₹2,499 / ₹4,999 / ₹9,999 a month |
 
-Terms: 50% advance, 50% on handover.
+What each plan includes is written on `pricing.html`, and again in short in
+`_src/schema/` and `_src/llms.txt`.
+
+Terms: 50% advance, 50% on handover. Monthly plans stop any month. Before GST.
+
+### What the site says is tracked
+
+Monthly tracking and the free check: ChatGPT and Gemini. The paid audit: those
+two, Google and Perplexity, done by a person. The site says plainly that there
+is no dashboard. Change `platform.html`, `faq.html` and `llms.txt` when that
+changes, and not before. The report on `platform.html` is a made-up example and
+is labelled as one.
 
 ---
 

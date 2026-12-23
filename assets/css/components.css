@@ -247,6 +247,9 @@
   .plan--feature .plan__cta { grid-column: 2; grid-row: 5; }
 }
 
+/* Two side by side, with or without a lit one above them */
+@media (min-width: 1000px) { .plans--pair { grid-template-columns: repeat(2, 1fr); } }
+
 /* Terms strip under the plans */
 .terms-strip {
   display: grid;
@@ -254,7 +257,7 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   margin-top: var(--sp-xl);
 }
-.terms-strip h4 { color: var(--ivory); margin-bottom: 0.5rem; }
+.terms-strip h3 { font-size: var(--fs-lg); color: var(--ivory); margin-bottom: 0.5rem; }
 
 .terms-strip p { font-size: var(--fs-sm); color: var(--text-muted); }
 
@@ -637,6 +640,37 @@ a.pill:hover { border-color: var(--line-strong); color: var(--ivory); }
 .table thead th { background: none; }
 .section h2 { font-size: clamp(2.3rem, 1.2rem + 4vw, 5.25rem); line-height: 0.98; letter-spacing: -0.04em; }
 .prose h2 { font-size: var(--fs-2xl); letter-spacing: -0.03em; line-height: 1.1; }
+
+/* --- Sample of the monthly report ----------------------------------------- */
+
+.report {
+  display: grid;
+  gap: var(--sp-lg);
+  padding: clamp(1.5rem, 4vw, 4rem);
+  border-radius: clamp(1.25rem, 2vw, 2rem);
+  background: var(--ivory);
+  color: #2A1638;
+}
+.report h3, .report h4, .report strong, .report b { color: #1C1329; }
+.report__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; }
+.report__head p { color: #802E84; font-size: var(--fs-sm); }
+.report__main { display: grid; gap: var(--sp-sm); }
+.report__count { font-family: var(--font-display); font-size: clamp(1.6rem, 1.1rem + 2vw, 3.1rem); line-height: 1; letter-spacing: -0.03em; }
+.report__count strong { font-weight: 400; font-size: 3em; line-height: 0.8; letter-spacing: -0.05em; color: #BE3C8C; }
+.report__main p:last-child { max-width: 56ch; }
+.report__engines { display: flex; flex-wrap: wrap; gap: var(--sp-sm) var(--sp-lg); padding-block: var(--sp-sm); border-block: 1px solid rgba(42, 22, 56, 0.2); margin: 0; }
+.report__engines div { display: flex; gap: 0.75rem; }
+.report__engines dt { font-weight: 600; }
+.report__engines dd { margin: 0; }
+.report__cols { display: grid; gap: var(--sp-md) var(--sp-lg); }
+.report__cols > div { display: grid; align-content: start; gap: 0.6rem; }
+.report__cols p { max-width: 48ch; }
+.report__bars { display: grid; gap: 0.5rem; }
+.report__bars li { display: grid; grid-template-columns: 4rem 1fr 1.5rem; align-items: center; gap: 0.75rem; }
+.report__bars i { height: 0.7rem; width: calc(var(--n) * 2.5); max-width: 100%; border-radius: 1rem; background: rgba(42, 22, 56, 0.28); }
+.report__bars .is-you i { background: #BE3C8C; }
+.report__bars b { text-align: right; }
+@media (min-width: 800px) { .report__cols { grid-template-columns: 1fr 1fr; } }
 
 /* --- The live check ----------------------------------------------------- */
 

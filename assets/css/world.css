@@ -28,6 +28,9 @@ main, .footer { position: relative; z-index: 1; }
   text-wrap: nowrap;
 }
 
+/* The home headline runs longer than a name */
+.mega--long { font-size: clamp(2.6rem, min(9.6vw, 19svh), 10.75rem); line-height: 0.94; }
+
 .vast {
   font-size: clamp(2.7rem, min(7.4vw, 15svh), 8.75rem);
   line-height: 0.96;
@@ -164,7 +167,11 @@ html:not(.wants-world) .read__say { grid-area: auto; max-width: 36rem; margin-bo
 .work--right .shell > * { margin-left: 50%; }
 .work p { max-width: 38ch; }
 
-.offers-head { min-height: 100svh; display: grid; align-content: center; }
+.work .work__line { max-width: 16em; font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--peach); }
+
+.parts { min-height: 90svh; display: grid; align-content: center; padding-block: var(--sp-2xl); }
+.parts .shell { display: grid; gap: var(--sp-lg); }
+.parts h2 { max-width: 8.4em; }
 
 /* --- Prices ----------------------------------------------------------------------------- */
 
@@ -233,6 +240,10 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 .path li { display: grid; gap: 0.5rem 2rem; padding-block: clamp(1.75rem, 3.4vw, 3.5rem); border-top: 1px solid var(--line); }
 .path h3 { font-size: clamp(2.2rem, 1.2rem + 4vw, 5.5rem); line-height: 0.95; letter-spacing: -0.04em; }
 .path li p { color: var(--mist); max-width: 46ch; }
+.path li p + p { margin-top: 0.75rem; }
+.path li .path__fact { color: var(--ivory); }
+.path--first { padding-top: var(--sp-xl); }
+.path--first ol { border-bottom: 1px solid var(--line); }
 @media (min-width: 900px) { .path li { grid-template-columns: 7fr 5fr; align-items: end; } }
 
 .asks { padding-block: var(--sp-2xl); background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.8) 20%, rgba(6, 5, 11, 0.8) 80%, rgba(6, 5, 11, 0)); }
@@ -248,6 +259,7 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 
 @media (max-width: 999px) {
   .mega { font-size: clamp(2.3rem, 11vw, 7.5rem); line-height: 0.94; }
+  .mega--long { font-size: clamp(1.75rem, 9.1vw, 6.5rem); }
   .arrive__foot { margin-top: 1rem; }
   .read__pin { align-items: end; padding-bottom: 2.5rem; }
   .read__say { align-self: end; max-width: 36rem; }
@@ -282,11 +294,11 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 }
 
 /* The still pictures of the tower and the chain leave their room on the other side */
-.opening[data-hero='beacon'] .scene__still img, .opening[data-hero='links'] .scene__still img { transform: scaleX(-1); }
+.opening[data-hero='beacon'] .scene__still img, .opening[data-hero='links'] .scene__still img, .scene__still--flip img { transform: scaleX(-1); }
 
 @media (max-width: 999px) {
   .scene__still { bottom: 36%; }
   .scene__still img { object-position: 71% 50%; }
   .opening[data-hero='beacon'] .scene__still img, .opening[data-hero='links'] .scene__still img,
-  .work--right .scene__still img { object-position: 25% 50%; }
+  [data-stop='beacon'] .scene__still img { object-position: 25% 50%; }
 }

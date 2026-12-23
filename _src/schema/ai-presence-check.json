@@ -2,21 +2,37 @@
   {
     "@type": "Service",
     "@id": "{{base}}/ai-presence-check.html#service",
-    "name": "AI Presence Check",
-    "serviceType": "Free online visibility assessment",
-    "provider": { "@id": "{{base}}/#organisation" },
+    "name": "{{name:snapshot}}",
+    "serviceType": "Free AI presence check",
+    "url": "{{base}}/ai-presence-check.html",
+    "description": "A free check of what ChatGPT and Gemini say about a business: a live check on the page, or three customer questions asked by a person with screenshots of the answers.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
     "areaServed": [
-      { "@type": "City", "name": "Gurugram" },
-      { "@type": "City", "name": "Noida" },
-      { "@type": "AdministrativeArea", "name": "Delhi NCR" }
+      {
+        "@type": "City",
+        "name": "Gurugram"
+      },
+      {
+        "@type": "City",
+        "name": "Noida"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Delhi NCR"
+      }
     ],
-    "description": "A free live check that reads a business website the way an AI crawler does and puts a customer's questions to AI assistants, plus, on request, a no-obligation review of what Google and the major AI assistants currently say about a business, including Google Business Profile gaps, inconsistencies in name, address and phone details across the web, mobile site performance, and an ordered list of fixes.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/InStock",
-      "url": "{{base}}/ai-presence-check.html"
-    }
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "{{name:snapshot}}",
+        "description": "Three questions a customer would really ask, put to ChatGPT and Gemini, with screenshots of the answers and a short note.",
+        "price": "{{amount:snapshot}}",
+        "priceCurrency": "INR",
+        "url": "{{base}}/ai-presence-check.html",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
   }
 ]

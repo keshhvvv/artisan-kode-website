@@ -2,63 +2,102 @@
   {
     "@type": "OfferCatalog",
     "@id": "{{base}}/#offers",
-    "name": "Artisan Kode packages",
+    "name": "Artisan Kode plans",
     "provider": {
       "@id": "{{base}}/#organisation"
     },
     "itemListElement": [
       {
         "@type": "Offer",
-        "name": "AI Presence Check",
-        "description": "A free, no-obligation review of what Google and the major AI assistants currently say about your business, with an ordered list of fixes.",
-        "price": "0",
+        "name": "{{name:snapshot}}",
+        "description": "Three questions a customer would really ask, put to ChatGPT and Gemini, with screenshots of the answers and a short note.",
+        "price": "{{amount:snapshot}}",
         "priceCurrency": "INR",
         "url": "{{base}}/ai-presence-check.html",
-        "category": "Free assessment",
         "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
-        "name": "Google Basics",
-        "description": "Google Business Profile set up, verified and completed, with categories, services and areas set correctly, consistent name, address and phone details, and a workable review request process.",
-        "price": "7999",
+        "name": "{{name:lens-audit}}",
+        "description": "Forty customer questions on Google, ChatGPT, Gemini and Perplexity, compared with rivals, with the sites the answers draw on, wrong facts traced to their source and a written 90-day plan. The fee comes off a build started within {{credit_days}} days.",
+        "price": "{{amount:lens-audit}}",
         "priceCurrency": "INR",
-        "url": "{{base}}/pricing.html#google-basics",
+        "url": "{{base}}/pricing.html#lens-audit",
         "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
-        "name": "AI Presence Setup",
-        "description": "Everything in Google Basics plus structured data, answer pages for real customer questions, directory and citation clean-up, an llms.txt file, crawler rules that welcome AI tools, and a before-and-after record of what assistants say about your business.",
-        "price": "14999",
+        "name": "{{name:launch-basics}}",
+        "description": "Google Business Profile claimed, verified and completed, with the right categories, services, hours and areas.",
+        "price": "{{amount:launch-basics}}",
         "priceCurrency": "INR",
-        "url": "{{base}}/pricing.html#ai-presence-setup",
+        "url": "{{base}}/pricing.html#launch-basics",
         "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
-        "name": "AI Presence Plus",
-        "description": "Everything in AI Presence Setup plus a hand-built website of up to five pages, written for customers rather than stuffed with keywords, with an enquiry form and WhatsApp handoff, handed over entirely in the client's name.",
-        "price": "24999",
+        "name": "{{name:launch-setup}}",
+        "description": "Google profile, a way to ask for reviews, consistent listings, a one-page website AI can read or the same work on an existing site, structured data, and a recheck after 30 days.",
+        "price": "{{amount:launch-setup}}",
         "priceCurrency": "INR",
-        "url": "{{base}}/pricing.html#ai-presence-plus",
+        "url": "{{base}}/pricing.html#launch-setup",
         "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
-        "name": "Monthly AI Care",
-        "description": "Monthly re-check across Google and the major AI assistants, profile posts, photos and detail updates, one new or rewritten answer page each month, and a plain one-page report. Cancel any month.",
-        "price": "4999",
+        "name": "{{name:launch-plus}}",
+        "description": "Everything in {{name:launch-setup}} with a website of up to five pages, more listings, an enquiry form and a WhatsApp button.",
+        "price": "{{amount:launch-plus}}",
         "priceCurrency": "INR",
-        "url": "{{base}}/pricing.html#monthly-ai-care",
+        "url": "{{base}}/pricing.html#launch-plus",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "{{name:orbit-watch}}",
+        "description": "Monthly report on how a business shows up in ChatGPT and Gemini answers: 15 questions, 3 rivals. No fixes included.",
+        "price": "{{amount:orbit-watch}}",
+        "priceCurrency": "INR",
+        "url": "{{base}}/pricing.html#orbit-watch",
         "availability": "https://schema.org/InStock",
         "priceSpecification": {
           "@type": "UnitPriceSpecification",
-          "price": "4999",
+          "price": "{{amount:orbit-watch}}",
           "priceCurrency": "INR",
-          "billingDuration": 1,
-          "billingIncrement": 1,
-          "unitCode": "MON"
+          "unitCode": "MON",
+          "valueAddedTaxIncluded": false
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "{{name:orbit-partner}}",
+        "description": "Weekly tracking of 25 questions on ChatGPT and Gemini against 5 rivals, a monthly report and call, and four fixes a month.",
+        "price": "{{amount:orbit-partner}}",
+        "priceCurrency": "INR",
+        "url": "{{base}}/pricing.html#orbit-partner",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "{{amount:orbit-partner}}",
+          "priceCurrency": "INR",
+          "unitCode": "MON",
+          "valueAddedTaxIncluded": false
+        }
+      },
+      {
+        "@type": "Offer",
+        "name": "{{name:orbit-growth}}",
+        "description": "Everything in {{name:orbit-partner}} for up to two locations: 50 questions, two new website pages a month, ongoing listings work and a WhatsApp enquiry assistant.",
+        "price": "{{amount:orbit-growth}}",
+        "priceCurrency": "INR",
+        "url": "{{base}}/pricing.html#orbit-growth",
+        "availability": "https://schema.org/InStock",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "price": "{{amount:orbit-growth}}",
+          "priceCurrency": "INR",
+          "unitCode": "MON",
+          "valueAddedTaxIncluded": false
         }
       }
     ]

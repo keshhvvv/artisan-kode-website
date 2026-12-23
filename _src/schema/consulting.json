@@ -1,0 +1,47 @@
+[
+  {
+    "@type": "Service",
+    "@id": "{{base}}/consulting.html#service",
+    "name": "AI presence audit",
+    "serviceType": "AI presence consulting",
+    "url": "{{base}}/consulting.html",
+    "description": "An audit and plan showing where a business stands on Google, ChatGPT, Gemini and Perplexity against its rivals, and what to fix first.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Gurugram"
+      },
+      {
+        "@type": "City",
+        "name": "Noida"
+      },
+      {
+        "@type": "AdministrativeArea",
+        "name": "Delhi NCR"
+      }
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "{{name:snapshot}}",
+        "description": "Three questions a customer would really ask, put to ChatGPT and Gemini, with screenshots of the answers and a short note.",
+        "price": "{{amount:snapshot}}",
+        "priceCurrency": "INR",
+        "url": "{{base}}/ai-presence-check.html",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "{{name:lens-audit}}",
+        "description": "Forty customer questions on Google, ChatGPT, Gemini and Perplexity, compared with rivals, with the sites the answers draw on, wrong facts traced to their source and a written 90-day plan. The fee comes off a build started within {{credit_days}} days.",
+        "price": "{{amount:lens-audit}}",
+        "priceCurrency": "INR",
+        "url": "{{base}}/pricing.html#lens-audit",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  }
+]
