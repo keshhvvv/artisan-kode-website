@@ -34,6 +34,7 @@ $BASE = 'https://curious-blueviolet-kudu-12.hostingersite.com'
 $SITE = @{
     Name        = 'Artisan Kode'
     ContactName = 'Keshav Tyagi'
+    ContactRole = ''              # e.g. 'Founder', once confirmed; left out of the site until then
     Street      = 'Sector 54, Golf Course Road'
     City        = 'Gurugram'
     Region      = 'Haryana'
@@ -360,7 +361,6 @@ function Get-SchemaJson {
         'logo'        = "$BASE/assets/img/icon-512.png"
         'image'       = "$BASE/assets/img/og.png"
         'hasOfferCatalog' = [ordered]@{ '@id' = "$BASE/#offers" }
-        'founder'     = [ordered]@{ '@type' = 'Person'; 'name' = $SITE.ContactName }
         'address'     = [ordered]@{
             '@type'           = 'PostalAddress'
             'streetAddress'   = $SITE.Street
@@ -388,6 +388,7 @@ function Get-SchemaJson {
         'paymentAccepted'   = 'Bank transfer, UPI'
     }
 
+    if ($SITE.ContactRole -eq 'Founder') { $org['founder'] = [ordered]@{ '@type' = 'Person'; 'name' = $SITE.ContactName } }
     if ($SITE.Postcode) { $org['address']['postalCode'] = $SITE.Postcode }
 
     # Contact details are published only once they are real.
@@ -560,6 +561,7 @@ function Build-Page {
         '{{phone}}'        = $SITE.Phone
         '{{email}}'        = $SITE.Email
         '{{contact_name}}' = $SITE.ContactName
+        '{{contact_role}}' = $SITE.ContactRole
         '{{street}}'       = $SITE.Street
         '{{city}}'         = $SITE.City
         '{{region}}'       = $SITE.Region
@@ -694,7 +696,7 @@ function Write-LlmsFull {
         $b = [regex]::Replace($b, '</(p|tr|ul|ol|dd|div)>|<br\s*/?>', "`n")
         $b = [regex]::Replace($b, '<[^>]+>', ' ')
         $b = [System.Net.WebUtility]::HtmlDecode($b)
-        $b = $b.Replace('{{contact_name}}', $SITE.ContactName).Replace('{{street}}', $SITE.Street).Replace('{{city}}', $SITE.City).Replace('{{region}}', $SITE.Region).Replace('{{postcode}}', $SITE.Postcode)
+        $b = $b.Replace('{{contact_name}}', $SITE.ContactName).Replace('{{contact_role}}', $SITE.ContactRole).Replace('{{street}}', $SITE.Street).Replace('{{city}}', $SITE.City).Replace('{{region}}', $SITE.Region).Replace('{{postcode}}', $SITE.Postcode)
         $b = [regex]::Replace($b, '[ \t]+', ' ')
         $b = [regex]::Replace($b, ' ?\n ?', "`n")
         $b = [regex]::Replace($b, '\n{3,}', "`n`n")

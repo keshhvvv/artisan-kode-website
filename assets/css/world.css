@@ -303,6 +303,31 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
   [data-stop='beacon'] .scene__still img { object-position: 25% 50%; }
 }
 
+/* --- Who you speak to: the business card, opened out ------------------------------- */
+
+.person { position: relative; scroll-margin-top: 4rem; }
+.person__card {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: clamp(1.25rem, 2.6vw, 2.5rem);
+  background: rgba(8, 6, 13, 0.86);
+  box-shadow: inset 0 0 0 1px rgba(239, 230, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.person__card img { width: 100%; height: auto; }
+.person__text { position: relative; display: grid; align-content: center; gap: var(--sp-sm); padding: clamp(1.5rem, 4vw, 4.5rem); }
+.person__text h2 { font-size: clamp(2.6rem, 1.3rem + 5vw, 6.5rem); line-height: 0.95; letter-spacing: -0.04em; }
+.person__text p { max-width: 46ch; color: var(--mist); }
+.person__text .lead { color: var(--ivory); }
+@media (min-width: 900px) {
+  .person__card { grid-template-columns: 5fr 7fr; min-height: 34rem; }
+  .person__card img { position: absolute; left: -9%; top: 50%; width: 50%; translate: 0 -50%; }
+  .person__text { grid-column: 2; }
+}
+@media (max-width: 899px) {
+  .person__card img { width: 88%; margin: -14% 0 -3% -18%; }
+}
+
 /* --- The opening story (assets/js/story.js) ---------------------------------------- */
 
 .arrive .arrive__pin { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; padding-top: var(--nav-h); }

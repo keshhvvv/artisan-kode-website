@@ -282,6 +282,10 @@ header and footer always comes from the logo file.
 The questions on `faq.html` also appear on the home, pricing, web development
 and AI search pages. Change an answer everywhere it appears.
 
+Keshav's section is `#keshav` in `_src/pages/about.html`, with a shorter one on
+the home page. No role is stated until it is confirmed: set `ContactRole` at the
+top of `build.ps1` (`'Founder'` also adds it to the structured data).
+
 The opening story above the home headline is `assets/js/story.js`. Its words are
 at the top of that file, its timing just below (`BEATS`, about 13 seconds a
 loop; four kinds of business take turns, listed in `STORIES`) and its look at the end of `assets/css/world.css`. It is drawn by script
