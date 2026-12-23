@@ -1,0 +1,10 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "identifier": "urn:air:curious-blueviolet-kudu-12.hostingersite.com:website:mcp",
+      "type": "application/mcp-server-card+json",
+      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/mcp/server-card"
+    }
+  ]
+}

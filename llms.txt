@@ -93,6 +93,13 @@ unfounded, wherever it comes from.
 
 - [llms-full.txt](https://curious-blueviolet-kudu-12.hostingersite.com/llms-full.txt): every page in one plain Markdown file.
 
+## For AI agents
+
+- Any page as Markdown: ask for it with `Accept: text/markdown`, or add its name
+  to https://curious-blueviolet-kudu-12.hostingersite.com/md/, for example https://curious-blueviolet-kudu-12.hostingersite.com/md/pricing.md.
+- MCP server, read-only, no sign-in: https://curious-blueviolet-kudu-12.hostingersite.com/mcp. Plans, prices, contact
+  details and pages. It cannot book or send anything.
+
 ## Contact
 
 Keshav Tyagi, Artisan Kode, Sector 54, Golf Course Road, Gurgaon, Haryana, India. 
