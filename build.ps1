@@ -41,12 +41,13 @@ $SITE = @{
     Postcode    = ''              # fill in once confirmed; left out of the site until then
     Country     = 'IN'
 
-    # PLACEHOLDERS - replace both, set the IsPlaceholder flags to $false,
-    # then rebuild. While these are $true the real values are kept out of
-    # schema.org output so Google is never fed an invented number.
-    Phone              = '+91 00000 00000'
+    # The email is still a PLACEHOLDER: set it, set EmailIsPlaceholder to
+    # $false, give the two forms a data-endpoint, then rebuild. Until then the
+    # address appears nowhere, and the forms are left out so that nobody fills
+    # in one that cannot send. See WEBSITE.md, "Before the email exists".
+    Phone              = '+91 99589 83325'
     Email              = 'hello@artisankode.com'
-    PhoneIsPlaceholder = $true
+    PhoneIsPlaceholder = $false
     EmailIsPlaceholder = $true
 }
 
@@ -205,11 +206,25 @@ function Expand-PlanTokens {
     })
 }
 
+function Expand-Contact {
+    <# Keeps one of two versions of a passage, depending on whether there is a
+       business email yet:
+         <!-- email --> ... <!-- /email -->         only once there is one
+         <!-- no-email --> ... <!-- /no-email -->   only until then
+       and fills in {{phone}} and {{phone_link}}. #>
+    param([string]$Text)
+    $drop = if ($SITE.EmailIsPlaceholder) { 'email' } else { 'no-email' }
+    $keep = if ($SITE.EmailIsPlaceholder) { 'no-email' } else { 'email' }
+    $Text = [regex]::Replace($Text, "(?s)[ \t]*<!-- $drop -->.*?<!-- /$drop -->\r?\n?", '')
+    $Text = [regex]::Replace($Text, "[ \t]*<!-- /?$keep -->\r?\n?", '')
+    return $Text.Replace('{{phone}}', $SITE.Phone).Replace('{{phone_link}}', 'tel:' + ($SITE.Phone -replace '[^+0-9]', ''))
+}
+
 function Read-Fragment {
     <# Splits a fragment into its front-matter hashtable and HTML body. #>
     param([string]$Path)
 
-    $raw = [System.IO.File]::ReadAllText($Path)
+    $raw = Expand-Contact ([System.IO.File]::ReadAllText($Path))
     $meta = @{}
 
     if (-not $raw.StartsWith('---')) {
@@ -553,7 +568,7 @@ function Build-Page {
     $robots  = if ($noindex) { 'noindex, follow' }
                else { 'index, follow, max-image-preview:large, max-snippet:-1' }
 
-    $out = $Shell.Replace('{{content}}', $frag.Body)
+    $out = (Expand-Contact $Shell).Replace('{{content}}', $frag.Body)
     $swaps = [ordered]@{
         '{{lang}}'         = 'en'
         '{{title}}'        = (ConvertTo-HtmlText $fullTitle)
@@ -571,7 +586,6 @@ function Build-Page {
         '{{crumbs}}'       = (Get-CrumbsHtml -Trail $trail)
         '{{schema}}'       = (Get-SchemaJson -Meta $meta -Slug $slug -Trail $trail -Body $frag.Body)
         '{{year}}'         = (Get-Date).Year.ToString()
-        '{{phone}}'        = $SITE.Phone
         '{{email}}'        = $SITE.Email
         '{{contact_name}}' = $SITE.ContactName
         '{{contact_role}}' = $SITE.ContactRole
@@ -684,7 +698,7 @@ Sitemap: $BASE/sitemap.xml
 function Write-Llms {
     $srcFile = Join-Path $src 'llms.txt'
     if (-not (Test-Path $srcFile)) { return }
-    $txt = (Expand-PlanTokens ([System.IO.File]::ReadAllText($srcFile)) $srcFile).Replace('{{base}}', $BASE)
+    $txt = (Expand-PlanTokens (Expand-Contact ([System.IO.File]::ReadAllText($srcFile))) $srcFile).Replace('{{base}}', $BASE)
     [System.IO.File]::WriteAllText((Join-Path $root 'llms.txt'), $txt, (New-Object System.Text.UTF8Encoding $false))
 }
 
@@ -764,8 +778,8 @@ Write-Host ("  Canonical base: {0}" -f $BASE)
 
 if ($SITE.PhoneIsPlaceholder -or $SITE.EmailIsPlaceholder) {
     Write-Host ''
-    Write-Host '  Note: phone and email are still placeholders. Set them in the' -ForegroundColor Yellow
-    Write-Host '        $SITE block at the top of build.ps1, flip the two' -ForegroundColor Yellow
-    Write-Host '        IsPlaceholder flags to $false, then rebuild.' -ForegroundColor Yellow
+    Write-Host '  Note: the phone or the email is still a placeholder. Set it in the' -ForegroundColor Yellow
+    Write-Host '        $SITE block at the top of build.ps1, flip its' -ForegroundColor Yellow
+    Write-Host '        IsPlaceholder flag to $false, then rebuild.' -ForegroundColor Yellow
 }
 Write-Host ''

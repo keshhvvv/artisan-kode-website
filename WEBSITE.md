@@ -130,26 +130,19 @@ third-party requests.
 
 Some things are deliberately unset. Each is marked in the code.
 
-### 1. Phone and email
+### 1. Before the email exists
 
-Both are placeholders and are shown on the site as obvious placeholders
-("Business number to come"), not as invented values. They are also **left out
-of the schema.org output entirely** — Google is never fed a fake number.
+The phone number is real and set as `Phone` at the top of `build.ps1`. The
+business email is not there yet, so it appears nowhere, and the two forms
+(`contact.html`, `ai-presence-check.html`) are left out of the built pages: the
+phone number stands in their place. Both versions are in the source, between
+`<!-- email -->` and `<!-- no-email -->` marks.
 
-Set them at the top of `build.ps1`:
+When the inbox exists:
 
-```powershell
-$SITE = @{
-    Phone              = '+91 00000 00000'   # <- real number
-    Email              = 'hello@artisankode.com'  # <- real inbox
-    PhoneIsPlaceholder = $true               # <- set to $false
-    EmailIsPlaceholder = $true               # <- set to $false
-    ...
-}
-```
-
-Flip both flags to `$false` and rebuild. The placeholder styling disappears and
-`telephone` / `email` start appearing in the structured data.
+1. Set `Email` and change `EmailIsPlaceholder` to `$false` in `build.ps1`.
+2. Give both forms a `data-endpoint` (see 3), so that they really send.
+3. Rebuild. The forms, the address and the `email` in the structured data appear.
 
 ### 2. The domain
 
@@ -164,9 +157,8 @@ URL. Set it to the real domain before launch and rebuild.
 
 ### 3. The enquiry form
 
-The form currently **transmits nothing**. On submit it validates, then shows
-the enquiry composed as a plain-text brief with a "Copy brief" button and a
-mailto link — because there is no inbox to send to yet.
+Without an endpoint a form **transmits nothing**: it only shows the enquiry as
+text to copy. Do not bring the forms back without one.
 
 To wire a real endpoint, add `data-endpoint` to the form in
 `_src/pages/contact.html`:
@@ -178,9 +170,6 @@ To wire a real endpoint, add `data-endpoint` to the form in
 `main.js` then POSTs the fields as JSON instead. There is a `TO GO LIVE:`
 comment next to the handler with the details. A honeypot field
 (`company_website`) is already in place and checked.
-
-`privacy.html` currently states plainly that the form sends nothing —
-**update that page when the inbox goes live.**
 
 ### 4. Facts to confirm
 

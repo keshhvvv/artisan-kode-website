@@ -12,8 +12,14 @@ crumb: Contact
     <h1 class="vast">Tell us what you need.</h1>
     <div class="opening__foot">
       <p class="lead">
+      <!-- email -->
       A straight answer within one working day, including when the answer is
       that we are not the right people for it.
+      <!-- /email -->
+      <!-- no-email -->
+      Call us and get a straight answer, including when the answer is that we
+      are not the right people for it.
+      <!-- /no-email -->
       </p>
     </div>
   </div>
@@ -24,6 +30,24 @@ crumb: Contact
     <div class="split">
 
       <div class="split__a">
+        <!-- no-email -->
+        <h2 data-reveal>Call us</h2>
+        <p class="lead" data-reveal style="margin-top:var(--sp-sm)">
+          Tell us what you need, or ask a question first. There is no obligation either way.
+        </p>
+        <div class="call" data-reveal>
+          <a class="call__number" href="{{phone_link}}">{{phone}}</a>
+          <p>Monday to Saturday, 10:00&ndash;19:00 India time (UTC+5:30).</p>
+          <h3>Good to have ready</h3>
+          <ul>
+            <li>What your business does, and where</li>
+            <li>What you would like to change</li>
+            <li>Any date you are working towards</li>
+          </ul>
+        </div>
+        <p class="form__note" data-reveal>We use what you tell us to help you with this and for nothing else. See the <a href="/privacy.html" style="color:var(--accent)">privacy notice</a>.</p>
+        <!-- /no-email -->
+        <!-- email -->
         <h2 data-reveal>Send an enquiry</h2>
 
         <form class="form" data-brief novalidate style="margin-top:var(--sp-md)" data-reveal>
@@ -93,6 +117,7 @@ crumb: Contact
             We use what you send to reply to you and for nothing else.
           </p>
         </form>
+        <!-- /email -->
       </div>
 
       <div class="split__b">
@@ -100,7 +125,7 @@ crumb: Contact
           <h3 style="color:var(--ivory)">Artisan Kode</h3>
           <dl style="margin:0">
             <div class="contact-row">
-              <dt>Who you will speak to</dt>
+              <dt>Contact</dt>
               <dd><a href="/about.html#keshav">{{contact_name}}</a><br>
                 <span class="text-muted" style="font-size:var(--fs-sm)">{{contact_role}}</span></dd>
             </div>
@@ -112,40 +137,28 @@ crumb: Contact
 
             <div class="contact-row">
               <dt>Phone</dt>
-              <dd><span class="placeholder-val">Business number to come</span></dd>
+              <dd><a href="{{phone_link}}">{{phone}}</a></dd>
             </div>
 
+            <!-- email -->
             <div class="contact-row">
               <dt>Email</dt>
-              <dd><span class="placeholder-val">Business email to come</span></dd>
+              <dd><a href="mailto:{{email}}">{{email}}</a></dd>
             </div>
+            <!-- /email -->
 
             <div class="contact-row">
               <dt>Hours</dt>
-              <dd>Monday to Saturday, 10:00&ndash;19:00 IST</dd>
+              <dd>Monday to Saturday, 10:00&ndash;19:00 India time</dd>
             </div>
 
+            <!-- email -->
             <div class="contact-row">
               <dt>Response time</dt>
               <dd>Within one working day</dd>
             </div>
+            <!-- /email -->
           </dl>
-        </div>
-
-        <div class="notice" data-reveal style="margin-top:var(--sp-sm)">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <circle cx="9" cy="9" r="7.4" stroke="currentColor" stroke-width="1.4"/>
-            <path d="M9 5v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            <circle cx="9" cy="12.6" r=".9" fill="currentColor"/>
-          </svg>
-          <div>
-            <p><strong>Our phone number and email are being set up.</strong>
-            Rather than publish a number that does not work, we have left clear
-            placeholders. Until they go live, the form prepares your
-            enquiry as text you can copy; it does not send it yet.</p>
-            <p>If you find a phone number or email address for Artisan Kode
-            anywhere else, it did not come from us.</p>
-          </div>
         </div>
       </div>
 
@@ -165,7 +178,7 @@ crumb: Contact
         </p>
         <p class="lead lead--wide" data-reveal>
           If you are nearby, visits are by appointment. If you are in another time
-          zone, say so in the form and we will agree a time for a call.
+          zone, tell us and we will agree a time that suits you.
         </p>
       </div>
     </div>
