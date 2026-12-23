@@ -1,6 +1,6 @@
 # Questions, answered in full.
 
-What people ask before they hire us, with the answers we would give across a table. If yours is missing, [ask us](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html).
+What people ask before they hire us, with the answers we would give across a table. If yours is missing, [ask us](https://artisankode.com/contact.html).
 
 ## Before you start
 
@@ -116,9 +116,9 @@ We guarantee the work listed in your scope will be completed properly, and we wi
 
 It answers the most useful question of all: what AI says about your business today.
 
-[Ask a question first](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html) [Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+[Ask a question first](https://artisankode.com/contact.html) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/faq.html
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/faq.html
+More about Artisan Kode: https://artisankode.com/llms.txt

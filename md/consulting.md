@@ -2,7 +2,7 @@
 
 Before anyone builds anything, find out what Google, ChatGPT, Gemini and Perplexity say when your customers ask. We look, compare you with your rivals, and write down what to fix and in what order.
 
-Lens Audit, $499 international (India: ₹9,999) [Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+Lens Audit, $499 international (India: ₹9,999) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ## Two ways to look.
 
@@ -67,9 +67,9 @@ Your business name, your services and the areas you serve, two or three rivals y
 
 The free check comes first. If you want the full picture, the audit follows from it.
 
-[Ask for the full audit](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html?package=lens-audit) [Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+[Ask for the full audit](https://artisankode.com/contact.html?package=lens-audit) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/consulting.html
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/consulting.html
+More about Artisan Kode: https://artisankode.com/llms.txt

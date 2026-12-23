@@ -2,7 +2,7 @@
 
 When someone asks Google — or ChatGPT, Gemini or Perplexity — for a business like yours, some businesses get named. AI presence is the work of making sure your business is complete, correct and consistent enough to be in that conversation.
 
-[Launch Setup, $899 international (India: ₹14,999)](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#launch-setup) [Check where you stand, free](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+[Launch Setup, $899 international (India: ₹14,999)](https://artisankode.com/pricing.html#launch-setup) [Check where you stand, free](https://artisankode.com/ai-presence-check.html)
 
 Read this before you buy anything from anyone. No one can make an AI assistant name your business. These systems do not sell placements and do not take instructions from agencies. Their answers change by phrasing, by user and by week.
 
@@ -74,9 +74,9 @@ We record what ChatGPT and Gemini say about your business before we start, then 
 
 We ask ChatGPT and Gemini what your customers would ask, and send you what they say.
 
-[See all prices](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html) [Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+[See all prices](https://artisankode.com/pricing.html) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/ai-presence.html
+More about Artisan Kode: https://artisankode.com/llms.txt

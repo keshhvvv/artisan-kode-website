@@ -3,7 +3,7 @@
     {
       "name": "Lens Snapshot",
       "includes": "Three questions a customer would really ask, put to ChatGPT and Gemini, with screenshots of the answers and a short note.",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html",
+      "url": "https://artisankode.com/ai-presence-check.html",
       "price": {
         "india": "Free",
         "outside_india": "Free"
@@ -12,7 +12,7 @@
     {
       "name": "Lens Audit",
       "includes": "Forty customer questions on Google, ChatGPT, Gemini and Perplexity, compared with rivals, with the sites the answers draw on, wrong facts traced to their source and a written 90-day plan. The fee comes off Launch Setup or Launch Plus started within 30 days.",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#lens-audit",
+      "url": "https://artisankode.com/pricing.html#lens-audit",
       "price": {
         "india": "₹9,999",
         "outside_india": "$499"
@@ -21,7 +21,7 @@
     {
       "name": "Launch Basics",
       "includes": "Google Business Profile claimed, verified and completed, with the right categories, services, hours and areas.",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#launch-basics",
+      "url": "https://artisankode.com/pricing.html#launch-basics",
       "price": {
         "india": "₹7,999",
         "outside_india": "$349"
@@ -30,7 +30,7 @@
     {
       "name": "Launch Setup",
       "includes": "Google profile, a way to ask for reviews, consistent listings, a one-page website AI can read or the same work on an existing site, structured data, and a recheck after 30 days.",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#launch-setup",
+      "url": "https://artisankode.com/pricing.html#launch-setup",
       "price": {
         "india": "₹14,999",
         "outside_india": "$899"
@@ -39,7 +39,7 @@
     {
       "name": "Launch Plus",
       "includes": "Everything in Launch Setup with a website of up to five pages, more listings, an enquiry form and a WhatsApp button.",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#launch-plus",
+      "url": "https://artisankode.com/pricing.html#launch-plus",
       "price": {
         "india": "₹24,999",
         "outside_india": "$1,799"
@@ -48,7 +48,7 @@
     {
       "name": "Orbit Watch",
       "includes": "Monthly report on how a business shows up in ChatGPT and Gemini answers: 15 questions, 3 rivals. No fixes included.",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#orbit-watch",
+      "url": "https://artisankode.com/pricing.html#orbit-watch",
       "price": {
         "india": "₹2,499 a month",
         "outside_india": "$99 a month"
@@ -57,7 +57,7 @@
     {
       "name": "Orbit Partner",
       "includes": "Weekly tracking of 25 questions on ChatGPT and Gemini against 5 rivals, a monthly report and call, and four fixes a month.",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#orbit-partner",
+      "url": "https://artisankode.com/pricing.html#orbit-partner",
       "price": {
         "india": "₹4,999 a month",
         "outside_india": "$349 a month"
@@ -66,7 +66,7 @@
     {
       "name": "Orbit Growth",
       "includes": "Everything in Orbit Partner for up to two locations: 50 questions, two new website pages a month, ongoing listings work and a WhatsApp enquiry assistant.",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#orbit-growth",
+      "url": "https://artisankode.com/pricing.html#orbit-growth",
       "price": {
         "india": "₹9,999 a month",
         "outside_india": "$699 a month"
@@ -75,7 +75,7 @@
     {
       "name": "Custom work",
       "includes": "For four or more locations, an online shop, several automations that work together, or about 50 hours of work and up. A starting price; quoted in writing after the Lens Audit.",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#custom",
+      "url": "https://artisankode.com/pricing.html#custom",
       "price": {
         "india": "From ₹40,000",
         "outside_india": "From $2,500"
@@ -91,104 +91,104 @@
     "hours": "Monday to Saturday, 10:00 to 19:00 India time (UTC+5:30)",
     "office": "Sector 54, Golf Course Road, Gurgaon, Haryana, India",
     "works_with": "Businesses worldwide",
-    "free_check": "Call to book the free AI presence check. What it covers: https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html",
+    "free_check": "Call to book the free AI presence check. What it covers: https://artisankode.com/ai-presence-check.html",
     "email": "Not published yet. Please call."
   },
   "pages": [
     {
       "id": "index",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/index.md",
+      "url": "https://artisankode.com/",
+      "markdown": "https://artisankode.com/md/index.md",
       "about": "Your AI presence partner, wherever you do business. We check what ChatGPT and Gemini say about your business, fix what they read, and track it every month."
     },
     {
       "id": "consulting",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/consulting.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/consulting.md",
+      "url": "https://artisankode.com/consulting.html",
+      "markdown": "https://artisankode.com/md/consulting.md",
       "about": "See where your business stands on Google, ChatGPT, Gemini and Perplexity against your rivals, and get a written 90-day plan of what to fix first."
     },
     {
       "id": "build",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/build.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/build.md",
+      "url": "https://artisankode.com/build.html",
+      "markdown": "https://artisankode.com/md/build.md",
       "about": "Your website, Google profile, listings, SEO and automations, built by hand so AI and customers read the right facts. Fixed prices, agreed before we start."
     },
     {
       "id": "platform",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/platform.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/platform.md",
+      "url": "https://artisankode.com/platform.html",
+      "markdown": "https://artisankode.com/md/platform.md",
       "about": "We ask ChatGPT and Gemini your customers' questions every month and send a one-page report: where you showed up, what changed and what comes next."
     },
     {
       "id": "ai-presence-check",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/ai-presence-check.md",
+      "url": "https://artisankode.com/ai-presence-check.html",
+      "markdown": "https://artisankode.com/md/ai-presence-check.md",
       "about": "Book a free check of what ChatGPT and Gemini say about your business. A person asks what your customers would ask and sends you the answers. No obligation."
     },
     {
       "id": "pricing",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/pricing.md",
+      "url": "https://artisankode.com/pricing.html",
+      "markdown": "https://artisankode.com/md/pricing.md",
       "about": "Every Artisan Kode plan and its price: a free Snapshot, the Lens Audit, Launch builds in three sizes and Orbit monthly tracking."
     },
     {
       "id": "how-it-works",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/how-it-works.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/how-it-works.md",
+      "url": "https://artisankode.com/how-it-works.html",
+      "markdown": "https://artisankode.com/md/how-it-works.md",
       "about": "How Artisan Kode works with your business, from a free AI presence check to an audit, a build and a monthly report. What happens, how long, what it costs."
     },
     {
       "id": "ai-presence",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/ai-presence.md",
+      "url": "https://artisankode.com/ai-presence.html",
+      "markdown": "https://artisankode.com/md/ai-presence.md",
       "about": "Get your business found on Google and described correctly by AI assistants: profile, listings, structured data and clear pages."
     },
     {
       "id": "web-development",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/web-development.md",
+      "url": "https://artisankode.com/web-development.html",
+      "markdown": "https://artisankode.com/md/web-development.md",
       "about": "Hand-built websites for businesses anywhere. No page builder, no template, real text, fast on a phone, and handed over in your name."
     },
     {
       "id": "ai-search-optimisation",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/ai-search-optimisation.md",
+      "url": "https://artisankode.com/ai-search-optimisation.html",
+      "markdown": "https://artisankode.com/md/ai-search-optimisation.md",
       "about": "SEO and AI search optimisation for businesses anywhere: technical health, pages that answer real questions, and markup machines can read."
     },
     {
       "id": "ai-automations",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/ai-automations.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/ai-automations.md",
+      "url": "https://artisankode.com/ai-automations.html",
+      "markdown": "https://artisankode.com/md/ai-automations.md",
       "about": "Practical AI automations for small businesses: enquiry routing, follow-ups, quotes, reminders and reports, quoted per project."
     },
     {
       "id": "faq",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/faq.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/faq.md",
+      "url": "https://artisankode.com/faq.html",
+      "markdown": "https://artisankode.com/md/faq.md",
       "about": "Plain answers about the free AI presence check, the audit, builds, monthly tracking, prices, and what nobody can promise."
     },
     {
       "id": "contact",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/contact.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/contact.md",
+      "url": "https://artisankode.com/contact.html",
+      "markdown": "https://artisankode.com/md/contact.md",
       "about": "Ask Artisan Kode about an audit, a build or monthly tracking, from anywhere in the world. Office at Sector 54, Golf Course Road, Gurgaon, India."
     },
     {
       "id": "about",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/about.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/about.md",
+      "url": "https://artisankode.com/about.html",
+      "markdown": "https://artisankode.com/md/about.md",
       "about": "Artisan Kode is a small AI presence partner for businesses worldwide, based in Gurgaon, India. Meet Keshav Tyagi, how we work and what we refuse to promise."
     },
     {
       "id": "privacy",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/privacy.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/privacy.md",
+      "url": "https://artisankode.com/privacy.html",
+      "markdown": "https://artisankode.com/md/privacy.md",
       "about": "How Artisan Kode handles the information you send us: what we collect, why, how long we keep it, and what we do not do with it."
     },
     {
       "id": "terms",
-      "url": "https://curious-blueviolet-kudu-12.hostingersite.com/terms.html",
-      "markdown": "https://curious-blueviolet-kudu-12.hostingersite.com/md/terms.md",
+      "url": "https://artisankode.com/terms.html",
+      "markdown": "https://artisankode.com/md/terms.md",
       "about": "Artisan Kode's terms: 50% advance and 50% on handover, monthly plans you can stop, what is included, what you own, what we will not guarantee, and how either side can stop."
     }
   ]

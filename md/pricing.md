@@ -2,11 +2,11 @@
 
 Lens shows where you stand, Launch fixes it, and Orbit keeps watch. Every price is here, and you know yours before anything starts.
 
-See the build plans [Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+See the build plans [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ## Lens: see where you stand.
 
-Start with the free one. [About consulting](https://curious-blueviolet-kudu-12.hostingersite.com/consulting.html)
+Start with the free one. [About consulting](https://artisankode.com/consulting.html)
 
 ### Lens Snapshot
 
@@ -19,7 +19,7 @@ Free
 - Screenshots of the answers, and a short note
 - No obligation
 
-[Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+[Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ### Lens Audit
 
@@ -34,11 +34,11 @@ $499 international (India: ₹9,999)
 - A written 90-day plan, in order
 - Taken off Launch Setup or Launch Plus started within 30 days
 
-[Ask for the audit](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html?package=lens-audit)
+[Ask for the audit](https://artisankode.com/contact.html?package=lens-audit)
 
 ## Launch: get built for AI.
 
-Paid once. Half to start, half at handover. [About our builds](https://curious-blueviolet-kudu-12.hostingersite.com/build.html)
+Paid once. Half to start, half at handover. [About our builds](https://artisankode.com/build.html)
 
 ### Launch Basics
 
@@ -51,7 +51,7 @@ $349 international (India: ₹7,999)
 - Photos and description added
 - Ownership in your name
 
-[Ask about Launch Basics](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html?package=launch-basics)
+[Ask about Launch Basics](https://artisankode.com/contact.html?package=launch-basics)
 
 Where we suggest most businesses start building
 
@@ -68,7 +68,7 @@ $899 international (India: ₹14,999)
 - Structured data, crawler rules and llms.txt
 - A recheck after 30 days, with the same questions
 
-[Ask about Launch Setup](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html?package=launch-setup)
+[Ask about Launch Setup](https://artisankode.com/contact.html?package=launch-setup)
 
 ### Launch Plus
 
@@ -82,11 +82,11 @@ $1,799 international (India: ₹24,999)
 - More listings, chosen for your trade
 - Enquiry form and a WhatsApp button
 
-[Ask about Launch Plus](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html?package=launch-plus)
+[Ask about Launch Plus](https://artisankode.com/contact.html?package=launch-plus)
 
 ## Orbit: stay in view.
 
-Paid monthly. Stop any month. Tracks ChatGPT and Gemini. [About the tracking](https://curious-blueviolet-kudu-12.hostingersite.com/platform.html)
+Paid monthly. Stop any month. Tracks ChatGPT and Gemini. [About the tracking](https://artisankode.com/platform.html)
 
 ### Orbit Watch
 
@@ -99,7 +99,7 @@ $99 international (India: ₹2,499) a month
 - One-page monthly report
 - No fixes included
 
-[Ask about Orbit Watch](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html?package=orbit-watch)
+[Ask about Orbit Watch](https://artisankode.com/contact.html?package=orbit-watch)
 
 Tracking and fixing together
 
@@ -114,7 +114,7 @@ $349 international (India: ₹4,999) a month
 - One-page monthly report, and a call to go through it
 - Four fixes a month, chosen from what the tracking shows
 
-[Ask about Orbit Partner](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html?package=orbit-partner)
+[Ask about Orbit Partner](https://artisankode.com/contact.html?package=orbit-partner)
 
 ### Orbit Growth
 
@@ -128,7 +128,7 @@ $699 international (India: ₹9,999) a month
 - Ongoing work on your listings
 - A WhatsApp assistant for common enquiries
 
-[Ask about Orbit Growth](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html?package=orbit-growth)
+[Ask about Orbit Growth](https://artisankode.com/contact.html?package=orbit-growth)
 
 ### Payment
 
@@ -140,7 +140,7 @@ Tax, where it applies. Domain and hosting, which you pay directly in your own na
 
 ### Quoted separately
 
-Custom work, from $2,500 international (India: ₹40,000), after the audit. One simple [automation](https://curious-blueviolet-kudu-12.hostingersite.com/ai-automations.html) needs no audit.
+Custom work, from $2,500 international (India: ₹40,000), after the audit. One simple [automation](https://artisankode.com/ai-automations.html) needs no audit.
 
 ### Never included
 
@@ -152,7 +152,7 @@ Custom work starts at $2,500 international (India: ₹40,000). You get one writt
 
 We quote after the Lens Audit, so the price rests on what we found and not on a guess. The same 50% in advance and 50% on handover applies.
 
-[Ask about custom work](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html?package=custom)
+[Ask about custom work](https://artisankode.com/contact.html?package=custom)
 
 ### It is custom work when you have
 
@@ -213,9 +213,9 @@ We guarantee that the work in your scope will be completed properly, and we fix 
 
 The check tells you which of these you need. Sometimes the answer is none of them yet.
 
-[Ask a question first](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html) [Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+[Ask a question first](https://artisankode.com/contact.html) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/pricing.html
+More about Artisan Kode: https://artisankode.com/llms.txt

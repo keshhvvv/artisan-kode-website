@@ -17,7 +17,7 @@ Tell us about your business in a few minutes. We pick three questions your custo
 - Your website, if you have one
 - Where you would like us to send the answers
 
-We use what you tell us to help you with this and for nothing else. See the [privacy notice](https://curious-blueviolet-kudu-12.hostingersite.com/privacy.html).
+We use what you tell us to help you with this and for nothing else. See the [privacy notice](https://artisankode.com/privacy.html).
 
 ### What you get back
 
@@ -58,5 +58,5 @@ We always show you the exact questions, so you can repeat them yourself. What th
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/ai-presence-check.html
+More about Artisan Kode: https://artisankode.com/llms.txt

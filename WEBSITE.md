@@ -146,7 +146,7 @@ When the inbox exists:
 
 ### Going live
 
-The site is live on the free Hostinger address. Hostinger follows the
+The site is live at https://artisankode.com. Hostinger follows the
 `hostinger` branch: **every push to it is public within seconds**. Push work in
 progress to `main` only.
 
@@ -161,20 +161,17 @@ by hand: `md/` (every page as Markdown, also sent when an agent asks for
   run it.
 - `assets/js/agent-tools.js` offers the same facts to an agent in the visitor's
   browser (WebMCP). When the forms can send, a booking tool can be added there.
-- On a free `hostingersite.com` address Hostinger answers `/robots.txt` itself
-  and shuts Googlebot out. Our own robots.txt is served once the site has its
-  own domain.
 
 ### 2. The domain
 
 `build.ps1` has:
 
 ```powershell
-$BASE = 'https://curious-blueviolet-kudu-12.hostingersite.com'   # free temporary address
+$BASE = 'https://artisankode.com'
 ```
 
 This feeds canonical URLs, the sitemap, `llms.txt` and the Open Graph image
-URL. Set it to the real domain before launch and rebuild.
+URL.
 
 ### 3. The enquiry form
 

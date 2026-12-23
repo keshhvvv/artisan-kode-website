@@ -2,7 +2,7 @@
 
 An assistant can only repeat what it can read. We set up your website, Google profile and listings so the facts about your business are complete, correct and the same everywhere.
 
-[Build plans from $349 international (India: ₹7,999)](https://curious-blueviolet-kudu-12.hostingersite.com/pricing.html#build) [Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+[Build plans from $349 international (India: ₹7,999)](https://artisankode.com/pricing.html#build) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ## What we build.
 
@@ -12,25 +12,25 @@ Four kinds of work. Your check or audit decides which of them you need. Often it
 
 Written by hand, with no page builder underneath. Your services, prices and hours are real text that customers and machines can both read, on pages that open quickly on a phone.
 
-[How we build websites](https://curious-blueviolet-kudu-12.hostingersite.com/web-development.html)
+[How we build websites](https://artisankode.com/web-development.html)
 
 ### AI presence
 
 A complete Google Business Profile, a way of asking for reviews, and one name, address and phone number across every listing.
 
-[What AI presence covers](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence.html)
+[What AI presence covers](https://artisankode.com/ai-presence.html)
 
 ### SEO and AI search
 
 Pages that answer what customers really ask, marked up so that Google and AI assistants can parse them.
 
-[How AI search works](https://curious-blueviolet-kudu-12.hostingersite.com/ai-search-optimisation.html)
+[How AI search works](https://artisankode.com/ai-search-optimisation.html)
 
 ### Automations
 
 Being found brings enquiries. We link up the replies, follow-ups, reminders and quotes so none of them wait for a free moment. Quoted per project.
 
-[What we automate](https://curious-blueviolet-kudu-12.hostingersite.com/ai-automations.html)
+[What we automate](https://artisankode.com/ai-automations.html)
 
 ## Three sizes.
 
@@ -72,9 +72,9 @@ We publish only what is true about your business. No bought reviews, no invented
 
 The free check shows which gaps are real, so you only pay to close those.
 
-[Ask about a build](https://curious-blueviolet-kudu-12.hostingersite.com/contact.html?package=launch-setup) [Book a free AI presence check](https://curious-blueviolet-kudu-12.hostingersite.com/ai-presence-check.html)
+[Ask about a build](https://artisankode.com/contact.html?package=launch-setup) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ---
 
-Page: https://curious-blueviolet-kudu-12.hostingersite.com/build.html
-More about Artisan Kode: https://curious-blueviolet-kudu-12.hostingersite.com/llms.txt
+Page: https://artisankode.com/build.html
+More about Artisan Kode: https://artisankode.com/llms.txt

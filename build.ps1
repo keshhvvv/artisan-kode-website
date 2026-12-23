@@ -27,9 +27,9 @@ $src  = Join-Path $root '_src'
 # Site configuration
 # ---------------------------------------------------------------------------
 
-# The address the site is served from. This is the free temporary Hostinger
-# address; change this one value and rebuild when the real domain is ready.
-$BASE = 'https://curious-blueviolet-kudu-12.hostingersite.com'
+# The address the site is served from. Change this one value and
+# rebuild to move the site to another address.
+$BASE = 'https://artisankode.com'
 
 $SITE = @{
     Name        = 'Artisan Kode'
