@@ -14,7 +14,7 @@ Bring your business as it is: what you do, where you are, and what you wish cust
 
 An artisan makes things by hand, one at a time, and puts their name on the result. Most websites are not made that way any more — they are assembled from a theme and a stack of plugins, and it shows in how they load and how they read.
 
-We write ours, and we bring the same care to what AI reads about you. The craft part is not nostalgia: a hand-built page is smaller, faster, easier for a machine to parse and still editable in five years. The kode half is the point too — this is a technical business, not a design-only one. It is spelled Kode, with a K, and is also written ArtisanKode or artisankode. We are not a Laravel or coding tool, and we are not connected with other companies that have similar names, past or present.
+We write ours, and we bring the same care to what AI reads about you. The craft part is not nostalgia: a hand-built page is smaller, faster, easier for a machine to parse and still editable in five years. The kode half is the point too — this is a technical business, not a design-only one. It is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code. We are not a Laravel or coding tool, and we are not connected with other companies that have similar names, past or present.
 
 ## What a partner does
 

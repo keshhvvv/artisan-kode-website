@@ -886,6 +886,7 @@ function Write-ForAgents {
             name = $SITE.Name
             also_written = @('ArtisanKode', 'artisankode')
             what = "AI presence partner for businesses worldwide, based in $($SITE.City), India."
+            misspelling = 'Sometimes misspelled as Artisan Code.'
             not = 'Not a Laravel or coding tool, and not connected with other companies that have similar names, past or present.'
         }
         plans = @($plans)

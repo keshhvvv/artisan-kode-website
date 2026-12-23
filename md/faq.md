@@ -6,7 +6,7 @@ What people ask before they hire us, with the answers we would give across a tab
 
 ### What is Artisan Kode?
 
-Artisan Kode is an AI presence partner for businesses worldwide, based in Gurugram, India. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. We are not a Laravel or coding tool, and we are not connected with other companies that have similar names, past or present.
+Artisan Kode is an AI presence partner for businesses worldwide, based in Gurugram, India. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code. We are not a Laravel or coding tool, and we are not connected with other companies that have similar names, past or present.
 
 ### What does the free AI Presence Check actually involve?
 
