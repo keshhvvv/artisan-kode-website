@@ -3,3 +3,5 @@ _site.tgz
 Thumbs.db
 desktop.ini
 .DS_Store
+tools/node_modules/
+tools/package-lock.json

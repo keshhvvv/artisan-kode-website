@@ -56,11 +56,12 @@ _src/
   pages/*.html      page content + front matter (title, description, ...)
   schema/*.json     extra schema.org nodes, spliced into that page's @graph
   llms.txt          plain-language summary for AI tools
-assets/
-  css/              base, layout, components and world .css, joined by the build
-                    into site.css, the only one the browser loads
   js/               main.js (behaviour), world.js (the 3D world), star.js (footer star),
                     story.js (the short story above the home headline)
+assets/
+  css/              base, layout, components and world .css, joined by the build
+                    into site.css and written into every page
+  js/               generated from _src/js, made smaller
   fonts/            Jost and Inter, each with a small file for the rupee sign
   vendor/           three.js (only the parts used) and Lenis
   img/              the brand mark, wordmark, icons and share image
@@ -74,8 +75,9 @@ and writes a standalone `.html` file to the project root — plus `sitemap.xml`,
 `assets/css/site.css`. **The `.html` files in the root are generated.
 Edit `_src/`, not them.**
 
-JS is served straight from `assets/`, so a change needs only a reload. CSS
-needs a rebuild, because the pages load the joined `site.css`.
+Every change to a script (`_src/js/`) or a stylesheet (`assets/css/`) needs a
+rebuild. With Node installed, run `npm install` once in `tools/` and the build
+also makes the scripts smaller; without it they are copied as they are.
 
 ### Why static HTML and not React
 
@@ -152,7 +154,7 @@ by hand: `md/` (every page as Markdown, also sent when an agent asks for
 - `mcp.php` is a small read-only MCP server at `/mcp`. It stores nothing and
   holds no keys. It needs PHP, which Hostinger has; the local preview does not
   run it.
-- `assets/js/agent-tools.js` offers the same facts to an agent in the visitor's
+- `_src/js/agent-tools.js` offers the same facts to an agent in the visitor's
   browser (WebMCP).
 
 ### 2. The domain
@@ -190,7 +192,9 @@ holds what the two share.
 
 ### Speed
 
-Pages load `site.css` and the scripts with a `?v=` mark that `build.ps1` makes
+The styles are written into each page, so nothing holds up the first paint.
+Phones get the smaller `still-*-m.webp` pictures (1200 px wide); make a new one
+when a still changes. The scripts carry a `?v=` mark that `build.ps1` makes
 from their content, so browsers can keep them for a year. **Rebuild after any
 change to a script or stylesheet**, or visitors keep the old one. Pages stay
 out of shared caches, because the same address can answer as Markdown.
@@ -304,7 +308,7 @@ Keshav's section is `#keshav` in `_src/pages/about.html`, with a shorter one on
 the home page. No role is stated until it is confirmed: set `ContactRole` at the
 top of `build.ps1` (`'Founder'` also adds it to the structured data).
 
-The opening story above the home headline is `assets/js/story.js`. Its words are
+The opening story above the home headline is `_src/js/story.js`. Its words are
 at the top of that file, its timing just below (`BEATS`, about 13 seconds a
 loop; four kinds of business take turns, listed in `STORIES`) and its look at the end of `assets/css/world.css`. It is drawn by script
 on purpose, so the invented businesses never reach the HTML that crawlers read, and
@@ -312,11 +316,11 @@ it never shows an AI naming the client. It pauses off screen, has a pause
 button, and stands still for people who ask for less motion. To take it out,
 remove the `initOpening()` call in `main.js`.
 
-The star over the "i" in the large footer wordmark is `assets/js/star.js`: a small
+The star over the "i" in the large footer wordmark is `_src/js/star.js`: a small
 2D canvas laid over the picture, no WebGL. If `wordmark.svg` ever changes, update
 `HEART` and the star's outline there, and `.footer__star` in `layout.css`.
 
-The 3D world is `assets/js/world.js`. It starts lighter on graphics chips built
+The 3D world is `_src/js/world.js`. It starts lighter on graphics chips built
 into the processor, and gives up detail a step at a time if a device still
 cannot keep up. Add `?world=full`, `?world=lite` or `?world=none` to any address
 to see each version.

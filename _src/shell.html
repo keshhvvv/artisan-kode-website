@@ -37,8 +37,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/site.css?v={{version}}">
-<link rel="modulepreload" href="/assets/vendor/lenis.mjs">
+<style>{{css}}</style>
+{{story}}<link rel="modulepreload" href="/assets/vendor/lenis.mjs">
 <script defer src="/assets/js/agent-tools.js?v={{version}}"></script>
 
 <script>
@@ -87,7 +87,7 @@
 <header class="nav">
   <div class="nav__inner">
     <a class="brand" href="/" aria-label="Artisan Kode, home">
-      <img class="brand__mark" src="/assets/img/mark-small.webp" width="132" height="132" alt="">
+      <img class="brand__mark" src="/assets/img/mark-small.webp" srcset="/assets/img/mark-46.webp 1x, /assets/img/mark-92.webp 2x, /assets/img/mark-small.webp 3x" width="132" height="132" alt="">
       <img class="brand__name" src="/assets/img/wordmark.svg" width="472" height="90" alt="artisan kode">
     </a>
 
@@ -188,7 +188,7 @@
     <img class="footer__mark" src="/assets/img/wordmark.svg" width="472" height="90" alt="" loading="lazy">
 
     <div class="footer__bottom">
-      <p>&copy; <span data-year>{{year}}</span> Artisan Kode. Built in Gurugram, India.</p>
+      <p>&copy; <span data-year>{{year}}</span> Artisan Kode<span class="footer__made">. Built in Gurugram, India.</span></p>
       <nav aria-label="Legal">
         <a href="/privacy.html">Privacy</a>
         <a href="/terms.html">Terms</a>

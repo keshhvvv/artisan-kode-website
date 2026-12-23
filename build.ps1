@@ -57,6 +57,7 @@ $SITE = @{
 # and agents/facts.json. Only add a page that really is ours.
 $PROFILES = [ordered]@{
     'Instagram' = 'https://www.instagram.com/artisankode/'
+    'LinkedIn'  = 'https://www.linkedin.com/company/artisankode'
 }
 
 # ---------------------------------------------------------------------------
@@ -593,7 +594,7 @@ function Build-Page {
     $robots  = if ($noindex) { 'noindex, follow' }
                else { 'index, follow, max-image-preview:large, max-snippet:-1' }
 
-    $out = (Expand-Contact $Shell).Replace('{{content}}', $frag.Body)
+    $out = (Expand-Contact $Shell).Replace('{{content}}', (Use-SmallStills $frag.Body))
     $swaps = [ordered]@{
         '{{lang}}'         = 'en'
         '{{title}}'        = (ConvertTo-HtmlText $fullTitle)
@@ -603,6 +604,8 @@ function Build-Page {
         '{{og_title}}'     = (ConvertTo-HtmlText $ogTitle)
         '{{og_type}}'      = $ogType
         '{{markdown}}'     = $(if ($SITEMAP.Contains($slug)) { "<link rel=`"alternate`" type=`"text/markdown`" href=`"/md/$slug.md`" title=`"This page as Markdown`">`n" } else { '' })
+        '{{css}}'          = $CSS
+        '{{story}}'        = $(if ($slug -eq 'index') { "<link rel=`"modulepreload`" href=`"/assets/js/story.js?v=$VERSION`">`n" } else { '' })
         '{{version}}'      = $VERSION
         '{{world_files}}'  = $(if ($frag.Body -match 'data-hero|data-stop') { "['/assets/js/world.js?v=$VERSION', '/assets/vendor/three.js']" } else { '[]' })
         '{{base}}'         = $BASE
@@ -907,6 +910,35 @@ function Write-Css {
     $css = [regex]::Replace($css, '\s+', ' ')
     $css = [regex]::Replace($css, ' ?([{};,]) ?', '$1').Trim()
     [System.IO.File]::WriteAllText((Join-Path $root 'assets/css/site.css'), $css, (New-Object System.Text.UTF8Encoding $false))
+    return $css
+}
+
+function Write-Js {
+    <# Copies the scripts from _src/js to assets/js, made smaller where Node and
+       terser are there (npm install in tools/). Without them it is a plain copy,
+       which works just the same. #>
+    $terser = Join-Path $root 'tools/node_modules/terser/bin/terser'
+    $node = (Test-Path $terser) -and (Get-Command node -ErrorAction SilentlyContinue)
+    $to = Join-Path $root 'assets/js'
+    [void](New-Item -ItemType Directory -Force -Path $to)
+    foreach ($f in Get-ChildItem (Join-Path $src 'js') -Filter '*.js') {
+        $out = Join-Path $to $f.Name
+        Copy-Item $f.FullName $out -Force
+        if ($node) {
+            $opts = @($terser, $f.FullName, '--compress', '--mangle', '--output', $out)
+            if ($f.Name -ne 'agent-tools.js') { $opts += '--module' }
+            & node $opts
+            if ($LASTEXITCODE) { throw "Could not make $($f.Name) smaller" }
+        }
+    }
+    if (-not $node) { Write-Host '  scripts copied as they are (npm install in tools/ makes them smaller)' }
+}
+
+function Use-SmallStills {
+    <# Phones get a smaller copy (still-*-m.webp) of each still picture. #>
+    param([string]$Html)
+    return [regex]::Replace($Html, '<img src="/assets/img/(still-[a-z-]+)\.webp"[^>]*>',
+        '<picture><source media="(max-width: 699px)" srcset="/assets/img/$1-m.webp">$0</picture>')
 }
 
 # ---------------------------------------------------------------------------
@@ -925,7 +957,8 @@ $built = [System.Collections.ArrayList]@()
 
 # Browsers keep the stylesheet and scripts for a year. A change to any of them
 # changes this mark in their addresses, so every visitor gets the new ones.
-Write-Css
+$CSS = Write-Css
+Write-Js
 $bytes = foreach ($f in @('assets/css/site.css') + @(Get-ChildItem (Join-Path $root 'assets/js') -Filter '*.js' | Sort-Object Name | ForEach-Object { "assets/js/$($_.Name)" })) {
     [System.IO.File]::ReadAllText((Join-Path $root $f)).Replace("`r", '')
 }
