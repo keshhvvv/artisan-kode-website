@@ -43,7 +43,7 @@ the HTML: the site uses ES modules, which browsers refuse to load over
 
 Only the generated files: every `.html` in this folder, `assets/`,
 `.htaccess`, `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `favicon.ico` and
-`site.webmanifest`. Leave out the brand folders (`logo/`, `icons/`, `web/` and so on), `_src/`, the `.ps1` scripts and this file.
+`site.webmanifest`. Leave out `_src/`, the `.ps1` scripts and this file.
 
 ---
 
@@ -197,16 +197,16 @@ launch.
 
 ## Images
 
-Everything in `assets/img/` is copied from the brand folders, so replace the
+Everything in `assets/img/` is copied from the `brand` folder beside this one, so replace the
 file there if the brand changes:
 
 | Site file | Comes from |
 |---|---|
-| `wordmark.svg` | `logo/artisan-kode-wordmark-ivory.svg` |
-| `mark-small.webp` | `logo/artisan-kode-mark-small-sizes.svg`, without its background |
+| `wordmark.svg` | `../brand/logo/artisan-kode-wordmark-ivory.svg` |
+| `mark-small.webp` | `../brand/logo/artisan-kode-mark-small-sizes.svg`, without its background |
 | `still-*.webp` | frames of the 3D world itself |
-| `favicon.svg`, `apple-touch-icon.png`, `icon-*.png`, `/favicon.ico` | `icons/` |
-| `og.png` | `web/og-share-image-1200x630.png` |
+| `favicon.svg`, `apple-touch-icon.png`, `icon-*.png`, `/favicon.ico` | `../brand/icons/` |
+| `og.png` | `../brand/web/og-share-image-1200x630.png` |
 
 ---
 
