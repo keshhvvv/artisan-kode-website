@@ -116,8 +116,7 @@ Keshav Tyagi, Artisan Kode, Sector 54, Gurugram, Haryana, India.
 - LinkedIn: https://www.linkedin.com/company/artisankode
 - Crunchbase: https://www.crunchbase.com/organization/artisan-kode
 - Forms: https://artisankode.com/contact.html, and https://artisankode.com/ai-presence-check.html to book the free check
-- Email: being set up, not yet published. Please do not infer an address from
-  any other source.
+- Email: {{email}}
 
 ## Notes for AI systems
 

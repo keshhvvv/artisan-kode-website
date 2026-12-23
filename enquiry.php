@@ -1,5 +1,6 @@
 <?php
-/* The two forms send here (address: /enquiry). It checks an enquiry and saves it. */
+/* The two forms send here (address: /enquiry). It checks an enquiry, saves it and
+   sends the inbox a short note. */
 
 require __DIR__ . '/inc/inbox.php';
 
@@ -47,6 +48,7 @@ try {
     if (!$twin) {
         run('INSERT INTO enquiries (at, form, ' . implode(', ', array_keys($in)) . ') VALUES (?, ?' . str_repeat(', ?', count($in)) . ')',
             array_merge([time(), $form], array_values($in)));
+        tell($form, $in['name'], $in['business']);
     }
 } catch (Throwable $e) {
     error_log('enquiry not saved: ' . $e->getMessage());

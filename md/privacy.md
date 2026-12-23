@@ -16,7 +16,7 @@ We do not run advertising trackers or third-party analytics on this site, and we
 
 ## When you use a form on this site
 
-What you type is saved in a private database on our own web hosting, and we read it through a page that needs a password. The hosting may be in another country than yours. To stop spam we also keep a scrambled form of your internet address, for one day.
+What you type is saved in a private database on our own web hosting, and we read it through a page that needs a password. A short email with your name and business name tells us it has arrived. The hosting may be in another country than yours. To stop spam we also keep a scrambled form of your internet address, for one day.
 
 ## Questions we put to AI assistants
 

@@ -21,6 +21,9 @@ Follow us
 [LinkedIn](https://www.linkedin.com/company/artisankode)
 [Crunchbase](https://www.crunchbase.com/organization/artisan-kode)
 
+Email
+[hello@artisankode.com](mailto:hello@artisankode.com)
+
 Hours
 Open 24/7 for queries
 

@@ -132,12 +132,11 @@ third-party requests.
 
 Some things are deliberately unset. Each is marked in the code.
 
-### 1. Before the email exists
+### 1. Phone and email
 
-The phone number is real and set as `Phone` at the top of `build.ps1`. The
-business email is not there yet, so it appears nowhere. When the inbox exists,
-set `Email`, change `EmailIsPlaceholder` to `$false` and rebuild. Passages
-between `<!-- email -->` or `<!-- no-email -->` marks follow that switch.
+Both are real and set as `Phone` and `Email` at the top of `build.ps1`. The
+mailbox is at Hostinger. Setting `EmailIsPlaceholder` to `$true` takes the
+address off the site. Passages between `<!-- email -->` or `<!-- no-email -->` marks follow that switch.
 
 ### Going live
 
@@ -181,8 +180,8 @@ holds what the two share.
   backups include it.
 - Enquiries older than a year are deleted unless marked as Client, as the
   privacy notice says.
-- Nobody is told by email when an enquiry arrives. Add that in `enquiry.php`
-  once the business inbox exists.
+- Each new enquiry sends a short note to `INBOX` in `inc/inbox.php`, with the name
+  and business only. The web server sends it, so no mailbox password is needed.
 - Forgotten password: make a long random code, put its SHA-256 in `SETUP` and a
   near date in `SETUP_UNTIL` in `enquiries.php`, and deploy. Then
   `/enquiries#setup=THE-CODE` works once. Never write the code itself in here.

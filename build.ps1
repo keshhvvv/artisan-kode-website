@@ -41,14 +41,13 @@ $SITE = @{
     Postcode    = ''              # fill in once confirmed; left out of the site until then
     Country     = 'IN'
 
-    # The email is still a PLACEHOLDER: set it, set EmailIsPlaceholder to
-    # $false, then rebuild. Until then the address appears nowhere. The two
+    # While EmailIsPlaceholder is $true the address appears nowhere. The two
     # forms save to our own database (enquiry.php); $false takes them off the
     # site and puts the phone number in their place.
     Phone              = '+91 99589 83325'
     Email              = 'hello@artisankode.com'
     PhoneIsPlaceholder = $false
-    EmailIsPlaceholder = $true
+    EmailIsPlaceholder = $false
     FormsOn            = $true
 }
 
