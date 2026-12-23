@@ -38,9 +38,9 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/site.css?v=f7b6b1f91f">
+<link rel="stylesheet" href="/assets/css/site.css?v=f8af6cc2e0">
 <link rel="modulepreload" href="/assets/vendor/lenis.mjs">
-<script defer src="/assets/js/agent-tools.js?v=f7b6b1f91f"></script>
+<script defer src="/assets/js/agent-tools.js?v=f8af6cc2e0"></script>
 
 <script>
 /* Decide before anything is drawn whether this device gets the live 3D or the still pictures. */
@@ -61,7 +61,7 @@
   if (tier !== 'none') {
     d.classList.add('wants-world');
     /* Ask for the 3D early, so its two files do not wait for each other. */
-    (['/assets/js/world.js?v=f7b6b1f91f', '/assets/vendor/three.js']).forEach(function (u) {
+    (['/assets/js/world.js?v=f8af6cc2e0', '/assets/vendor/three.js']).forEach(function (u) {
       var l = document.createElement('link');
       l.rel = 'modulepreload'; l.href = u; l.fetchPriority = 'low';
       document.head.appendChild(l);
@@ -504,6 +504,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/main.js?v=f7b6b1f91f"></script>
+<script type="module" src="/assets/js/main.js?v=f8af6cc2e0"></script>
 </body>
 </html>
