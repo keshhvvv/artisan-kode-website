@@ -378,7 +378,7 @@ function Get-QuestionNodes {
     param([string]$Body)
     $found = [System.Collections.ArrayList]@()
     $patterns = @(
-        '(?s)<button class="faq__q"[^>]*>(?<q>.*?)</button>.*?<div class="faq__a"[^>]*>\s*<div>(?<a>.*?)</div>'
+        '(?s)<h3 class="faq__h"><span[^>]*>(?<q>.*?)</span>.*?<div class="faq__a"[^>]*>\s*<div>(?<a>.*?)</div>'
         '(?s)<div class="answer"[^>]*>\s*<h3[^>]*>(?<q>.*?)</h3>(?<a>.*?)</div>'
     )
     foreach ($p in $patterns) {
@@ -403,7 +403,7 @@ function Get-SchemaJson {
         '@id'         = "$BASE/#organisation"
         'name'        = $SITE.Name
         'alternateName' = 'ArtisanKode'
-        'disambiguatingDescription' = "AI presence partner based in $($SITE.City), India. Spelled Kode, with a K. Not connected with other companies that have similar names."
+        'disambiguatingDescription' = "AI presence partner based in $($SITE.City), India. Spelled Kode, with a K. Not a Laravel or coding tool, and not connected with other companies that have similar names, past or present."
         'description' = 'Artisan Kode is an AI presence partner for businesses worldwide. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.'
         'slogan'      = 'Building your presence in the AI era.'
         'url'         = "$BASE/"
@@ -646,13 +646,31 @@ function Build-Page {
 function Write-Sitemap {
     param([string[]]$Slugs)
 
+    # A page's date moves only when its own title, description or words change.
+    # The dates are remembered in _src/lastmod.json.
     $today = (Get-Date).ToString('yyyy-MM-dd')
+    $store = Join-Path $src 'lastmod.json'
+    $seen = @{}
+    if (Test-Path $store) {
+        foreach ($p in ([System.IO.File]::ReadAllText($store) | ConvertFrom-Json).PSObject.Properties) { $seen[$p.Name] = $p.Value }
+    }
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    $keep = [ordered]@{}
+    foreach ($slug in $Slugs) {
+        $html = [System.IO.File]::ReadAllText((Join-Path $root "$slug.html")).Replace("`r", '')
+        $words = [regex]::Match($html, '(?s)<title>.*?<meta name="description"[^>]*>').Value + [regex]::Match($html, '(?s)<main.*</main>').Value
+        $mark = -join ($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($words)) | Select-Object -First 8 | ForEach-Object { $_.ToString('x2') })
+        $date = if ($seen[$slug] -and $seen[$slug].mark -eq $mark) { $seen[$slug].date } else { $today }
+        $keep[$slug] = [ordered]@{ date = $date; mark = $mark }
+    }
+    [System.IO.File]::WriteAllText($store, ($keep | ConvertTo-Json) + "`n", (New-Object System.Text.UTF8Encoding $false))
+
     $rows = foreach ($slug in $Slugs) {
         if (-not $SITEMAP.Contains($slug)) { continue }
         $freq = $SITEMAP[$slug][0]
         $prio = $SITEMAP[$slug][1]
         $loc  = if ($slug -eq 'index') { "$BASE/" } else { "$BASE/$slug.html" }
-        "  <url>`n    <loc>$loc</loc>`n    <lastmod>$today</lastmod>`n    <changefreq>$freq</changefreq>`n    <priority>$prio</priority>`n  </url>"
+        "  <url>`n    <loc>$loc</loc>`n    <lastmod>$($keep[$slug].date)</lastmod>`n    <changefreq>$freq</changefreq>`n    <priority>$prio</priority>`n  </url>"
     }
 
     $xml = @"
@@ -864,6 +882,12 @@ function Write-ForAgents {
     if ($PROFILES.Count) { $contact['profiles'] = $PROFILES }
 
     $facts = [ordered]@{
+        about = [ordered]@{
+            name = $SITE.Name
+            also_written = @('ArtisanKode', 'artisankode')
+            what = "AI presence partner for businesses worldwide, based in $($SITE.City), India."
+            not = 'Not a Laravel or coding tool, and not connected with other companies that have similar names, past or present.'
+        }
         plans = @($plans)
         terms = 'Prices are before tax. Audits and builds: 50% in advance, 50% on handover. Monthly plans can be stopped at any time. Domain and hosting fees are paid by the client directly, in their own name.'
         no_guarantee = 'Artisan Kode does not promise that any AI assistant will name or recommend a client.'

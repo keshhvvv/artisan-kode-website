@@ -199,6 +199,14 @@ from their content, so browsers can keep them for a year. **Rebuild after any
 change to a script or stylesheet**, or visitors keep the old one. Pages stay
 out of shared caches, because the same address can answer as Markdown.
 
+### Telling Bing about changes (IndexNow)
+
+`cf5268595813736a5f5d35faf310eead.txt` in the root proves the site is ours. After changing
+a page, open `https://www.bing.com/indexnow?url=<page address>&key=cf5268595813736a5f5d35faf310eead`
+in a browser, for changed pages only. 200 or 202 means received. Google does not use it.
+The dates in `sitemap.xml` move only when a page's own words change; they are
+remembered in `_src/lastmod.json`.
+
 ### 4. Facts to confirm
 
 These were written as drafts and need a yes from the business: 7-10 working
