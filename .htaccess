@@ -45,10 +45,10 @@ AddCharset utf-8 .txt .css .js .mjs .xml .md .json
   # The same address can answer as a page or as Markdown
   <FilesMatch "\.(html|md)$">
     Header append Vary Accept
-    Header set Link '</llms.txt>; rel="describedby"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"'
+    Header set Link "</llms.txt>; rel=describedby, </llms-full.txt>; rel=alternate, </.well-known/ai-catalog.json>; rel=ai-catalog"
   </FilesMatch>
   <FilesMatch "^index\.(html|md)$">
-    Header set Link '</md/index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </llms-full.txt>; rel="alternate"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json"'
+    Header set Link "</md/index.md>; rel=alternate, </llms.txt>; rel=describedby, </llms-full.txt>; rel=alternate, </.well-known/ai-catalog.json>; rel=ai-catalog"
   </FilesMatch>
   <FilesMatch "^(server-card|server-card\.json|ai-catalog\.json|facts\.json)$">
     Header set Access-Control-Allow-Origin "*"
