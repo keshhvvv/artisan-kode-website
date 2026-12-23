@@ -397,14 +397,12 @@ function Get-SchemaJson {
 
     $pageUrl = if ($Slug -eq 'index') { "$BASE/" } else { "$BASE/$Slug.html" }
 
-    $paid = @($PLANS.Values | Where-Object { $_.Amount -gt 0 } | ForEach-Object { $_.Amount } | Sort-Object)
-    $usd  = @($PLANS.Values | Where-Object { $_.Usd -gt 0 } | ForEach-Object { $_.Usd } | Sort-Object)
-    $priceRange = 'INR {0} - {1} and up in India; USD {2} - {3} and up international' -f (Format-Inr $paid[0]).Substring(1), (Format-Inr $paid[-1]).Substring(1), (Format-Usd $usd[0]).Substring(1), (Format-Usd $usd[-1]).Substring(1)
-
     $org = [ordered]@{
-        '@type'       = 'LocalBusiness'
+        '@type'       = 'Organization'   # not LocalBusiness: there is no place to visit
         '@id'         = "$BASE/#organisation"
         'name'        = $SITE.Name
+        'alternateName' = 'ArtisanKode'
+        'disambiguatingDescription' = "AI presence partner based in $($SITE.City), India. Spelled Kode, with a K. Not connected with other companies that have similar names."
         'description' = 'Artisan Kode is an AI presence partner for businesses worldwide. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.'
         'slogan'      = 'Building your presence in the AI era.'
         'url'         = "$BASE/"
@@ -428,9 +426,6 @@ function Get-SchemaJson {
             'Web development'
             'Business process automation'
         )
-        'priceRange'        = $priceRange
-        'currenciesAccepted'= 'INR, USD'
-        'paymentAccepted'   = 'Bank transfer, UPI'
     }
 
     if ($SITE.ContactRole -eq 'Founder') { $org['founder'] = [ordered]@{ '@type' = 'Person'; 'name' = $SITE.ContactName } }
@@ -459,6 +454,7 @@ function Get-SchemaJson {
         '@type'      = 'WebSite'
         '@id'        = "$BASE/#website"
         'name'       = $SITE.Name
+        'alternateName' = @('ArtisanKode', ([uri]$BASE).Host)
         'url'        = "$BASE/"
         'publisher'  = [ordered]@{ '@id' = "$BASE/#organisation" }
         'inLanguage' = 'en'
@@ -577,7 +573,7 @@ function Build-Page {
     $title = $SITE.Name
     if ($meta.ContainsKey('title')) { $title = $meta['title'] }
 
-    $fullTitle = if ($slug -eq 'index') { $title } else { "$title" + ' | ' + $SITE.Name }
+    $fullTitle = if ($title.Contains($SITE.Name)) { $title } else { "$title" + ' | ' + $SITE.Name }
 
     $ogTitle = $title
     if ($meta.ContainsKey('og_title')) { $ogTitle = $meta['og_title'] }
