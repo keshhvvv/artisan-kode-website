@@ -297,7 +297,7 @@ function initDrawer() {
   });
 
   // Leaving the breakpoint while open would strand the lock.
-  window.matchMedia('(min-width: 1181px)').addEventListener('change', (e) => {
+  window.matchMedia('(min-width: 1251px)').addEventListener('change', (e) => {
     if (e.matches) closeDrawer();
   });
 }
