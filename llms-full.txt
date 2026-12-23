@@ -136,7 +136,7 @@ Book a free AI presence check
 
 Page: https://artisankode.com/consulting.html
 
-Before anyone builds anything, find out what Google, ChatGPT, Gemini and Perplexity say when your customers ask. We look, compare you with your rivals, and write down what to fix and in what order.
+An AI visibility audit shows what Google, ChatGPT, Gemini and Perplexity say when your customers ask. We look, compare you with your rivals, and write down what to fix first, before anyone builds anything.
 Lens Audit, $499 international (India: ₹9,999) Book a free AI presence check
 
 ### Two ways to look.
@@ -208,7 +208,7 @@ Ask for the full audit Book a free AI presence check
 
 Page: https://artisankode.com/build.html
 
-An assistant can only repeat what it can read. We set up your website, Google profile and listings so the facts about your business are complete, correct and the same everywhere.
+Web development, AI SEO and automation, done by one team. An assistant can only repeat what it can read, so we make the facts on your website, Google profile and listings complete, correct and the same everywhere.
 Build plans from $349 international (India: ₹7,999) Book a free AI presence check
 
 ### What we build.
@@ -368,7 +368,7 @@ Ask about monthly tracking Book a free AI presence check
 
 Page: https://artisankode.com/ai-presence-check.html
 
-Book a free check and a person asks ChatGPT and Gemini what your customers would ask, then sends you the answers. It is free, and there is no obligation.
+Book a free AI visibility check for your business. A person asks ChatGPT and Gemini what your customers would ask, then sends you the answers. There is no obligation.
 Book my free check
 
 ### Book your free check
@@ -760,7 +760,7 @@ See all prices Book a free AI presence check
 
 Page: https://artisankode.com/web-development.html
 
-A bought theme loaded with plugins is slow on a phone and looks like everyone else's. We write each site by hand, so it carries only what your business needs and stays easy to change.
+We build custom coded websites for small businesses in Gurugram and worldwide, without page builders or bought WordPress themes. Each site carries only what your business needs, so it opens fast on a phone and stays easy to change.
 Launch Plus, $1,799 international (India: ₹24,999) Talk about a build
 
 < 2s
@@ -848,7 +848,7 @@ Or get the free check first Start a conversation
 
 Page: https://artisankode.com/ai-search-optimisation.html
 
-Search engines send people to pages. AI assistants read pages and answer on your behalf. The good news is that almost everything which helps the second also helps the first — clear writing, clean structure, honest detail and a fast site.
+Our AI SEO services cover both. Search engines send people to pages. AI assistants read pages and answer on your behalf. Almost everything that helps the second also helps the first: clear writing, honest detail and a fast site.
 See prices Free visibility check
 
 ### What changes when a machine answers first.
@@ -886,6 +886,10 @@ Schema for the business, its services and prices, breadcrumbs and FAQs — then 
 Rankings and impressions from Search Console, and a repeatable set of assistant prompts run before and after, recorded verbatim. Assistant answers vary, so we treat them as a sample rather than a score — and we say so instead of dressing it up as a metric.
 
 ### Common questions.
+
+#### What do SEO, GEO and AEO mean?
+
+SEO, search engine optimisation, helps your pages show up in Google's results. AEO, answer engine optimisation, means writing pages so a direct answer can be lifted from them, by Google or by an assistant. GEO, generative engine optimisation, means making the facts about your business easy for tools such as ChatGPT and Gemini to find, trust and use. The three overlap so much that we do them as one job, and nobody can promise that an assistant will name you.
 
 #### Is "AI SEO" a real thing or a repackaged service?
 
@@ -935,7 +939,7 @@ Book a free AI presence check
 
 Page: https://artisankode.com/ai-automations.html
 
-Every small business runs on a handful of tasks somebody does by hand every day because it has never been worth the trouble to change. Those are the ones worth automating — not the parts that need you.
+Our AI automation services for small business take over the handful of tasks somebody still does by hand every day. Those are the ones worth automating, not the parts that need you.
 See what we automate Describe your situation
 
 ### Things we are usually asked for.

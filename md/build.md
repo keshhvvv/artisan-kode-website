@@ -1,6 +1,6 @@
 # Get built for AI.
 
-An assistant can only repeat what it can read. We set up your website, Google profile and listings so the facts about your business are complete, correct and the same everywhere.
+Web development, AI SEO and automation, done by one team. An assistant can only repeat what it can read, so we make the facts on your website, Google profile and listings complete, correct and the same everywhere.
 
 [Build plans from $349 international (India: ₹7,999)](https://artisankode.com/pricing.html#build) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
