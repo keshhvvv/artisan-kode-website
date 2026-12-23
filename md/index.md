@@ -108,12 +108,6 @@ Every month we ask again, report what changed and work on the next fix.
 
 [Each step in detail](https://artisankode.com/how-it-works.html)
 
-## You speak to Keshav Tyagi.
-
-Tell Keshav what your business does, and you hear back within one working day.
-
-[Meet Keshav](https://artisankode.com/about.html#keshav)
-
 ## Questions, answered in full.
 
 ### Can you guarantee ChatGPT or Gemini will recommend my business?
