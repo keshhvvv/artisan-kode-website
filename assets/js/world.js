@@ -560,8 +560,8 @@ function codeDots(count, time, rnd) {
         vec3 p = mix(from, position, came) + vec3(sin(aR.z * 20. + uT), cos(aR.w * 20. - uT), 1.) * away * came * 1.4;
         vec4 v = modelViewMatrix * vec4(p, 1.);
         float read = fract(uT * .13) * 1.5 - .2, near = exp(-pow((aR.x - read) * 9., 2.));
-        float s = uPx * .027 * uFit / -v.z;
-        vC = aInk * (.62 + aR.z * .4 + near * .7) * (came + away * .5) * smoothstep(0., .08, uOpen) * clamp(s / 1.4, .3, 1.);
+        float s = uPx * .036 * uFit / -v.z;
+        vC = aInk * (.8 + aR.z * .4 + near * .6) * (came + away * .5) * smoothstep(0., .08, uOpen) * clamp(s / 1.4, .3, 1.);
         gl_PointSize = max(s, 1.4);
         gl_Position = projectionMatrix * v;
       }`,
@@ -719,7 +719,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   const figure = (parent, list, o) => { const f = blocks(list, time, seeded(907), o); parent.add(f.mesh); return f; };
   const land = figure(lattice, landscape(seeded(31)), { pace: 0.13, width: 11, stir: 0.05 });
   const sheet = figure(sheets, page(seeded(52)), { pace: 0.1, width: 7, stir: 0.14, lit: 0.7 });
-  const code = codeDots(lite ? 7000 : 15000, time, seeded(63));
+  const code = codeDots(lite ? 10000 : 26000, time, seeded(63));
   sheets.add(code);
   const ring = figure(beacon, year(seeded(74)), { pace: 0.083, width: 13, stir: 0.1 });
   const climb = figure(links, stairs(seeded(85)), { pace: 0.16, width: 7, stir: 0.012 });
