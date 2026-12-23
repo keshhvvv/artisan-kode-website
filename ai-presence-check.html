@@ -38,9 +38,9 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/site.css?v=e08112d3f9">
+<link rel="stylesheet" href="/assets/css/site.css?v=c3f1461271">
 <link rel="modulepreload" href="/assets/vendor/lenis.mjs">
-<script defer src="/assets/js/agent-tools.js?v=e08112d3f9"></script>
+<script defer src="/assets/js/agent-tools.js?v=c3f1461271"></script>
 
 <script>
 /* Decide before anything is drawn whether this device gets the live 3D or the still pictures. */
@@ -61,7 +61,7 @@
   if (tier !== 'none') {
     d.classList.add('wants-world');
     /* Ask for the 3D early, so its two files do not wait for each other. */
-    (['/assets/js/world.js?v=e08112d3f9', '/assets/vendor/three.js']).forEach(function (u) {
+    (['/assets/js/world.js?v=c3f1461271', '/assets/vendor/three.js']).forEach(function (u) {
       var l = document.createElement('link');
       l.rel = 'modulepreload'; l.href = u; l.fetchPriority = 'low';
       document.head.appendChild(l);
@@ -327,7 +327,7 @@
         <p class="lead" data-reveal style="margin-top:var(--sp-sm)">
           We pick three questions your customers would really ask, put them to
             ChatGPT and Gemini, and send you screenshots of the answers with a
-            short note. Within one working day.
+            short note. Within 24 hours.
         </p>
 
         <form class="form" data-brief method="post" action="/enquiry" data-endpoint="/enquiry" novalidate style="margin-top:var(--sp-md)" data-reveal>
@@ -531,6 +531,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/main.js?v=e08112d3f9"></script>
+<script type="module" src="/assets/js/main.js?v=c3f1461271"></script>
 </body>
 </html>

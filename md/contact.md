@@ -1,6 +1,6 @@
 # Tell us what you need.
 
-A straight answer within one working day, including when the answer is that we are not the right people for it.
+A straight answer within 24 hours, including when the answer is that we are not the right people for it.
 
 ## Send an enquiry
 
@@ -23,7 +23,7 @@ Hours
 Open 24/7 for queries
 
 Response time
-Within one working day
+Within 24 hours
 
 ## Wherever you are.
 

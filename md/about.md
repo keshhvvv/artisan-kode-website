@@ -58,7 +58,7 @@ Agreed in writing before anything starts. If the scope genuinely changes, we tel
 
 Domain, hosting, logins and files, all in your name from the start. No hostage-taking, and nothing that stops working if you stop paying us.
 
-### We answer within one working day
+### We answer within 24 hours
 
 Every enquiry, whether or not it turns into work. If we are too busy to take a project, we will say so quickly rather than go quiet.
 

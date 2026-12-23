@@ -198,8 +198,8 @@ out of shared caches, because the same address can answer as Markdown.
 ### 4. Facts to confirm
 
 These were written as drafts and need a yes from the business: 7-10 working
-days per build, replies within one working day, no-notice cancellation of the monthly plans, and the PIN code
-(`Postcode` in `build.ps1`, blank and hidden until filled in).
+days per build, and no-notice cancellation of the monthly plans. Replies and the
+free check are promised within 24 hours, every day (agreed 2026-12-23).
 
 ### 5. Legal pages
 

@@ -14,7 +14,7 @@ Check Audit Build Track
 
 You tell us your business, your trade and your area. We ask ChatGPT and Gemini three questions your customers would ask, and send you the screenshots with a short note.
 
-Free. Within one working day.
+Free. Within 24 hours.
 
 -
 

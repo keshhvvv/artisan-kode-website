@@ -38,9 +38,9 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/jost-latin-wght-normal.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/inter-latin-wght-normal.woff2">
 
-<link rel="stylesheet" href="/assets/css/site.css?v=e08112d3f9">
+<link rel="stylesheet" href="/assets/css/site.css?v=c3f1461271">
 <link rel="modulepreload" href="/assets/vendor/lenis.mjs">
-<script defer src="/assets/js/agent-tools.js?v=e08112d3f9"></script>
+<script defer src="/assets/js/agent-tools.js?v=c3f1461271"></script>
 
 <script>
 /* Decide before anything is drawn whether this device gets the live 3D or the still pictures. */
@@ -61,7 +61,7 @@
   if (tier !== 'none') {
     d.classList.add('wants-world');
     /* Ask for the 3D early, so its two files do not wait for each other. */
-    (['/assets/js/world.js?v=e08112d3f9', '/assets/vendor/three.js']).forEach(function (u) {
+    (['/assets/js/world.js?v=c3f1461271', '/assets/vendor/three.js']).forEach(function (u) {
       var l = document.createElement('link');
       l.rel = 'modulepreload'; l.href = u; l.fetchPriority = 'low';
       document.head.appendChild(l);
@@ -276,7 +276,7 @@
     <h2 class="visually-hidden">The four steps</h2>
     <p class="path__rail" aria-hidden="true"><span>Check</span><span>Audit</span><span>Build</span><span>Track</span></p>
     <ol>
-      <li><h3>Check</h3><div><p>You tell us your business, your trade and your area. We ask ChatGPT and Gemini three questions your customers would ask, and send you the screenshots with a short note.</p><p class="path__fact">Free. Within one working day.</p></div></li>
+      <li><h3>Check</h3><div><p>You tell us your business, your trade and your area. We ask ChatGPT and Gemini three questions your customers would ask, and send you the screenshots with a short note.</p><p class="path__fact">Free. Within 24 hours.</p></div></li>
       <li><h3>Audit</h3><div><p>Forty questions across Google, ChatGPT, Gemini and Perplexity, compared with your rivals, and a 90-day plan in order. Skip this if the check already makes the answer obvious.</p><p class="path__fact">Lens Audit, <data class="cur cur--usd" value="499">$499</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="9999">₹9,999</data><small class="cur-both">)</small>. Taken off Launch Setup or Launch Plus started within 30 days. <a class="quiet" href="/consulting.html">Consulting</a></p></div></li>
       <li><h3>Build</h3><div><p>You get one page first: what we are building, what it costs, what we need from you and the handover date. Then we do the work, and you see it in progress.</p><p class="path__fact"><data class="cur cur--usd" value="349">$349</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="7999">₹7,999</data><small class="cur-both">)</small>, <data class="cur cur--usd" value="899">$899</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="14999">₹14,999</data><small class="cur-both">)</small> or <data class="cur cur--usd" value="1799">$1,799</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="24999">₹24,999</data><small class="cur-both">)</small>. Usually 7 to 10 working days once we have your details. <a class="quiet" href="/build.html">Build</a></p></div></li>
       <li><h3>Track</h3><div><p>We ask the same questions again every month, send you one page on what changed, and work on the next fix. Stop any month.</p><p class="path__fact">From <data class="cur cur--usd" value="99">$99</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="2499">₹2,499</data><small class="cur-both">)</small> a month. <a class="quiet" href="/platform.html">Platform</a></p></div></li>
@@ -394,6 +394,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/js/main.js?v=e08112d3f9"></script>
+<script type="module" src="/assets/js/main.js?v=c3f1461271"></script>
 </body>
 </html>
