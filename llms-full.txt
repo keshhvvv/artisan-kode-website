@@ -1162,7 +1162,7 @@ Follow us Instagram
 LinkedIn
 Crunchbase
 
-Email {{email}}
+Email hello@artisankode.com
 
 Hours Open 24/7 for queries
 
