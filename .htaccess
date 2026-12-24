@@ -74,6 +74,10 @@ AddCharset utf-8 .txt .css .js .mjs .xml .md .json
   <FilesMatch "\.(woff2|png|svg|webp|ico)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
+  # The icon keeps one fixed address, as Google asks, so a new one must show soon
+  <FilesMatch "^(favicon\.ico|apple-touch-icon\.png)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
   # Pages: kept by the visitor's own browser for five minutes. Private, because
   # a shared cache might mix up a page and its Markdown twin.
   <FilesMatch "\.(html|md)$">

@@ -257,7 +257,7 @@ file there if the brand changes:
 | `wordmark.svg` | `../brand/logo/artisan-kode-wordmark-ivory.svg` |
 | `mark-small.webp` | `../brand/logo/artisan-kode-mark-small-sizes.svg`, without its background |
 | `still-*.webp` | frames of the 3D world itself |
-| `favicon.svg`, `apple-touch-icon.png`, `icon-*.png`, `/favicon.ico` | `../brand/icons/` |
+| `favicon.svg`, `apple-touch-icon.png` (also at `/apple-touch-icon.png`), `icon-*.png`, `/favicon.ico` (16 to 192 px; the only `rel="icon"`, since Google does not list SVG; no `?v=` on it) | `../brand/icons/` |
 | `og-consultancy.png` | `../brand/web/og-share-image-1200x630.png`, with a new line of text. `og.png` is the older one, kept for links already shared |
 
 ---
