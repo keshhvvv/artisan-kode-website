@@ -145,7 +145,7 @@ What the Lens Audit covers Book a free AI presence check
 Start with the free one. It tells you whether the full audit is worth your money.
 
 What the free Snapshot and the paid audit include | Lens Snapshot | Lens Audit
-Price | Free | See pricing . Taken off Launch Setup or Launch Plus started within 30 days
+Price | Free | See pricing. Taken off Launch Setup or Launch Plus started within 30 days
 Customer questions we ask | 3 | 40
 Where we ask them | ChatGPT and Gemini | Google, ChatGPT, Gemini and Perplexity
 Your rivals | Whoever the answers name | Compared with you, question by question
@@ -236,7 +236,7 @@ How AI search works
 Being found brings enquiries. We link up the replies, follow-ups, reminders and quotes so none of them wait for a free moment. Quoted per project.
 What we automate
 
-Is your business in Gurgaon? Read about AI visibility in Gurugram .
+Is your business in Gurgaon? Read about AI visibility in Gurugram.
 
 ### Three sizes.
 
@@ -334,7 +334,7 @@ A one-page PDF, on WhatsApp or by email. There is no login and nothing to learn.
 
 From Orbit Partner up, fixes are part of the plan: a corrected listing, a clearer page, a missing service. On Orbit Watch you get the report and decide yourself.
 
-What we track today. The monthly plans cover ChatGPT and Gemini. Google’s AI answers and Perplexity are checked in the Lens Audit , and are not in the monthly tracking yet.
+What we track today. The monthly plans cover ChatGPT and Gemini. Google’s AI answers and Perplexity are checked in the Lens Audit, and are not in the monthly tracking yet.
 What you see. The same questions asked again, what each assistant said, and a straight one-page report every month of what moved and what did not.
 
 ### Three monthly plans.
@@ -498,7 +498,7 @@ AI presence is how your business appears when somebody asks Google or an AI assi
 ### Why it matters now
 
 An assistant can only describe a business from what it can find and read. When your details are complete and agree everywhere, it has the right facts to work with. When they are missing or contradict each other, a customer may hear the wrong hours, an old number, or only about your rivals.
-Is your business in Gurgaon? Read about AI visibility in Gurugram .
+Is your business in Gurgaon? Read about AI visibility in Gurugram.
 
 ### Why assistants cannot describe most small businesses.
 
@@ -758,7 +758,7 @@ See what we automate Describe your situation
 
 ### Things we are usually asked for.
 
-One simple automation is quoted after a conversation. Several that work together are custom work , quoted after the Lens Audit.
+One simple automation is quoted after a conversation. Several that work together are custom work, quoted after the Lens Audit.
 
 #### Nothing goes unanswered
 
@@ -841,7 +841,7 @@ When someone asks an assistant for a clinic in Sector 56 or a caterer near Golf 
 
 ### Working with us
 
-You deal directly with Keshav Tyagi , the founder. We work online and by phone, and can meet you in Gurugram, Delhi or Noida. You own the domain, the hosting and every file.
+You deal directly with Keshav Tyagi, the founder. We work online and by phone, and can meet you in Gurugram, Delhi or Noida. You own the domain, the hosting and every file.
 Get your free AI presence check
 
 ---
@@ -851,13 +851,35 @@ Get your free AI presence check
 
 Page: https://artisankode.com/faq.html
 
-What people ask before they hire us, with the answers we would give across a table. If yours is missing, ask us .
+What people ask before they hire us, with the answers we would give across a table. If yours is missing, ask us.
 
-### Before you start
+### About Artisan Kode
 
 #### What is Artisan Kode?
 
-Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code: what each name means .
+Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code: what each name means.
+
+#### Who is behind Artisan Kode?
+
+Keshav Tyagi, who founded it in 2026. An artisan puts their name on the work. This is his, and he’s the one who answers when you call.
+
+#### What does Artisan Kode make?
+
+Websites, Google profiles, listings and automations, each made for one business. Nothing off a shelf. We shape your facts until a person enjoys reading them and a machine can’t misread them.
+
+#### Who is it for?
+
+Shops, studios, restaurants, suppliers and clinics. People who are brilliant at what they do, and quiet about it online. We work from Gurugram, with businesses anywhere in the world.
+
+#### Why does AI presence matter?
+
+Because the first impression now happens without you. Someone asks AI, a few names come back, and the choice is half made. We work on what it can find about you before that moment.
+
+#### Where do we begin?
+
+With a free check. We ask ChatGPT and Gemini three questions your customers would ask, then show you the answers, exactly as they came.
+
+### Before you start
 
 #### What does the free AI Presence Check actually involve?
 
@@ -1047,11 +1069,11 @@ More about Keshav
 ### Why the name
 
 An artisan makes things by hand, one at a time, and puts their name on the result. Most websites are not made that way any more — they are assembled from a theme and a stack of plugins, and it shows in how they load and how they read.
-We write ours, and we bring the same care to what AI reads about you. The craft part is not nostalgia: a hand-built page is smaller, faster, easier for a machine to parse and still editable in five years. The kode half is the point too — this is a technical business, not a design-only one. It is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code: what each name means .
+We write ours, and we bring the same care to what AI reads about you. The craft part is not nostalgia: a hand-built page is smaller, faster, easier for a machine to parse and still editable in five years. The kode half is the point too — this is a technical business, not a design-only one. It is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code: what each name means.
 
 ### What a partner does
 
-A supplier builds the thing you asked for and leaves. We start by finding out what you need, tell you when it is less than you expected, and stay to see whether it worked. That is why the work has three parts: consult , build and track every month .
+A supplier builds the thing you asked for and leaves. We start by finding out what you need, tell you when it is less than you expected, and stay to see whether it worked. That is why the work has three parts: consult, build and track every month.
 
 ### What you can count on
 
@@ -1138,7 +1160,7 @@ Laravel is a framework for building websites in PHP. Artisan is the command-line
 ### Artisan code, the way of working
 
 Some people use the phrase for software written with care, the way a craftsperson makes furniture: small, clear and built to last. It’s an attitude, not a product.
-Our websites are coded for each business instead of being filled into a template. If that’s what you were looking for, see how we build .
+Our websites are coded for each business instead of being filled into a template. If that’s what you were looking for, see how we build.
 
 ### Artisan Kode, the consultancy
 
@@ -1154,7 +1176,7 @@ An artisan makes things by hand, one at a time, and puts their name on the resul
 
 ### How to know it’s us
 
-Our website is artisankode.com and our email is hello@artisankode.com . We’re @artisankode on Instagram and Artisan Kode on LinkedIn . If the K is missing, check the address before you get in touch.
+Our website is artisankode.com and our email is hello@artisankode.com. We’re @artisankode on Instagram and Artisan Kode on LinkedIn. If the K is missing, check the address before you get in touch.
 
 Get your free AI presence check
 
@@ -1207,7 +1229,7 @@ If this notice changes materially, we will update the date at the top. The versi
 
 ### Contact
 
-Questions about this notice go to Keshav Tyagi at Artisan Kode, Sector 54, Gurugram, Haryana — or call +91 99589 83325 .
+Questions about this notice go to Keshav Tyagi at Artisan Kode, Sector 54, Gurugram, Haryana — or call +91 99589 83325.
 
 This is a plain-language notice, not legal advice. It describes honestly what we do. If Artisan Kode takes on clients or data subjects in jurisdictions with specific requirements, this notice should be reviewed by a qualified professional before being relied on as a compliance document.
 
@@ -1280,7 +1302,7 @@ These terms are governed by the laws of India, with the courts of Gurugram, Hary
 
 ### 14. Contact
 
-Questions about these terms go to Keshav Tyagi at Artisan Kode on +91 99589 83325 or through our contact page .
+Questions about these terms go to Keshav Tyagi at Artisan Kode on +91 99589 83325 or through our contact page.
 
 These terms are written in plain language and are not legal advice. They set out honestly how Artisan Kode intends to work. Before relying on them as a contract, have them reviewed by a qualified professional in your jurisdiction.
 
@@ -1317,16 +1339,16 @@ Check these first:
 ### 3. Correct your own website first
 
 Put your name, address or service area, phone, hours and main prices on the page as ordinary text. A price list that exists only as a photo is easy for a person and harder for a machine.
-Then check that you aren’t shutting the door. OpenAI says that sites which block its search crawler, OAI-SearchBot, won’t be shown in ChatGPT search answers . Whoever looks after your website can check this in a file called robots.txt.
+Then check that you aren’t shutting the door. OpenAI says that sites which block its search crawler, OAI-SearchBot, won’t be shown in ChatGPT search answers. Whoever looks after your website can check this in a file called robots.txt.
 
 ### 4. Correct the other places
 
 Update your Google Business Profile and every listing you found. Use the same name, number and address everywhere, down to the spelling. If a directory won’t let you edit, use its “claim” or “report” link.
-OpenAI also has a Business Hub , where an owner can claim a business in ChatGPT and manage its details. You prove that it is yours by a method such as phone, business email or website domain. Not every business is eligible yet, and the choices depend on where you are.
+OpenAI also has a Business Hub, where an owner can claim a business in ChatGPT and manage its details. You prove that it is yours by a method such as phone, business email or website domain. Not every business is eligible yet, and the choices depend on where you are.
 
 ### 5. Report the answer
 
-- Google’s AI Overview: choose the thumbs down under the answer, then Report a problem .
+- Google’s AI Overview: choose the thumbs down under the answer, then Report a problem.
 - Gemini: choose Bad response under the answer and say what is wrong.
 - ChatGPT: use the thumbs down under the answer.
 State the correct fact and link to the page that proves it. A report is worth sending, but don’t rely on it alone.
