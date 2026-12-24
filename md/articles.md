@@ -8,6 +8,10 @@ ChatGPT or Gemini showing old hours, a wrong address or the wrong company? How t
 
 24 December 2026
 
+## [Artisan Code or Artisan Kode?](https://artisankode.com/artisan-code-or-artisan-kode.html)
+
+It can mean a Laravel tool, a careful way of writing software, or us. What each one means, and how to know it’s us.
+
 ---
 
 Page: https://artisankode.com/articles.html

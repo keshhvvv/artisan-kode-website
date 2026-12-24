@@ -2,11 +2,22 @@
 
 When someone asks Google — or ChatGPT, Gemini or Perplexity — for a business like yours, some businesses get named. AI presence is the work of making sure your business is complete, correct and consistent enough to be in that conversation.
 
-[Launch Setup, $899 international (India: ₹14,999)](https://artisankode.com/pricing.html#launch-setup) [Check where you stand, free](https://artisankode.com/ai-presence-check.html)
+[How we work](https://artisankode.com/how-it-works.html) [Check where you stand, free](https://artisankode.com/ai-presence-check.html)
 
-What you are buying. Everything upstream of the answer. We make your details correct, consistent and machine-readable, so that your business is part of the information an assistant can draw on.
+## What we build
 
-You see it for yourself: what ChatGPT and Gemini said before we started, and what they say when we ask again after handover.
+AI presence is how your business appears when somebody asks Google or an AI assistant. We build the parts those answers are made from: your Google Business Profile, listings with one name, address and number, structured data, and website pages that state your services, hours and area in plain text.
+
+## How it works
+
+- Look. We record what ChatGPT and Gemini say about you today.
+- Trace. We find where missing or wrong details come from.
+- Fix. We correct the profile, the listings and the website, by hand.
+- Ask again. 30 days after handover we put the same questions, and show you both sets of answers.
+
+## Why it matters now
+
+An assistant can only describe a business from what it can find and read. When your details are complete and agree everywhere, it has the right facts to work with. When they are missing or contradict each other, a customer may hear the wrong hours, an old number, or only about your rivals.
 
 ## Why assistants cannot describe most small businesses.
 

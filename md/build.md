@@ -2,7 +2,7 @@
 
 Web development, AI SEO and automation, done by one team. An assistant can only repeat what it can read, so we make the facts on your website, Google profile and listings complete, correct and the same everywhere.
 
-[Build plans from $349 international (India: ₹7,999)](https://artisankode.com/pricing.html#build) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
+[See the build plans](https://artisankode.com/pricing.html#build) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ## What we build.
 
@@ -40,19 +40,13 @@ Fixed prices, half to start and half at handover. Had an audit in the last 30 da
 
 Your Google Business Profile, set up and complete.
 
-$349 international (India: ₹7,999)
-
 ### Launch Setup
 
 Google profile, reviews, listings and a one-page site AI can read. The one we suggest for most.
 
-$899 international (India: ₹14,999)
-
 ### Launch Plus
 
 Everything in Setup, with a fuller website and more listings.
-
-$1,799 international (India: ₹24,999)
 
 ## True of every build.
 

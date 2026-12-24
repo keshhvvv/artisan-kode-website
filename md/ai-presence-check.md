@@ -27,19 +27,13 @@ Nothing, unless you want it to. If the check shows gaps, these are the next step
 
 Forty questions, four places, your rivals and a 90-day plan. Its price comes off Launch Setup or Launch Plus.
 
-$499 international (India: ₹9,999)
-
 ### Launch builds
 
 When the gaps are plain already, go straight to fixing them.
 
-from $349 international (India: ₹7,999)
-
 ### Orbit monthly
 
 The same questions asked again every month, with a one-page report.
-
-from $99 international (India: ₹2,499) a month
 
 What the check cannot tell you. AI assistants give different answers to different people and change their answers over time. A check is a snapshot taken on one day, from one place, with one set of wordings.
 

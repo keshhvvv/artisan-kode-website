@@ -6,7 +6,7 @@ What people ask before they hire us, with the answers we would give across a tab
 
 ### What is Artisan Kode?
 
-Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code.
+Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code: [what each name means](https://artisankode.com/artisan-code-or-artisan-kode.html).
 
 ### What does the free AI Presence Check actually involve?
 
@@ -32,7 +32,7 @@ It looks after how your business shows up when people ask AI. We find out where 
 
 ### What does the paid audit add to the free check?
 
-Forty questions instead of three, asked on Google, ChatGPT, Gemini and Perplexity. It compares you with your rivals, lists the sites the answers lean on, traces wrong facts to their source, and ends in a written 90-day plan. It costs $499 international (India: ₹9,999), taken off Launch Setup or Launch Plus if you start it within 30 days.
+Forty questions instead of three, asked on Google, ChatGPT, Gemini and Perplexity. It compares you with your rivals, lists the sites the answers lean on, traces wrong facts to their source, and ends in a written 90-day plan. Its price is on the [pricing page](https://artisankode.com/pricing.html#lens-audit) and comes off Launch Setup or Launch Plus if you start it within 30 days.
 
 ### What does the monthly tracking cover?
 
@@ -94,7 +94,7 @@ Fifty per cent in advance to begin, fifty per cent on handover. Monthly Orbit pl
 
 ### When do I need a custom quote?
 
-When the job is bigger than our fixed plans: four or more locations, an online shop, several automations that work together, or about 50 hours of work and up. Custom work starts at $2,500 international (India: ₹40,000), and we quote it after the Lens Audit. The price depends on how many locations, pages or products and languages there are, the tools to connect, the state of your current website, and whether there is a rush deadline. One simple automation can be quoted without an audit.
+When the job is bigger than our fixed plans: four or more locations, an online shop, several automations that work together, or about 50 hours of work and up. We quote [custom work](https://artisankode.com/pricing.html#custom) after the Lens Audit. The price depends on how many locations, pages or products and languages there are, the tools to connect, the state of your current website, and whether there is a rush deadline. One simple automation can be quoted without an audit.
 
 ### Why 50% in advance?
 

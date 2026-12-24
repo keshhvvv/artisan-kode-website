@@ -22,7 +22,7 @@ Free. Within 24 hours.
 
 Forty questions across Google, ChatGPT, Gemini and Perplexity, compared with your rivals, and a 90-day plan in order. Skip this if the check already makes the answer obvious.
 
-Lens Audit, $499 international (India: ₹9,999). Taken off Launch Setup or Launch Plus started within 30 days. [Consulting](https://artisankode.com/consulting.html)
+Lens Audit. Its fee is taken off Launch Setup or Launch Plus started within 30 days. [Consulting](https://artisankode.com/consulting.html)
 
 -
 
@@ -30,7 +30,7 @@ Lens Audit, $499 international (India: ₹9,999). Taken off Launch Setup or Laun
 
 You get one page first: what we are building, what it costs, what we need from you and the handover date. Then we do the work, and you see it in progress.
 
-$349 international (India: ₹7,999), $899 international (India: ₹14,999) or $1,799 international (India: ₹24,999). Usually 7 to 10 working days once we have your details. [Build](https://artisankode.com/build.html)
+Usually 7 to 10 working days once we have your details. [Build](https://artisankode.com/build.html)
 
 -
 
@@ -38,7 +38,7 @@ $349 international (India: ₹7,999), $899 international (India: ₹14,999) or $
 
 We ask the same questions again every month, send you one page on what changed, and work on the next fix. Stop any month.
 
-From $99 international (India: ₹2,499) a month. [Platform](https://artisankode.com/platform.html)
+One page, every month. [Platform](https://artisankode.com/platform.html)
 
 ## What we need from you.
 

@@ -3,7 +3,7 @@
   "name": "com.artisankode/website",
   "version": "1.0.0",
   "title": "Artisan Kode",
-  "description": "Read-only: Artisan Kode plans, prices, contact details and pages.",
+  "description": "Read-only: what Artisan Kode builds, how it works, its plans, contact details and pages.",
   "websiteUrl": "https://artisankode.com/",
   "remotes": [
     {
