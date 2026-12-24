@@ -5,7 +5,7 @@
    ========================================================================== */
 
 main, .footer { position: relative; z-index: 1; }
-.footer { margin-top: 0; border-top: 0; background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.86) 18rem); }
+.footer { margin-top: 0; border-top: 0; background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.9) 6.5rem); }
 /* On a phone the footer is short, so the star fades out before the words begin. */
 @media (max-width: 600px) {
   .footer { background: #06050B; }
@@ -282,11 +282,14 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 
 /* --- The star again ------------------------------------------------------------------------------- */
 
-.finale { min-height: 120svh; display: grid; align-items: end; padding-bottom: clamp(4rem, 12svh, 9rem); }
+/* No taller than its words, so no empty screen comes before them. On a phone the
+   star has its own space above the words; on a wide screen it stands beside them. */
+.finale { display: grid; align-items: end; padding-block: 34svh clamp(4rem, 12svh, 9rem); }
+@media (min-aspect-ratio: 95/100) { .finale { padding-top: clamp(2rem, 6svh, 4rem); } }
 .finale .shell { display: grid; gap: clamp(1.5rem, 3vw, 3rem); justify-items: start; }
 .finale h2 { max-width: 6.4em; }
 @media (min-width: 1000px) {
-  .finale::before { content: ''; position: absolute; inset: auto 50% 0 0; height: 100svh; z-index: -1; background: linear-gradient(90deg, rgba(6, 5, 11, 0.85), rgba(6, 5, 11, 0)); }
+  .finale::before { content: ''; position: absolute; inset: 0 50% 0 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 5, 11, 0.9), rgba(6, 5, 11, 0.72) 55%, rgba(6, 5, 11, 0)); }
 }
 
 @media (max-width: 999px) {
@@ -299,7 +302,7 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
     content: ''; position: absolute; inset: 45% 0 0; z-index: -1;
     background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.82) 40%, rgba(6, 5, 11, 0.94));
   }
-  .finale::before { inset: auto 0 0; height: 60svh; }
+  .finale::before { inset: 30% 0 0; }
   .go { font-size: 1rem; }
 }
 

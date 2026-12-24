@@ -849,7 +849,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   }
 
   let stops = [];
-  let starSpots = []; // the scroll ranges where a star holds still; outside them it moves with the page
+  let starSpots = []; // from, to: where a star holds still on screen (outside them it moves with the page), and how many screens it may drift up
   let intro = null; // the lines above the first figure, which sit over it on a phone
   let wordsEnd = Infinity; // the scroll position where the dot words' screen lets go
   function measure() {
@@ -920,13 +920,17 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
       add(vow.top + vow.h - vh * 0.5, { z: Z.end + 21.5, m: 3, grow: 0, ...pose });
     }
     intro = slim ? box('#parts') : null;
-    starSpots = [vow && [vow.top, vow.top + vow.h - vh], end && [end.top, Infinity]].filter(Boolean);
+    starSpots = vow ? [[vow.top, vow.top + vow.h - vh, 0.5]] : [];
     if (end) {
       const d = slim ? 20 : 12.8, sx = slim ? 0 : 0.5, sy = slim ? 0.42 : 0.08;
-      add(end.top - vh * 0.6, { z: Z.end + d + 6, m: 3, grow: 0, sx, sy });
-      add(end.top - vh * 0.25, { z: Z.end + d + 5, m: 3, grow: 0.02, sx, sy });
-      add(end.top + end.h - vh, { z: Z.end + d, m: 3, grow: 1, sx, sy });
-      add(end.top + end.h - vh * 0.35, { z: Z.end + d - 1.5, m: 3, grow: 1, dim: 0.12, sx, sy: sy + 0.35 });
+      // The star belongs to a spot on the page: beside the words, or above them on a
+      // phone. It opens once the section before it has left the screen.
+      const spot = end.top + (slim ? vh * 0.18 : end.h / 2), rest = spot - vh * (1 - sy) / 2, open = Math.max(rest, end.top - vh * (slim ? 0.02 : 0.06));
+      starSpots.push([rest, rest, 1]);
+      add(open - vh * 0.6, { z: Z.end + d + 6, m: 3, grow: 0, sx, sy });
+      add(open - vh * 0.3, { z: Z.end + d + 5, m: 3, grow: 0.02, sx, sy });
+      add(open, { z: Z.end + d, m: 3, grow: 1, sx, sy });
+      add(open + vh * 0.55, { z: Z.end + d - 1.5, m: 3, grow: 1, dim: 0.12, sx, sy });
     }
     list.sort((p, q) => p.px - q.px);
     stops = list;
@@ -978,10 +982,10 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     star.position.z = now.z < -140 ? Z.end : Z.star;
     // How far, in screens, the page has carried the nearest star from its place.
     // It comes and goes with its own section, so it never crosses other text.
-    const ride = starSpots.map(([a, b]) => (px < a ? px - a : px > b ? px - b : 0) / window.innerHeight).reduce((p, q) => (Math.abs(q) < Math.abs(p) ? q : p), Infinity);
+    const ride = starSpots.map(([a, b, up]) => [(px < a ? px - a : px > b ? px - b : 0) / window.innerHeight, up]).reduce((p, q) => (Math.abs(q[0]) < Math.abs(p[0]) ? q : p), [Infinity, 0]);
     const near = (z, ahead = 30) => z < now.z + 3.5 && z > now.z - ahead;
-    star.visible = (near(star.position.z, 34) || Math.abs(now.z) < 9) && !(glints && now.z > -100) && (now.z > -140 || (ride > -0.6 && ride < 0.5));
-    star.position.y = now.z < -140 ? ride * 2 * Math.tan(camera.fov * Math.PI / 360) * (now.z - Z.end) : 0;
+    star.visible = (near(star.position.z, 34) || Math.abs(now.z) < 9) && !(glints && now.z > -100) && (now.z > -140 || (ride[0] > -0.7 && ride[0] < ride[1]));
+    star.position.y = now.z < -140 ? ride[0] * 2 * Math.tan(camera.fov * Math.PI / 360) * (now.z - Z.end) : 0;
     star.rotation.set(Math.sin(clock * 0.16) * 0.05, Math.sin(clock * 0.12) * 0.1, clock * 0.008);
     fibre.material.uniforms.uGrow.value = grow;
     board.uniforms.uGrow.value = grow;
