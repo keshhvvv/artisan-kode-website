@@ -141,15 +141,30 @@ function shapes(rnd) {
           put(x, cy + y, z, wear(x, y, z) || (rnd() > 0.3 ? 'snow' : 'frost'));
         }
       };
-      ball(3, 4.5, (x, y, z) => x === 0 && z >= 4 && (y === 0 || y === 2) && 'purple');
-      ball(10, 3.5, (x, y, z) => z >= 2 && y === 1 && Math.abs(x) === 1 && 'night');
-      put(0, 10, 4, 'peach'); put(0, 10, 5, 'peach');
-      for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) { const q = Math.hypot(x, z); if (q > 2.4 && q < 4.3) put(x, 7, z, rnd() > 0.35 ? 'magenta' : 'rose'); }
-      put(2, 6, 4, 'magenta'); put(2, 5, 5, 'rose'); put(2, 4, 5, 'magenta');
-      put(-5, 4, 0, 'purple'); put(-6, 5, 0, 'purple'); put(-6, 6, 0, 'purple'); put(-7, 7, 0, 'purple');
-      put(5, 4, 0, 'purple'); put(6, 5, 0, 'purple'); put(6, 6, 0, 'purple');
-      for (const x of [6, 7]) for (const y of [7, 8]) for (const z of [0, 1]) put(x, y, z, 'peach');
-      return { list, yaw: -0.38, pitch: 0.26, fill: 0.96 };
+      ball(3, 5.1, (x, y, z) => x === 0 && z >= 4 && (y === 0 || y === 2) && 'purple');
+      ball(11, 3.95, () => '');
+      for (const z of [4, 5, 6]) put(0, 9, z, 'peach');
+      for (let x = -5; x <= 5; x++) for (let z = -5; z <= 5; z++) { const q = Math.hypot(x, z); if (q > 2.6 && q < 4.8) put(x, 7, z, rnd() > 0.35 ? 'magenta' : 'rose'); }
+      put(2, 6, 5, 'magenta'); put(2, 5, 5, 'rose'); put(2, 4, 5, 'magenta');
+      put(-5, 5, 1, 'purple'); put(-6, 5, 1, 'purple');
+      put(5, 5, 2, 'purple'); put(6, 5, 2, 'purple');
+      for (const x of [5, 6]) for (const y of [6, 7]) for (const z of [2, 3]) put(x, y, z, 'peach');
+      // His eyes are drawn on the front of his head. look: where they turn, -1 to 1
+      // each way, and how far they are open.
+      const over = (g, on, t, look) => {
+        const open = ease(clamp((t - 0.8) / 0.2)) * (look.open ?? 1), box = (tone, x, y, w, h) => { g.fillStyle = `rgb(${TONES[tone].join()})`; g.fillRect(x - w / 2, y - h / 2, w, h); };
+        if (open < 0.03) return;
+        on(4.7);
+        for (const x of [-1.05, 2.05]) {
+          box('night', x, 11.9, 2.7, 3.2 * open + 0.25);
+          if (open < 0.25) continue;
+          box('ivory', x, 11.9, 2.25, 2.75 * open);
+          const px = x + look.x * 0.52, py = 11.9 + look.y * 0.68 * open;
+          box('night', px, py, 1.3, 1.45 * open);
+          box('ivory', px - 0.3, py + 0.35 * open, 0.4, 0.4 * open);
+        }
+      };
+      return { list, over, yaw: -0.3, pitch: 0.2, fill: 0.68 };
     },
 
     /* The glass over the answer: what you see under it is really there. */
@@ -179,7 +194,7 @@ function shapes(rnd) {
 /* --- Drawing --------------------------------------------------------------- */
 
 export function sculpture(canvas, name, sign) {
-  const rnd = seeded(name.length * 131 + 7), { list, yaw, pitch, roll = 0, fill, low = 0 } = shapes(rnd)[name](sign);
+  const rnd = seeded(name.length * 131 + 7), { list, yaw, pitch, roll = 0, fill, low = 0, over } = shapes(rnd)[name](sign);
   const g = canvas.getContext('2d');
   list.forEach((b) => { b.off = [(rnd() - 0.5) * 26, (rnd() - 0.5) * 22, (rnd() - 0.2) * 20]; });
   let W = 0, H = 0, ratio = 1;
@@ -208,7 +223,7 @@ export function sculpture(canvas, name, sign) {
     print = unit > 15 ? 4 : unit > 10 ? 3 : unit > 7 ? 2 : 1;
   }
 
-  function draw(t, sway = 0, nod = 0) {
+  function draw(t, sway = 0, nod = 0, look = { x: 0, y: 0 }) {
     const a = yaw + sway, p = pitch + nod, ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(p), sp = Math.sin(p);
     // Where one step along each axis lands on the canvas, and how near it comes.
     const X = [ca * unit, -sa * sp * unit, -sa * cp], Y = [0, -cp * unit, sp], Z = [sa * unit, ca * sp * unit, ca * cp];
@@ -251,6 +266,11 @@ export function sculpture(canvas, name, sign) {
       side(face(b.tone, 'front', print), c[0], c[1], X[0] * s, X[1] * s, -Y[0] * s, -Y[1] * s);
     }
     g.globalAlpha = 1;
+    // Anything drawn flat on the piece's front, in blocks, at the depth it asks for.
+    over?.(g, (z) => {
+      const e = -back[0] * X[0] - back[1] * Y[0] + (z - back[2]) * Z[0], f = -back[0] * X[1] - back[1] * Y[1] + (z - back[2]) * Z[1];
+      g.setTransform(cr * X[0] - sr * X[1], sr * X[0] + cr * X[1], cr * Y[0] - sr * Y[1], sr * Y[0] + cr * Y[1], base[0] * e + base[2] * f + base[4], base[1] * e + base[3] * f + base[5]);
+    }, t, look);
   }
   return { fit, draw };
 }

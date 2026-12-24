@@ -376,7 +376,8 @@ The star over the "i" in the large footer wordmark is `_src/js/star.js`: a small
 Snow, a snowman and light snowfall show in the footer until the date in
 `$SnowUntil` near the top of `build.ps1` (the last day they show, in the visitor's
 own time; set to 4 January 2027, so gone from the 5th). For next winter, set a new
-date and rebuild. The drawing is `_src/js/snow.js`; the snowman's shape is in
+date and rebuild. The snowman's eyes follow the mouse or a
+finger, and moving it makes the snow heavier. The drawing is `_src/js/snow.js`; the snowman's shape is in
 `_src/js/art.js`, with the five commitments of the About page (`data-art`).
 
 The 3D world is `_src/js/world.js`. It starts lighter on graphics chips built
