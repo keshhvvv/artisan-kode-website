@@ -47,6 +47,16 @@ People ask ChatGPT, Gemini and Google’s AI for a recommendation, and often rea
 
 [Read more about why it matters](https://artisankode.com/ai-presence.html)
 
+## Artisan Kode, in plain words.
+
+Who we are. A consultancy for business presence in the AI era, founded in 2026 and based in Gurugram, India.
+
+Who we work with. Shops, studios, restaurants, suppliers and clinics, anywhere in the world.
+
+How we work. By hand, one business at a time. We check what AI says, fix what it reads, and look again every month.
+
+What you keep. Everything. The website, the logins and the files are in your name from the first day.
+
 ## Three parts. One partner who stays.
 
 First we find out where you stand. Then we fix what needs fixing. Then we watch it with you, month after month. Start with the first part alone.

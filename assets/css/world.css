@@ -150,6 +150,20 @@ html:not(.wants-world) .read__say { grid-area: auto; max-width: 36rem; margin-bo
 
 .work .work__line { max-width: 16em; font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--peach); }
 
+/* Four plain facts about the business, open on the page */
+.plain { padding-block: clamp(3.5rem, 6vw, 6rem) var(--sp-md); }
+.plain__in { display: grid; gap: clamp(1.5rem, 3vw, 3rem) clamp(2rem, 5vw, 6rem); }
+.plain h2 { max-width: 6.2em; font-size: clamp(2.2rem, 1.2rem + 3.4vw, 4.75rem); line-height: 0.98; letter-spacing: -0.04em; }
+.plain__list { display: grid; }
+.plain__list p { padding-block: clamp(1rem, 1.7vw, 1.6rem); border-top: 1px solid var(--line); color: var(--mist); line-height: 1.55; }
+.plain__list p:last-child { border-bottom: 1px solid var(--line); }
+.plain__list strong { display: block; margin-bottom: 0.3rem; font-family: 'Jost', sans-serif; font-weight: 400; font-size: clamp(1.4rem, 1.15rem + 0.8vw, 2rem); line-height: 1.1; letter-spacing: -0.025em; color: var(--ivory); }
+@media (min-width: 900px) {
+  .plain__in { grid-template-columns: 5fr 7fr; align-items: start; }
+  .plain__list p { display: grid; grid-template-columns: 11.5rem 1fr; gap: 2rem; align-items: baseline; }
+  .plain__list strong { margin: 0; }
+}
+
 .parts { padding-block: var(--sp-xl) var(--sp-lg); }
 .parts .shell { display: grid; gap: var(--sp-lg); }
 .parts h2 { max-width: 8.4em; }
