@@ -583,7 +583,7 @@ function Get-SchemaJson {
             'worksFor' = [ordered]@{ '@id' = "$BASE/#organisation" }
             'alumniOf' = [ordered]@{ '@type' = 'CollegeOrUniversity'; 'name' = 'SRM University Sonepat' }
             'knowsAbout' = @('AI presence for businesses', 'AI search visibility', 'Search engine optimisation', 'Google Business Profile', 'Web development', 'Business process automation')
-            'sameAs'   = @('https://www.linkedin.com/in/keshhvvv/')
+            'sameAs'   = @('https://www.linkedin.com/in/keshhvvv/', 'https://www.crunchbase.com/person/keshav-tyagi-2fcf')
         }
         $page['dateCreated']  = $Meta['created']
         $page['dateModified'] = $Meta['updated']
