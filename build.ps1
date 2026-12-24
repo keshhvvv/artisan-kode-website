@@ -31,6 +31,11 @@ $src  = Join-Path $root '_src'
 # rebuild to move the site to another address.
 $BASE = 'https://artisankode.com'
 
+# Snow and a snowman in the footer: the last day they show, in the visitor's own
+# time (year-month-day). To bring them back next winter, set a new date and
+# rebuild. Empty: no snow.
+$SnowUntil = '2027-01-04'
+
 $SITE = @{
     Name        = 'Artisan Kode'
     ContactName = 'Keshav Tyagi'
@@ -749,6 +754,7 @@ function Build-Page {
         '{{css}}'          = $CSS
         '{{story}}'        = $(if ($slug -eq 'index') { "<link rel=`"modulepreload`" href=`"/assets/js/story.js?v=$VERSION`">`n" } else { '' })
         '{{version}}'      = $VERSION
+        '{{snow}}'         = $(if ($SnowUntil) { ' data-snow-until="' + $SnowUntil + '"' } else { '' })
         '{{world_files}}'  = $(if ($frag.Body -match 'data-hero|data-stop') { "['/assets/js/world.js?v=$VERSION', '/assets/vendor/three.js']" } else { '[]' })
         '{{base}}'         = $BASE
         '{{body_class}}'   = $bodyClass

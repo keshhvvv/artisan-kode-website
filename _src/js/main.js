@@ -621,6 +621,27 @@ function initStar() {
   watch.observe(mark);
 }
 
+/* --- Snow in the footer, until the date the page gives ------------------------ */
+
+function initSnow() {
+  const footer = $('.footer[data-snow-until]');
+  const mark = $('.footer__mark');
+  if (!footer || !mark || !('ResizeObserver' in window)) return;
+  const now = new Date(), two = (n) => String(n).padStart(2, '0');
+  const today = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`; // the visitor's own day
+  if (today > footer.dataset.snowUntil) return;
+  const watch = new IntersectionObserver(async ([entry]) => {
+    if (!entry.isIntersecting) return;
+    watch.disconnect();
+    try {
+      const [{ mountSnow }, { sculpture }] = await Promise.all([import(`./snow.js${V}`), import(`./art.js${V}`)]);
+      if (!mark.complete) await mark.decode();
+      mountSnow(footer, mark, { sculpture, moving: !reduced.matches });
+    } catch (_) { /* a footer without snow */ }
+  }, { rootMargin: '600px' });
+  watch.observe(footer);
+}
+
 /* --- The commitments, as pieces made of blocks -------------------------------- */
 
 function initArt() {
@@ -662,6 +683,7 @@ function boot() {
   initCurrency();
   initStar();
   initArt();
+  initSnow();
   initYear();
 }
 

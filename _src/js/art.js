@@ -24,6 +24,7 @@ function seeded(a) {
 const TONES = {
   night: [38, 18, 74], violet: [74, 30, 118], purple: [128, 42, 134], magenta: [196, 50, 142],
   rose: [226, 98, 150], peach: [248, 206, 170], ivory: [255, 246, 232],
+  snow: [240, 234, 250], frost: [214, 202, 234],
 };
 const SHADE = { front: 1, top: 1.22, side: 0.46 };
 const CELL = 48; // one face in the sheet, in pixels
@@ -35,8 +36,8 @@ function face(tone, side, n) {
   const c = document.createElement('canvas');
   c.width = c.height = CELL;
   const g = c.getContext('2d'), rgb = (m) => `rgb(${TONES[tone].map((v) => Math.round(Math.min(255, v * m))).join()})`;
-  const s = SHADE[side], rnd = seeded(tone.length * 97 + side.length), step = CELL / n, gap = 12 / n;
-  g.fillStyle = rgb(s * 0.3);
+  const s = SHADE[side], rnd = seeded(tone.length * 97 + side.length), step = CELL / n, gap = n > 1 ? 12 / n : 5, line = tone === 'snow' || tone === 'frost' ? 0.72 : 0.3; // snow has soft joints
+  g.fillStyle = rgb(s * line);
   g.fillRect(0, 0, CELL, CELL);
   for (let i = 0; i < n * n; i++) {
     g.fillStyle = rgb(s * (0.86 + rnd() * 0.24));
@@ -129,6 +130,28 @@ function shapes(rnd) {
       return { list, yaw: -0.66, pitch: 0.46, fill: 0.92 };
     },
 
+    /* For the footer in winter (snow.js): two balls of snow, a scarf, and one lit block in hand. */
+    snowman() {
+      const list = [], put = (x, y, z, tone, d = 1) => list.push({ x, y, z, d, tone, at: 0.05 + clamp(y / 17) * 0.4 + rnd() * 0.12 });
+      const ball = (cy, r, wear) => {
+        const n = Math.ceil(r);
+        for (let x = -n; x <= n; x++) for (let y = -n; y <= n; y++) for (let z = -n; z <= n; z++) {
+          const q = Math.hypot(x, y, z);
+          if (q > r || q < r - 1.6 || cy + y < 1) continue; // flat where he stands
+          put(x, cy + y, z, wear(x, y, z) || (rnd() > 0.3 ? 'snow' : 'frost'));
+        }
+      };
+      ball(3, 4.5, (x, y, z) => x === 0 && z >= 4 && (y === 0 || y === 2) && 'purple');
+      ball(10, 3.5, (x, y, z) => z >= 2 && y === 1 && Math.abs(x) === 1 && 'night');
+      put(0, 10, 4, 'peach'); put(0, 10, 5, 'peach');
+      for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) { const q = Math.hypot(x, z); if (q > 2.4 && q < 4.3) put(x, 7, z, rnd() > 0.35 ? 'magenta' : 'rose'); }
+      put(2, 6, 4, 'magenta'); put(2, 5, 5, 'rose'); put(2, 4, 5, 'magenta');
+      put(-5, 4, 0, 'purple'); put(-6, 5, 0, 'purple'); put(-6, 6, 0, 'purple'); put(-7, 7, 0, 'purple');
+      put(5, 4, 0, 'purple'); put(6, 5, 0, 'purple'); put(6, 6, 0, 'purple');
+      for (const x of [6, 7]) for (const y of [7, 8]) for (const z of [0, 1]) put(x, y, z, 'peach');
+      return { list, yaw: -0.38, pitch: 0.26, fill: 0.96 };
+    },
+
     /* The glass over the answer: what you see under it is really there. */
     proof() {
       const list = [], c = 8, tick = [[4, 8], [4, 7], [5, 7], [5, 6], [6, 6], [6, 5], [7, 5], [7, 6], [8, 6], [8, 7], [9, 7], [9, 8], [10, 8], [10, 9], [11, 9], [11, 10], [12, 10], [6, 7], [7, 7], [8, 8], [9, 9], [10, 10], [5, 8], [11, 11]];
@@ -155,7 +178,7 @@ function shapes(rnd) {
 
 /* --- Drawing --------------------------------------------------------------- */
 
-function sculpture(canvas, name, sign) {
+export function sculpture(canvas, name, sign) {
   const rnd = seeded(name.length * 131 + 7), { list, yaw, pitch, roll = 0, fill, low = 0 } = shapes(rnd)[name](sign);
   const g = canvas.getContext('2d');
   list.forEach((b) => { b.off = [(rnd() - 0.5) * 26, (rnd() - 0.5) * 22, (rnd() - 0.2) * 20]; });
@@ -182,7 +205,7 @@ function sculpture(canvas, name, sign) {
     W = r.width; H = r.height;
     canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
     unit = Math.min(W / (edge[1] - edge[0]), H / (edge[3] - edge[2])) * fill * ratio;
-    print = unit > 15 ? 4 : unit > 10 ? 3 : 2;
+    print = unit > 15 ? 4 : unit > 10 ? 3 : unit > 7 ? 2 : 1;
   }
 
   function draw(t, sway = 0, nod = 0) {

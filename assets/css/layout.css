@@ -391,6 +391,13 @@ body.is-locked { overflow: hidden; }
 .footer__star:active { cursor: grabbing; }
 .footer { overflow-x: clip; }
 
+/* Snow in the footer (snow.js): flakes behind the text, the bank under the letters. */
+.snow { position: absolute; left: 0; width: 100%; max-width: none; pointer-events: none; }
+.snow--fall { top: 0; height: 100%; image-rendering: pixelated; }
+.footer.has-snow > .shell { position: relative; z-index: 1; }
+.snow--bank { z-index: 2; }
+.has-snow .footer__bottom { border-top-color: transparent; }
+
 .footer__bottom {
   display: flex;
   flex-wrap: wrap;

@@ -373,6 +373,12 @@ The star over the "i" in the large footer wordmark is `_src/js/star.js`: a small
 2D canvas laid over the picture, no WebGL. If `wordmark.svg` ever changes, update
 `HEART` and the star's outline there, and `.footer__star` in `layout.css`.
 
+Snow, a snowman and light snowfall show in the footer until the date in
+`$SnowUntil` near the top of `build.ps1` (the last day they show, in the visitor's
+own time; set to 4 January 2027, so gone from the 5th). For next winter, set a new
+date and rebuild. The drawing is `_src/js/snow.js`; the snowman's shape is in
+`_src/js/art.js`, with the five commitments of the About page (`data-art`).
+
 The 3D world is `_src/js/world.js`. It starts lighter on graphics chips built
 into the processor, and gives up detail a step at a time if a device still
 cannot keep up. Add `?world=full`, `?world=lite` or `?world=none` to any address
