@@ -35,7 +35,8 @@ $SITE = @{
     Name        = 'Artisan Kode'
     ContactName = 'Keshav Tyagi'
     ContactRole = 'Founder'
-    FounderPhoto = '/assets/img/keshav-tyagi.webp'   # upright 4:5, 960 px wide, with a 560 px copy named -m.webp. Empty: no photo, no frame
+    FounderPhoto = '/assets/img/keshav-tyagi-founder.webp'   # with a 640 px wide copy named -m.webp. Empty: no photo, no frame
+    FounderPhotoSize = @(1200, 1200)   # its width and height
     Street      = 'Sector 54'
     City        = 'Gurugram'
     Region      = 'Haryana'
@@ -588,7 +589,7 @@ function Get-SchemaJson {
         $page['dateModified'] = $Meta['updated']
         if ($SITE.FounderPhoto) {
             $photo = "$BASE$($SITE.FounderPhoto)"
-            $person['image'] = [ordered]@{ '@type' = 'ImageObject'; '@id' = "$pageUrl#photo"; 'url' = $photo; 'contentUrl' = $photo; 'width' = 960; 'height' = 1200; 'caption' = "$($SITE.ContactName), founder of $($SITE.Name), $($SITE.City)" }
+            $person['image'] = [ordered]@{ '@type' = 'ImageObject'; '@id' = "$pageUrl#photo"; 'url' = $photo; 'contentUrl' = $photo; 'width' = $SITE.FounderPhotoSize[0]; 'height' = $SITE.FounderPhotoSize[1]; 'caption' = "$($SITE.ContactName), founder of $($SITE.Name), $($SITE.City)" }
             $page['primaryImageOfPage'] = [ordered]@{ '@id' = "$pageUrl#photo" }
         }
         [void]$graph.Add($person)
@@ -758,6 +759,8 @@ function Build-Page {
         '{{year}}'         = (Get-Date).Year.ToString()
         '{{email}}'        = $SITE.Email
         '{{founder_photo}}' = $SITE.FounderPhoto
+        '{{founder_photo_w}}' = $SITE.FounderPhotoSize[0]
+        '{{founder_photo_h}}' = $SITE.FounderPhotoSize[1]
         '{{founder_photo_m}}' = $SITE.FounderPhoto.Replace('.webp', '-m.webp')
         '{{contact_name}}' = $SITE.ContactName
         '{{contact_role}}' = $SITE.ContactRole

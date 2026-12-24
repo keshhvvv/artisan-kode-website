@@ -263,13 +263,13 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 .founder__foot { display: grid; gap: var(--sp-md); }
 .founder__text { display: grid; gap: 1rem; max-width: 58ch; color: var(--mist); }
 .photo { position: relative; overflow: hidden; }
-.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 /* The edge catches a little light and the foot sinks into the page; the face is left alone */
 .photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(6, 5, 11, 0) 68%, rgba(6, 5, 11, 0.62)); box-shadow: inset 0 0 0 1px rgba(239, 230, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
-.founder__photo { aspect-ratio: 4 / 5; width: min(100%, 26rem); border-radius: clamp(1.25rem, 2.6vw, 2.5rem); box-shadow: 0 0 9rem -1rem rgba(190, 60, 140, 0.42); }
+.founder__photo { aspect-ratio: 1; width: min(100%, 34rem); border-radius: clamp(1.25rem, 2.6vw, 2.5rem); box-shadow: 0 0 9rem -1rem rgba(190, 60, 140, 0.42); }
 @media (min-width: 900px) {
   .founder .opening__inner:has(.founder__photo) { grid-template-columns: 7fr 5fr; grid-template-rows: 1fr auto; column-gap: clamp(2rem, 5vw, 6rem); }
-  .founder__photo { grid-column: 2; grid-row: 1 / span 2; justify-self: end; align-self: end; width: min(100%, calc((100svh - var(--nav-h) - 8rem) * 0.8)); }
+  .founder__photo { grid-column: 2; grid-row: 1 / span 2; justify-self: end; align-self: end; width: min(100%, calc((100svh - var(--nav-h) - 8rem))); }
   .founder__photo ~ div:first-of-type { align-self: end; }
   .founder__photo ~ div { grid-column: 1; }
 }
