@@ -32,6 +32,8 @@ Being found brings enquiries. We link up the replies, follow-ups, reminders and 
 
 [What we automate](https://artisankode.com/ai-automations.html)
 
+Is your business in Gurgaon? Read about [AI visibility in Gurugram](https://artisankode.com/ai-visibility-gurugram.html).
+
 ## Three sizes.
 
 Fixed prices, half to start and half at handover. Had an audit in the last 30 days? Its fee comes off Launch Setup or Launch Plus.

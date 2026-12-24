@@ -462,6 +462,11 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 .art__open:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .art__open:focus-visible { outline: none; }
 .art__open:focus-visible::after { outline: 2px solid var(--peach); outline-offset: 4px; }
+.arts--three { padding: 0; list-style: none; }
+.section:has(.arts--three) { padding-bottom: 0; }
+.arts--three .art:nth-child(n) { grid-column: span 2; }
+.arts--three .art:nth-child(n) .art__piece { height: clamp(15rem, 23vw, 25rem); }
+.arts--three .art p { max-width: 24em; margin-top: 0; font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3rem); line-height: 1.45; color: var(--ivory); }
 html:not(.js) .shell:has(.arts) ~ .pop { display: block; position: static; opacity: 1; }
 @media (max-width: 700px) {
   .art, .art:nth-child(n + 3) { grid-column: span 3; }
@@ -470,7 +475,13 @@ html:not(.js) .shell:has(.arts) ~ .pop { display: block; position: static; opaci
   .art:nth-child(n + 2) .art__piece { height: 10.5rem; margin-bottom: 0.6rem; }
   .art:nth-child(n + 2) h3 { font-size: 1.25rem; }
   .art:nth-child(n + 2) p { font-size: 0.9375rem; line-height: 1.45; }
+  .arts--three { gap: 1.75rem; }
+  .arts--three .art:nth-child(n) { grid-column: 1 / -1; }
+  .arts--three .art:nth-child(n) .art__piece { height: 13.5rem; margin-bottom: 0.4rem; }
 }
+.also { margin-top: clamp(1.5rem, 2.4vw, 2.25rem); color: var(--mist); }
+.also a, .answers p a, .lead__link { color: var(--peach); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.also a:hover, .answers p a:hover, .lead__link:hover { color: var(--ivory); }
 
 /* A breath of colour in the sky behind it, along the band of stars */
 .arrive__pin::after {

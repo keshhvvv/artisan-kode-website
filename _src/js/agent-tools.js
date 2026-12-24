@@ -13,7 +13,7 @@
   if (!homes.length) return;
 
   const PAGES = ['index', 'consulting', 'build', 'platform', 'how-it-works', 'pricing', 'ai-presence-check',
-    'ai-presence', 'web-development', 'ai-search-optimisation', 'ai-automations', 'faq', 'contact', 'about',
+    'ai-presence', 'web-development', 'ai-search-optimisation', 'ai-automations', 'ai-visibility-gurugram', 'faq', 'contact', 'about',
     'keshav-tyagi', 'articles', 'artisan-code-or-artisan-kode', 'privacy', 'terms'];
   const root = new URL('../../', document.currentScript.src);
 

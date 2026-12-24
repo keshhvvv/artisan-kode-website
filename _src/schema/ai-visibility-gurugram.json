@@ -1,0 +1,28 @@
+[
+  {
+    "@type": "Service",
+    "@id": "{{base}}/ai-visibility-gurugram.html#service",
+    "name": "AI visibility in Gurugram",
+    "serviceType": "AI visibility consulting",
+    "url": "{{base}}/ai-visibility-gurugram.html",
+    "description": "Helping Gurugram businesses get found and described correctly in ChatGPT, Gemini and Google’s AI answers.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Gurugram",
+        "alternateName": "Gurgaon"
+      },
+      {
+        "@type": "City",
+        "name": "Delhi"
+      },
+      {
+        "@type": "City",
+        "name": "Noida"
+      }
+    ]
+  }
+]

@@ -97,6 +97,8 @@ What our guarantee covers is set out in section 8 of the
 - [Free AI presence check](https://artisankode.com/ai-presence-check.html): what you get, and how to book.
 - [Websites](https://artisankode.com/web-development.html): how we build sites.
 - [AI presence](https://artisankode.com/ai-presence.html): Google profile and listings.
+- [AI visibility in Gurugram](https://artisankode.com/ai-visibility-gurugram.html): the same work for
+  businesses in Gurugram (Gurgaon), Delhi and Noida.
 - [SEO and AI search](https://artisankode.com/ai-search-optimisation.html): being readable.
 - [Automations](https://artisankode.com/ai-automations.html): repetitive work, handed over.
 - [FAQ](https://artisankode.com/faq.html): questions and full answers.

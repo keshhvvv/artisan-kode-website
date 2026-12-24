@@ -19,6 +19,8 @@ AI presence is how your business appears when somebody asks Google or an AI assi
 
 An assistant can only describe a business from what it can find and read. When your details are complete and agree everywhere, it has the right facts to work with. When they are missing or contradict each other, a customer may hear the wrong hours, an old number, or only about your rivals.
 
+Is your business in Gurgaon? Read about [AI visibility in Gurugram](https://artisankode.com/ai-visibility-gurugram.html).
+
 ## Why assistants cannot describe most small businesses.
 
 It is rarely one big failure. It is four small ones, and they compound.

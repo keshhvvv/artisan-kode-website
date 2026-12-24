@@ -130,6 +130,62 @@ function shapes(rnd) {
       return { list, yaw: -0.66, pitch: 0.46, fill: 0.92 };
     },
 
+    /* A page in its window. The lines of text light up as they are read. */
+    site() {
+      const list = [], text = new Map();
+      const line = (y, a, b, n, tone) => { for (let x = a; x <= b; x++) text.set(`${x},${y}`, [n, tone]); };
+      line(11, 2, 11, 0, 'ivory'); line(10, 2, 11, 0, 'ivory'); line(7, 2, 9, 1, 'peach'); line(5, 2, 10, 2, 'peach'); line(3, 2, 6, 3, 'peach');
+      for (let x = 13; x <= 17; x++) for (let y = 3; y <= 7; y++) text.set(`${x},${y}`, [4, 'rose']);
+      for (let x = 0; x < 20; x++) for (let y = 0; y < 16; y++) {
+        if ((x === 0 || x === 19) && (y === 0 || y === 15)) continue;
+        const bar = y > 12, rim = x === 0 || x === 19 || y === 0, light = y === 14 && (x === 2 || x === 4 || x === 6), at = rnd() * 0.45, lit = text.get(`${x},${y}`);
+        const d = bar || rim ? 2.4 + rnd() * 0.4 : 1.3 + rnd() * 0.35;
+        list.push({ x, y, z: 0, d: light ? 3.1 : d, tone: light ? 'ivory' : bar ? (rnd() > 0.4 ? 'magenta' : 'rose') : rim ? pick((x + y) / 34) : (rnd() > 0.35 ? 'night' : 'violet'), at });
+        if (lit) list.push({ x, y, z: d, d: 1.2, tone: lit[1], at: 0, grow: (t) => out(clamp((t - 0.5 - lit[0] * 0.07 - x / 20 * 0.07) / 0.1)) });
+      }
+      return { list, yaw: -0.46, pitch: 0.3, fill: 0.88 };
+    },
+
+    /* The pin on the map, with a star at its heart. It drops into place. */
+    pin() {
+      const list = [], star = new Set();
+      read(['...#...', '..###..', '#######', '.#####.', '..###..', '.##.##.', '.#...#.'], (i, j) => star.add(`${i + 5},${j + 10}`));
+      const drop = (t) => ({ y: 5 * (1 - out(clamp((t - 0.5) / 0.22))) });
+      for (let x = 0; x <= 16; x++) for (let y = 1; y <= 21; y++) {
+        const r = Math.hypot(x - 8, y - 13), inside = y >= 11 ? r <= 7.6 : Math.abs(x - 8) <= (y - 0.4) * 0.68;
+        if (!inside) continue;
+        const lit = star.has(`${x},${y}`);
+        list.push({ x, y, z: 0, d: lit ? 3.9 : 2.6 + rnd() * 0.6, tone: lit ? 'ivory' : pick(y / 21), at: rnd() * 0.4, move: drop });
+      }
+      // The ground it stands on: a small square of streets.
+      for (let x = -3; x <= 19; x++) for (let z = -6; z <= 8; z++) {
+        const road = x === 3 || x === 13 || z === 5 || z === -3;
+        list.push({ x, y: -1, z, d: 1, tone: road ? 'peach' : (rnd() > 0.45 ? 'night' : 'violet'), at: rnd() * 0.3 });
+      }
+      return { list, yaw: -0.5, pitch: 0.42, fill: 0.92 };
+    },
+
+    /* A customer's question, and the page's answer coming out beside it. */
+    ask() {
+      const list = [], mark = new Set(), lines = new Set();
+      read(['.####.', '##..##', '....##', '...##.', '..##..', '......', '..##..'], (i, j) => mark.add(`${i + 3},${j + 13}`));
+      for (let x = 11; x <= 20; x++) lines.add(`${x},7`);
+      for (let x = 11; x <= 18; x++) lines.add(`${x},5`);
+      for (let x = 11; x <= 15; x++) lines.add(`${x},3`);
+      const bubble = (x0, y0, w, h, z, tail, body, on, tone, begin) => {
+        const put = (x, y) => {
+          const d = 1.7 + rnd() * 0.5, come = begin === 0 ? null : ((t) => { const k = 1 - out(clamp((t - begin) / 0.22)); return { x: 7 * k, y: -3 * k }; });
+          list.push({ x, y, z, d, tone: body(x, y), at: rnd() * 0.35, move: come });
+          if (on.has(`${x},${y}`)) list.push({ x, y, z: z + d, d: 1.2, tone, at: 0, move: come, grow: (t) => out(clamp((t - (begin ? begin + 0.2 + (7 - y) * 0.035 : 0.36) - (x - x0) / w * 0.06) / 0.1)) });
+        };
+        for (let x = x0; x < x0 + w; x++) for (let y = y0; y < y0 + h; y++) if (Math.min(x - x0, x0 + w - 1 - x) + Math.min(y - y0, y0 + h - 1 - y) >= 1) put(x, y);
+        tail.forEach(([x, y]) => put(x, y));
+      };
+      bubble(0, 11, 12, 11, 0, [[2, 10], [3, 10], [4, 10], [2, 9], [3, 9], [2, 8]], (x, y) => pick((x + y) / 34), mark, 'ivory', 0);
+      bubble(8, 1, 15, 9, 3, [[20, 0], [19, 0], [18, 0], [20, -1], [19, -1], [20, -2]], () => (rnd() > 0.4 ? 'rose' : 'magenta'), lines, 'ivory', 0.5);
+      return { list, yaw: -0.42, pitch: 0.3, fill: 0.92 };
+    },
+
     /* For the footer in winter (snow.js): two balls of snow, a scarf, and one lit block in hand. */
     snowman() {
       const list = [], put = (x, y, z, tone, d = 1) => list.push({ x, y, z, d, tone, at: 0.05 + clamp(y / 17) * 0.4 + rnd() * 0.12 });
