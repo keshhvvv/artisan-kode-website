@@ -229,6 +229,10 @@ in a browser, for changed pages only. 200 or 202 means received. Google does not
 The dates in `sitemap.xml` move only when a page's own words change; they are
 remembered in `_src/lastmod.json`.
 
+From a shell, the same works with
+`curl "https://api.indexnow.org/indexnow?url=<page address>&key=<the key above>"`.
+200 or 202 means it was taken.
+
 ### 4. Facts to confirm
 
 These were written as drafts and need a yes from the business: 7-10 working
