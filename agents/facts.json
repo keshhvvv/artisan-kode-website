@@ -9,94 +9,67 @@
     "misspelling": "Sometimes misspelled as Artisan Code.",
     "spelling": "Artisan Kode is spelled Kode, with a K."
   },
+  "what_we_build": "Websites with the facts in plain text, Google Business Profiles, matching listings, structured data, pages that answer customers' questions, and automations for enquiries and follow-ups.",
+  "how_it_works": [
+    "Check: ask ChatGPT and Gemini what the customers would ask, and send the answers, free.",
+    "Audit: more questions on Google, ChatGPT, Gemini and Perplexity, compared with rivals, and a written 90-day plan.",
+    "Build: fix the website, the profile and the listings, by hand, in the client's name.",
+    "Track: ask ChatGPT and Gemini again every month, report what changed and work on the next fix."
+  ],
+  "why_it_matters": "People ask AI assistants for a recommendation and often read the answer before they open a website. An assistant can only describe a business from what it can find and read, so missing, old or contradictory details can leave a business out or get it wrong.",
   "plans": [
     {
       "name": "Lens Snapshot",
       "includes": "Three questions a customer would really ask, put to ChatGPT and Gemini, with screenshots of the answers and a short note.",
-      "url": "https://artisankode.com/ai-presence-check.html",
-      "price": {
-        "india": "Free",
-        "outside_india": "Free"
-      }
+      "url": "https://artisankode.com/ai-presence-check.html"
     },
     {
       "name": "Lens Audit",
       "includes": "Forty customer questions on Google, ChatGPT, Gemini and Perplexity, compared with rivals, with the sites the answers draw on, wrong facts traced to their source and a written 90-day plan. The fee comes off Launch Setup or Launch Plus started within 30 days.",
-      "url": "https://artisankode.com/pricing.html#lens-audit",
-      "price": {
-        "india": "₹9,999",
-        "outside_india": "$499"
-      }
+      "url": "https://artisankode.com/pricing.html#lens-audit"
     },
     {
       "name": "Launch Basics",
       "includes": "Google Business Profile claimed, verified and completed, with the right categories, services, hours and areas.",
-      "url": "https://artisankode.com/pricing.html#launch-basics",
-      "price": {
-        "india": "₹7,999",
-        "outside_india": "$349"
-      }
+      "url": "https://artisankode.com/pricing.html#launch-basics"
     },
     {
       "name": "Launch Setup",
       "includes": "Google profile, a way to ask for reviews, consistent listings, a one-page website AI can read or the same work on an existing site, structured data, and a recheck after 30 days.",
-      "url": "https://artisankode.com/pricing.html#launch-setup",
-      "price": {
-        "india": "₹14,999",
-        "outside_india": "$899"
-      }
+      "url": "https://artisankode.com/pricing.html#launch-setup"
     },
     {
       "name": "Launch Plus",
       "includes": "Everything in Launch Setup with a website of up to five pages, more listings, an enquiry form and a WhatsApp button.",
-      "url": "https://artisankode.com/pricing.html#launch-plus",
-      "price": {
-        "india": "₹24,999",
-        "outside_india": "$1,799"
-      }
+      "url": "https://artisankode.com/pricing.html#launch-plus"
     },
     {
       "name": "Orbit Watch",
       "includes": "Monthly report on how a business shows up in ChatGPT and Gemini answers: 15 questions, 3 rivals. No fixes included.",
-      "url": "https://artisankode.com/pricing.html#orbit-watch",
-      "price": {
-        "india": "₹2,499 a month",
-        "outside_india": "$99 a month"
-      }
+      "url": "https://artisankode.com/pricing.html#orbit-watch"
     },
     {
       "name": "Orbit Partner",
       "includes": "Weekly tracking of 25 questions on ChatGPT and Gemini against 5 rivals, a monthly report and call, and four fixes a month.",
-      "url": "https://artisankode.com/pricing.html#orbit-partner",
-      "price": {
-        "india": "₹4,999 a month",
-        "outside_india": "$349 a month"
-      }
+      "url": "https://artisankode.com/pricing.html#orbit-partner"
     },
     {
       "name": "Orbit Growth",
       "includes": "Everything in Orbit Partner for up to two locations: 50 questions, two new website pages a month, ongoing listings work and a WhatsApp enquiry assistant.",
-      "url": "https://artisankode.com/pricing.html#orbit-growth",
-      "price": {
-        "india": "₹9,999 a month",
-        "outside_india": "$699 a month"
-      }
+      "url": "https://artisankode.com/pricing.html#orbit-growth"
     },
     {
       "name": "Custom work",
       "includes": "For four or more locations, an online shop, several automations that work together, or about 50 hours of work and up. A starting price; quoted in writing after the Lens Audit.",
-      "url": "https://artisankode.com/pricing.html#custom",
-      "price": {
-        "india": "From ₹40,000",
-        "outside_india": "From $2,500"
-      }
+      "url": "https://artisankode.com/pricing.html#custom"
     }
   ],
+  "prices": "Current prices: https://artisankode.com/pricing.html",
   "terms": "Prices are before tax. Audits and builds: 50% in advance, 50% on handover. Monthly plans can be stopped at any time. Domain and hosting fees are paid by the client directly, in their own name.",
   "commitment": "Everything in the agreed scope is done properly, and anything Artisan Kode got wrong is fixed at no cost. What the guarantee covers: section 8 of https://artisankode.com/terms.html",
   "contact": {
     "business": "Artisan Kode",
-    "contact_person": "Keshav Tyagi",
+    "contact_person": "Keshav Tyagi, Founder",
     "phone": "+91 99589 83325",
     "hours": "Open 24/7 for queries",
     "based_in": "Sector 54, Gurugram, Haryana, India",
@@ -144,19 +117,19 @@
       "id": "pricing",
       "url": "https://artisankode.com/pricing.html",
       "markdown": "https://artisankode.com/md/pricing.md",
-      "about": "Every Artisan Kode plan and its price: a free Snapshot, the Lens Audit, Launch builds in three sizes and Orbit monthly tracking."
+      "about": "What each Artisan Kode plan includes: a free Snapshot, the Lens Audit, Launch builds in three sizes and Orbit monthly tracking."
     },
     {
       "id": "how-it-works",
       "url": "https://artisankode.com/how-it-works.html",
       "markdown": "https://artisankode.com/md/how-it-works.md",
-      "about": "How Artisan Kode works with your business, from a free AI presence check to an audit, a build and a monthly report. What happens, how long, what it costs."
+      "about": "How Artisan Kode works with your business, from a free AI presence check to an audit, a build and a monthly report. What happens, how long it takes and what you get."
     },
     {
       "id": "ai-presence",
       "url": "https://artisankode.com/ai-presence.html",
       "markdown": "https://artisankode.com/md/ai-presence.md",
-      "about": "Get your business found on Google and described correctly by AI assistants: profile, listings, structured data and clear pages."
+      "about": "AI presence for businesses: what we build, how it works and why it matters, so Google and AI assistants can find and describe you correctly."
     },
     {
       "id": "web-development",
@@ -198,7 +171,19 @@
       "id": "about",
       "url": "https://artisankode.com/about.html",
       "markdown": "https://artisankode.com/md/about.md",
-      "about": "Artisan Kode is a consultancy that helps businesses build their presence in the AI era. Based in Gurugram, India, working worldwide. Meet Keshav Tyagi."
+      "about": "Artisan Kode is a consultancy that helps businesses build their presence in the AI era. Based in Gurugram, India, working worldwide. Founded by Keshav Tyagi."
+    },
+    {
+      "id": "keshav-tyagi",
+      "url": "https://artisankode.com/keshav-tyagi.html",
+      "markdown": "https://artisankode.com/md/keshav-tyagi.md",
+      "about": "Keshav Tyagi is the founder of Artisan Kode, a consultancy in Gurugram, India, that helps businesses build their presence in the AI era."
+    },
+    {
+      "id": "artisan-code-or-artisan-kode",
+      "url": "https://artisankode.com/artisan-code-or-artisan-kode.html",
+      "markdown": "https://artisankode.com/md/artisan-code-or-artisan-kode.md",
+      "about": "Looking for Artisan Code? It can mean a Laravel tool, a careful way of writing software, or Artisan Kode, the AI presence consultancy in Gurugram."
     },
     {
       "id": "privacy",

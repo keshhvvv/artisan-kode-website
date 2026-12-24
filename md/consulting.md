@@ -2,7 +2,7 @@
 
 An AI visibility audit shows what Google, ChatGPT, Gemini and Perplexity say when your customers ask. We look, compare you with your rivals, and write down what to fix first, before anyone builds anything.
 
-Lens Audit, $499 international (India: ₹9,999) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
+What the Lens Audit covers [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ## Two ways to look.
 
@@ -11,7 +11,7 @@ Start with the free one. It tells you whether the full audit is worth your money
 What the free Snapshot and the paid audit include
 | | Lens Snapshot | Lens Audit |
 | --- | --- | --- |
-| Price | Free | $499 international (India: ₹9,999), taken off Launch Setup or Launch Plus started within 30 days |
+| Price | Free | [See pricing](https://artisankode.com/pricing.html#lens-audit). Taken off Launch Setup or Launch Plus started within 30 days |
 | Customer questions we ask | 3 | 40 |
 | Where we ask them | ChatGPT and Gemini | Google, ChatGPT, Gemini and Perplexity |
 | Your rivals | Whoever the answers name | Compared with you, question by question |

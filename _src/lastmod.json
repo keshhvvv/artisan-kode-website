@@ -5,19 +5,19 @@
   },
   "about": {
     "date": "2026-12-24",
-    "mark": "0ccce665fecb31b5"
+    "mark": "54d9329a7bd7f385"
   },
   "ai-automations": {
-    "date": "2026-12-23",
-    "mark": "b4006a78a45fc796"
+    "date": "2026-12-24",
+    "mark": "c01aa4f8a37fc926"
   },
   "ai-presence-check": {
-    "date": "2026-12-23",
-    "mark": "36643ab3e521f53a"
+    "date": "2026-12-24",
+    "mark": "c44737ca40b0f66e"
   },
   "ai-presence": {
     "date": "2026-12-24",
-    "mark": "d3ab1a166a56d172"
+    "mark": "2abd5a4e91128bdc"
   },
   "ai-search-optimisation": {
     "date": "2026-12-24",
@@ -25,23 +25,27 @@
   },
   "articles": {
     "date": "2026-12-24",
-    "mark": "1ac4da7174cb223b"
+    "mark": "e807326b51724a74"
+  },
+  "artisan-code-or-artisan-kode": {
+    "date": "2026-12-24",
+    "mark": "e3297d32a95edc9e"
   },
   "build": {
-    "date": "2026-12-23",
-    "mark": "ff9e8f6170476397"
+    "date": "2026-12-24",
+    "mark": "a3371aba86df58af"
   },
   "consulting": {
-    "date": "2026-12-23",
-    "mark": "4e98ff58e98d5dcb"
+    "date": "2026-12-24",
+    "mark": "bf4bbb456fb3142f"
   },
   "contact": {
-    "date": "2026-12-23",
-    "mark": "dd32e2ed4ae22b27"
+    "date": "2026-12-24",
+    "mark": "0d975586d5bfdb71"
   },
   "faq": {
     "date": "2026-12-24",
-    "mark": "cc7f4fc496f26cd0"
+    "mark": "a282245df5f197da"
   },
   "gurugram": {
     "date": "2026-12-23",
@@ -49,11 +53,15 @@
   },
   "how-it-works": {
     "date": "2026-12-24",
-    "mark": "f37fe7eee3ab90f3"
+    "mark": "7c37a73fdec0a620"
   },
   "index": {
     "date": "2026-12-24",
-    "mark": "3af89b9b2eb21b7e"
+    "mark": "fdab6c1a9e10381d"
+  },
+  "keshav-tyagi": {
+    "date": "2026-12-24",
+    "mark": "c5432d7a7835b000"
   },
   "noida": {
     "date": "2026-12-23",
@@ -61,11 +69,11 @@
   },
   "platform": {
     "date": "2026-12-24",
-    "mark": "c628a22336dfde2d"
+    "mark": "9cd0e5526ec289ed"
   },
   "pricing": {
     "date": "2026-12-24",
-    "mark": "15875154e0cd6437"
+    "mark": "b510b5baa529d627"
   },
   "privacy": {
     "date": "2026-12-23",
@@ -80,8 +88,8 @@
     "mark": "962190584ce17848"
   },
   "web-development": {
-    "date": "2026-12-23",
-    "mark": "c43256da68a7ef96"
+    "date": "2026-12-24",
+    "mark": "817c81688128375c"
   },
   "chatgpt-wrong-information-about-my-business": {
     "date": "2026-12-24",

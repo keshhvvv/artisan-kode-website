@@ -8,6 +8,7 @@ A straight answer within 24 hours, including when the answer is that we are not 
 
 Contact
 [Keshav Tyagi](https://artisankode.com/about.html#keshav)
+Founder
 
 Based in
 Sector 54, Gurugram

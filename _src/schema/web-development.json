@@ -21,31 +21,7 @@
         "name": "{{name:launch-plus}}",
         "description": "Everything in {{name:launch-setup}} with a website of up to five pages, more listings, an enquiry form and a WhatsApp button.",
         "url": "{{base}}/pricing.html#launch-plus",
-        "availability": "https://schema.org/InStock",
-        "priceSpecification": [
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{amount:launch-plus}}",
-            "priceCurrency": "INR",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Country",
-              "name": "India"
-            },
-            "name": "India price"
-          },
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{usd:launch-plus}}",
-            "priceCurrency": "USD",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Place",
-              "name": "Everywhere outside India"
-            },
-            "name": "International price"
-          }
-        ]
+        "availability": "https://schema.org/InStock"
       }
     ]
   }

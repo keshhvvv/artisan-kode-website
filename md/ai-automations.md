@@ -6,7 +6,7 @@ See what we automate [Describe your situation](https://artisankode.com/contact.h
 
 ## Things we are usually asked for.
 
-One simple automation is quoted after a conversation. Several that work together are [custom work](https://artisankode.com/pricing.html#custom), from $2,500 international (India: ₹40,000), quoted after the Lens Audit.
+One simple automation is quoted after a conversation. Several that work together are [custom work](https://artisankode.com/pricing.html#custom), quoted after the Lens Audit.
 
 ### Nothing goes unanswered
 

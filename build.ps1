@@ -34,7 +34,8 @@ $BASE = 'https://artisankode.com'
 $SITE = @{
     Name        = 'Artisan Kode'
     ContactName = 'Keshav Tyagi'
-    ContactRole = ''              # e.g. 'Founder', once confirmed; left out of the site until then
+    ContactRole = 'Founder'
+    FounderPhoto = ''             # e.g. '/assets/img/keshav.webp', upright 4:5. Empty: the page shows no photo and no frame
     Street      = 'Sector 54'
     City        = 'Gurugram'
     Region      = 'Haryana'
@@ -144,6 +145,8 @@ $SITEMAP = [ordered]@{
     'articles'               = @('weekly',  '0.7')
     'contact'                = @('yearly',  '0.7')
     'about'                  = @('yearly',  '0.6')
+    'keshav-tyagi'           = @('yearly',  '0.6')
+    'artisan-code-or-artisan-kode' = @('yearly', '0.5')
     'privacy'                = @('yearly',  '0.2')
     'terms'                  = @('yearly',  '0.2')
 }
@@ -182,13 +185,15 @@ function Format-Price {
     <# Both prices of a plan. On a page each sits in its own <data>, and the page
        shows the one for the visitor (see [data-currency] in components.css).
        Without JavaScript, and in plain text, both are read, each labelled:
-       $499 international (India: ₹9,999). #>
+       $499 international (India: ₹9,999).
+       data-nosnippet: visitors see the amount, Google leaves it out of its
+       snippets and AI answers. #>
     param($Plan, [switch]$Html)
     if ($Plan.Amount -eq 0) { return 'Free' }
     $inr = Format-Inr $Plan.Amount
     $usd = Format-Usd $Plan.Usd
     if (-not $Html) { return "$usd international (India: $inr)" }
-    return '<data class="cur cur--usd" value="{0}">{1}</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="{2}">{3}</data><small class="cur-both">)</small>' -f $Plan.Usd, $usd, $Plan.Amount, $inr
+    return '<span data-nosnippet><data class="cur cur--usd" value="{0}">{1}</data><small class="cur-both"> international (India: </small><data class="cur cur--inr" value="{2}">{3}</data><small class="cur-both">)</small></span>' -f $Plan.Usd, $usd, $Plan.Amount, $inr
 }
 
 function Expand-PlanTokens {
@@ -227,7 +232,7 @@ function Expand-Contact {
          <!-- form --> and <!-- no-form -->         the same, for FormsOn
        and fills in {{phone}} and {{phone_link}}. #>
     param([string]$Text)
-    foreach ($pair in @(@('email', (-not $SITE.EmailIsPlaceholder)), @('form', $SITE.FormsOn))) {
+    foreach ($pair in @(@('email', (-not $SITE.EmailIsPlaceholder)), @('form', $SITE.FormsOn), @('photo', [bool]$SITE.FounderPhoto))) {
         $keep, $drop = if ($pair[1]) { $pair[0], "no-$($pair[0])" } else { "no-$($pair[0])", $pair[0] }
         $Text = [regex]::Replace($Text, "(?s)[ \t]*<!-- $drop -->.*?<!-- /$drop -->\r?\n?", '')
         $Text = [regex]::Replace($Text, "[ \t]*<!-- /?$keep -->\r?\n?", '')
@@ -333,7 +338,9 @@ function Read-Article {
     foreach ($need in 'title', 'description', 'date') { if (-not $meta[$need]) { throw "$Path has no $need" } }
 
     $by = if ($meta['author']) { $meta['author'] } else { $SITE.Name }
-    $line = "By $(ConvertTo-HtmlText $by), $(Format-Day $meta['date'])"
+    $who = ConvertTo-HtmlText $by
+    if ($by -eq $SITE.ContactName) { $who = "<a href=`"/keshav-tyagi.html`">$who</a>, $($SITE.ContactRole) of $($SITE.Name)" }
+    $line = "By $who, $(Format-Day $meta['date'])"
     if ($meta['updated']) { $line += ". Updated $(Format-Day $meta['updated'])" }
     $body = @"
 <article>
@@ -401,7 +408,7 @@ function Get-PlanOptionsHtml {
         $per = if ($p.Monthly) { ' a month' } else { '' }
         $from = if ($p.From) { 'from ' } else { '' }
         # An option cannot hold markup, so main.js puts the right price in.
-        '<option value="{0}" data-inr="{1}, {6}{2}{4}" data-usd="{1}, {6}{3}{4}">{1}, {6}{5}{4}</option>' -f $key, $p.Name, (Format-Inr $p.Amount), (Format-Usd $p.Usd), $per, (Format-Price $p), $from
+        '<option value="{0}" data-inr="{1}, {5}{2}{4}" data-usd="{1}, {5}{3}{4}">{1}</option>' -f $key, $p.Name, (Format-Inr $p.Amount), (Format-Usd $p.Usd), $per, $from
     }
     return ($rows -join "`n              ")
 }
@@ -514,7 +521,7 @@ function Get-SchemaJson {
         )
     }
 
-    if ($SITE.ContactRole -eq 'Founder') { $org['founder'] = [ordered]@{ '@type' = 'Person'; 'name' = $SITE.ContactName } }
+    if ($SITE.ContactRole -eq 'Founder') { $org['founder'] = [ordered]@{ '@type' = 'Person'; '@id' = "$BASE/keshav-tyagi.html#person"; 'name' = $SITE.ContactName; 'url' = "$BASE/keshav-tyagi.html" } }
     if ($SITE.Postcode) { $org['address']['postalCode'] = $SITE.Postcode }
 
     # Contact details are published only once they are real.
@@ -552,7 +559,7 @@ function Get-SchemaJson {
     if ($Meta.ContainsKey('title')) { $name = $Meta['title'] }
 
     [void]$graph.Add([ordered]@{
-        '@type'       = $(switch ($Slug) { 'about' { 'AboutPage' } 'contact' { 'ContactPage' } default { 'WebPage' } })
+        '@type'       = $(switch ($Slug) { 'about' { 'AboutPage' } 'contact' { 'ContactPage' } 'keshav-tyagi' { 'ProfilePage' } default { 'WebPage' } })
         '@id'         = "$pageUrl#page"
         'url'         = $pageUrl
         'name'        = $name
@@ -561,6 +568,22 @@ function Get-SchemaJson {
         'about'       = [ordered]@{ '@id' = "$BASE/#organisation" }
         'inLanguage'  = 'en'
     })
+
+    if ($Slug -eq 'keshav-tyagi') {
+        $page = $graph[$graph.Count - 1]
+        $page['about'] = $page['mainEntity'] = [ordered]@{ '@id' = "$pageUrl#person" }
+        $person = [ordered]@{
+            '@type'    = 'Person'
+            '@id'      = "$pageUrl#person"
+            'name'     = $SITE.ContactName
+            'jobTitle' = $SITE.ContactRole
+            'url'      = $pageUrl
+            'worksFor' = [ordered]@{ '@id' = "$BASE/#organisation" }
+            'sameAs'   = @('https://www.linkedin.com/in/keshhvvv/')
+        }
+        if ($SITE.FounderPhoto) { $person['image'] = "$BASE$($SITE.FounderPhoto)" }
+        [void]$graph.Add($person)
+    }
 
     if ($Trail -and $Trail.Count -gt 1) {
         $elements = [System.Collections.ArrayList]@()
@@ -589,7 +612,7 @@ function Get-SchemaJson {
             'image'            = "$BASE/assets/img/og-consultancy.png"
             'datePublished'    = $Meta['date']
             'dateModified'     = $(if ($Meta['updated']) { $Meta['updated'] } else { $Meta['date'] })
-            'author'           = $(if ($Meta['author']) { [ordered]@{ '@type' = 'Person'; 'name' = $Meta['author'] } } else { $by })
+            'author'           = $(if ($Meta['author'] -eq $SITE.ContactName) { [ordered]@{ '@type' = 'Person'; '@id' = "$BASE/keshav-tyagi.html#person"; 'name' = $Meta['author']; 'url' = "$BASE/keshav-tyagi.html" } } elseif ($Meta['author']) { [ordered]@{ '@type' = 'Person'; 'name' = $Meta['author'] } } else { $by })
             'publisher'        = $by
             'mainEntityOfPage' = [ordered]@{ '@id' = "$pageUrl#page" }
             'inLanguage'       = 'en'
@@ -720,6 +743,7 @@ function Build-Page {
         '{{schema}}'       = (Get-SchemaJson -Meta $meta -Slug $slug -Trail $trail -Body $frag.Body)
         '{{year}}'         = (Get-Date).Year.ToString()
         '{{email}}'        = $SITE.Email
+        '{{founder_photo}}' = $SITE.FounderPhoto
         '{{contact_name}}' = $SITE.ContactName
         '{{contact_role}}' = $SITE.ContactRole
         '{{street}}'       = $SITE.Street
@@ -865,9 +889,11 @@ function Write-LlmsFull {
     foreach ($slug in $SITEMAP.Keys) {
         $f = $Fragments | Where-Object { $_.BaseName -eq $slug }
         if (-not $f) { continue }
+        # Prices are given on the pricing page only
+        if ($slug -eq 'pricing') { [void]$sb.Append("`n`n---`n## Plans and prices`n`nEvery plan, what it includes and its price: $BASE/pricing.html"); continue }
         $frag = Read-Fragment -Path $f.FullName
         $url  = if ($slug -eq 'index') { "$BASE/" } else { "$BASE/$slug.html" }
-        $b = [regex]::Replace($frag.Body, '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>|</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
+        $b = [regex]::Replace((Hide-Amounts $frag.Body), '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>|</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
         $b = [regex]::Replace($b, '\s+', ' ')
         $b = [regex]::Replace($b, '<h1[^>]*>(.*?)</h1>', "`n`n## `$1`n`nPage: $url`n`n")
         $b = [regex]::Replace($b, '<h2[^>]*>(.*?)</h2>', "`n`n### `$1`n`n")
@@ -886,10 +912,19 @@ function Write-LlmsFull {
     [System.IO.File]::WriteAllText((Join-Path $root 'llms-full.txt'), $sb.ToString() + "`n", (New-Object System.Text.UTF8Encoding $false))
 }
 
+function Hide-Amounts {
+    <# The text copies of every page but Pricing leave the amounts out. #>
+    param([string]$Body)
+    $Body = [regex]::Replace($Body, '(?s)<p class="[^"]*cost">\s*<span data-nosnippet>.*?</p>', '')
+    if ($Body -match '<data class="cur') { throw 'A price outside a cost line would reach the text copies. Link to the pricing page instead.' }
+    return $Body
+}
+
 function Get-PageMarkdown {
     <# One page as Markdown, links included. #>
     param($Fragment, [string]$Url)
-    $b = [regex]::Replace($Fragment.Body, '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>|</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
+    $body = if ($Url.EndsWith('/pricing.html')) { $Fragment.Body } else { Hide-Amounts $Fragment.Body }
+    $b = [regex]::Replace($body, '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>|</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
     $b = [regex]::Replace($b, '\s+', ' ')
     # Links that hold only words. A card that is one big link keeps its text.
     $b = [regex]::Replace($b, '<a [^>]*?href="([^"]+)"[^>]*>((?:(?!</a>|<h\d|<p[ >]|<div).)*)</a>', {
@@ -960,21 +995,13 @@ function Write-ForAgents {
         $p = $PLANS[$key]
         $o = $offers[$p.Name]
         if (-not $o) { throw "schema/pricing.json has no offer called $($p.Name)" }
-        $say = {
-            param($Text)
-            if ($p.Amount -eq 0) { return 'Free' }
-            $before = if ($p.From) { 'From ' } else { '' }
-            $after  = if ($p.Monthly) { ' a month' } else { '' }
-            return "$before$Text$after"
-        }
         [ordered]@{
             name = $p.Name; includes = $o.description; url = $o.url
-            price = [ordered]@{ india = (& $say (Format-Inr $p.Amount)); outside_india = (& $say (Format-Usd $p.Usd)) }
         }
     }
 
     $contact = [ordered]@{
-        business = $SITE.Name; contact_person = $SITE.ContactName; phone = $SITE.Phone
+        business = $SITE.Name; contact_person = "$($SITE.ContactName), $($SITE.ContactRole)"; phone = $SITE.Phone
         hours = 'Open 24/7 for queries'
         based_in = "$($SITE.Street), $($SITE.City), $($SITE.Region), India"
         works_with = 'Businesses worldwide'
@@ -992,7 +1019,16 @@ function Write-ForAgents {
             misspelling = 'Sometimes misspelled as Artisan Code.'
             spelling = 'Artisan Kode is spelled Kode, with a K.'
         }
+        what_we_build = 'Websites with the facts in plain text, Google Business Profiles, matching listings, structured data, pages that answer customers'' questions, and automations for enquiries and follow-ups.'
+        how_it_works = @(
+            'Check: ask ChatGPT and Gemini what the customers would ask, and send the answers, free.'
+            'Audit: more questions on Google, ChatGPT, Gemini and Perplexity, compared with rivals, and a written 90-day plan.'
+            'Build: fix the website, the profile and the listings, by hand, in the client''s name.'
+            'Track: ask ChatGPT and Gemini again every month, report what changed and work on the next fix.'
+        )
+        why_it_matters = 'People ask AI assistants for a recommendation and often read the answer before they open a website. An assistant can only describe a business from what it can find and read, so missing, old or contradictory details can leave a business out or get it wrong.'
         plans = @($plans)
+        prices = "Current prices: $BASE/pricing.html"
         terms = 'Prices are before tax. Audits and builds: 50% in advance, 50% on handover. Monthly plans can be stopped at any time. Domain and hosting fees are paid by the client directly, in their own name.'
         commitment = "Everything in the agreed scope is done properly, and anything Artisan Kode got wrong is fixed at no cost. What the guarantee covers: section 8 of $BASE/terms.html"
         contact = $contact
@@ -1006,7 +1042,7 @@ function Write-ForAgents {
         name        = ($parts -join '.') + '/website'
         version     = '1.0.0'
         title       = 'Artisan Kode'
-        description = 'Read-only: Artisan Kode plans, prices, contact details and pages.'
+        description = 'Read-only: what Artisan Kode builds, how it works, its plans, contact details and pages.'
         websiteUrl  = "$BASE/"
         remotes     = @([ordered]@{ type = 'streamable-http'; url = "$BASE/mcp"; supportedProtocolVersions = @('2026-07-28', '2025-11-25', '2025-06-18', '2025-03-26') })
     }

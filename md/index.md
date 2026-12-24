@@ -2,7 +2,7 @@
 
 Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We check what ChatGPT and Gemini say about you, fix what they read, and keep an eye on it every month.
 
-See the plans [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
+See how it works [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ## People see your business.
 
@@ -13,6 +13,27 @@ AI has to read it.
 Before they choose a business, people now ask ChatGPT and Gemini as well as Google. Those answers can only use what can be read about you. We turn the picture into plain facts.
 
 The details are an illustration, not a real client.
+
+## What we build
+
+Artisan Kode builds what AI reads before it answers a question about your business: a fast website with your facts in plain text, a complete Google Business Profile, listings that agree with each other, and pages that answer what customers ask. We also build automations for enquiries and follow-ups.
+
+[Everything we build](https://artisankode.com/build.html)
+
+## How it works
+
+- Check. We ask ChatGPT and Gemini what your customers would ask, and send you the answers, free.
+- Audit. We ask more questions on Google, ChatGPT, Gemini and Perplexity, compare you with your rivals, and write a 90-day plan.
+- Build. We fix the website, the profile and the listings, by hand, in your name.
+- Track. Every month we ask again, report what changed and work on the next fix.
+
+[Each step in detail](https://artisankode.com/how-it-works.html)
+
+## Why it matters now
+
+People ask ChatGPT, Gemini and Google’s AI for a recommendation, and often read the answer before they open a single website. The answer names a few businesses and describes them from whatever it can find. If your details are missing, old or different from place to place, it can leave you out or get you wrong.
+
+[What AI presence means](https://artisankode.com/ai-presence.html)
 
 ## Three parts. One partner who stays.
 
@@ -54,8 +75,6 @@ Forty customer questions put to Google, ChatGPT, Gemini and Perplexity, your riv
 
 [Everything it includes](https://artisankode.com/pricing.html#lens-audit)
 
-$499 international (India: ₹9,999)
-
 ### Lens Snapshot
 
 Three real customer questions on ChatGPT and Gemini, with screenshots of what they say.
@@ -66,47 +85,15 @@ Free
 
 Google profile, reviews, listings and a website AI can read. Three sizes.
 
-from $349 international (India: ₹7,999)
-
 ### Orbit monthly
 
 Your AI answers tracked, with a one-page report every month. Fixes included from Orbit Partner up.
-
-from $99 international (India: ₹2,499) a month
 
 Builds and audits are paid 50% to start and 50% at handover. Tax is added where it applies. [Compare every plan](https://artisankode.com/pricing.html)
 
 ## You see what we check, what we fix and what moves.
 
 Real answers from the assistants your customers use, and the fixes made by hand. On a monthly plan, a one-page report shows what moved and what did not. If we get something wrong, we put it right at no cost.
-
-## How we work together.
-
--
-
-### Check
-
-A free look at what ChatGPT and Gemini say when your customers ask. If nothing needs doing, we say so.
-
--
-
-### Audit
-
-The deeper version: more questions, four places to look, your rivals, and a plan in order of what matters.
-
--
-
-### Build
-
-We fix the profile, the listings and the website, by hand, in your name.
-
--
-
-### Track
-
-Every month we ask again, report what changed and work on the next fix.
-
-[Each step in detail](https://artisankode.com/how-it-works.html)
 
 ## Questions, answered in full.
 
@@ -122,9 +109,9 @@ We put three questions your customers would really ask to ChatGPT and Gemini, an
 
 No. Each part works alone. You can take the audit and give the plan to someone else, or go straight to a build, or only have us track your answers each month.
 
-### How does payment work?
+### Why does AI presence matter for my business?
 
-Audits and builds are paid fifty per cent in advance and fifty per cent on handover. Monthly Orbit plans are billed month to month and can be stopped at any time. Domain and hosting fees are paid by you directly, in your own name.
+Because the answer is often read before any website is. When somebody asks an assistant for a business like yours, it works from what it can read: your website, your Google profile, your listings and what others say. Clear, matching facts make it easier to describe you correctly, and they help the customers who look you up themselves.
 
 [Read every question and answer](https://artisankode.com/faq.html)
 

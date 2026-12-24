@@ -1,4 +1,4 @@
 # Artisan Kode
 
-The website of Artisan Kode, an AI presence partner for businesses worldwide.
+The website of Artisan Kode, a consultancy that helps businesses build their presence in the AI era.
 Everything about running, editing and publishing it is in [WEBSITE.md](WEBSITE.md).

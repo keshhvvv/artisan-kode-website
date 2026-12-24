@@ -1,7 +1,7 @@
 # Artisan Kode — website
 
-Static site for Artisan Kode, an AI presence partner for businesses
-worldwide, with its office in Gurgaon, India. The offer has three parts: Consult (Lens), Build (Launch) and
+Static site for Artisan Kode, a consultancy that helps businesses build their
+presence in the AI era. Based in Gurugram, India, working worldwide. The offer has three parts: Consult (Lens), Build (Launch) and
 Platform (Orbit). The four older service pages sit under Build.
 
 No domain has been bought. The site is prepared for a free
@@ -289,13 +289,19 @@ If you add content later, keep both of these true.
 
 **All of them live in one place: `$LINES`, `$PLANS` and `$CREDIT_DAYS` near the
 top of `build.ps1`.** Change a name or an amount there, run `build.ps1`, and
-every page, the contact form, the structured data and `llms.txt` follow.
+every page and the contact form follow.
 
 Each plan has two prices, set separately: `Amount` in rupees for businesses in
 India and `Usd` in dollars for everyone else. A visitor sees the one for their
 region, judged by their device's time zone, or dollars when that is unknown. Add
-`?currency=inr` or `?currency=usd` to an address to see either. Structured data
-and llms.txt list both, labelled.
+`?currency=inr` or `?currency=usd` to an address to see either.
+
+Keshav wants Google and AI answers to lead with what we build, how it works and
+why it matters, not with prices. So amounts are for visitors: on Pricing and on
+plan cards, always marked `data-nosnippet` (Google keeps marked text out of its
+snippets and AI answers). They stay out of sentences, buttons, descriptions,
+structured data, `llms.txt`, `facts.json` and every text copy except
+`md/pricing.md`. The build stops if one slips into a text copy.
 
 In `_src/` the pages say `{{name:lens-audit}}`, `{{price:lens-audit}}`,
 `{{per:orbit-watch}}` or `{{line:build}}` instead of the words. The build stops
@@ -312,6 +318,12 @@ What each plan includes is written on `pricing.html`, and again in short in
 `_src/schema/` and `_src/llms.txt`.
 
 Terms: 50% advance, 50% on handover. Monthly plans stop any month. Before tax (GST in India).
+
+### Keshav's photo
+
+Put the picture in `assets/img/` and set `FounderPhoto` at the top of
+`build.ps1`. The profile page and its structured data pick it up. An article
+with `author: Keshav Tyagi` links to that page by itself.
 
 ### What the site says is tracked
 

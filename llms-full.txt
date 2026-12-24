@@ -11,7 +11,7 @@ Short version: https://artisankode.com/llms.txt
 Page: https://artisankode.com/
 
 Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We check what ChatGPT and Gemini say about you, fix what they read, and keep an eye on it every month.
-See the plans Book a free AI presence check
+See how it works Book a free AI presence check
 
 ### People see your business.
 
@@ -20,6 +20,24 @@ A banner, a price list, your opening hours. When all of it is inside a picture, 
 AI has to read it.
 Before they choose a business, people now ask ChatGPT and Gemini as well as Google. Those answers can only use what can be read about you. We turn the picture into plain facts.
 The details are an illustration, not a real client.
+
+### What we build
+
+Artisan Kode builds what AI reads before it answers a question about your business: a fast website with your facts in plain text, a complete Google Business Profile, listings that agree with each other, and pages that answer what customers ask. We also build automations for enquiries and follow-ups.
+Everything we build
+
+### How it works
+
+- Check. We ask ChatGPT and Gemini what your customers would ask, and send you the answers, free.
+- Audit. We ask more questions on Google, ChatGPT, Gemini and Perplexity, compare you with your rivals, and write a 90-day plan.
+- Build. We fix the website, the profile and the listings, by hand, in your name.
+- Track. Every month we ask again, report what changed and work on the next fix.
+Each step in detail
+
+### Why it matters now
+
+People ask ChatGPT, Gemini and Google’s AI for a recommendation, and often read the answer before they open a single website. The answer names a few businesses and describes them from whatever it can find. If your details are missing, old or different from place to place, it can leave you out or get you wrong.
+What AI presence means
 
 ### Three parts. One partner who stays.
 
@@ -53,8 +71,6 @@ The full picture, and a plan you can act on.
 Forty customer questions put to Google, ChatGPT, Gemini and Perplexity, your rivals side by side, and a written 90-day plan. Start Launch Setup or Launch Plus within 30 days and the fee comes off its price.
 Everything it includes
 
-$499 international (India: ₹9,999)
-
 #### Lens Snapshot
 
 Three real customer questions on ChatGPT and Gemini, with screenshots of what they say.
@@ -63,46 +79,16 @@ Free
 #### Launch builds
 
 Google profile, reviews, listings and a website AI can read. Three sizes.
-from $349 international (India: ₹7,999)
 
 #### Orbit monthly
 
 Your AI answers tracked, with a one-page report every month. Fixes included from Orbit Partner up.
-from $99 international (India: ₹2,499) a month
 
 Builds and audits are paid 50% to start and 50% at handover. Tax is added where it applies. Compare every plan
 
 ### You see what we check, what we fix and what moves.
 
 Real answers from the assistants your customers use, and the fixes made by hand. On a monthly plan, a one-page report shows what moved and what did not. If we get something wrong, we put it right at no cost.
-
-### How we work together.
-
--
-
-#### Check
-
-A free look at what ChatGPT and Gemini say when your customers ask. If nothing needs doing, we say so.
-
--
-
-#### Audit
-
-The deeper version: more questions, four places to look, your rivals, and a plan in order of what matters.
-
--
-
-#### Build
-
-We fix the profile, the listings and the website, by hand, in your name.
-
--
-
-#### Track
-
-Every month we ask again, report what changed and work on the next fix.
-
-Each step in detail
 
 ### Questions, answered in full.
 
@@ -118,9 +104,9 @@ We put three questions your customers would really ask to ChatGPT and Gemini, an
 
 No. Each part works alone. You can take the audit and give the plan to someone else, or go straight to a build, or only have us track your answers each month.
 
-#### How does payment work?
+#### Why does AI presence matter for my business?
 
-Audits and builds are paid fifty per cent in advance and fifty per cent on handover. Monthly Orbit plans are billed month to month and can be stopped at any time. Domain and hosting fees are paid by you directly, in your own name.
+Because the answer is often read before any website is. When somebody asks an assistant for a business like yours, it works from what it can read: your website, your Google profile, your listings and what others say. Clear, matching facts make it easier to describe you correctly, and they help the customers who look you up themselves.
 
 Read every question and answer
 
@@ -137,14 +123,14 @@ Book a free AI presence check
 Page: https://artisankode.com/consulting.html
 
 An AI visibility audit shows what Google, ChatGPT, Gemini and Perplexity say when your customers ask. We look, compare you with your rivals, and write down what to fix first, before anyone builds anything.
-Lens Audit, $499 international (India: ₹9,999) Book a free AI presence check
+What the Lens Audit covers Book a free AI presence check
 
 ### Two ways to look.
 
 Start with the free one. It tells you whether the full audit is worth your money.
 
 What the free Snapshot and the paid audit include | Lens Snapshot | Lens Audit
-Price | Free | $499 international (India: ₹9,999), taken off Launch Setup or Launch Plus started within 30 days
+Price | Free | See pricing . Taken off Launch Setup or Launch Plus started within 30 days
 Customer questions we ask | 3 | 40
 Where we ask them | ChatGPT and Gemini | Google, ChatGPT, Gemini and Perplexity
 Your rivals | Whoever the answers name | Compared with you, question by question
@@ -209,7 +195,7 @@ Ask for the full audit Book a free AI presence check
 Page: https://artisankode.com/build.html
 
 Web development, AI SEO and automation, done by one team. An assistant can only repeat what it can read, so we make the facts on your website, Google profile and listings complete, correct and the same everywhere.
-Build plans from $349 international (India: ₹7,999) Book a free AI presence check
+See the build plans Book a free AI presence check
 
 ### What we build.
 
@@ -242,17 +228,14 @@ Fixed prices, half to start and half at handover. Had an audit in the last 30 da
 #### Launch Basics
 
 Your Google Business Profile, set up and complete.
-$349 international (India: ₹7,999)
 
 #### Launch Setup
 
 Google profile, reviews, listings and a one-page site AI can read. The one we suggest for most.
-$899 international (India: ₹14,999)
 
 #### Launch Plus
 
 Everything in Setup, with a fuller website and more listings.
-$1,799 international (India: ₹24,999)
 
 ### True of every build.
 
@@ -344,17 +327,14 @@ Billed month to month. Stop any month, with no notice period.
 #### Orbit Watch
 
 The monthly report on its own. 15 questions, 3 rivals.
-$99 international (India: ₹2,499) a month
 
 #### Orbit Partner
 
 Tracked weekly, 25 questions, 5 rivals, a monthly call and four fixes a month.
-$349 international (India: ₹4,999) a month
 
 #### Orbit Growth
 
 Up to two locations, 50 questions, and two new pages for your website each month.
-$699 international (India: ₹9,999) a month
 
 ### First, see today’s answers.
 
@@ -393,218 +373,22 @@ Nothing, unless you want it to. If the check shows gaps, these are the next step
 #### Lens Audit
 
 Forty questions, four places, your rivals and a 90-day plan. Its price comes off Launch Setup or Launch Plus.
-$499 international (India: ₹9,999)
 
 #### Launch builds
 
 When the gaps are plain already, go straight to fixing them.
-from $349 international (India: ₹7,999)
 
 #### Orbit monthly
 
 The same questions asked again every month, with a one-page report.
-from $99 international (India: ₹2,499) a month
 
 What the check cannot tell you. AI assistants give different answers to different people and change their answers over time. A check is a snapshot taken on one day, from one place, with one set of wordings.
 We always show you the exact questions, so you can repeat them yourself. What the check reliably shows is whether the underlying information about your business is complete, consistent and readable — and that is the part anyone can actually act on.
 
 ---
+## Plans and prices
 
-
-## Start where you are.
-
-Page: https://artisankode.com/pricing.html
-
-Lens shows where you stand, Launch fixes it, and Orbit keeps watch. Every price is here, and you know yours before anything starts.
-See the build plans Book a free AI presence check
-
-### Lens: see where you stand.
-
-Start with the free one. About consulting
-
-#### Lens Snapshot
-
-Three questions, two assistants, screenshots to you.
-Free
-
-- Three questions your customers would really ask
-- Asked on ChatGPT and Gemini
-- Screenshots of the answers, and a short note
-- No obligation
-Book a free AI presence check
-
-#### Lens Audit
-
-The full picture and a plan. Best for bigger or busier businesses.
-$499 international (India: ₹9,999)
-
-- 40 customer questions on Google, ChatGPT, Gemini and Perplexity
-- Your rivals, compared question by question
-- The sites AI leans on for your trade and area
-- Wrong facts about you, traced to their source
-- A written 90-day plan, in order
-- Taken off Launch Setup or Launch Plus started within 30 days
-Ask for the audit
-
-### Launch: get built for AI.
-
-Paid once. Half to start, half at handover. About our builds
-
-#### Launch Basics
-
-Your Google profile, done properly.
-$349 international (India: ₹7,999)
-
-- Google Business Profile claimed, verified and completed
-- The right categories, services, hours and areas
-- Photos and description added
-- Ownership in your name
-Ask about Launch Basics
-Where we suggest most businesses start building
-
-#### Launch Setup
-
-Everything AI reads about you, set up together.
-$899 international (India: ₹14,999)
-
-- Everything in Launch Basics
-- A simple way to ask customers for reviews
-- Your main listings, with one name, address and number
-- A one-page website AI can read, or the same work on the site you have
-- Structured data, crawler rules and llms.txt
-- A recheck after 30 days, with the same questions
-Ask about Launch Setup
-
-#### Launch Plus
-
-Setup, with room to say more.
-$1,799 international (India: ₹24,999)
-
-- Everything in Launch Setup
-- A fuller website of up to five pages
-- Pages that answer your customers’ common questions
-- More listings, chosen for your trade
-- Enquiry form and a WhatsApp button
-Ask about Launch Plus
-
-### Orbit: stay in view.
-
-Paid monthly. Stop any month. Tracks ChatGPT and Gemini. About the tracking
-
-#### Orbit Watch
-
-The report on its own. You do the fixing.
-$99 international (India: ₹2,499) a month
-
-- 15 customer questions
-- You and 3 rivals
-- One-page monthly report
-- No fixes included
-Ask about Orbit Watch
-Tracking and fixing together
-
-#### Orbit Partner
-
-We watch, we tell you, and we keep improving it.
-$349 international (India: ₹4,999) a month
-
-- 25 customer questions, tracked every week
-- You and 5 rivals
-- One-page monthly report, and a call to go through it
-- Four fixes a month, chosen from what the tracking shows
-Ask about Orbit Partner
-
-#### Orbit Growth
-
-For more than one location, or more to win.
-$699 international (India: ₹9,999) a month
-
-- Everything in Orbit Partner
-- 50 customer questions, up to two locations
-- Two new pages for your website each month
-- Ongoing work on your listings
-- A WhatsApp assistant for common enquiries
-Ask about Orbit Growth
-
-#### Payment
-
-Audits and builds: 50% in advance, 50% on handover. Orbit plans: monthly, stop any time.
-
-#### Not included
-
-Tax, where it applies. Domain and hosting, which you pay directly in your own name.
-
-#### Quoted separately
-
-Custom work , from $2,500 international (India: ₹40,000), after the audit. One simple automation needs no audit.
-
-#### Our commitment
-
-Everything in your scope, done properly. If we get something wrong, we fix it at no cost.
-
-### Bigger than a plan?
-
-Custom work starts at $2,500 international (India: ₹40,000). You get one written price before anything begins.
-We quote after the Lens Audit , so the price rests on what we found and not on a guess. The same 50% in advance and 50% on handover applies.
-Ask about custom work
-
-#### It is custom work when you have
-
-- Four or more locations
-- An online shop to build
-- Several automations that work together
-- Any job of about 50 hours or more
-
-#### What can change the price
-
-- How many locations you have
-- How many pages or products there are
-- How many languages you need
-- Which tools we have to connect
-- The state of your current website
-- A rush deadline
-
-### Which one is me?
-
-Which plan suits which situation If this sounds like you | Start here | Price
-I have no idea what AI says about us | Lens Snapshot | Free
-Our Google listing is missing, half done or not ours | Launch Basics | $349 international (India: ₹7,999)
-Customers find our rivals and not us | Launch Setup | $899 international (India: ₹14,999)
-We need a proper website as well | Launch Plus | $1,799 international (India: ₹24,999)
-We are bigger, and want evidence before we spend | Lens Audit | $499 international (India: ₹9,999)
-It is all set up, and we want it to stay right | Orbit Partner | $349 international (India: ₹4,999) a month
-We have many locations, a shop, or several systems to connect | Lens Audit, then a custom quote | $499 international (India: ₹9,999), then from $2,500 international (India: ₹40,000)
-
-### The commercial detail.
-
-#### How does the audit credit work?
-
-Start Launch Setup or Launch Plus within 30 days of receiving your audit, and what you paid for the audit comes off the price of that plan. Launch Basics costs less than the audit, so the credit does not apply to it.
-
-#### Why 50% in advance?
-
-It is a small studio and the work starts immediately: access, research, writing. The advance commits both sides. The remaining 50% is due at handover, when you can see exactly what you are paying for.
-
-#### Is tax included in these prices?
-
-No. Prices are before tax, which in India means GST. Any tax that applies is shown on your quotation and invoice before you pay anything, so the total is never a surprise.
-
-#### What if I want to stop midway?
-
-You can. You will not owe the second instalment, and we hand over whatever has been completed. The advance covers work already done and is not refundable, which is why we agree the scope in writing first. Monthly plans simply stop.
-
-#### Do I need a monthly plan?
-
-No. A build is complete on its own, and nothing we make stops working without one. A monthly plan is for owners who want to see how the answers change and have somebody keep improving them.
-
-#### Do you stand behind your work?
-
-Yes. We guarantee that everything in your scope will be completed properly, and we fix anything we got wrong at no cost to you. Section 8 of our terms says exactly what that covers.
-
-### Not sure? Start free.
-
-The check tells you which of these you need. Sometimes the answer is none of them yet.
-Ask a question first Book a free AI presence check
+Every plan, what it includes and its price: https://artisankode.com/pricing.html
 
 ---
 
@@ -632,21 +416,21 @@ Free. Within 24 hours.
 #### Audit
 
 Forty questions across Google, ChatGPT, Gemini and Perplexity, compared with your rivals, and a 90-day plan in order. Skip this if the check already makes the answer obvious.
-Lens Audit, $499 international (India: ₹9,999). Taken off Launch Setup or Launch Plus started within 30 days. Consulting
+Lens Audit. Its fee is taken off Launch Setup or Launch Plus started within 30 days. Consulting
 
 -
 
 #### Build
 
 You get one page first: what we are building, what it costs, what we need from you and the handover date. Then we do the work, and you see it in progress.
-$349 international (India: ₹7,999), $899 international (India: ₹14,999) or $1,799 international (India: ₹24,999). Usually 7 to 10 working days once we have your details. Build
+Usually 7 to 10 working days once we have your details. Build
 
 -
 
 #### Track
 
 We ask the same questions again every month, send you one page on what changed, and work on the next fix. Stop any month.
-From $99 international (India: ₹2,499) a month. Platform
+One page, every month. Platform
 
 ### What we need from you.
 
@@ -681,10 +465,22 @@ Ask a question first Book a free AI presence check
 Page: https://artisankode.com/ai-presence.html
 
 When someone asks Google — or ChatGPT, Gemini or Perplexity — for a business like yours, some businesses get named. AI presence is the work of making sure your business is complete, correct and consistent enough to be in that conversation.
-Launch Setup, $899 international (India: ₹14,999) Check where you stand, free
+How we work Check where you stand, free
 
-What you are buying. Everything upstream of the answer. We make your details correct, consistent and machine-readable, so that your business is part of the information an assistant can draw on.
-You see it for yourself: what ChatGPT and Gemini said before we started, and what they say when we ask again after handover.
+### What we build
+
+AI presence is how your business appears when somebody asks Google or an AI assistant. We build the parts those answers are made from: your Google Business Profile, listings with one name, address and number, structured data, and website pages that state your services, hours and area in plain text.
+
+### How it works
+
+- Look. We record what ChatGPT and Gemini say about you today.
+- Trace. We find where missing or wrong details come from.
+- Fix. We correct the profile, the listings and the website, by hand.
+- Ask again. 30 days after handover we put the same questions, and show you both sets of answers.
+
+### Why it matters now
+
+An assistant can only describe a business from what it can find and read. When your details are complete and agree everywhere, it has the right facts to work with. When they are missing or contradict each other, a customer may hear the wrong hours, an old number, or only about your rivals.
 
 ### Why assistants cannot describe most small businesses.
 
@@ -761,7 +557,7 @@ See all prices Book a free AI presence check
 Page: https://artisankode.com/web-development.html
 
 We build custom coded websites for small businesses in Gurugram and worldwide, without page builders or bought WordPress themes. Each site carries only what your business needs, so it opens fast on a phone and stays easy to change.
-Launch Plus, $1,799 international (India: ₹24,999) Talk about a build
+What Launch Plus includes Talk about a build
 
 < 2s
 Target load on a mid-range phone on mobile data
@@ -944,7 +740,7 @@ See what we automate Describe your situation
 
 ### Things we are usually asked for.
 
-One simple automation is quoted after a conversation. Several that work together are custom work , from $2,500 international (India: ₹40,000), quoted after the Lens Audit.
+One simple automation is quoted after a conversation. Several that work together are custom work , quoted after the Lens Audit.
 
 #### Nothing goes unanswered
 
@@ -1009,7 +805,7 @@ What people ask before they hire us, with the answers we would give across a tab
 
 #### What is Artisan Kode?
 
-Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code.
+Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code: what each name means .
 
 #### What does the free AI Presence Check actually involve?
 
@@ -1035,7 +831,7 @@ It looks after how your business shows up when people ask AI. We find out where 
 
 #### What does the paid audit add to the free check?
 
-Forty questions instead of three, asked on Google, ChatGPT, Gemini and Perplexity. It compares you with your rivals, lists the sites the answers lean on, traces wrong facts to their source, and ends in a written 90-day plan. It costs $499 international (India: ₹9,999), taken off Launch Setup or Launch Plus if you start it within 30 days.
+Forty questions instead of three, asked on Google, ChatGPT, Gemini and Perplexity. It compares you with your rivals, lists the sites the answers lean on, traces wrong facts to their source, and ends in a written 90-day plan. Its price is on the pricing page and comes off Launch Setup or Launch Plus if you start it within 30 days.
 
 #### What does the monthly tracking cover?
 
@@ -1097,7 +893,7 @@ Fifty per cent in advance to begin, fifty per cent on handover. Monthly Orbit pl
 
 #### When do I need a custom quote?
 
-When the job is bigger than our fixed plans: four or more locations, an online shop, several automations that work together, or about 50 hours of work and up. Custom work starts at $2,500 international (India: ₹40,000), and we quote it after the Lens Audit. The price depends on how many locations, pages or products and languages there are, the tools to connect, the state of your current website, and whether there is a rush deadline. One simple automation can be quoted without an audit.
+When the job is bigger than our fixed plans: four or more locations, an online shop, several automations that work together, or about 50 hours of work and up. We quote custom work after the Lens Audit. The price depends on how many locations, pages or products and languages there are, the tools to connect, the state of your current website, and whether there is a rush deadline. One simple automation can be quoted without an audit.
 
 #### Why 50% in advance?
 
@@ -1138,6 +934,10 @@ Plain guides to how AI and search describe your business, and what to do about i
 ChatGPT or Gemini showing old hours, a wrong address or the wrong company? How to find the source, correct it and check again.
 24 December 2026
 
+### Artisan Code or Artisan Kode?
+
+It can mean a Laravel tool, a careful way of writing software, or us. What each one means, and how to know it’s us.
+
 ---
 
 
@@ -1152,6 +952,7 @@ A straight answer within 24 hours, including when the answer is that we are not 
 #### Artisan Kode
 
 Contact Keshav Tyagi
+Founder
 
 Based in Sector 54, Gurugram
 Haryana , India
@@ -1186,14 +987,14 @@ Artisan Kode is a consultancy that helps businesses build their presence in the 
 
 ### Meet Keshav Tyagi.
 
-Keshav is your contact at Artisan Kode, wherever your business is.
+Keshav is the founder of Artisan Kode and your contact, wherever your business is.
 Bring your business as it is: what you do, where you are, and what you wish customers could find out about you. You get a straight answer on where you stand, the price in writing before any work starts, and a plain no if you do not need us.
-Contact us
+More about Keshav
 
 ### Why the name
 
 An artisan makes things by hand, one at a time, and puts their name on the result. Most websites are not made that way any more — they are assembled from a theme and a stack of plugins, and it shows in how they load and how they read.
-We write ours, and we bring the same care to what AI reads about you. The craft part is not nostalgia: a hand-built page is smaller, faster, easier for a machine to parse and still editable in five years. The kode half is the point too — this is a technical business, not a design-only one. It is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code.
+We write ours, and we bring the same care to what AI reads about you. The craft part is not nostalgia: a hand-built page is smaller, faster, easier for a machine to parse and still editable in five years. The kode half is the point too — this is a technical business, not a design-only one. It is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code: what each name means .
 
 ### What a partner does
 
@@ -1206,7 +1007,7 @@ The work itself is careful and unglamorous, and it is what makes the difference:
 
 #### The studio
 
-Contact Keshav Tyagi
+Founder and contact Keshav Tyagi
 +91 99589 83325
 
 Based in Sector 54, Gurugram
@@ -1252,6 +1053,56 @@ If that is not enough to go on, the free check costs you nothing and commits you
 
 Free, and useful whether or not you ever hire us.
 Book a free AI presence check
+
+---
+
+
+## Keshav Tyagi
+
+Page: https://artisankode.com/keshav-tyagi.html
+
+Founder, Artisan Kode
+
+Keshav Tyagi is the founder of Artisan Kode, a consultancy that helps businesses build their presence in the AI era. He is the person you speak to, wherever your business is, and he meets clients in Delhi, Noida and Gurugram.
+He studied computer science at SRM University Sonepat. Before Artisan Kode, he was the founding technical lead of a software startup, choosing its technology and taking the product live.
+
+Keshav on LinkedIn Talk to Keshav
+
+---
+
+
+## Artisan Code or Artisan Kode?
+
+Page: https://artisankode.com/artisan-code-or-artisan-kode.html
+
+If you want the business that helps companies show up in ChatGPT, Gemini and Google, it’s Artisan Kode, with a K, and you’re in the right place. If you typed “artisan code” for another reason, here is what it usually means.
+
+### Artisan, the Laravel tool
+
+Laravel is a framework for building websites in PHP. Artisan is the command-line tool that comes with it. Developers use it to create files, update databases and run routine jobs. Typing php artisan list in a project shows every command. The official Laravel guide explains the rest. We didn’t make it and can’t offer support for it.
+
+### Artisan code, the way of working
+
+Some people use the phrase for software written with care, the way a craftsperson makes furniture: small, clear and built to last. It’s an attitude, not a product.
+Our websites are coded for each business instead of being filled into a template. If that’s what you were looking for, see how we build .
+
+### Artisan Kode, the consultancy
+
+Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide.
+
+- Consult: we ask the AI assistants what your customers ask, and show you the answers.
+- Build: we put right the website, Google profile and listings those answers draw on.
+- Platform: we check the answers every month and show you what moved.
+
+### Why Kode with a K?
+
+An artisan makes things by hand, one at a time, and puts their name on the result. The Kode half is there because this is a technical business, not a design-only one. People sometimes write it as Artisan Code, ArtisanKode or artisankode. They all mean us when they’re looking for the consultancy.
+
+### How to know it’s us
+
+Our website is artisankode.com and our email is hello@artisankode.com . We’re @artisankode on Instagram and Artisan Kode on LinkedIn . If the K is missing, check the address before you get in touch.
+
+Get your free AI presence check
 
 ---
 

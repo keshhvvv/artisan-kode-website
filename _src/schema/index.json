@@ -43,254 +43,56 @@
         "name": "{{name:lens-audit}}",
         "description": "Forty customer questions on Google, ChatGPT, Gemini and Perplexity, compared with rivals, with the sites the answers draw on, wrong facts traced to their source and a written 90-day plan. The fee comes off {{name:launch-setup}} or {{name:launch-plus}} started within {{credit_days}} days.",
         "url": "{{base}}/pricing.html#lens-audit",
-        "availability": "https://schema.org/InStock",
-        "priceSpecification": [
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{amount:lens-audit}}",
-            "priceCurrency": "INR",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Country",
-              "name": "India"
-            },
-            "name": "India price"
-          },
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{usd:lens-audit}}",
-            "priceCurrency": "USD",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Place",
-              "name": "Everywhere outside India"
-            },
-            "name": "International price"
-          }
-        ]
+        "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
         "name": "{{name:launch-basics}}",
         "description": "Google Business Profile claimed, verified and completed, with the right categories, services, hours and areas.",
         "url": "{{base}}/pricing.html#launch-basics",
-        "availability": "https://schema.org/InStock",
-        "priceSpecification": [
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{amount:launch-basics}}",
-            "priceCurrency": "INR",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Country",
-              "name": "India"
-            },
-            "name": "India price"
-          },
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{usd:launch-basics}}",
-            "priceCurrency": "USD",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Place",
-              "name": "Everywhere outside India"
-            },
-            "name": "International price"
-          }
-        ]
+        "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
         "name": "{{name:launch-setup}}",
         "description": "Google profile, a way to ask for reviews, consistent listings, a one-page website AI can read or the same work on an existing site, structured data, and a recheck after 30 days.",
         "url": "{{base}}/pricing.html#launch-setup",
-        "availability": "https://schema.org/InStock",
-        "priceSpecification": [
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{amount:launch-setup}}",
-            "priceCurrency": "INR",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Country",
-              "name": "India"
-            },
-            "name": "India price"
-          },
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{usd:launch-setup}}",
-            "priceCurrency": "USD",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Place",
-              "name": "Everywhere outside India"
-            },
-            "name": "International price"
-          }
-        ]
+        "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
         "name": "{{name:launch-plus}}",
         "description": "Everything in {{name:launch-setup}} with a website of up to five pages, more listings, an enquiry form and a WhatsApp button.",
         "url": "{{base}}/pricing.html#launch-plus",
-        "availability": "https://schema.org/InStock",
-        "priceSpecification": [
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{amount:launch-plus}}",
-            "priceCurrency": "INR",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Country",
-              "name": "India"
-            },
-            "name": "India price"
-          },
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{usd:launch-plus}}",
-            "priceCurrency": "USD",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Place",
-              "name": "Everywhere outside India"
-            },
-            "name": "International price"
-          }
-        ]
+        "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
         "name": "{{name:orbit-watch}}",
         "description": "Monthly report on how a business shows up in ChatGPT and Gemini answers: 15 questions, 3 rivals. No fixes included.",
         "url": "{{base}}/pricing.html#orbit-watch",
-        "availability": "https://schema.org/InStock",
-        "priceSpecification": [
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{amount:orbit-watch}}",
-            "priceCurrency": "INR",
-            "unitCode": "MON",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Country",
-              "name": "India"
-            },
-            "name": "India price"
-          },
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{usd:orbit-watch}}",
-            "priceCurrency": "USD",
-            "unitCode": "MON",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Place",
-              "name": "Everywhere outside India"
-            },
-            "name": "International price"
-          }
-        ]
+        "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
         "name": "{{name:orbit-partner}}",
         "description": "Weekly tracking of 25 questions on ChatGPT and Gemini against 5 rivals, a monthly report and call, and four fixes a month.",
         "url": "{{base}}/pricing.html#orbit-partner",
-        "availability": "https://schema.org/InStock",
-        "priceSpecification": [
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{amount:orbit-partner}}",
-            "priceCurrency": "INR",
-            "unitCode": "MON",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Country",
-              "name": "India"
-            },
-            "name": "India price"
-          },
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{usd:orbit-partner}}",
-            "priceCurrency": "USD",
-            "unitCode": "MON",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Place",
-              "name": "Everywhere outside India"
-            },
-            "name": "International price"
-          }
-        ]
+        "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
         "name": "{{name:orbit-growth}}",
         "description": "Everything in {{name:orbit-partner}} for up to two locations: 50 questions, two new website pages a month, ongoing listings work and a WhatsApp enquiry assistant.",
         "url": "{{base}}/pricing.html#orbit-growth",
-        "availability": "https://schema.org/InStock",
-        "priceSpecification": [
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{amount:orbit-growth}}",
-            "priceCurrency": "INR",
-            "unitCode": "MON",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Country",
-              "name": "India"
-            },
-            "name": "India price"
-          },
-          {
-            "@type": "UnitPriceSpecification",
-            "price": "{{usd:orbit-growth}}",
-            "priceCurrency": "USD",
-            "unitCode": "MON",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Place",
-              "name": "Everywhere outside India"
-            },
-            "name": "International price"
-          }
-        ]
+        "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
         "name": "{{name:custom}}",
         "description": "For four or more locations, an online shop, several automations that work together, or about 50 hours of work and up. A starting price; quoted in writing after the {{name:lens-audit}}.",
         "url": "{{base}}/pricing.html#custom",
-        "availability": "https://schema.org/InStock",
-        "priceSpecification": [
-          {
-            "@type": "PriceSpecification",
-            "minPrice": "{{amount:custom}}",
-            "priceCurrency": "INR",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Country",
-              "name": "India"
-            },
-            "name": "India price"
-          },
-          {
-            "@type": "PriceSpecification",
-            "minPrice": "{{usd:custom}}",
-            "priceCurrency": "USD",
-            "valueAddedTaxIncluded": false,
-            "eligibleRegion": {
-              "@type": "Place",
-              "name": "Everywhere outside India"
-            },
-            "name": "International price"
-          }
-        ]
+        "availability": "https://schema.org/InStock"
       }
     ]
   }

@@ -247,6 +247,27 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 }
 @media (min-width: 900px) { .path li { grid-template-columns: 7fr 5fr; align-items: end; } }
 
+/* --- What we build, how it works, why it matters ------------------------------------------- */
+
+.answers { padding-block: var(--sp-3xl) var(--sp-2xl); }
+.answers--page { padding-block: var(--sp-xl) var(--sp-lg); }
+.answers__row { display: grid; gap: 1.25rem 2rem; padding-block: clamp(1.75rem, 3.4vw, 3.5rem); border-top: 1px solid var(--line); }
+.answers h2 { font-size: clamp(2.2rem, 1.2rem + 3.4vw, 4.75rem); line-height: 0.98; letter-spacing: -0.04em; }
+.answers p, .answers li { color: var(--mist); max-width: 52ch; }
+.answers p + p, .answers ol + p { margin-top: 1rem; }
+.answers ol { display: grid; gap: 0.75rem; }
+.founder h1 { max-width: none; }
+.wants-world .founder .scene__still { display: block; }
+@media (max-width: 699px) { .opening.founder { min-height: 0; padding-block: 38svh var(--sp-xl); } }
+.founder__role { margin-top: 0.75rem; color: var(--peach); font-family: var(--font-display); font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.25rem); letter-spacing: -0.02em; }
+.founder__foot { display: grid; gap: var(--sp-md); }
+.founder__text { display: grid; gap: 1rem; max-width: 58ch; color: var(--mist); }
+.founder__photo { width: min(15rem, 56vw); height: auto; border-radius: 1.25rem; margin-bottom: var(--sp-md); }
+@media (min-width: 1000px) { .founder__foot { grid-template-columns: 7fr 5fr; align-items: end; } }
+
+.answers strong { color: var(--ivory); }
+@media (min-width: 900px) { .answers__row { grid-template-columns: 6fr 6fr; align-items: start; } }
+
 .asks { padding-block: var(--sp-2xl); background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.8) 20%, rgba(6, 5, 11, 0.8) 80%, rgba(6, 5, 11, 0)); }
 
 /* --- The star again ------------------------------------------------------------------------------- */

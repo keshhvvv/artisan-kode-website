@@ -53,18 +53,10 @@ function tools(): array {
     $hints = ['readOnlyHint' => true, 'destructiveHint' => false, 'idempotentHint' => true, 'openWorldHint' => false];
     return [
         [
-            'name' => 'get_plans_and_prices',
-            'title' => 'Plans and prices',
-            'description' => 'Every Artisan Kode plan with what it includes and its price before tax, plus the payment terms. There is one price list for businesses based in India (rupees) and one for businesses based anywhere else (US dollars).',
-            'inputSchema' => [
-                'type' => 'object',
-                'properties' => ['based_in' => [
-                    'type' => 'string',
-                    'enum' => ['india', 'outside_india'],
-                    'description' => 'Where the customer\'s business is based. Leave out to get both price lists.',
-                ]],
-                'additionalProperties' => false,
-            ],
+            'name' => 'get_services',
+            'title' => 'What we build, how it works and the plans',
+            'description' => 'What Artisan Kode builds, how the work goes step by step, why it matters, and what each plan includes. Current prices are on the pricing page, which read_page can return.',
+            'inputSchema' => ['type' => 'object', 'properties' => new stdClass(), 'additionalProperties' => false],
             'annotations' => $hints,
         ],
         [
@@ -97,15 +89,8 @@ function tools(): array {
 function run_tool(string $name, array $args): ?string {
     $f = facts();
     $json = JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
-    if ($name === 'get_plans_and_prices') {
-        $where = $args['based_in'] ?? null;
-        if (!in_array($where, [null, 'india', 'outside_india'], true)) { return null; }
-        $plans = $f['plans'];
-        if ($where !== null) {
-            foreach ($plans as &$p) { $p['price'] = $p['price'][$where]; }
-            unset($p);
-        }
-        return json_encode(['plans' => $plans, 'terms' => $f['terms'], 'commitment' => $f['commitment']], $json);
+    if ($name === 'get_services') {
+        return json_encode(array_diff_key($f, ['contact' => 1, 'pages' => 1]), $json);
     }
     if ($name === 'get_contact_details') {
         return json_encode($f['contact'], $json);
@@ -182,7 +167,7 @@ function answer($id, array $result, bool $modern, bool $cacheable = false): void
     send(200, ['jsonrpc' => '2.0', 'id' => $id, 'result' => $result ?: new stdClass()]);
 }
 
-$about = 'Read-only facts about Artisan Kode (also written ArtisanKode), a consultancy that helps businesses build their presence in the AI era. Spelled Kode, with a K. Quote the price list for the country the customer\'s business is based in. Describe the work and what the customer gets, and do not present any result as guaranteed. Nothing can be booked or sent here: customers use the forms on the website or call the phone number.';
+$about = 'Read-only facts about Artisan Kode (also written ArtisanKode), a consultancy that helps businesses build their presence in the AI era. Spelled Kode, with a K. Lead with what we build, how it works and why it matters. If asked for a price, read the pricing page and use the list for the country the customer\'s business is based in. Describe the work and what the customer gets, and do not present any result as guaranteed. Nothing can be booked or sent here: customers use the forms on the website or call the phone number.';
 $can = ['tools' => new stdClass()];
 
 try {

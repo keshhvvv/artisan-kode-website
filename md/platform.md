@@ -71,19 +71,13 @@ Billed month to month. Stop any month, with no notice period.
 
 The monthly report on its own. 15 questions, 3 rivals.
 
-$99 international (India: ₹2,499) a month
-
 ### Orbit Partner
 
 Tracked weekly, 25 questions, 5 rivals, a monthly call and four fixes a month.
 
-$349 international (India: ₹4,999) a month
-
 ### Orbit Growth
 
 Up to two locations, 50 questions, and two new pages for your website each month.
-
-$699 international (India: ₹9,999) a month
 
 ## First, see today’s answers.
 

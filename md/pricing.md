@@ -140,7 +140,7 @@ Tax, where it applies. Domain and hosting, which you pay directly in your own na
 
 ### Quoted separately
 
-Custom work, from $2,500 international (India: ₹40,000), after the audit. One simple [automation](https://artisankode.com/ai-automations.html) needs no audit.
+Custom work, from $2,500 international (India: ₹40,000) , after the audit. One simple [automation](https://artisankode.com/ai-automations.html) needs no audit.
 
 ### Our commitment
 
@@ -148,7 +148,7 @@ Everything in your scope, done properly. If we get something wrong, we fix it at
 
 ## Bigger than a plan?
 
-Custom work starts at $2,500 international (India: ₹40,000). You get one written price before anything begins.
+Custom work starts at $2,500 international (India: ₹40,000) . You get one written price before anything begins.
 
 We quote after the Lens Audit, so the price rests on what we found and not on a guess. The same 50% in advance and 50% on handover applies.
 
@@ -181,7 +181,7 @@ Which plan suits which situation
 | We need a proper website as well | Launch Plus | $1,799 international (India: ₹24,999) |
 | We are bigger, and want evidence before we spend | Lens Audit | $499 international (India: ₹9,999) |
 | It is all set up, and we want it to stay right | Orbit Partner | $349 international (India: ₹4,999) a month |
-| We have many locations, a shop, or several systems to connect | Lens Audit, then a custom quote | $499 international (India: ₹9,999), then from $2,500 international (India: ₹40,000) |
+| We have many locations, a shop, or several systems to connect | Lens Audit, then a custom quote | $499 international (India: ₹9,999) , then from $2,500 international (India: ₹40,000) |
 
 ## The commercial detail.
 

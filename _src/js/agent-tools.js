@@ -1,6 +1,6 @@
 /* Tools for an AI agent working in the visitor's browser (WebMCP).
  *
- * They do only what this site can do today: give the plans, the contact
+ * They do only what this site can do today: give the services and plans, the contact
  * details and the text of a page, and open a page. None of them books, sends
  * or stores anything. The facts come from /agents/facts.json, which build.ps1
  * writes from the same table as the pages.
@@ -13,7 +13,8 @@
   if (!homes.length) return;
 
   const PAGES = ['index', 'consulting', 'build', 'platform', 'how-it-works', 'pricing', 'ai-presence-check',
-    'ai-presence', 'web-development', 'ai-search-optimisation', 'ai-automations', 'faq', 'contact', 'about', 'privacy', 'terms'];
+    'ai-presence', 'web-development', 'ai-search-optimisation', 'ai-automations', 'faq', 'contact', 'about',
+    'keshav-tyagi', 'articles', 'artisan-code-or-artisan-kode', 'privacy', 'terms'];
   const root = new URL('../../', document.currentScript.src);
 
   let facts;
@@ -34,27 +35,14 @@
 
   const tools = [
     {
-      name: 'get_plans_and_prices',
-      title: 'Plans and prices',
-      description: 'Every Artisan Kode plan with what it includes and its price before tax, plus the payment terms. There is one price list for businesses based in India (rupees) and one for businesses based anywhere else (US dollars).',
-      inputSchema: {
-        type: 'object',
-        properties: {
-          based_in: {
-            type: 'string',
-            enum: ['india', 'outside_india'],
-            description: "Where the customer's business is based. Leave out to get both price lists.",
-          },
-        },
-        additionalProperties: false,
-      },
+      name: 'get_services',
+      title: 'What we build, how it works and the plans',
+      description: 'What Artisan Kode builds, how the work goes step by step, why it matters, and what each plan includes. Current prices are on the pricing page, which read_page can return.',
+      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
       annotations: { readOnlyHint: true },
-      async execute(input) {
-        const { plans, terms, commitment } = await load();
-        const where = input && input.based_in;
-        return text({
-          plans: where ? plans.map((p) => ({ ...p, price: p.price[where] })) : plans, terms, commitment,
-        });
+      async execute() {
+        const { contact, pages, ...services } = await load();
+        return text(services);
       },
     },
     {
