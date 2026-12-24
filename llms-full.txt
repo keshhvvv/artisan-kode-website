@@ -24,17 +24,17 @@ The details are an illustration, not a real client.
 ### What we build
 
 A fast website, a complete Google profile and listings that agree.
-Read more
+Read more about what we build
 
 ### How it works
 
 Check, audit, build, track. The first check is free.
-Read more
+Read more about how it works
 
 ### Why it matters now
 
 People often read the AI answer before they open a website.
-Read more
+Read more about why it matters
 
 #### What we build
 
@@ -732,11 +732,11 @@ Our robots.txt lists the crawlers behind ChatGPT, Claude, Gemini, Copilot, Perpl
 
 #### A summary written for assistants
 
-llms.txt states who we are, what we do and what we charge. llms-full.txt is the whole site as plain text. Not every assistant reads these files yet, and they cost nothing to provide.
+llms.txt states who we are, what we do and how we work. llms-full.txt is the whole site as plain text. Not every assistant reads these files yet, and they cost nothing to provide.
 
 #### Facts labelled for machines
 
-Each page carries structured data for the studio, the service, its price, the questions answered on it and where it sits in the site, plus a sitemap of every page.
+Each page carries structured data for the business, the service, the questions answered on it and where it sits in the site, plus a sitemap of every page.
 
 ### Start by finding out where you stand.
 
