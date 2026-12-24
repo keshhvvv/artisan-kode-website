@@ -130,8 +130,9 @@ button.go:disabled { opacity: 0.55; cursor: progress; }
   letter-spacing: -0.035em;
   color: var(--ivory);
 }
-.wants-world .read__say { transition: opacity 600ms var(--ease-soft), translate 900ms var(--ease-out); }
-.wants-world .read__say:not(.is-on) { opacity: 0; translate: 0 2.5rem; pointer-events: none; }
+/* One goes before the next arrives, so the two never lie on top of each other */
+.wants-world .read__say { transition: opacity 500ms 220ms var(--ease-soft), translate 900ms 220ms var(--ease-out); }
+.wants-world .read__say:not(.is-on) { opacity: 0; translate: 0 2.5rem; pointer-events: none; transition: opacity 200ms, translate 0ms 220ms; }
 html:not(.wants-world) .read, html:not(.wants-world) .arrive { height: auto; }
 html:not(.wants-world) .read__pin { position: relative; height: auto; padding-block: var(--sp-2xl); }
 html:not(.wants-world) .read__say { grid-area: auto; max-width: 36rem; margin-bottom: var(--sp-xl); }
@@ -235,9 +236,9 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
   .wants-world .path__rail span { padding-top: 0.6rem; min-width: clamp(3.6rem, 7vw, 6rem); border-top: 2px solid rgba(239, 230, 255, 0.18); color: var(--text-muted); font-size: var(--fs-sm); transition: color 400ms, border-color 400ms; }
   .wants-world .path__rail .is-on { color: var(--ivory); border-color: var(--peach); }
   .wants-world .path--first ol { border: 0; }
-  .wants-world .path--first li { position: relative; grid-area: 1 / 1; align-self: start; grid-template-columns: minmax(0, 1fr); align-items: start; gap: clamp(0.9rem, 2.4svh, 1.75rem); max-width: 34rem; padding: 0; border: 0; opacity: 0; translate: 0 3.5rem; pointer-events: none; transition: opacity 350ms var(--ease-soft), translate 800ms var(--ease-out); }
+  .wants-world .path--first li { position: relative; grid-area: 1 / 1; align-self: start; grid-template-columns: minmax(0, 1fr); align-items: start; gap: clamp(0.9rem, 2.4svh, 1.75rem); max-width: 34rem; padding: 0; border: 0; opacity: 0; translate: 0 3.5rem; pointer-events: none; transition: opacity 200ms, translate 800ms var(--ease-out); }
   .wants-world .path--first li.is-past { translate: 0 -3.5rem; }
-  .wants-world .path--first li.is-on { opacity: 1; translate: 0 0; pointer-events: auto; transition-delay: 160ms; }
+  .wants-world .path--first li.is-on { opacity: 1; translate: 0 0; pointer-events: auto; transition: opacity 400ms 200ms var(--ease-soft), translate 800ms 160ms var(--ease-out); }
   .wants-world .path--first h3 { font-size: clamp(3rem, min(9vw, 15svh), 8rem); }
 }
 @media (min-height: 540px) and (min-aspect-ratio: 95/100) {
@@ -266,10 +267,10 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
 /* The edge catches a little light and the foot sinks into the page; the face is left alone */
 .photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(6, 5, 11, 0) 68%, rgba(6, 5, 11, 0.62)); box-shadow: inset 0 0 0 1px rgba(239, 230, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
-.founder__photo { aspect-ratio: 16 / 17; width: min(100%, 34rem); border-radius: clamp(1.25rem, 2.6vw, 2.5rem); box-shadow: 0 0 9rem -1rem rgba(190, 60, 140, 0.42); }
+.founder__photo { aspect-ratio: 1; width: min(100%, 34rem); border-radius: clamp(1.25rem, 2.6vw, 2.5rem); box-shadow: 0 0 9rem -1rem rgba(190, 60, 140, 0.42); }
 @media (min-width: 900px) {
   .founder .opening__inner:has(.founder__photo) { grid-template-columns: 7fr 5fr; grid-template-rows: 1fr auto; column-gap: clamp(2rem, 5vw, 6rem); }
-  .founder__photo { grid-column: 2; grid-row: 1 / span 2; justify-self: end; align-self: end; width: min(100%, calc((100svh - var(--nav-h) - 8rem) * 0.94)); }
+  .founder__photo { grid-column: 2; grid-row: 1 / span 2; justify-self: end; align-self: end; width: min(100%, calc((100svh - var(--nav-h) - 8rem))); }
   .founder__photo ~ div:first-of-type { align-self: end; }
   .founder__photo ~ div { grid-column: 1; }
 }
@@ -361,7 +362,8 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
   .person__card > img { width: 88%; margin: -14% 0 -3% -18%; }
 }
 
-.person__photo { aspect-ratio: 16 / 17; }
+.person__photo { aspect-ratio: 1; }
+@media (min-width: 900px) { .person__photo { align-self: center; margin: clamp(1rem, 1.6vw, 1.5rem); margin-right: 0; border-radius: clamp(0.75rem, 1.6vw, 1.5rem); } }
 
 /* A breath of colour in the sky behind it, along the band of stars */
 .arrive__pin::after {
