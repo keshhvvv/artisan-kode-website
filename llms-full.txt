@@ -72,9 +72,9 @@ from $99 international (India: ₹2,499) a month
 
 Builds and audits are paid 50% to start and 50% at handover. Tax is added where it applies. Compare every plan
 
-### We will never promise that an AI will name you.
+### You see what we check, what we fix and what moves.
 
-Nobody can. AI assistants do not take instructions from agencies, and their answers change from week to week. What we do promise is real checks, honest fixes, and a report every month that shows what moved and what did not.
+Real answers from the assistants your customers use, and the fixes made by hand. On a monthly plan, a one-page report shows what moved and what did not. If we get something wrong, we put it right at no cost.
 
 ### How we work together.
 
@@ -106,9 +106,9 @@ Each step in detail
 
 ### Questions, answered in full.
 
-#### Can you guarantee ChatGPT or Gemini will recommend my business?
+#### How do you help ChatGPT and Gemini get my business right?
 
-No, and you should not trust anyone who says otherwise. AI assistants do not sell placements and do not take instructions from agencies. Their answers vary by phrasing, by user and by week. What we do is make your business accurate, consistent and readable everywhere it appears, track how you show up, and keep improving it.
+We start with what they say about you today and where they get it. Then we make your business accurate, consistent and readable everywhere it appears: your website, your Google profile and your listings. On a monthly plan we track how you show up and keep improving it.
 
 #### What do I get in the free check?
 
@@ -335,7 +335,7 @@ A one-page PDF, on WhatsApp or by email. There is no login and nothing to learn.
 From Orbit Partner up, fixes are part of the plan: a corrected listing, a clearer page, a missing service. On Orbit Watch you get the report and decide yourself.
 
 What we track today. The monthly plans cover ChatGPT and Gemini. Google’s AI answers and Perplexity are checked in the Lens Audit , and are not in the monthly tracking yet.
-What we promise. Regular tracking, steady improvement of what we control, and a straight report. Not that an assistant will name you, because nobody can promise that.
+What you see. The same questions asked again, what each assistant said, and a straight one-page report every month of what moved and what did not.
 
 ### Three monthly plans.
 
@@ -538,9 +538,9 @@ Tax, where it applies. Domain and hosting, which you pay directly in your own na
 
 Custom work , from $2,500 international (India: ₹40,000), after the audit. One simple automation needs no audit.
 
-#### Never included
+#### Our commitment
 
-A promise that an AI will name you. We promise the checks, the fixes and the report.
+Everything in your scope, done properly. If we get something wrong, we fix it at no cost.
 
 ### Bigger than a plan?
 
@@ -597,9 +597,9 @@ You can. You will not owe the second instalment, and we hand over whatever has b
 
 No. A build is complete on its own, and nothing we make stops working without one. A monthly plan is for owners who want to see how the answers change and have somebody keep improving them.
 
-#### Do you offer a guarantee on results?
+#### Do you stand behind your work?
 
-We guarantee that the work in your scope will be completed properly, and we fix anything we got wrong. We do not guarantee rankings, enquiry volumes, or that an AI assistant will name you. Nobody controls those, and a guarantee on them would be dishonest.
+Yes. We guarantee that everything in your scope will be completed properly, and we fix anything we got wrong at no cost to you. Section 8 of our terms says exactly what that covers.
 
 ### Not sure? Start free.
 
@@ -664,9 +664,9 @@ Corrected profile details can show within days. Google’s own verification can 
 
 Each assistant refreshes its sources on its own schedule. Think in months, and expect some of them to move before others.
 
-#### Nothing is guaranteed to stick
+#### Then we keep it current
 
-Answers shift, rivals improve, details go out of date. That is why the last step is tracking and not a finish line.
+Answers shift, rivals improve and details go out of date. That is why the last step is tracking: we ask again every month and show you what moved.
 
 ### Step one is free.
 
@@ -683,8 +683,8 @@ Page: https://artisankode.com/ai-presence.html
 When someone asks Google — or ChatGPT, Gemini or Perplexity — for a business like yours, some businesses get named. AI presence is the work of making sure your business is complete, correct and consistent enough to be in that conversation.
 Launch Setup, $899 international (India: ₹14,999) Check where you stand, free
 
-Read this before you buy anything from anyone. No one can make an AI assistant name your business. These systems do not sell placements and do not take instructions from agencies. Their answers change by phrasing, by user and by week.
-What can be done is everything upstream of the answer: make your details correct, consistent and machine-readable, so that your business is part of the information an assistant can draw on. That is what we sell. We do not sell a guaranteed mention, because nobody can.
+What you are buying. Everything upstream of the answer. We make your details correct, consistent and machine-readable, so that your business is part of the information an assistant can draw on.
+You see it for yourself: what ChatGPT and Gemini said before we started, and what they say when we ask again after handover.
 
 ### Why assistants cannot describe most small businesses.
 
@@ -732,21 +732,21 @@ A robots.txt that welcomes AI crawlers rather than accidentally blocking them, a
 
 We record what ChatGPT and Gemini say about your business before we start, then ask the same questions again 30 days after handover, so you can see what changed rather than take our word for it.
 
-### What changes, and what might not.
+### What changes, and how you can tell.
 
-#### Reliably improves
+#### What we improve
 
 - How complete and accurate your Google listing is
 - Whether your details agree with each other across the web
 - Whether a crawler can read your prices, services and hours at all
 - Whether an assistant asked directly about you can describe you correctly
 
-#### We cannot promise
+#### What you can check
 
-- That any assistant will name you when asked for a recommendation
-- A position in Google's local pack by a particular date
-- A number of enquiries per month
-- That results hold still — Google and the assistants both keep changing
+- The same questions, asked before we start and again 30 days after handover
+- Your Google profile, in an account that belongs to you
+- Your name, address and phone, the same on each listing we worked on
+- Your prices, services and hours, as real text on your page
 
 ### See what they say about you now.
 
@@ -889,11 +889,11 @@ Rankings and impressions from Search Console, and a repeatable set of assistant 
 
 #### What do SEO, GEO and AEO mean?
 
-SEO, search engine optimisation, helps your pages show up in Google's results. AEO, answer engine optimisation, means writing pages so a direct answer can be lifted from them, by Google or by an assistant. GEO, generative engine optimisation, means making the facts about your business easy for tools such as ChatGPT and Gemini to find, trust and use. The three overlap so much that we do them as one job, and nobody can promise that an assistant will name you.
+SEO, search engine optimisation, helps your pages show up in Google's results. AEO, answer engine optimisation, means writing pages so a direct answer can be lifted from them, by Google or by an assistant. GEO, generative engine optimisation, means making the facts about your business easy for tools such as ChatGPT and Gemini to find, trust and use. The three overlap so much that we do them as one job.
 
 #### Is "AI SEO" a real thing or a repackaged service?
 
-Both, depending on who is selling it. The genuinely new part is small: writing self-contained answers, keeping facts consistent across sources, marking content up properly, and not blocking AI crawlers. The rest is ordinary good SEO, which is also what AI assistants reward. Anyone selling "AI SEO" as an entirely new discipline with guaranteed outcomes is overselling it.
+Both, depending on who is selling it. The genuinely new part is small: writing self-contained answers, keeping facts consistent across sources, marking content up properly, and not blocking AI crawlers. The rest is ordinary good SEO, which AI assistants also draw on. We do the two together, as one job.
 
 #### How long before anything changes?
 
@@ -921,7 +921,7 @@ Our robots.txt lists the crawlers behind ChatGPT, Claude, Gemini, Copilot, Perpl
 
 #### A summary written for assistants
 
-llms.txt states who we are, what we charge and what we do not claim. llms-full.txt is the whole site as plain text. Not every assistant reads these files yet, and they cost nothing to provide.
+llms.txt states who we are, what we do and what we charge. llms-full.txt is the whole site as plain text. Not every assistant reads these files yet, and they cost nothing to provide.
 
 #### Facts labelled for machines
 
@@ -1009,7 +1009,7 @@ What people ask before they hire us, with the answers we would give across a tab
 
 #### What is Artisan Kode?
 
-Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code. We are not a Laravel or coding tool, and we are not connected with other companies that have similar names, past or present.
+Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code.
 
 #### What does the free AI Presence Check actually involve?
 
@@ -1051,13 +1051,13 @@ We tell you. Answers move for reasons nobody outside those companies controls. T
 
 ### Google and AI assistants
 
-#### Can you guarantee ChatGPT or Gemini will recommend my business?
+#### Will ChatGPT or Gemini recommend my business?
 
-No, and you should not trust anyone who says otherwise. AI assistants do not sell placements and do not take instructions from agencies. Their answers vary by phrasing, by user and by week. What we do is make your business accurate, consistent and readable everywhere it appears, track how you show up, and keep improving it.
+Our work gives them good reasons to. We make your business accurate, consistent and readable everywhere it appears, track how you show up, and keep improving it, and you see what moved. The assistants write their own answers, so a recommendation is not something we or anyone else can guarantee.
 
 #### Is "AI SEO" a real thing or a repackaged service?
 
-Both, depending on who is selling it. The genuinely new part is small: writing self-contained answers, keeping facts consistent across sources, marking content up properly, and not blocking AI crawlers. The rest is ordinary good SEO, which is also what AI assistants reward. Anyone selling "AI SEO" as an entirely new discipline with guaranteed outcomes is overselling it.
+Both, depending on who is selling it. The genuinely new part is small: writing self-contained answers, keeping facts consistent across sources, marking content up properly, and not blocking AI crawlers. The rest is ordinary good SEO, which AI assistants also draw on. We do the two together, as one job.
 
 #### How long before anything changes?
 
@@ -1115,9 +1115,9 @@ You can. You will not owe the second instalment, and we will hand over whatever 
 
 None to us unless you choose a monthly Orbit plan. You will pay your domain registrar annually and your host on their own schedule, both directly and in your own name. Our sites are static files, so hosting is inexpensive and sometimes free at the scale a small business needs.
 
-#### Do you offer a guarantee on results?
+#### Do you stand behind your work?
 
-We guarantee the work listed in your scope will be completed properly, and we will fix anything we got wrong. We do not guarantee rankings, enquiry volumes, or that an AI assistant will name you — nobody controls those, and a guarantee on them would be dishonest.
+Yes. We guarantee that everything in your scope will be completed properly, and we fix anything we got wrong at no cost to you. Section 8 of our terms says exactly what that covers.
 
 ### Start with the free check.
 
@@ -1193,17 +1193,16 @@ Contact us
 ### Why the name
 
 An artisan makes things by hand, one at a time, and puts their name on the result. Most websites are not made that way any more — they are assembled from a theme and a stack of plugins, and it shows in how they load and how they read.
-We write ours, and we bring the same care to what AI reads about you. The craft part is not nostalgia: a hand-built page is smaller, faster, easier for a machine to parse and still editable in five years. The kode half is the point too — this is a technical business, not a design-only one. It is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code. We are not a Laravel or coding tool, and we are not connected with other companies that have similar names, past or present.
+We write ours, and we bring the same care to what AI reads about you. The craft part is not nostalgia: a hand-built page is smaller, faster, easier for a machine to parse and still editable in five years. The kode half is the point too — this is a technical business, not a design-only one. It is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code.
 
 ### What a partner does
 
 A supplier builds the thing you asked for and leaves. We start by finding out what you need, tell you when it is less than you expected, and stay to see whether it worked. That is why the work has three parts: consult , build and track every month .
 
-### What we are reacting to
+### What you can count on
 
-There is a lot of nonsense being sold around AI right now, particularly to small businesses. Guaranteed mentions in ChatGPT. Packages promising to make you "the AI's top recommendation." Dashboards full of invented scores.
-None of that is real. Nobody can instruct an AI assistant to name a business, because there is no placement to buy and no agency relationship to exploit. What is real — and genuinely valuable — is the unglamorous work underneath: correct details, consistent everywhere, written as text a machine can read, on a site that loads quickly.
-We would rather explain that honestly and lose the sale than take money for a promise we cannot keep.
+You see the real answers AI gives about your business, not a score we made up. You know what we are fixing and why, and you own everything we build.
+The work itself is careful and unglamorous, and it is what makes the difference: correct details, consistent everywhere, written as text a machine can read, on a site that loads quickly. If we get something wrong, we put it right at no cost.
 
 #### The studio
 
@@ -1348,10 +1347,10 @@ Two rounds of revisions are included within the agreed scope. A round means your
 On final payment, everything we produce for you is yours: the files, the content we wrote, and the design as applied to your business. Your domain and hosting are registered in your name from the start and are yours throughout. We do not retain any lock on your site and nothing stops working if you stop working with us.
 We keep the right to the general techniques, code patterns and tools we use across our work. We will not reuse your content, your branding or anything specific to your business.
 
-### 8. What we do not guarantee
+### 8. What we guarantee
 
 We guarantee that the work in your scope will be done properly and that we will fix anything we got wrong at no cost to you.
-We do not and will not guarantee: a search ranking position; appearance in Google's local pack; a number of enquiries, calls or sales; or that any AI assistant will mention, name or recommend your business. These are controlled by third parties who do not sell placement, do not take instructions from us, and change their systems without notice. Any supplier who guarantees these outcomes to you is not being straight with you.
+This guarantee covers our own work. It does not cover a search ranking position, appearance in Google's local pack, a number of enquiries, calls or sales, or whether an AI assistant mentions, names or recommends your business. Those are decided by others, who change their systems without notice.
 
 ### 9. Your content
 
@@ -1431,9 +1430,9 @@ State the correct fact and link to the page that proves it. A report is worth se
 
 Repeat the same questions after a week, and then once a month. Some answers come from a live web search and can change quickly. Others come from what the model learned earlier and can take much longer.
 
-### What nobody can promise
+### What to expect
 
-Nobody outside these companies controls what an assistant says. Be careful with anyone who guarantees a correction by a certain date or a place in ChatGPT’s answers.
+Each assistant updates at its own pace, so there is no fixed date for a correction. What you control is the source. Once your own pages and listings agree, every new answer has the right facts to draw on.
 If you would like someone to look first, our free AI presence check puts three customer questions to ChatGPT and Gemini and sends you the screenshots.
 
 All articles

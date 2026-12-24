@@ -4,9 +4,9 @@ When someone asks Google — or ChatGPT, Gemini or Perplexity — for a business
 
 [Launch Setup, $899 international (India: ₹14,999)](https://artisankode.com/pricing.html#launch-setup) [Check where you stand, free](https://artisankode.com/ai-presence-check.html)
 
-Read this before you buy anything from anyone. No one can make an AI assistant name your business. These systems do not sell placements and do not take instructions from agencies. Their answers change by phrasing, by user and by week.
+What you are buying. Everything upstream of the answer. We make your details correct, consistent and machine-readable, so that your business is part of the information an assistant can draw on.
 
-What can be done is everything upstream of the answer: make your details correct, consistent and machine-readable, so that your business is part of the information an assistant can draw on. That is what we sell. We do not sell a guaranteed mention, because nobody can.
+You see it for yourself: what ChatGPT and Gemini said before we started, and what they say when we ask again after handover.
 
 ## Why assistants cannot describe most small businesses.
 
@@ -54,21 +54,21 @@ A robots.txt that welcomes AI crawlers rather than accidentally blocking them, a
 
 We record what ChatGPT and Gemini say about your business before we start, then ask the same questions again 30 days after handover, so you can see what changed rather than take our word for it.
 
-## What changes, and what might not.
+## What changes, and how you can tell.
 
-### Reliably improves
+### What we improve
 
 - How complete and accurate your Google listing is
 - Whether your details agree with each other across the web
 - Whether a crawler can read your prices, services and hours at all
 - Whether an assistant asked directly about you can describe you correctly
 
-### We cannot promise
+### What you can check
 
-- That any assistant will name you when asked for a recommendation
-- A position in Google's local pack by a particular date
-- A number of enquiries per month
-- That results hold still — Google and the assistants both keep changing
+- The same questions, asked before we start and again 30 days after handover
+- Your Google profile, in an account that belongs to you
+- Your name, address and phone, the same on each listing we worked on
+- Your prices, services and hours, as real text on your page
 
 ## See what they say about you now.
 

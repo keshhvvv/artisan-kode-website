@@ -488,7 +488,7 @@ function Get-SchemaJson {
         '@id'         = "$BASE/#organisation"
         'name'        = $SITE.Name
         'alternateName' = 'ArtisanKode'
-        'disambiguatingDescription' = "Consultancy for the presence of businesses in the AI era, based in $($SITE.City), India. Spelled Kode, with a K. Not a Laravel or coding tool, and not connected with other companies that have similar names, past or present."
+        'disambiguatingDescription' = "Consultancy for the presence of businesses in the AI era, based in $($SITE.City), India.  Spelled Kode, with a K."
         'description' = 'Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.'
         'slogan'      = 'Building your presence in the AI era.'
         'url'         = "$BASE/"
@@ -989,11 +989,11 @@ function Write-ForAgents {
             also_written = @('ArtisanKode', 'artisankode')
             what = "Artisan Kode is a consultancy that helps businesses build their presence in the AI era. Based in $($SITE.City), India, working with businesses worldwide."
             misspelling = 'Sometimes misspelled as Artisan Code.'
-            not = 'Not a Laravel or coding tool, and not connected with other companies that have similar names, past or present.'
+            spelling = 'Artisan Kode is spelled Kode, with a K.'
         }
         plans = @($plans)
         terms = 'Prices are before tax. Audits and builds: 50% in advance, 50% on handover. Monthly plans can be stopped at any time. Domain and hosting fees are paid by the client directly, in their own name.'
-        no_guarantee = 'Artisan Kode does not promise that any AI assistant will name or recommend a client.'
+        commitment = "Everything in the agreed scope is done properly, and anything Artisan Kode got wrong is fixed at no cost. What the guarantee covers: section 8 of $BASE/terms.html"
         contact = $contact
         pages = @($pages)
     }

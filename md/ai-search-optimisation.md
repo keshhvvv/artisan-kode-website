@@ -44,11 +44,11 @@ Rankings and impressions from Search Console, and a repeatable set of assistant 
 
 ### What do SEO, GEO and AEO mean?
 
-SEO, search engine optimisation, helps your pages show up in Google's results. AEO, answer engine optimisation, means writing pages so a direct answer can be lifted from them, by Google or by an assistant. GEO, generative engine optimisation, means making the facts about your business easy for tools such as ChatGPT and Gemini to find, trust and use. The three overlap so much that we do them as one job, and nobody can promise that an assistant will name you.
+SEO, search engine optimisation, helps your pages show up in Google's results. AEO, answer engine optimisation, means writing pages so a direct answer can be lifted from them, by Google or by an assistant. GEO, generative engine optimisation, means making the facts about your business easy for tools such as ChatGPT and Gemini to find, trust and use. The three overlap so much that we do them as one job.
 
 ### Is "AI SEO" a real thing or a repackaged service?
 
-Both, depending on who is selling it. The genuinely new part is small: writing self-contained answers, keeping facts consistent across sources, marking content up properly, and not blocking AI crawlers. The rest is ordinary good SEO, which is also what AI assistants reward. Anyone selling "AI SEO" as an entirely new discipline with guaranteed outcomes is overselling it.
+Both, depending on who is selling it. The genuinely new part is small: writing self-contained answers, keeping facts consistent across sources, marking content up properly, and not blocking AI crawlers. The rest is ordinary good SEO, which AI assistants also draw on. We do the two together, as one job.
 
 ### How long before anything changes?
 
@@ -76,7 +76,7 @@ Our [robots.txt](https://artisankode.com/robots.txt) lists the crawlers behind C
 
 ### A summary written for assistants
 
-[llms.txt](https://artisankode.com/llms.txt) states who we are, what we charge and what we do not claim. [llms-full.txt](https://artisankode.com/llms-full.txt) is the whole site as plain text. Not every assistant reads these files yet, and they cost nothing to provide.
+[llms.txt](https://artisankode.com/llms.txt) states who we are, what we do and what we charge. [llms-full.txt](https://artisankode.com/llms-full.txt) is the whole site as plain text. Not every assistant reads these files yet, and they cost nothing to provide.
 
 ### Facts labelled for machines
 

@@ -267,8 +267,10 @@ file there if the brand changes:
 This matters more than any of the above, and is worth keeping that way.
 
 The site **never promises that an AI will name, recommend or mention a
-client.** No one can promise that, and the homepage, the AI Presence page, the
-FAQ and the terms all say so in as many words. The pitch is that your business
+client.** The pages lead with what a client gets.
+The limit is said once, calmly, in the FAQ ("Will ChatGPT or Gemini recommend my
+business?") and in section 8 of the terms, and nowhere else (agreed 2026-12-24).
+Never imply a guarantee. The pitch is that your business
 is accurate, consistent and machine-readable everywhere it appears — so that
 when an assistant does build an answer, yours is among the information it can
 actually use.

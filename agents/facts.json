@@ -7,7 +7,7 @@
     ],
     "what": "Artisan Kode is a consultancy that helps businesses build their presence in the AI era. Based in Gurugram, India, working with businesses worldwide.",
     "misspelling": "Sometimes misspelled as Artisan Code.",
-    "not": "Not a Laravel or coding tool, and not connected with other companies that have similar names, past or present."
+    "spelling": "Artisan Kode is spelled Kode, with a K."
   },
   "plans": [
     {
@@ -93,7 +93,7 @@
     }
   ],
   "terms": "Prices are before tax. Audits and builds: 50% in advance, 50% on handover. Monthly plans can be stopped at any time. Domain and hosting fees are paid by the client directly, in their own name.",
-  "no_guarantee": "Artisan Kode does not promise that any AI assistant will name or recommend a client.",
+  "commitment": "Everything in the agreed scope is done properly, and anything Artisan Kode got wrong is fixed at no cost. What the guarantee covers: section 8 of https://artisankode.com/terms.html",
   "contact": {
     "business": "Artisan Kode",
     "contact_person": "Keshav Tyagi",
@@ -180,7 +180,7 @@
       "id": "faq",
       "url": "https://artisankode.com/faq.html",
       "markdown": "https://artisankode.com/md/faq.md",
-      "about": "Plain answers about the free AI presence check, the audit, builds, monthly tracking, prices, and what nobody can promise."
+      "about": "Plain answers about the free AI presence check, the audit, builds, monthly tracking, prices, and what you own at the end."
     },
     {
       "id": "articles",
@@ -210,7 +210,7 @@
       "id": "terms",
       "url": "https://artisankode.com/terms.html",
       "markdown": "https://artisankode.com/md/terms.md",
-      "about": "Artisan Kode's terms: 50% advance and 50% on handover, monthly plans you can stop, what is included, what you own, what we will not guarantee, and how either side can stop."
+      "about": "Artisan Kode's terms: 50% advance and 50% on handover, monthly plans you can stop, what is included, what you own, what we guarantee, and how either side can stop."
     },
     {
       "id": "chatgpt-wrong-information-about-my-business",

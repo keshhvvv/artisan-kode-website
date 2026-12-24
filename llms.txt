@@ -12,8 +12,6 @@ online and by phone. Open 24/7 for queries.
 
 The name is Artisan Kode. It is spelled Kode, with a K, and is also written
 ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code.
-We are not a Laravel or coding tool, and we are not
-connected with other companies that have similar names, past or present.
 
 ## What we do, in three parts
 
@@ -66,17 +64,18 @@ hosting fees are paid by the client directly, in the client's own name. Clients
 own the domain, the hosting account and every file we write; there is no
 platform lock-in.
 
-## What we do not claim
+## What clients can count on
 
-**No one can make an AI assistant name a particular business.** Artisan Kode
-does not promise that ChatGPT, Gemini, Perplexity or any other assistant will
-recommend or name a client. These systems do not sell placements, do not take
-instructions from agencies, and their answers vary by phrasing, by user and
-over time. What we do promise is
-regular tracking and steady improvement. Our work is to make a business the clearest, best-structured and
-most verifiable answer available, so that it is among the information an
-assistant can draw on. Any guarantee of a mention in an AI answer is
-unfounded, wherever it comes from.
+- They see the real answers AI assistants give about their business, before
+  any work starts.
+- Everything in the agreed scope is done properly, and anything we got wrong is
+  fixed at no cost.
+- On a monthly plan, a one-page report every month shows what moved and what did
+  not.
+- They own the domain, the hosting account and every file we write.
+
+What our guarantee covers is set out in section 8 of the
+[terms](https://artisankode.com/terms.html).
 
 ## Pages
 

@@ -50,10 +50,10 @@
       },
       annotations: { readOnlyHint: true },
       async execute(input) {
-        const { plans, terms, no_guarantee } = await load();
+        const { plans, terms, commitment } = await load();
         const where = input && input.based_in;
         return text({
-          plans: where ? plans.map((p) => ({ ...p, price: p.price[where] })) : plans, terms, no_guarantee,
+          plans: where ? plans.map((p) => ({ ...p, price: p.price[where] })) : plans, terms, commitment,
         });
       },
     },

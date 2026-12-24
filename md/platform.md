@@ -61,7 +61,7 @@ From Orbit Partner up, fixes are part of the plan: a corrected listing, a cleare
 
 What we track today. The monthly plans cover ChatGPT and Gemini. Google’s AI answers and Perplexity are checked in the [Lens Audit](https://artisankode.com/consulting.html), and are not in the monthly tracking yet.
 
-What we promise. Regular tracking, steady improvement of what we control, and a straight report. Not that an assistant will name you, because nobody can promise that.
+What you see. The same questions asked again, what each assistant said, and a straight one-page report every month of what moved and what did not.
 
 ## Three monthly plans.
 
