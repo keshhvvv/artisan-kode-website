@@ -92,9 +92,13 @@ unfounded, wherever it comes from.
 - [SEO and AI search]({{base}}/ai-search-optimisation.html): being readable.
 - [Automations]({{base}}/ai-automations.html): repetitive work, handed over.
 - [FAQ]({{base}}/faq.html): questions and full answers.
-
+- [Articles]({{base}}/articles.html): guides, newest first.
 - [About]({{base}}/about.html): who we are and how we work.
 - [Contact]({{base}}/contact.html): how to reach us.
+
+## Articles
+
+{{article_lines}}
 
 ## The whole site as text
 

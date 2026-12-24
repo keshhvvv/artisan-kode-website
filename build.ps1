@@ -141,11 +141,13 @@ $SITEMAP = [ordered]@{
     'ai-search-optimisation' = @('monthly', '0.7')
     'ai-automations'         = @('monthly', '0.7')
     'faq'                    = @('monthly', '0.7')
+    'articles'               = @('weekly',  '0.7')
     'contact'                = @('yearly',  '0.7')
     'about'                  = @('yearly',  '0.6')
     'privacy'                = @('yearly',  '0.2')
     'terms'                  = @('yearly',  '0.2')
 }
+# Every article in _src/articles joins this table by itself, further down.
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -241,7 +243,8 @@ function Read-Fragment {
     <# Splits a fragment into its front-matter hashtable and HTML body. #>
     param([string]$Path)
 
-    $raw = Expand-Contact ([System.IO.File]::ReadAllText($Path))
+    if ($Path.EndsWith('.md')) { return Read-Article -Path $Path }
+    $raw = Expand-Contact ([System.IO.File]::ReadAllText($Path)).Replace('{{article_list}}', $ARTICLE_LIST)
     $meta = @{}
 
     if (-not $raw.StartsWith('---')) {
@@ -271,6 +274,88 @@ function Read-Fragment {
     }
 
     return @{ Meta = $meta; Body = (Expand-PlanTokens $parts[1] $Path -Html).Trim() }
+}
+
+function ConvertTo-InlineHtml {
+    <# **bold**, *italic* and [words](address) inside one line of an article. #>
+    param([string]$Text)
+    $t = ConvertTo-HtmlText $Text
+    $t = [regex]::Replace($t, '\[([^\]]+)\]\(([^)\s]+)\)', '<a href="$2">$1</a>')
+    $t = [regex]::Replace($t, '\*\*(.+?)\*\*', '<strong>$1</strong>')
+    return [regex]::Replace($t, '(?<!\*)\*([^*]+)\*(?!\*)', '<em>$1</em>')
+}
+
+function ConvertFrom-ArticleText {
+    <# The part of Markdown an article needs: ## and ### headings, paragraphs,
+       "- " and "1. " lists, "> " quotes. A blank line ends each block. Anything
+       else in < > is shown as typed, never run as HTML. #>
+    param([string]$Text)
+    $blocks = foreach ($block in ($Text.Replace("`r", '').Trim() -split '\n\s*\n')) {
+        $lines = @($block.Trim() -split '\n')
+        if (-not $lines[0]) { continue }
+        if ($lines[0] -match '^(##|###) (.+)$') {
+            if ($lines.Count -gt 1) { throw "Leave an empty line under the heading '$($lines[0])'" }
+            $tag = if ($Matches[1] -eq '##') { 'h2' } else { 'h3' }
+            "<$tag>$(ConvertTo-InlineHtml $Matches[2])</$tag>"
+        }
+        elseif ($lines[0] -match '^(- |\d+\. )') {
+            $tag = if ($lines[0].StartsWith('- ')) { 'ul' } else { 'ol' }
+            $items = foreach ($item in ([regex]::Split($block.Trim(), '\n(?=- |\d+\. )'))) {
+                '<li>' + (ConvertTo-InlineHtml ([regex]::Replace($item, '^(- |\d+\. )', '') -replace '\s*\n\s*', ' ')) + '</li>'
+            }
+            "<$tag>`n  $($items -join "`n  ")`n</$tag>"
+        }
+        elseif ($lines[0].StartsWith('> ')) {
+            '<blockquote><p>' + (ConvertTo-InlineHtml (($lines | ForEach-Object { $_ -replace '^> ?', '' }) -join ' ')) + '</p></blockquote>'
+        }
+        else { '<p>' + (ConvertTo-InlineHtml ($lines -join ' ')) + '</p>' }
+    }
+    return $blocks -join "`n"
+}
+
+function Format-Day {
+    <# 2026-12-24 -> 24 December 2026, ready for a page. #>
+    param([string]$Day)
+    $d = [datetime]::ParseExact($Day, 'yyyy-MM-dd', [System.Globalization.CultureInfo]::InvariantCulture)
+    return '<time datetime="{0}">{1}</time>' -f $Day, $d.ToString('d MMMM yyyy', [System.Globalization.CultureInfo]::InvariantCulture)
+}
+
+function Read-Article {
+    <# One article from _src/articles, as the same kind of fragment as a page. #>
+    param([string]$Path)
+    $parts = [System.IO.File]::ReadAllText($Path).Replace("`r", '') -split '(?m)^---\s*$', 3
+    if ($parts.Count -lt 3) { throw "$Path has to start with a block between two --- lines" }
+    $meta = @{}
+    foreach ($line in ($parts[1] -split '\n')) {
+        $idx = $line.IndexOf(':')
+        if ($idx -gt 0) { $meta[$line.Substring(0, $idx).Trim()] = $line.Substring($idx + 1).Trim() }
+    }
+    foreach ($need in 'title', 'description', 'date') { if (-not $meta[$need]) { throw "$Path has no $need" } }
+
+    $by = if ($meta['author']) { $meta['author'] } else { $SITE.Name }
+    $line = "By $(ConvertTo-HtmlText $by), $(Format-Day $meta['date'])"
+    if ($meta['updated']) { $line += ". Updated $(Format-Day $meta['updated'])" }
+    $body = @"
+<article>
+<header class="page-head page-head--article">
+  <div class="shell shell--article page-head__inner">
+    <h1>$(ConvertTo-HtmlText $meta['title'])</h1>
+    <p class="byline">$line</p>
+  </div>
+</header>
+<div class="shell shell--article article">
+<div class="prose">
+$(ConvertFrom-ArticleText $parts[2])
+</div>
+<p class="article__more"><a href="/articles.html">All articles</a></p>
+</div>
+</article>
+"@
+    $meta['headline'] = $meta['title']
+    $meta['og_title'] = $meta['title']
+    $meta['crumbs']   = 'Articles > /articles.html'
+    if ($meta['browser_title']) { $meta['title'] = $meta['browser_title'] }
+    return @{ Meta = $meta; Body = $body }
 }
 
 function Get-NavHtml {
@@ -494,6 +579,23 @@ function Get-SchemaJson {
         })
     }
 
+    if ($Meta['headline']) {
+        $by = [ordered]@{ '@type' = 'Organization'; '@id' = "$BASE/#organisation"; 'name' = $SITE.Name; 'url' = "$BASE/" }
+        [void]$graph.Add([ordered]@{
+            '@type'            = 'Article'
+            '@id'              = "$pageUrl#article"
+            'headline'         = $Meta['headline']
+            'description'      = $desc
+            'image'            = "$BASE/assets/img/og-consultancy.png"
+            'datePublished'    = $Meta['date']
+            'dateModified'     = $(if ($Meta['updated']) { $Meta['updated'] } else { $Meta['date'] })
+            'author'           = $(if ($Meta['author']) { [ordered]@{ '@type' = 'Person'; 'name' = $Meta['author'] } } else { $by })
+            'publisher'        = $by
+            'mainEntityOfPage' = [ordered]@{ '@id' = "$pageUrl#page" }
+            'inLanguage'       = 'en'
+        })
+    }
+
     # Questions and answers are read from the page itself, so the markup can
     # never say something the visitor cannot see.
     $qa = Get-QuestionNodes -Body $Body
@@ -579,7 +681,7 @@ function Build-Page {
     $ogTitle = $title
     if ($meta.ContainsKey('og_title')) { $ogTitle = $meta['og_title'] }
 
-    $ogType = 'website'
+    $ogType = if ($meta['headline']) { 'article' } else { 'website' }
 
     $bodyClass = "page-$slug"
     if ($meta.ContainsKey('body_class')) { $bodyClass = $meta['body_class'] }
@@ -749,7 +851,7 @@ Sitemap: $BASE/sitemap.xml
 function Write-Llms {
     $srcFile = Join-Path $src 'llms.txt'
     if (-not (Test-Path $srcFile)) { return }
-    $txt = (Expand-PlanTokens (Expand-Contact ([System.IO.File]::ReadAllText($srcFile))) $srcFile).Replace('{{base}}', $BASE)
+    $txt = (Expand-PlanTokens (Expand-Contact ([System.IO.File]::ReadAllText($srcFile))) $srcFile).Replace('{{article_lines}}', $ARTICLE_LINES).Replace('{{base}}', $BASE)
     [System.IO.File]::WriteAllText((Join-Path $root 'llms.txt'), $txt, (New-Object System.Text.UTF8Encoding $false))
 }
 
@@ -976,6 +1078,20 @@ $shell = [System.IO.File]::ReadAllText($shellPath)
 
 $fragments = Get-ChildItem -Path (Join-Path $src 'pages') -Filter '*.html' | Sort-Object Name
 if (-not $fragments) { throw 'No page fragments found in _src\pages\' }
+
+# Articles, newest first. Each becomes a page of its own and a row on /articles.html.
+$ARTICLE_LIST = ''; $ARTICLE_LINES = ''
+$articles = @(Get-ChildItem -Path (Join-Path $src 'articles') -Filter '*.md' | ForEach-Object {
+    if ($_.BaseName -cnotmatch '^[a-z-]+$') { throw "$($_.Name): an article's file name may hold only small letters and hyphens" }
+    if ($fragments.BaseName -contains $_.BaseName) { throw "$($_.Name): there is already a page with that name" }
+    [pscustomobject]@{ File = $_; Meta = (Read-Article -Path $_.FullName).Meta }
+} | Sort-Object @{ Expression = { $_.Meta['date'] }; Descending = $true }, @{ Expression = { $_.File.Name } })
+$ARTICLE_LIST = ($articles | ForEach-Object {
+    '<section><h2><a href="/{0}.html">{1}</a></h2><p>{2}</p><p class="byline">{3}</p></section>' -f $_.File.BaseName, (ConvertTo-HtmlText $_.Meta['headline']), (ConvertTo-HtmlText $_.Meta['description']), (Format-Day $_.Meta['date'])
+}) -join "`n      "
+$ARTICLE_LINES = ($articles | ForEach-Object { "- [$($_.Meta['headline'])]($BASE/$($_.File.BaseName).html): $($_.Meta['description'])" }) -join "`n"
+foreach ($a in $articles) { $SITEMAP[$a.File.BaseName] = @('yearly', '0.6') }
+$fragments = @($fragments) + @($articles | ForEach-Object { $_.File })
 
 $utf8 = New-Object System.Text.UTF8Encoding $false
 $built = [System.Collections.ArrayList]@()

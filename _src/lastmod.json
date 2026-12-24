@@ -23,6 +23,10 @@
     "date": "2026-12-23",
     "mark": "82bb72a8070bd955"
   },
+  "articles": {
+    "date": "2026-12-24",
+    "mark": "1ac4da7174cb223b"
+  },
   "build": {
     "date": "2026-12-23",
     "mark": "ff9e8f6170476397"
@@ -78,5 +82,9 @@
   "web-development": {
     "date": "2026-12-23",
     "mark": "c43256da68a7ef96"
+  },
+  "chatgpt-wrong-information-about-my-business": {
+    "date": "2026-12-24",
+    "mark": "99affca994f7fd8b"
   }
 }

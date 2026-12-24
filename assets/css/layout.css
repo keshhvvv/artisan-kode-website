@@ -348,13 +348,14 @@ body.is-locked { overflow: hidden; }
 .footer__col:nth-of-type(2),
 .footer__col:nth-of-type(3) { grid-row: span 2; }
 
+/* The headings are larger, bold and bright, so they never read as one more link. */
 .footer__col h2 {
   line-height: 1.4;
-  font-family: var(--font-body);
+  font-family: var(--font-display);
   letter-spacing: 0;
-  font-size: var(--fs-micro);
-  font-weight: 500;
-  color: var(--text-faint);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--ivory);
   margin-bottom: var(--sp-sm);
 }
 
@@ -362,7 +363,6 @@ body.is-locked { overflow: hidden; }
 
 .footer__col a,
 .footer__col li { font-size: var(--fs-sm); color: var(--text-muted); }
-.footer__col a { color: var(--text-soft); }
 .footer a { transition: color var(--dur-fast) var(--ease-out); }
 .footer__reach a:hover,
 .footer__col a:hover { color: var(--accent); }
@@ -425,9 +425,9 @@ body.is-locked { overflow: hidden; }
   .footer__call { font-size: 1.75rem; }
   .footer__mail { font-size: 1.125rem; line-height: 2.25rem; }
   .footer__col:nth-of-type(n) { grid-row: auto; }
-  .footer__col h2 { margin-bottom: 0.25rem; font-size: 0.75rem; }
+  .footer__col h2 { margin-bottom: 0.25rem; font-size: 1.125rem; }
   .footer__col ul { gap: 0; }
-  .footer__col li { font-size: 0.875rem; line-height: 2.125rem; white-space: nowrap; }
+  .footer__col li { font-size: 0.875rem; line-height: 2rem; white-space: nowrap; }
   .footer__col a { display: block; font-size: 0.9375rem; }
 
   .footer__bottom { flex-wrap: nowrap; gap: var(--sp-sm); padding-top: 0.25rem; font-size: 0.75rem; }

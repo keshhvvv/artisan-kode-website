@@ -114,6 +114,29 @@ same world. Reduced motion and data saver both mean `none`. Add `?world=full`,
 `?world=lite` or `?world=none` to any address to see each one. If frames are
 slow, the world lowers its own quality.
 
+### Adding an article
+
+Save the text as `_src/articles/the-address-you-want.md` (small letters and
+hyphens only) and run `build.ps1`. The page, its row on `/articles.html`, the
+sitemap, `llms.txt` and the Markdown copy follow by themselves. Start the file
+with this block, then an empty line and the text:
+
+```
+---
+title: The headline, as people read it
+description: One or two sentences for Google and the Articles page.
+date: 2026-12-24
+---
+```
+
+Optional lines: `browser_title` (a shorter title for the tab and Google),
+`crumb` (a short name for the trail at the top), `updated` (a later date) and
+`author` (a person; without it the author is Artisan Kode).
+
+In the text, leave an empty line between blocks. `## ` starts a heading, `- ` a
+list, `1. ` a numbered list, `> ` a quote; `**bold**`, `*italic*` and
+`[words](https://address)` work inside a line.
+
 ### What search engines and AI crawlers get
 
 - Questions and answers in the structured data are read from the page by the

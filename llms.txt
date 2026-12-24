@@ -92,9 +92,13 @@ unfounded, wherever it comes from.
 - [SEO and AI search](https://artisankode.com/ai-search-optimisation.html): being readable.
 - [Automations](https://artisankode.com/ai-automations.html): repetitive work, handed over.
 - [FAQ](https://artisankode.com/faq.html): questions and full answers.
-
+- [Articles](https://artisankode.com/articles.html): guides, newest first.
 - [About](https://artisankode.com/about.html): who we are and how we work.
 - [Contact](https://artisankode.com/contact.html): how to reach us.
+
+## Articles
+
+- [ChatGPT has the wrong information about my business. How do I fix it?](https://artisankode.com/chatgpt-wrong-information-about-my-business.html): ChatGPT or Gemini showing old hours, a wrong address or the wrong company? How to find the source, correct it and check again.
 
 ## The whole site as text
 

@@ -183,6 +183,12 @@
       "about": "Plain answers about the free AI presence check, the audit, builds, monthly tracking, prices, and what nobody can promise."
     },
     {
+      "id": "articles",
+      "url": "https://artisankode.com/articles.html",
+      "markdown": "https://artisankode.com/md/articles.md",
+      "about": "Plain guides from Artisan Kode on how businesses show up in ChatGPT, Gemini and Google, and what to do when the answer is wrong."
+    },
+    {
       "id": "contact",
       "url": "https://artisankode.com/contact.html",
       "markdown": "https://artisankode.com/md/contact.md",
@@ -205,6 +211,12 @@
       "url": "https://artisankode.com/terms.html",
       "markdown": "https://artisankode.com/md/terms.md",
       "about": "Artisan Kode's terms: 50% advance and 50% on handover, monthly plans you can stop, what is included, what you own, what we will not guarantee, and how either side can stop."
+    },
+    {
+      "id": "chatgpt-wrong-information-about-my-business",
+      "url": "https://artisankode.com/chatgpt-wrong-information-about-my-business.html",
+      "markdown": "https://artisankode.com/md/chatgpt-wrong-information-about-my-business.md",
+      "about": "ChatGPT or Gemini showing old hours, a wrong address or the wrong company? How to find the source, correct it and check again."
     }
   ]
 }

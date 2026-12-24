@@ -582,6 +582,27 @@ nav:has(> .crumbs) { position: absolute; inset: calc(var(--nav-h) + 0.5rem) 0 au
 .page-head { padding-top: calc(var(--nav-h) + var(--sp-xl)); padding-bottom: var(--sp-lg); }
 .page-head__inner { display: grid; gap: var(--sp-sm); }
 
+/* --- Articles ------------------------------------------------------------------------- */
+
+.shell--article { max-width: calc(42rem + 2 * var(--gutter)); }
+.page-head--article { padding-bottom: var(--sp-md); }
+.page-head--article h1 { font-size: var(--fs-3xl); line-height: 1.12; text-wrap: balance; }
+.byline { font-size: var(--fs-sm); color: var(--text-muted); }
+.article { padding-bottom: var(--sp-xl); }
+.article .prose { line-height: 1.7; }
+.article .prose h2 { font-size: var(--fs-xl); line-height: 1.25; letter-spacing: -0.015em; }
+.article .prose :is(ul, ol) { display: grid; gap: 0.5rem; padding-left: 1.25rem; list-style: disc; }
+.article .prose ol { list-style: decimal; }
+.article .prose li::marker { color: var(--text-faint); }
+.article .prose blockquote { padding-left: var(--sp-sm); border-left: 2px solid var(--line-strong); color: var(--ivory); }
+.article__more { margin-top: var(--sp-lg); padding-top: var(--sp-sm); border-top: 1px solid var(--line-faint); }
+.article__more a { color: var(--text-soft); }
+.article__more a:hover { color: var(--accent); }
+.article-list > section { display: grid; gap: var(--sp-2xs); padding-block: var(--sp-md); border-top: 1px solid var(--line-faint); }
+.article-list h2 { font-size: var(--fs-xl); line-height: 1.25; }
+.article-list p:not(.byline) { color: var(--text-soft); }
+.article-list a:hover { color: var(--accent); }
+
 /* --- Tag pills ------------------------------------------------------------------------ */
 
 .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
