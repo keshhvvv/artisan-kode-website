@@ -288,6 +288,9 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 @media (min-aspect-ratio: 95/100) { .finale { padding-top: clamp(2rem, 6svh, 4rem); } }
 .finale .shell { display: grid; gap: clamp(1.5rem, 3vw, 3rem); justify-items: start; }
 .finale h2 { max-width: 6.4em; }
+/* The still picture (no 3D, or reduced motion) fades out before it reaches the words. */
+.finale .scene__still { mask: linear-gradient(90deg, transparent 34%, #000 74%), linear-gradient(transparent, #000 24%); mask-composite: intersect; }
+@media (max-width: 999px) { .finale .scene__still { mask: linear-gradient(transparent, #000 18%, #000 45%, transparent 82%); } }
 @media (min-width: 1000px) {
   .finale::before { content: ''; position: absolute; inset: 0 50% 0 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 5, 11, 0.9), rgba(6, 5, 11, 0.72) 55%, rgba(6, 5, 11, 0)); }
 }
