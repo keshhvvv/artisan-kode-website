@@ -851,7 +851,8 @@ Sitemap: $BASE/sitemap.xml
 function Write-Llms {
     $srcFile = Join-Path $src 'llms.txt'
     if (-not (Test-Path $srcFile)) { return }
-    $txt = (Expand-PlanTokens (Expand-Contact ([System.IO.File]::ReadAllText($srcFile))) $srcFile).Replace('{{article_lines}}', $ARTICLE_LINES).Replace('{{base}}', $BASE)
+    $txt = (Expand-PlanTokens (Expand-Contact ([System.IO.File]::ReadAllText($srcFile))) $srcFile).Replace('{{article_lines}}', $ARTICLE_LINES).Replace('{{base}}', $BASE).Replace('{{email}}', $SITE.Email)
+    if ($txt -match '\{\{[a-z_:-]+\}\}') { throw "llms.txt still has $($Matches[0]) in it after the build" }
     [System.IO.File]::WriteAllText((Join-Path $root 'llms.txt'), $txt, (New-Object System.Text.UTF8Encoding $false))
 }
 
@@ -876,7 +877,7 @@ function Write-LlmsFull {
         $b = [regex]::Replace($b, '</(p|tr|ul|ol|dd|div)>|<br\s*/?>', "`n")
         $b = [regex]::Replace($b, '<[^>]+>', ' ')
         $b = [System.Net.WebUtility]::HtmlDecode($b)
-        $b = $b.Replace('{{contact_name}}', $SITE.ContactName).Replace('{{contact_role}}', $SITE.ContactRole).Replace('{{street}}', $SITE.Street).Replace('{{city}}', $SITE.City).Replace('{{region}}', $SITE.Region).Replace('{{postcode}}', $SITE.Postcode)
+        $b = $b.Replace('{{contact_name}}', $SITE.ContactName).Replace('{{contact_role}}', $SITE.ContactRole).Replace('{{street}}', $SITE.Street).Replace('{{city}}', $SITE.City).Replace('{{region}}', $SITE.Region).Replace('{{postcode}}', $SITE.Postcode).Replace('{{email}}', $SITE.Email)
         $b = [regex]::Replace($b, '[ \t]+', ' ')
         $b = [regex]::Replace($b, ' ?\n ?', "`n")
         $b = [regex]::Replace($b, '\n{3,}', "`n`n")
