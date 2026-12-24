@@ -38,6 +38,7 @@ Haryana, India
 
 Works with
 Businesses worldwide
+Nearby: [AI visibility in Gurugram](https://artisankode.com/ai-visibility-gurugram.html)
 
 Terms
 50% advance, 50% on handover
