@@ -258,12 +258,21 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 .answers ol { display: grid; gap: 0.75rem; }
 .founder h1 { max-width: none; }
 .wants-world .founder .scene__still { display: block; }
-@media (max-width: 699px) { .opening.founder { min-height: 0; padding-block: 38svh var(--sp-xl); } }
+@media (max-width: 899px) { .opening.founder { min-height: 0; padding-block: calc(var(--nav-h) + 4rem) var(--sp-xl); } }
 .founder__role { margin-top: 0.75rem; color: var(--peach); font-family: var(--font-display); font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.25rem); letter-spacing: -0.02em; }
 .founder__foot { display: grid; gap: var(--sp-md); }
 .founder__text { display: grid; gap: 1rem; max-width: 58ch; color: var(--mist); }
-.founder__photo { width: min(15rem, 56vw); height: auto; border-radius: 1.25rem; margin-bottom: var(--sp-md); }
-@media (min-width: 1000px) { .founder__foot { grid-template-columns: 7fr 5fr; align-items: end; } }
+.photo { position: relative; overflow: hidden; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* The edge catches a little light and the foot sinks into the page; the face is left alone */
+.photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(6, 5, 11, 0) 68%, rgba(6, 5, 11, 0.62)); box-shadow: inset 0 0 0 1px rgba(239, 230, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.4); }
+.founder__photo { aspect-ratio: 4 / 5; width: min(100%, 26rem); border-radius: clamp(1.25rem, 2.6vw, 2.5rem); box-shadow: 0 0 9rem -1rem rgba(190, 60, 140, 0.42); }
+@media (min-width: 900px) {
+  .founder .opening__inner:has(.founder__photo) { grid-template-columns: 7fr 5fr; grid-template-rows: 1fr auto; column-gap: clamp(2rem, 5vw, 6rem); }
+  .founder__photo { grid-column: 2; grid-row: 1 / span 2; justify-self: end; align-self: end; width: min(100%, calc((100svh - var(--nav-h) - 8rem) * 0.8)); }
+  .founder__photo ~ div:first-of-type { align-self: end; }
+  .founder__photo ~ div { grid-column: 1; }
+}
 
 .answers strong { color: var(--ivory); }
 @media (min-width: 900px) { .answers__row { grid-template-columns: 6fr 6fr; align-items: start; } }
@@ -338,19 +347,22 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
   background: rgba(8, 6, 13, 0.86);
   box-shadow: inset 0 0 0 1px rgba(239, 230, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
-.person__card img { width: 100%; height: auto; }
+.person__card > img { width: 100%; height: auto; }
 .person__text { position: relative; display: grid; align-content: center; gap: var(--sp-sm); padding: clamp(1.5rem, 4vw, 4.5rem); }
 .person__text h2 { font-size: clamp(2.6rem, 1.3rem + 5vw, 6.5rem); line-height: 0.95; letter-spacing: -0.04em; }
 .person__text p { max-width: 46ch; color: var(--mist); }
 .person__text .lead { color: var(--ivory); }
 @media (min-width: 900px) {
   .person__card { grid-template-columns: 5fr 7fr; min-height: 34rem; }
-  .person__card img { position: absolute; left: -9%; top: 50%; width: 50%; translate: 0 -50%; }
+  .person__card > img { position: absolute; left: -9%; top: 50%; width: 50%; translate: 0 -50%; }
   .person__text { grid-column: 2; }
 }
 @media (max-width: 899px) {
-  .person__card img { width: 88%; margin: -14% 0 -3% -18%; }
+  .person__card > img { width: 88%; margin: -14% 0 -3% -18%; }
 }
+
+.person__photo { aspect-ratio: 1; }
+@media (min-width: 900px) { .person__photo { aspect-ratio: auto; } .person__photo img { position: absolute; inset: 0; } }
 
 /* A breath of colour in the sky behind it, along the band of stars */
 .arrive__pin::after {

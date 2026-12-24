@@ -321,7 +321,8 @@ Terms: 50% advance, 50% on handover. Monthly plans stop any month. Before tax (G
 
 ### Keshav's photo
 
-Put the picture in `assets/img/` and set `FounderPhoto` at the top of
+Put the picture in `assets/img/` (960 by 1200, plus a 560 by 700 copy whose name
+ends in `-m.webp`) and set `FounderPhoto` at the top of
 `build.ps1`. The profile page and its structured data pick it up. An article
 with `author: Keshav Tyagi` links to that page by itself.
 

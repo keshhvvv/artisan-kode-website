@@ -35,7 +35,7 @@ $SITE = @{
     Name        = 'Artisan Kode'
     ContactName = 'Keshav Tyagi'
     ContactRole = 'Founder'
-    FounderPhoto = ''             # e.g. '/assets/img/keshav.webp', upright 4:5. Empty: the page shows no photo and no frame
+    FounderPhoto = '/assets/img/keshav-tyagi.webp'   # upright 4:5, 960 px wide, with a 560 px copy named -m.webp. Empty: no photo, no frame
     Street      = 'Sector 54'
     City        = 'Gurugram'
     Region      = 'Haryana'
@@ -744,6 +744,7 @@ function Build-Page {
         '{{year}}'         = (Get-Date).Year.ToString()
         '{{email}}'        = $SITE.Email
         '{{founder_photo}}' = $SITE.FounderPhoto
+        '{{founder_photo_m}}' = $SITE.FounderPhoto.Replace('.webp', '-m.webp')
         '{{contact_name}}' = $SITE.ContactName
         '{{contact_role}}' = $SITE.ContactRole
         '{{street}}'       = $SITE.Street
