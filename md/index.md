@@ -76,9 +76,9 @@ from $99 international (India: ₹2,499) a month
 
 Builds and audits are paid 50% to start and 50% at handover. Tax is added where it applies. [Compare every plan](https://artisankode.com/pricing.html)
 
-## We will never promise that an AI will name you.
+## You see what we check, what we fix and what moves.
 
-Nobody can. AI assistants do not take instructions from agencies, and their answers change from week to week. What we do promise is real checks, honest fixes, and a report every month that shows what moved and what did not.
+Real answers from the assistants your customers use, and the fixes made by hand. On a monthly plan, a one-page report shows what moved and what did not. If we get something wrong, we put it right at no cost.
 
 ## How we work together.
 
@@ -110,9 +110,9 @@ Every month we ask again, report what changed and work on the next fix.
 
 ## Questions, answered in full.
 
-### Can you guarantee ChatGPT or Gemini will recommend my business?
+### How do you help ChatGPT and Gemini get my business right?
 
-No, and you should not trust anyone who says otherwise. AI assistants do not sell placements and do not take instructions from agencies. Their answers vary by phrasing, by user and by week. What we do is make your business accurate, consistent and readable everywhere it appears, track how you show up, and keep improving it.
+We start with what they say about you today and where they get it. Then we make your business accurate, consistent and readable everywhere it appears: your website, your Google profile and your listings. On a monthly plan we track how you show up and keep improving it.
 
 ### What do I get in the free check?
 

@@ -142,9 +142,9 @@ Tax, where it applies. Domain and hosting, which you pay directly in your own na
 
 Custom work, from $2,500 international (India: ₹40,000), after the audit. One simple [automation](https://artisankode.com/ai-automations.html) needs no audit.
 
-### Never included
+### Our commitment
 
-A promise that an AI will name you. We promise the checks, the fixes and the report.
+Everything in your scope, done properly. If we get something wrong, we fix it at no cost.
 
 ## Bigger than a plan?
 
@@ -205,9 +205,9 @@ You can. You will not owe the second instalment, and we hand over whatever has b
 
 No. A build is complete on its own, and nothing we make stops working without one. A monthly plan is for owners who want to see how the answers change and have somebody keep improving them.
 
-### Do you offer a guarantee on results?
+### Do you stand behind your work?
 
-We guarantee that the work in your scope will be completed properly, and we fix anything we got wrong. We do not guarantee rankings, enquiry volumes, or that an AI assistant will name you. Nobody controls those, and a guarantee on them would be dishonest.
+Yes. We guarantee that everything in your scope will be completed properly, and we fix anything we got wrong at no cost to you. Section 8 of our [terms](https://artisankode.com/terms.html) says exactly what that covers.
 
 ## Not sure? Start free.
 

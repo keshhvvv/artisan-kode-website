@@ -49,9 +49,9 @@ State the correct fact and link to the page that proves it. A report is worth se
 
 Repeat the same questions after a week, and then once a month. Some answers come from a live web search and can change quickly. Others come from what the model learned earlier and can take much longer.
 
-## What nobody can promise
+## What to expect
 
-Nobody outside these companies controls what an assistant says. Be careful with anyone who guarantees a correction by a certain date or a place in ChatGPT’s answers.
+Each assistant updates at its own pace, so there is no fixed date for a correction. What you control is the source. Once your own pages and listings agree, every new answer has the right facts to draw on.
 
 If you would like someone to look first, our [free AI presence check](https://artisankode.com/ai-presence-check.html) puts three customer questions to ChatGPT and Gemini and sends you the screenshots.
 

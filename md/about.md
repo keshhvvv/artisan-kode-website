@@ -14,19 +14,17 @@ Bring your business as it is: what you do, where you are, and what you wish cust
 
 An artisan makes things by hand, one at a time, and puts their name on the result. Most websites are not made that way any more — they are assembled from a theme and a stack of plugins, and it shows in how they load and how they read.
 
-We write ours, and we bring the same care to what AI reads about you. The craft part is not nostalgia: a hand-built page is smaller, faster, easier for a machine to parse and still editable in five years. The kode half is the point too — this is a technical business, not a design-only one. It is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code. We are not a Laravel or coding tool, and we are not connected with other companies that have similar names, past or present.
+We write ours, and we bring the same care to what AI reads about you. The craft part is not nostalgia: a hand-built page is smaller, faster, easier for a machine to parse and still editable in five years. The kode half is the point too — this is a technical business, not a design-only one. It is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code.
 
 ## What a partner does
 
 A supplier builds the thing you asked for and leaves. We start by finding out what you need, tell you when it is less than you expected, and stay to see whether it worked. That is why the work has three parts: [consult](https://artisankode.com/consulting.html), [build](https://artisankode.com/build.html) and [track every month](https://artisankode.com/platform.html).
 
-## What we are reacting to
+## What you can count on
 
-There is a lot of nonsense being sold around AI right now, particularly to small businesses. Guaranteed mentions in ChatGPT. Packages promising to make you "the AI's top recommendation." Dashboards full of invented scores.
+You see the real answers AI gives about your business, not a score we made up. You know what we are fixing and why, and you own everything we build.
 
-None of that is real. Nobody can instruct an AI assistant to name a business, because there is no placement to buy and no agency relationship to exploit. What is real — and genuinely valuable — is the unglamorous work underneath: correct details, consistent everywhere, written as text a machine can read, on a site that loads quickly.
-
-We would rather explain that honestly and lose the sale than take money for a promise we cannot keep.
+The work itself is careful and unglamorous, and it is what makes the difference: correct details, consistent everywhere, written as text a machine can read, on a site that loads quickly. If we get something wrong, we put it right at no cost.
 
 ### The studio
 

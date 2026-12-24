@@ -38,11 +38,11 @@ On final payment, everything we produce for you is yours: the files, the content
 
 We keep the right to the general techniques, code patterns and tools we use across our work. We will not reuse your content, your branding or anything specific to your business.
 
-## 8. What we do not guarantee
+## 8. What we guarantee
 
 We guarantee that the work in your scope will be done properly and that we will fix anything we got wrong at no cost to you.
 
-We do not and will not guarantee: a search ranking position; appearance in Google's local pack; a number of enquiries, calls or sales; or that any AI assistant will mention, name or recommend your business. These are controlled by third parties who do not sell placement, do not take instructions from us, and change their systems without notice. Any supplier who guarantees these outcomes to you is not being straight with you.
+This guarantee covers our own work. It does not cover a search ranking position, appearance in Google's local pack, a number of enquiries, calls or sales, or whether an AI assistant mentions, names or recommends your business. Those are decided by others, who change their systems without notice.
 
 ## 9. Your content
 

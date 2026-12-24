@@ -58,9 +58,9 @@ Corrected profile details can show within days. Google’s own verification can 
 
 Each assistant refreshes its sources on its own schedule. Think in months, and expect some of them to move before others.
 
-### Nothing is guaranteed to stick
+### Then we keep it current
 
-Answers shift, rivals improve, details go out of date. That is why the last step is tracking and not a finish line.
+Answers shift, rivals improve and details go out of date. That is why the last step is tracking: we ask again every month and show you what moved.
 
 ## Step one is free.
 

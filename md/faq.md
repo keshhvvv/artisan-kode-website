@@ -6,7 +6,7 @@ What people ask before they hire us, with the answers we would give across a tab
 
 ### What is Artisan Kode?
 
-Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code. We are not a Laravel or coding tool, and we are not connected with other companies that have similar names, past or present.
+Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code.
 
 ### What does the free AI Presence Check actually involve?
 
@@ -48,13 +48,13 @@ We tell you. Answers move for reasons nobody outside those companies controls. T
 
 ## Google and AI assistants
 
-### Can you guarantee ChatGPT or Gemini will recommend my business?
+### Will ChatGPT or Gemini recommend my business?
 
-No, and you should not trust anyone who says otherwise. AI assistants do not sell placements and do not take instructions from agencies. Their answers vary by phrasing, by user and by week. What we do is make your business accurate, consistent and readable everywhere it appears, track how you show up, and keep improving it.
+Our work gives them good reasons to. We make your business accurate, consistent and readable everywhere it appears, track how you show up, and keep improving it, and you see what moved. The assistants write their own answers, so a recommendation is not something we or anyone else can guarantee.
 
 ### Is "AI SEO" a real thing or a repackaged service?
 
-Both, depending on who is selling it. The genuinely new part is small: writing self-contained answers, keeping facts consistent across sources, marking content up properly, and not blocking AI crawlers. The rest is ordinary good SEO, which is also what AI assistants reward. Anyone selling "AI SEO" as an entirely new discipline with guaranteed outcomes is overselling it.
+Both, depending on who is selling it. The genuinely new part is small: writing self-contained answers, keeping facts consistent across sources, marking content up properly, and not blocking AI crawlers. The rest is ordinary good SEO, which AI assistants also draw on. We do the two together, as one job.
 
 ### How long before anything changes?
 
@@ -112,9 +112,9 @@ You can. You will not owe the second instalment, and we will hand over whatever 
 
 None to us unless you choose a monthly Orbit plan. You will pay your domain registrar annually and your host on their own schedule, both directly and in your own name. Our sites are static files, so hosting is inexpensive and sometimes free at the scale a small business needs.
 
-### Do you offer a guarantee on results?
+### Do you stand behind your work?
 
-We guarantee the work listed in your scope will be completed properly, and we will fix anything we got wrong. We do not guarantee rankings, enquiry volumes, or that an AI assistant will name you — nobody controls those, and a guarantee on them would be dishonest.
+Yes. We guarantee that everything in your scope will be completed properly, and we fix anything we got wrong at no cost to you. Section 8 of our [terms](https://artisankode.com/terms.html) says exactly what that covers.
 
 ## Start with the free check.
 
