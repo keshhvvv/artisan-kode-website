@@ -322,8 +322,8 @@ Terms: 50% advance, 50% on handover. Monthly plans stop any month. Before tax (G
 ### Keshav's photo
 
 Put the picture in `assets/img/` (about 1200 px wide, plus a 640 px wide copy whose name
-ends in `-m.webp`), under a new file name each time because browsers keep
-pictures for a month, and set `FounderPhoto` and `FounderPhotoSize` at the top of
+ends in `-m.webp`), under the same file name each time so Google keeps
+the picture (the build adds a mark that makes browsers fetch the new one), and set `FounderPhoto` and `FounderPhotoSize` at the top of
 `build.ps1`. The profile page, its structured data and the sitemap pick it up.
 The picture shown when that page is shared is separate:
 `assets/img/keshav-tyagi-artisan-kode.jpg`, 1200 by 630. When the page changes,

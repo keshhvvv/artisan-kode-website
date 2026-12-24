@@ -36,7 +36,7 @@ $SITE = @{
     ContactName = 'Keshav Tyagi'
     ContactRole = 'Founder'
     FounderPhoto = '/assets/img/keshav-tyagi-founder.webp'   # with a 640 px wide copy named -m.webp. Empty: no photo, no frame
-    FounderPhotoSize = @(1200, 1200)   # its width and height
+    FounderPhotoSize = @(1200, 1275)   # its width and height
     Street      = 'Sector 54'
     City        = 'Gurugram'
     Region      = 'Haryana'
@@ -714,6 +714,8 @@ function Build-Page {
     $ogTitle = $title
     if ($meta.ContainsKey('og_title')) { $ogTitle = $meta['og_title'] }
 
+    # The mark makes browsers fetch a new photo kept under the same name
+    $photoMark = if ($SITE.FounderPhoto) { '?v=' + (Get-FileHash (Join-Path $root $SITE.FounderPhoto.TrimStart('/')) -Algorithm SHA256).Hash.Substring(0, 8).ToLower() } else { '' }
     $ogType = if ($meta['og_type']) { $meta['og_type'] } elseif ($meta['headline']) { 'article' } else { 'website' }
     # The picture shown when a link is shared: 1200 by 630
     $ogImage = if ($meta['og_image']) { $meta['og_image'] } else { '/assets/img/og-consultancy.png' }
@@ -758,10 +760,10 @@ function Build-Page {
         '{{schema}}'       = (Get-SchemaJson -Meta $meta -Slug $slug -Trail $trail -Body $frag.Body)
         '{{year}}'         = (Get-Date).Year.ToString()
         '{{email}}'        = $SITE.Email
-        '{{founder_photo}}' = $SITE.FounderPhoto
+        '{{founder_photo}}' = "$($SITE.FounderPhoto)$photoMark"
         '{{founder_photo_w}}' = $SITE.FounderPhotoSize[0]
         '{{founder_photo_h}}' = $SITE.FounderPhotoSize[1]
-        '{{founder_photo_m}}' = $SITE.FounderPhoto.Replace('.webp', '-m.webp')
+        '{{founder_photo_m}}' = $SITE.FounderPhoto.Replace('.webp', '-m.webp') + $photoMark
         '{{contact_name}}' = $SITE.ContactName
         '{{contact_role}}' = $SITE.ContactRole
         '{{street}}'       = $SITE.Street
