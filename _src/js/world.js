@@ -849,7 +849,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   }
 
   let stops = [];
-  let starFrom = -Infinity; // on the inside pages the closing star stays away until its own section
+  let starSpots = []; // the scroll ranges where a star holds still; outside them it moves with the page
   let intro = null; // the lines above the first figure, which sit over it on a phone
   let wordsEnd = Infinity; // the scroll position where the dot words' screen lets go
   function measure() {
@@ -907,21 +907,24 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     });
     const price = box('[data-stop="price"]'), vow = box('[data-stop="vow"]'), end = box('[data-stop="end"]');
     if (price) {
+      // On a phone the last figure is behind the camera before the prices reach the screen.
+      if (slim) add(price.top - vh * 0.93, { z: -122, m: 3, dim: 0.55 });
       add(price.top - vh * 0.2, { z: -152, m: 3, dim: 0.55, grow: 0 });
       add(price.top + price.h - vh * 0.7, { z: -160, m: 3, dim: 0.55, grow: 0 });
     }
     if (vow) {
       const pose = slim ? { sy: 0.62, sx: 0.45 } : { sy: 0.44, sx: 0.66 };
+      add(vow.top - vh * 0.6, { z: Z.end + 28, m: 3, grow: 0, ...pose });
       add(vow.top, { z: Z.end + 27, m: 3, grow: 0, ...pose });
       add(vow.top + vow.h - vh, { z: Z.end + 22, m: 3, grow: 0, ...pose });
-      add(vow.top + vow.h, { z: Z.end + 21, m: 3, grow: 0, ...pose, sy: 1.7 });
+      add(vow.top + vow.h - vh * 0.5, { z: Z.end + 21.5, m: 3, grow: 0, ...pose });
     }
     intro = slim ? box('#parts') : null;
-    starFrom = lead && end ? end.top - vh * 0.25 : -Infinity;
+    starSpots = [vow && [vow.top, vow.top + vow.h - vh], end && [end.top, Infinity]].filter(Boolean);
     if (end) {
       const d = slim ? 20 : 12.8, sx = slim ? 0 : 0.5, sy = slim ? 0.42 : 0.08;
-      add(end.top - vh * 0.25, { z: Z.end + d + 6, m: 3, grow: 0, sx, sy: 1.7 });
-      add(end.top + vh * 0.12, { z: Z.end + d + 5, m: 3, grow: 0.02, sx, sy });
+      add(end.top - vh * 0.6, { z: Z.end + d + 6, m: 3, grow: 0, sx, sy });
+      add(end.top - vh * 0.25, { z: Z.end + d + 5, m: 3, grow: 0.02, sx, sy });
       add(end.top + end.h - vh, { z: Z.end + d, m: 3, grow: 1, sx, sy });
       add(end.top + end.h - vh * 0.35, { z: Z.end + d - 1.5, m: 3, grow: 1, dim: 0.12, sx, sy: sy + 0.35 });
     }
@@ -973,8 +976,12 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
 
     star.position.z = now.z < -140 ? Z.end : Z.star;
+    // How far, in screens, the page has carried the nearest star from its place.
+    // It comes and goes with its own section, so it never crosses other text.
+    const ride = starSpots.map(([a, b]) => (px < a ? px - a : px > b ? px - b : 0) / window.innerHeight).reduce((p, q) => (Math.abs(q) < Math.abs(p) ? q : p), Infinity);
     const near = (z, ahead = 30) => z < now.z + 3.5 && z > now.z - ahead;
-    star.visible = (near(star.position.z, 34) || Math.abs(now.z) < 9) && !(glints && now.z > -100) && (now.z > -140 || px > starFrom);
+    star.visible = (near(star.position.z, 34) || Math.abs(now.z) < 9) && !(glints && now.z > -100) && (now.z > -140 || (ride > -0.6 && ride < 0.5));
+    star.position.y = now.z < -140 ? ride * 2 * Math.tan(camera.fov * Math.PI / 360) * (now.z - Z.end) : 0;
     star.rotation.set(Math.sin(clock * 0.16) * 0.05, Math.sin(clock * 0.12) * 0.1, clock * 0.008);
     fibre.material.uniforms.uGrow.value = grow;
     board.uniforms.uGrow.value = grow;
@@ -988,7 +995,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
 
     // On the home page the dust only gathers as the visitor scrolls to the words.
     // They have faded out by the time the next section comes into view.
-    const show = (glints ? clamp((px / window.innerHeight - 0.4) / 0.8) : 1) * (lead ? 1 : 1 - ease(clamp(((px - wordsEnd) / H + 0.16) / 0.26)));
+    const show = (glints ? clamp((px / window.innerHeight - 0.4) / 0.8) : 1) * (lead ? 1 : 1 - ease(clamp(((px - wordsEnd) / H + 0.24) / 0.26)));
     // They leave at the exact speed of the page, so they never lie under the next section.
     const away = lead ? 0 : Math.max(0, (px - wordsEnd) / H * 2);
     motes.visible = now.z > -100 && lead !== 'spark' && show > 0 && away < 2.2;

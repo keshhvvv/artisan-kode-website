@@ -150,13 +150,13 @@ html:not(.wants-world) .read__say { grid-area: auto; max-width: 36rem; margin-bo
 
 .work .work__line { max-width: 16em; font-family: var(--font-display); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.75rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--peach); }
 
-.parts { min-height: 90svh; display: grid; align-content: center; padding-block: var(--sp-2xl); }
+.parts { padding-block: var(--sp-xl) var(--sp-lg); }
 .parts .shell { display: grid; gap: var(--sp-lg); }
 .parts h2 { max-width: 8.4em; }
 
 /* --- Prices ----------------------------------------------------------------------------- */
 
-.price { padding-block: var(--sp-3xl) var(--sp-2xl); }
+.price { padding-block: var(--sp-xl) var(--sp-lg); }
 .price__top { display: grid; gap: var(--sp-md); margin-bottom: clamp(3rem, 7vw, 7rem); }
 @media (min-width: 1000px) { .price__top { grid-template-columns: 8fr 4fr; align-items: end; } }
 
@@ -278,11 +278,11 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 .answers strong { color: var(--ivory); }
 @media (min-width: 900px) { .answers__row { grid-template-columns: 6fr 6fr; align-items: start; } }
 
-.asks { padding-block: var(--sp-2xl); background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.8) 20%, rgba(6, 5, 11, 0.8) 80%, rgba(6, 5, 11, 0)); }
+.asks { padding-block: var(--sp-lg) var(--sp-xl); background: linear-gradient(180deg, rgba(6, 5, 11, 0), rgba(6, 5, 11, 0.8) 20%, rgba(6, 5, 11, 0.8) 80%, rgba(6, 5, 11, 0)); }
 
 /* --- The star again ------------------------------------------------------------------------------- */
 
-.finale { min-height: 170svh; display: grid; align-items: end; padding-bottom: clamp(4rem, 12svh, 9rem); }
+.finale { min-height: 120svh; display: grid; align-items: end; padding-bottom: clamp(4rem, 12svh, 9rem); }
 .finale .shell { display: grid; gap: clamp(1.5rem, 3vw, 3rem); justify-items: start; }
 .finale h2 { max-width: 6.4em; }
 @media (min-width: 1000px) {
@@ -367,7 +367,9 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 
 /* --- Three short answers, each opening its full text ------------------------------- */
 
-.trio { padding-block: var(--sp-xl) var(--sp-lg); }
+.trio { padding-block: var(--sp-lg) var(--sp-md); }
+/* The words' screen is empty below its text, so the boxes rise into that space. */
+@media (min-width: 1000px) { .wants-world .trio { padding-top: 0; margin-top: -17svh; } }
 .trio__row { display: grid; gap: 0.75rem; }
 .trio__item {
   position: relative;
