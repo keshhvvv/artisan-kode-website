@@ -1,0 +1,14 @@
+# Articles
+
+Plain guides to how AI and search describe your business, and what to do about it.
+
+## [ChatGPT has the wrong information about my business. How do I fix it?](https://artisankode.com/chatgpt-wrong-information-about-my-business.html)
+
+ChatGPT or Gemini showing old hours, a wrong address or the wrong company? How to find the source, correct it and check again.
+
+24 December 2026
+
+---
+
+Page: https://artisankode.com/articles.html
+More about Artisan Kode: https://artisankode.com/llms.txt
