@@ -267,6 +267,35 @@ function closeDrawer() {
   if (lastFocused instanceof HTMLElement) lastFocused.focus({ preventScroll: true });
 }
 
+/* A pop-up with the full text behind a short line. Without this script the
+   same link leads to the page that explains it. */
+function initPops() {
+  if (!('HTMLDialogElement' in window)) return;
+  $$('[data-dialog]').forEach((link) => {
+    const pop = document.getElementById(link.dataset.dialog);
+    if (!pop) return;
+    link.setAttribute('role', 'button');
+    link.setAttribute('aria-haspopup', 'dialog');
+    const open = (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      pop.showModal();
+      $('.pop__in', pop).scrollTop = 0;
+      document.body.classList.add('is-locked');
+      lenis?.stop();
+    };
+    link.addEventListener('click', open);
+    link.addEventListener('keydown', (e) => { if (e.key === ' ') open(e); });
+    // The dialog's own box is covered by its content, so a click on it is a click outside.
+    pop.addEventListener('click', (e) => { if (e.target === pop || e.target.closest('.pop__close')) pop.close(); });
+    pop.addEventListener('close', () => {
+      document.body.classList.remove('is-locked');
+      lenis?.start();
+      link.focus({ preventScroll: true });
+    });
+  });
+}
+
 function initDrawer() {
   const drawer = $('.drawer');
   const toggle = $('.nav__toggle');
@@ -606,6 +635,7 @@ function boot() {
   initAnchors();
   initNav();
   initDrawer();
+  initPops();
   initReveals();
   initSheen();
   initMagnetic();

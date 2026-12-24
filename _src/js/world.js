@@ -983,7 +983,8 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     gem.rotation.set(0.1 + Math.sin(clock * 0.3) * 0.12 + pointer.y * 0.2, 0.12 + Math.sin(clock * 0.21) * 0.3 + pointer.x * 0.35, 0);
 
     // On the home page the dust only gathers as the visitor scrolls to the words.
-    const show = glints ? clamp((px / window.innerHeight - 0.4) / 0.8) : 1;
+    // They have faded out by the time the next section comes into view.
+    const show = (glints ? clamp((px / window.innerHeight - 0.4) / 0.8) : 1) * (lead ? 1 : 1 - ease(clamp(((px - wordsEnd) / H + 0.16) / 0.26)));
     // They leave at the exact speed of the page, so they never lie under the next section.
     const away = lead ? 0 : Math.max(0, (px - wordsEnd) / H * 2);
     motes.visible = now.z > -100 && lead !== 'spark' && show > 0 && away < 2.2;
