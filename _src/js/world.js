@@ -267,11 +267,11 @@ function dust(count, narrow, time, rnd, own) {
   g.setAttribute('aFar', new T.BufferAttribute(d, 3));
   g.setAttribute('aR', new T.BufferAttribute(r, 4));
   const m = new T.ShaderMaterial({
-    uniforms: { uT: time, uM: { value: 0 }, uPx: { value: 1 }, uGrow: { value: 0 }, uShow: { value: 1 }, uFit: { value: narrow ? 1.35 : 1 } },
+    uniforms: { uT: time, uM: { value: 0 }, uPx: { value: 1 }, uGrow: { value: 0 }, uShow: { value: 1 }, uUp: { value: 0 }, uFit: { value: narrow ? 1.35 : 1 } },
     transparent: true, depthWrite: false, blending: T.AdditiveBlending,
     vertexShader: /* glsl */`
       attribute vec3 aPix, aWord, aFar; attribute vec4 aR;
-      uniform float uT, uM, uPx, uGrow, uShow, uFit; varying vec3 vC;
+      uniform float uT, uM, uPx, uGrow, uShow, uUp, uFit; varying vec3 vC;
       vec3 swirl(vec3 p, float k) {
         return vec3(sin(p.y * .9 + uT * .5 + k), cos(p.x * .7 - uT * .4 + k * 1.7), sin(p.x * .8 + p.y * .6 + uT * .3)) ;
       }
@@ -307,6 +307,9 @@ function dust(count, narrow, time, rnd, own) {
         vC = c * clamp(s / 1.4, .05, 1.) * smoothstep(.4, 2.4, dist) * smoothstep(46., 22., dist) * uShow;
         gl_PointSize = max(s, 1.4);
         gl_Position = projectionMatrix * v;
+        // Leaving with the page: dots from below the screen stay out of the next section.
+        vC *= mix(1., smoothstep(-1., -.86, gl_Position.y / gl_Position.w), min(uUp * 12., 1.));
+        gl_Position.y += uUp * gl_Position.w;
       }`,
     fragmentShader: `varying vec3 vC; void main(){ float r = length(gl_PointCoord * 2. - 1.); gl_FragColor = vec4(vC * smoothstep(1., .35, r), 1.); }`,
   });
@@ -846,6 +849,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   }
 
   let stops = [];
+  let wordsEnd = Infinity; // the scroll position where the dot words' screen lets go
   function measure() {
     const slim = narrow();
     const far = slim ? 1.55 : clamp(1.5 * canvas.clientHeight / canvas.clientWidth, 1, 1.4); // squarer windows need more distance
@@ -884,7 +888,12 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
       add(why.top, { z: Z.words + d + 2, m: 1, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 });
       add(why.top + (why.h - vh) * 0.30, { z: Z.words + d, m: 1, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 });
       add(why.top + (why.h - vh) * 0.72, { z: Z.words + d - 0.6, m: 2, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 });
-      add(why.top + why.h - vh, { z: Z.words + d - 1, m: 2.02, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 });
+      const last = { z: Z.words + d - 1, m: 2.02, sx: slim ? 0 : 0.4, sy: slim ? 0.3 : 0 };
+      const pin = root.querySelector('.read__pin')?.clientHeight || vh;
+      wordsEnd = why.top + why.h - pin;
+      add(why.top + why.h - vh, last);
+      // The camera waits until the words have left with their screen.
+      add(why.top + why.h, last);
     }
     order.forEach((n) => {
       const b = box(`[data-stop="${n}"]`);
@@ -975,7 +984,10 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
 
     // On the home page the dust only gathers as the visitor scrolls to the words.
     const show = glints ? clamp((px / window.innerHeight - 0.4) / 0.8) : 1;
-    motes.visible = now.z > -100 && lead !== 'spark' && show > 0;
+    // They leave at the exact speed of the page, so they never lie under the next section.
+    const away = lead ? 0 : Math.max(0, (px - wordsEnd) / H * 2);
+    motes.visible = now.z > -100 && lead !== 'spark' && show > 0 && away < 2.2;
+    motes.material.uniforms.uUp.value = away;
     motes.material.uniforms.uShow.value = show;
     if (glints) {
       glow += clamp(wantGlow - glow, -dt / 1.2, dt / 1.6);
