@@ -18,27 +18,15 @@ The details are an illustration, not a real client.
 
 A fast website, a complete Google profile and listings that agree.
 
+Artisan Kode builds what AI reads before it answers a question about your business: a fast website with your facts in plain text, a complete Google Business Profile, listings that agree with each other, and pages that answer what customers ask. We also build automations for enquiries and follow-ups.
+
+[Everything we build](https://artisankode.com/build.html)
+
 [Read more about what we build](https://artisankode.com/build.html)
 
 ## How it works
 
 Check, audit, build, track. The first check is free.
-
-[Read more about how it works](https://artisankode.com/how-it-works.html)
-
-## Why it matters now
-
-People often read the AI answer before they open a website.
-
-[Read more about why it matters](https://artisankode.com/ai-presence.html)
-
-### What we build
-
-Artisan Kode builds what AI reads before it answers a question about your business: a fast website with your facts in plain text, a complete Google Business Profile, listings that agree with each other, and pages that answer what customers ask. We also build automations for enquiries and follow-ups.
-
-[Everything we build](https://artisankode.com/build.html)
-
-### How it works
 
 - Check. We ask ChatGPT and Gemini what your customers would ask, and send you the answers, free.
 - Audit. We ask more questions on Google, ChatGPT, Gemini and Perplexity, compare you with your rivals, and write a 90-day plan.
@@ -47,11 +35,17 @@ Artisan Kode builds what AI reads before it answers a question about your busine
 
 [Each step in detail](https://artisankode.com/how-it-works.html)
 
-### Why it matters now
+[Read more about how it works](https://artisankode.com/how-it-works.html)
+
+## Why it matters now
+
+People often read the AI answer before they open a website.
 
 People ask ChatGPT, Gemini and Google’s AI for a recommendation, and often read the answer before they open a single website. The answer names a few businesses and describes them from whatever it can find. If your details are missing, old or different from place to place, it can leave you out or get you wrong.
 
 [What AI presence means](https://artisankode.com/ai-presence.html)
+
+[Read more about why it matters](https://artisankode.com/ai-presence.html)
 
 ## Three parts. One partner who stays.
 
