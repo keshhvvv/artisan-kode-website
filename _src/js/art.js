@@ -1,0 +1,288 @@
+/* ==========================================================================
+   Artisan Kode — Pictures made of blocks
+   Small sculptures drawn on a flat canvas, in the same printed blocks as the
+   3D world: a lock, a key, an answer, a pile of things not needed, a proof.
+   Each one builds itself once, when it is first seen, then rests. With
+   reduced motion it is simply drawn finished.
+   ========================================================================== */
+
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (t) => t * t * (3 - 2 * t);
+const out = (t) => 1 - Math.pow(1 - t, 4);
+
+function seeded(a) {
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* --- The printed faces --------------------------------------------------- */
+
+const TONES = {
+  night: [38, 18, 74], violet: [74, 30, 118], purple: [128, 42, 134], magenta: [196, 50, 142],
+  rose: [226, 98, 150], peach: [248, 206, 170], ivory: [255, 246, 232],
+};
+const SHADE = { front: 1, top: 1.22, side: 0.46 };
+const CELL = 48; // one face in the sheet, in pixels
+const sheets = new Map();
+
+function face(tone, side, n) {
+  const key = tone + side + n;
+  if (sheets.has(key)) return sheets.get(key);
+  const c = document.createElement('canvas');
+  c.width = c.height = CELL;
+  const g = c.getContext('2d'), rgb = (m) => `rgb(${TONES[tone].map((v) => Math.round(Math.min(255, v * m))).join()})`;
+  const s = SHADE[side], rnd = seeded(tone.length * 97 + side.length), step = CELL / n, gap = 12 / n;
+  g.fillStyle = rgb(s * 0.3);
+  g.fillRect(0, 0, CELL, CELL);
+  for (let i = 0; i < n * n; i++) {
+    g.fillStyle = rgb(s * (0.86 + rnd() * 0.24));
+    g.fillRect((i % n) * step + gap / 2, Math.floor(i / n) * step + gap / 2, step - gap, step - gap);
+  }
+  sheets.set(key, c);
+  return c;
+}
+
+/* --- The sculptures ------------------------------------------------------- */
+
+/* A block: x to the right, y up, z towards the viewer; d is its depth. `at` is
+   when it arrives (0 to 1), `move(t)` shifts it, `tone(t)` can change its colour. */
+const BODY = ['violet', 'violet', 'purple', 'purple', 'magenta', 'magenta', 'magenta', 'rose'];
+
+function shapes(rnd) {
+  const pick = (lift = 0) => BODY[Math.floor(clamp(rnd() * 0.42 + lift * 0.62, 0, 0.999) * BODY.length)];
+  // Reads a drawing made of characters, top row first.
+  const read = (rows, fn) => rows.forEach((row, j) => [...row].forEach((ch, i) => { if (ch !== '.' && ch !== ' ') fn(i, rows.length - 1 - j, ch); }));
+  const RUPEE = ['########', '....##..', '.....##.', '########', '.....##.', '....##..', '.####...', '..##....', '...##...', '....##..'];
+  const DOLLAR = ['...##...', '.#######', '##.##...', '##.##...', '.######.', '...##.##', '...##.##', '#######.', '...##...'];
+
+  return {
+    /* The price, locked. The shackle drops shut and nothing moves again. */
+    lock(sign) {
+      const list = [], mark = new Set();
+      read(sign === 'usd' ? DOLLAR : RUPEE, (i, j) => mark.add(`${i + 3},${j + 2}`));
+      for (let x = 0; x < 14; x++) for (let y = 0; y < 13; y++) {
+        if ((x === 0 || x === 13) && (y === 0 || y === 12)) continue;
+        const lit = mark.has(`${x},${y}`);
+        list.push({ x, y, z: 0, d: lit ? 3.7 : 2.3 + rnd() * 0.75, tone: lit ? 'ivory' : pick((x + y) / 26), at: rnd() * 0.45 });
+      }
+      const drop = (t) => ({ y: 3.6 * (1 - out(clamp((t - 0.66) / 0.16))) });
+      read(['..######..', '.########.', '###....###', '##......##', '##......##', '##......##', '##......##'], (i, j) => list.push({ x: i + 2, y: j + 13, z: 0.5, d: 1.5 + rnd() * 0.5, tone: rnd() > 0.35 ? 'peach' : 'rose', at: rnd() * 0.45, move: drop }));
+      return { list, yaw: -0.52, pitch: 0.34, fill: 0.8, low: 0.07 };
+    },
+
+    /* The key to your own things, sliding over to your side. */
+    key() {
+      const list = [];
+      const slide = (t) => ({ x: -4 * (1 - out(clamp((t - 0.45) / 0.5))) });
+      read([
+        '..#####.................',
+        '.#######................',
+        '###...###...............',
+        '##.....##...............',
+        '##.....#################',
+        '##.....#################',
+        '###...###.......##..###.',
+        '.#######........##..###.',
+        '..#####.............###.',
+      ], (i, j) => {
+        const lift = i / 24;
+        list.push({ x: i, y: j, z: 0, d: 1.9 + rnd() * 1.1, tone: rnd() < lift * 0.95 ? (rnd() > 0.3 ? 'peach' : 'rose') : pick(lift), at: rnd() * 0.4, move: slide });
+      });
+      return { list, yaw: -0.4, pitch: 0.42, roll: -0.52, fill: 0.92 };
+    },
+
+    /* A question comes in as three dots and leaves as an answer inside a day. */
+    answer() {
+      const list = [], dots = new Set(), day = new Set();
+      read(['.####..##..##', '##..##.##..##', '....##.##..##', '...##..######', '..##.......##', '.##........##', '######.....##'], (i, j) => day.add(`${i + 4},${j + 4}`));
+      for (const cx of [5, 10, 15]) for (const i of [0, 1]) for (const j of [0, 1]) dots.add(`${cx + i},${j + 7}`);
+      const put = (x, y) => {
+        const k = `${x},${y}`, d = 1.6 + rnd() * 0.6, base = pick((x + y) / 34), order = x / 21 * 0.14;
+        list.push({ x, y, z: 0, d, tone: base, at: rnd() * 0.4 });
+        if (day.has(k)) list.push({ x, y, z: d, d: 1.3, tone: 'ivory', at: 0, grow: (t) => out(clamp((t - 0.72 - order) / 0.14)) });
+        if (dots.has(k)) list.push({ x, y, z: d, d: 1, tone: 'peach', at: 0, grow: (t) => ease(clamp((t - 0.42 - order) / 0.06)) * (1 - ease(clamp((t - 0.68) / 0.05))) });
+      };
+      for (let x = 0; x < 21; x++) for (let y = 1; y < 14; y++) {
+        const cx = Math.min(x, 20 - x), cy = Math.min(y - 1, 13 - y);
+        if (cx + cy >= 2) put(x, y);
+      }
+      [[3, 0], [4, 0], [5, 0], [6, 0], [3, -1], [4, -1], [5, -1], [3, -2], [4, -2], [3, -3]].forEach(([x, y]) => put(x, y));
+      return { list, yaw: -0.44, pitch: 0.32, fill: 0.9 };
+    },
+
+    /* A pile of six. Five go back to being an outline; the one you need stays. */
+    fewer() {
+      const list = [], rows = [[0, 0], [6, 0], [12, 0], [3, 6], [9, 6], [6, 12]];
+      rows.forEach(([bx, by], n) => {
+        const kept = n === 1, when = 0.5 + (5 - n) * 0.055;
+        for (let x = 0; x < 5; x++) for (let y = 0; y < 5; y++) for (let z = 0; z < 5; z++) {
+          const edge = (x % 4 === 0) + (y % 4 === 0) + (z % 4 === 0);
+          if (edge === 0 || (edge === 1 && x < 4 && y < 4 && z < 4)) continue; // only what can be seen
+          const lift = (t) => ({ y: ease(clamp((t - when) / 0.3)) * (by / 6 * 1.1 + 0.4), x: ease(clamp((t - when) / 0.3)) * (bx - 6) * 0.14 });
+          list.push({ x: bx + x, y: by + y, z, d: 1, tone: kept ? (rnd() > 0.45 ? 'peach' : rnd() > 0.5 ? 'ivory' : 'rose') : pick((by + y + x) / 24), at: rnd() * 0.35, move: kept ? null : lift, fade: kept ? null : { when: when + rnd() * 0.12, keep: edge > 1 } });
+        }
+      });
+      return { list, yaw: -0.66, pitch: 0.46, fill: 0.92 };
+    },
+
+    /* The glass over the answer: what you see under it is really there. */
+    proof() {
+      const list = [], c = 8, tick = [[4, 8], [4, 7], [5, 7], [5, 6], [6, 6], [6, 5], [7, 5], [7, 6], [8, 6], [8, 7], [9, 7], [9, 8], [10, 8], [10, 9], [11, 9], [11, 10], [12, 10], [6, 7], [7, 7], [8, 8], [9, 9], [10, 10], [5, 8], [11, 11]];
+      const come = (t) => { const k = 1 - out(clamp((t - 0.2) / 0.45)); return { x: 5 * k, y: 4 * k }; };
+      for (let x = 0; x <= 16; x++) for (let y = 0; y <= 16; y++) {
+        const r = Math.hypot(x - c, y - c);
+        if (r > 8.4) continue;
+        if (r > 6.3) list.push({ x, y, z: 0, d: 2.6 + rnd() * 0.7, tone: rnd() > 0.55 ? 'rose' : pick(0.7), at: rnd() * 0.3, move: come });
+        else {
+          const n = tick.findIndex(([i, j]) => i === x && j === y);
+          list.push({ x, y, z: 0, d: 0.5 + rnd() * 0.4, tone: rnd() > 0.3 ? 'night' : 'violet', at: rnd() * 0.3, move: come });
+          if (n >= 0) list.push({ x, y, z: 0.9, d: 1.5, tone: rnd() > 0.35 ? 'ivory' : 'peach', at: 0, grow: (t) => out(clamp((t - 0.68 - (x - 4) / 8 * 0.18) / 0.1)) });
+        }
+      }
+      for (let i = 0; i < 9; i++) for (let j = -1; j <= 1; j++) {
+        const x = 14 + i + (j > 0 ? 1 : 0), y = 2 - i - (j < 0 ? 1 : 0);
+        if (list.some((b) => b.x === x && b.y === y)) continue;
+        list.push({ x, y, z: 0.2, d: 2.2 + rnd() * 0.6, tone: rnd() > 0.4 ? 'peach' : 'rose', at: rnd() * 0.3, move: come });
+      }
+      return { list, yaw: 0.46, pitch: 0.32, fill: 0.92 };
+    },
+  };
+}
+
+/* --- Drawing --------------------------------------------------------------- */
+
+function sculpture(canvas, name, sign) {
+  const rnd = seeded(name.length * 131 + 7), { list, yaw, pitch, roll = 0, fill, low = 0 } = shapes(rnd)[name](sign);
+  const g = canvas.getContext('2d');
+  list.forEach((b) => { b.off = [(rnd() - 0.5) * 26, (rnd() - 0.5) * 22, (rnd() - 0.2) * 20]; });
+  let W = 0, H = 0, ratio = 1;
+  const cr = Math.cos(roll), sr = Math.sin(roll);
+
+  // The finished piece, measured as it will be seen, so that it sits in the middle.
+  let unit = 1, print = 4; // and how fine the print on each face can be
+  const edge = [1e9, -1e9, 1e9, -1e9], ca0 = Math.cos(yaw), sa0 = Math.sin(yaw), cp0 = Math.cos(pitch), sp0 = Math.sin(pitch);
+  for (const b of list) {
+    const m = b.move?.(1);
+    for (const i of [0, 1]) for (const j of [0, 1]) for (const k of [0, b.d]) {
+      const x = b.x + i + (m?.x || 0), y = b.y + j + (m?.y || 0), z = b.z + k;
+      const u = x * ca0 + z * sa0, v = -x * sa0 * sp0 - y * cp0 + z * ca0 * sp0, h = u * cr - v * sr, w = u * sr + v * cr;
+      edge[0] = Math.min(edge[0], h); edge[1] = Math.max(edge[1], h); edge[2] = Math.min(edge[2], w); edge[3] = Math.max(edge[3], w);
+    }
+  }
+  const eh = (edge[0] + edge[1]) / 2, ev = (edge[2] + edge[3]) / 2, u0 = eh * cr + ev * sr, v0 = -eh * sr + ev * cr;
+  const back = [u0 * ca0 - v0 * sa0 * sp0, -v0 * cp0, u0 * sa0 + v0 * ca0 * sp0]; // that middle, as a point in the piece
+
+  function fit() {
+    const r = canvas.getBoundingClientRect();
+    ratio = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
+    unit = Math.min(W / (edge[1] - edge[0]), H / (edge[3] - edge[2])) * fill * ratio;
+    print = unit > 15 ? 4 : unit > 10 ? 3 : 2;
+  }
+
+  function draw(t, sway = 0, nod = 0) {
+    const a = yaw + sway, p = pitch + nod, ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(p), sp = Math.sin(p);
+    // Where one step along each axis lands on the canvas, and how near it comes.
+    const X = [ca * unit, -sa * sp * unit, -sa * cp], Y = [0, -cp * unit, sp], Z = [sa * unit, ca * sp * unit, ca * cp];
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, canvas.width, canvas.height);
+    const base = [cr, sr, -sr, cr, canvas.width / 2, canvas.height * (0.5 + low)];
+    const show = [];
+    for (const b of list) {
+      const came = b.at ? out(clamp((t - b.at * 0.6) / 0.34)) : b.grow ? 1 : out(clamp(t / 0.34)), m = b.move?.(t), full = b.grow ? b.grow(t) : 1;
+      if (came < 0.02 || full < 0.02) continue;
+      const k = 1 - came;
+      const x = b.x - back[0] + (m?.x || 0) + b.off[0] * k * k, y = b.y - back[1] + (m?.y || 0) + b.off[1] * k * k, z = b.z - back[2] + b.off[2] * k * k;
+      const d = b.d * full;
+      let alpha = clamp(came * 1.6), ghost = 0;
+      if (b.fade) { ghost = ease(clamp((t - b.fade.when) / 0.16)); if (!b.fade.keep) alpha *= 1 - ghost; if (alpha < 0.02) continue; }
+      // What is not needed shrinks to a dotted outline of itself.
+      const dot = ghost * 0.31;
+      show.push({ x: x + dot, y: y + dot, z: z + dot, d, tone: b.tone, alpha, near: x * X[2] + y * Y[2] + z * 0.001, size: 1 - k * 0.5 - ghost * 0.62 });
+    }
+    // Column by column from the back, so that no block cuts through another.
+    show.sort((p1, p2) => p1.near - p2.near);
+    const side = (img, px, py, ux, uy, vx, vy) => {
+      // The canvas is told where the face's corner is and where its two edges run.
+      const [m0, m1, m2, m3, m4, m5] = base, f = 1.015 / CELL;
+      ux *= f; uy *= f; vx *= f; vy *= f;
+      g.setTransform(m0 * ux + m2 * uy, m1 * ux + m3 * uy, m0 * vx + m2 * vy, m1 * vx + m3 * vy, m0 * px + m2 * py + m4, m1 * px + m3 * py + m5);
+      g.drawImage(img, 0, 0);
+    };
+    for (const b of show) {
+      g.globalAlpha = b.alpha;
+      const s = b.size, at = (x, y, z) => [x * X[0] + y * Y[0] + z * Z[0], x * X[1] + y * Y[1] + z * Z[1]];
+      const x1 = b.x + s, y1 = b.y + s, z1 = b.z + b.d * s;
+      const xs = sa > 0 ? b.x : x1; // the side that faces us
+      let c = at(xs, y1, sa > 0 ? b.z : z1);
+      const dir = sa > 0 ? 1 : -1;
+      side(face(b.tone, 'side', print), c[0], c[1], Z[0] * b.d * s * dir, Z[1] * b.d * s * dir, -Y[0] * s, -Y[1] * s);
+      c = at(b.x, y1, b.z);
+      side(face(b.tone, 'top', print), c[0], c[1], X[0] * s, X[1] * s, Z[0] * b.d * s, Z[1] * b.d * s);
+      c = at(b.x, y1, z1);
+      side(face(b.tone, 'front', print), c[0], c[1], X[0] * s, X[1] * s, -Y[0] * s, -Y[1] * s);
+    }
+    g.globalAlpha = 1;
+  }
+  return { fit, draw };
+}
+
+/* --- On the page ----------------------------------------------------------- */
+
+const TIME = 2600; // how long a sculpture takes to build, in milliseconds
+
+export function mountArt(canvases, { still = false } = {}) {
+  const sign = document.documentElement.dataset.currency || 'inr';
+  const sees = new IntersectionObserver((es) => es.forEach((e) => {
+    const p = pieces.get(e.target);
+    p.seen = e.isIntersecting;
+    if (e.isIntersecting && !p.began) { p.began = true; p.t0 = performance.now(); }
+    if (e.isIntersecting) wake();
+  }), { threshold: 0.35 });
+  const pieces = new Map();
+  canvases.forEach((c) => {
+    const p = { ...sculpture(c, c.dataset.art, sign), began: false, done: still, sway: 0, nod: 0, toSway: 0, toNod: 0 };
+    pieces.set(c, p);
+    p.fit();
+    if (still) p.draw(1);
+    else sees.observe(c);
+    // The piece turns a little towards the pointer, as if you walked past it.
+    if (!still && matchMedia('(hover: hover)').matches) {
+      const box = c.closest('[data-art-box]') || c;
+      box.addEventListener('pointermove', (e) => {
+        const r = box.getBoundingClientRect();
+        p.toSway = ((e.clientX - r.left) / r.width - 0.5) * 0.36; p.toNod = ((e.clientY - r.top) / r.height - 0.5) * 0.16; wake();
+      }, { passive: true });
+      box.addEventListener('pointerleave', () => { p.toSway = p.toNod = 0; wake(); });
+    }
+  });
+
+  let running = false;
+  function wake() { if (!running) { running = true; requestAnimationFrame(frame); } }
+  function frame(now) {
+    let busy = false;
+    pieces.forEach((p) => {
+      if (!p.began || !p.seen) return;
+      const t = clamp((now - p.t0) / TIME), moving = Math.abs(p.toSway - p.sway) + Math.abs(p.toNod - p.nod) > 0.002;
+      if (p.done && !moving) return;
+      p.sway += (p.toSway - p.sway) * 0.12; p.nod += (p.toNod - p.nod) * 0.12;
+      p.draw(t, p.sway, p.nod);
+      p.done = t >= 1;
+      busy = true;
+    });
+    if (busy) requestAnimationFrame(frame); else running = false;
+  }
+  let width = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === width) return; // a phone's address bar coming and going
+    width = innerWidth;
+    pieces.forEach((p) => { p.fit(); if (p.done) p.draw(1, p.sway, p.nod); });
+  });
+  // For tests and pictures: every piece at one exact moment.
+  return { still(t) { pieces.forEach((p) => { p.fit(); p.draw(t); }); } };
+}

@@ -442,6 +442,36 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 .pop__close:hover { background: rgba(98, 38, 94, 0.95); }
 @media (prefers-reduced-motion: reduce) { .pop, .pop::backdrop, .trio__item { transition: none; } }
 
+/* The five commitments: pieces made of blocks (art.js), hung two and three to a
+   row, with a few words under each and the rest in a pop-up. */
+.arts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 4rem) clamp(1rem, 3vw, 3rem); }
+.art { position: relative; grid-column: span 3; display: grid; justify-items: center; align-content: start; text-align: center; }
+.art:nth-child(n + 3) { grid-column: span 2; }
+.art__piece {
+  width: 100%; height: clamp(17rem, 25vw, 27rem); margin-bottom: 1rem;
+  background: radial-gradient(closest-side, rgba(128, 46, 132, 0.42), rgba(74, 30, 100, 0.2) 55%, transparent);
+  /* blocks flying in fade at the edges instead of being cut */
+  mask: linear-gradient(90deg, transparent, #000 3.5%, #000 96.5%, transparent), linear-gradient(transparent, #000 6%, #000 96%, transparent);
+  mask-composite: intersect;
+}
+.art:nth-child(n + 3) .art__piece { height: clamp(13rem, 19vw, 21rem); }
+.art h3 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.4rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--ivory); }
+.art p { margin-top: 0.6rem; color: var(--mist); }
+.art__open { margin-top: 0.6rem; color: var(--peach); font-weight: 500; }
+.art__open::after { content: ''; position: absolute; inset: 0; border-radius: 1.5rem; }
+.art__open:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.art__open:focus-visible { outline: none; }
+.art__open:focus-visible::after { outline: 2px solid var(--peach); outline-offset: 4px; }
+html:not(.js) .shell:has(.arts) ~ .pop { display: block; position: static; opacity: 1; }
+@media (max-width: 700px) {
+  .art, .art:nth-child(n + 3) { grid-column: span 3; }
+  .art:first-child { grid-column: 1 / -1; }
+  .art__piece { height: 15rem; }
+  .art:nth-child(n + 2) .art__piece { height: 10.5rem; margin-bottom: 0.6rem; }
+  .art:nth-child(n + 2) h3 { font-size: 1.25rem; }
+  .art:nth-child(n + 2) p { font-size: 0.9375rem; line-height: 1.45; }
+}
+
 /* A breath of colour in the sky behind it, along the band of stars */
 .arrive__pin::after {
   content: '';

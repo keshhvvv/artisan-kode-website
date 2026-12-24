@@ -621,6 +621,22 @@ function initStar() {
   watch.observe(mark);
 }
 
+/* --- The commitments, as pieces made of blocks -------------------------------- */
+
+function initArt() {
+  const pieces = $$('canvas[data-art]');
+  if (!pieces.length || !('IntersectionObserver' in window)) return;
+  const watch = new IntersectionObserver(async (seen) => {
+    if (!seen.some((e) => e.isIntersecting)) return;
+    watch.disconnect();
+    try {
+      const { mountArt } = await import(`./art.js${V}`);
+      window.artisanArt = mountArt(pieces, { still: reduced.matches });
+    } catch (_) { /* the words say it without the pictures */ }
+  }, { rootMargin: '700px' });
+  watch.observe(pieces[0]);
+}
+
 /* --- Footer year ------------------------------------------------------------ */
 
 function initYear() {
@@ -645,6 +661,7 @@ function boot() {
   initForms();
   initCurrency();
   initStar();
+  initArt();
   initYear();
 }
 

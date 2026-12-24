@@ -119,60 +119,75 @@ crumb: About
       </div>
     </div>
 
-    <div class="steps">
-      <div class="step" data-reveal>
-        <div class="step__body">
-          <h3>The price is the price</h3>
-          <p>
-            Agreed in writing before anything starts. If the scope genuinely
-            changes, we tell you what that costs before doing it — never
-            afterwards on an invoice.
-          </p>
-        </div>
+    <div class="arts">
+      <div class="art" data-art-box>
+        <canvas class="art__piece" data-art="lock" aria-hidden="true"></canvas>
+        <h3>The price is the price</h3>
+        <p>Agreed in writing before we start.</p>
+        <a class="art__open" href="#art-lock" data-dialog="art-lock">Read more<span class="visually-hidden">: The price is the price</span></a>
       </div>
-      <div class="step" data-reveal>
-        <div class="step__body">
-          <h3>You own everything</h3>
-          <p>
-            Domain, hosting, logins and files, all in your name from the start.
-            No hostage-taking, and nothing that stops working if you stop
-            paying us.
-          </p>
-        </div>
+      <div class="art" data-art-box>
+        <canvas class="art__piece" data-art="key" aria-hidden="true"></canvas>
+        <h3>You own everything</h3>
+        <p>Every login and file, in your name.</p>
+        <a class="art__open" href="#art-key" data-dialog="art-key">Read more<span class="visually-hidden">: You own everything</span></a>
       </div>
-      <div class="step" data-reveal>
-        <div class="step__body">
-          <h3>We answer within 24 hours</h3>
-          <p>
-            Every enquiry, whether or not it turns into work. If we are too
-            busy to take a project, we will say so quickly rather than go
-            quiet.
-          </p>
-        </div>
+      <div class="art" data-art-box>
+        <canvas class="art__piece" data-art="answer" aria-hidden="true"></canvas>
+        <h3>We answer within 24 hours</h3>
+        <p>Every enquiry, project or not.</p>
+        <a class="art__open" href="#art-answer" data-dialog="art-answer">Read more<span class="visually-hidden">: We answer within 24 hours</span></a>
       </div>
-      <div class="step" data-reveal>
-        <div class="step__body">
-          <h3>We will talk you out of things</h3>
-          <p>
-            If the free check shows your basics are fine, we will say so. If an
-            automation would cost more than it saves, we will say that too. The
-            studio is here next year; one unnecessary sale is not worth it.
-          </p>
-        </div>
+      <div class="art" data-art-box>
+        <canvas class="art__piece" data-art="fewer" aria-hidden="true"></canvas>
+        <h3>We will talk you out of things</h3>
+        <p>You keep only what you need.</p>
+        <a class="art__open" href="#art-fewer" data-dialog="art-fewer">Read more<span class="visually-hidden">: We will talk you out of things</span></a>
       </div>
-      <div class="step" data-reveal>
-        <div class="step__body">
-          <h3>No invented numbers</h3>
-          <p>
-            We will not show you a made-up visibility score or a fabricated
-            case study. When we report on what AI assistants say about you, you
-            get the exact prompts and the exact answers, so you can check them
-            yourself.
-          </p>
-        </div>
+      <div class="art" data-art-box>
+        <canvas class="art__piece" data-art="proof" aria-hidden="true"></canvas>
+        <h3>No invented numbers</h3>
+        <p>Real answers you can check yourself.</p>
+        <a class="art__open" href="#art-proof" data-dialog="art-proof">Read more<span class="visually-hidden">: No invented numbers</span></a>
       </div>
     </div>
   </div>
+
+  <dialog class="pop" id="art-lock" aria-labelledby="art-lock-h">
+    <div class="pop__in" data-lenis-prevent>
+      <h3 id="art-lock-h" tabindex="-1" autofocus>The price is the price</h3>
+      <p>Agreed in writing before anything starts. If the scope genuinely changes, we tell you what that costs before doing it — never afterwards on an invoice.</p>
+    </div>
+    <button class="pop__close" type="button" aria-label="Close"></button>
+  </dialog>
+  <dialog class="pop" id="art-key" aria-labelledby="art-key-h">
+    <div class="pop__in" data-lenis-prevent>
+      <h3 id="art-key-h" tabindex="-1" autofocus>You own everything</h3>
+      <p>Domain, hosting, logins and files, all in your name from the start. No hostage-taking, and nothing that stops working if you stop paying us.</p>
+    </div>
+    <button class="pop__close" type="button" aria-label="Close"></button>
+  </dialog>
+  <dialog class="pop" id="art-answer" aria-labelledby="art-answer-h">
+    <div class="pop__in" data-lenis-prevent>
+      <h3 id="art-answer-h" tabindex="-1" autofocus>We answer within 24 hours</h3>
+      <p>Every enquiry, whether or not it turns into work. If we are too busy to take a project, we will say so quickly rather than go quiet.</p>
+    </div>
+    <button class="pop__close" type="button" aria-label="Close"></button>
+  </dialog>
+  <dialog class="pop" id="art-fewer" aria-labelledby="art-fewer-h">
+    <div class="pop__in" data-lenis-prevent>
+      <h3 id="art-fewer-h" tabindex="-1" autofocus>We will talk you out of things</h3>
+      <p>If the free check shows your basics are fine, we will say so. If an automation would cost more than it saves, we will say that too. The studio is here next year; one unnecessary sale is not worth it.</p>
+    </div>
+    <button class="pop__close" type="button" aria-label="Close"></button>
+  </dialog>
+  <dialog class="pop" id="art-proof" aria-labelledby="art-proof-h">
+    <div class="pop__in" data-lenis-prevent>
+      <h3 id="art-proof-h" tabindex="-1" autofocus>No invented numbers</h3>
+      <p>We will not show you a made-up visibility score or a fabricated case study. When we report on what AI assistants say about you, you get the exact prompts and the exact answers, so you can check them yourself.</p>
+    </div>
+    <button class="pop__close" type="button" aria-label="Close"></button>
+  </dialog>
 </section>
 
 <section class="section">
