@@ -65,7 +65,11 @@ $PROFILES = [ordered]@{
     'Instagram' = 'https://www.instagram.com/artisankode/'
     'LinkedIn'  = 'https://www.linkedin.com/company/artisankode'
     'Crunchbase' = 'https://www.crunchbase.com/organization/artisan-kode'
+    'Clutch' = 'https://clutch.co/profile/artisan-kode'
+    'The Manifest' = 'https://themanifest.com/company/artisan-kode'
 }
+# These stay out of the footer's Follow list: only machines read them.
+$UNLISTED = @('The Manifest')
 
 # ---------------------------------------------------------------------------
 # Plans and prices - the ONE place to change a name or a price
@@ -243,7 +247,7 @@ function Expand-Contact {
         $Text = [regex]::Replace($Text, "(?s)[ \t]*<!-- $drop -->.*?<!-- /$drop -->\r?\n?", '')
         $Text = [regex]::Replace($Text, "[ \t]*<!-- /?$keep -->\r?\n?", '')
     }
-    $links = @($PROFILES.Keys | ForEach-Object { "<a href=`"$($PROFILES[$_])`" rel=`"me`">$_</a>" })
+    $links = @($PROFILES.Keys | Where-Object { $UNLISTED -notcontains $_ } | ForEach-Object { "<a href=`"$($PROFILES[$_])`" rel=`"me`">$_</a>" })
     $Text = $Text.Replace('{{profile_items}}', ($links | ForEach-Object { "<li class=`"footer__social`">$_</li>" }) -join "`n          ")
     $Text = $Text.Replace('{{profile_links}}', $links -join '<br>')
     $Text = $Text.Replace('{{profile_lines}}', @($PROFILES.Keys | ForEach-Object { "- ${_}: $($PROFILES[$_])" }) -join "`n")
