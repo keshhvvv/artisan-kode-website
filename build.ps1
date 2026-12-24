@@ -474,13 +474,15 @@ function ConvertTo-PlainText {
     $text = [regex]::Replace($Html, '</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
     $text = [regex]::Replace($text, '(?s)<svg.*?</svg>|<[^>]+>', ' ')
     $text = [System.Net.WebUtility]::HtmlDecode($text)
-    return [regex]::Replace($text, '\s+', ' ').Trim()
+    $text = [regex]::Replace($text, '\s+', ' ').Trim()
+    return [regex]::Replace($text, ' ([,.])(?=\s|$)', '$1')   # a link's end leaves a space before the comma
 }
 
 function Get-QuestionNodes {
     param([string]$Body)
     $found = [System.Collections.ArrayList]@()
     $patterns = @(
+        '(?s)<dialog class="pop pop--qa"[^>]*>\s*<div[^>]*>\s*<h3[^>]*>(?<q>.*?)</h3>(?<a>.*?)</div>'
         '(?s)<h3 class="faq__h"><span[^>]*>(?<q>.*?)</span>.*?<div class="faq__a"[^>]*>\s*<div>(?<a>.*?)</div>'
         '(?s)<div class="answer"[^>]*>\s*<h3[^>]*>(?<q>.*?)</h3>(?<a>.*?)</div>'
     )
@@ -925,7 +927,7 @@ function Write-LlmsFull {
         if ($slug -eq 'pricing') { [void]$sb.Append("`n`n---`n## Plans and prices`n`nEvery plan, what it includes and its price: $BASE/pricing.html"); continue }
         $frag = Read-Fragment -Path $f.FullName
         $url  = if ($slug -eq 'index') { "$BASE/" } else { "$BASE/$slug.html" }
-        $b = [regex]::Replace((Hide-Amounts $frag.Body), '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>|<div class="arts">.*?</a>\s*</div>\s*</div>|</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
+        $b = [regex]::Replace((Hide-Amounts $frag.Body), '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>|<div class="arts[^"]*">.*?</a>\s*</div>\s*</div>|</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
         $b = [regex]::Replace($b, '\s+', ' ')
         $b = [regex]::Replace($b, '<h1[^>]*>(.*?)</h1>', "`n`n## `$1`n`nPage: $url`n`n")
         $b = [regex]::Replace($b, '<h2[^>]*>(.*?)</h2>', "`n`n### `$1`n`n")
@@ -933,6 +935,7 @@ function Write-LlmsFull {
         $b = [regex]::Replace($b, '<li[^>]*>', "`n- ")
         $b = [regex]::Replace($b, '</t[hd]>\s*<t[hd][^>]*>', ' | ')
         $b = [regex]::Replace($b, '</(p|tr|ul|ol|dd|div)>|<br\s*/?>', "`n")
+        $b = [regex]::Replace($b, '</a>(?=[,.])', '')
         $b = [regex]::Replace($b, '<[^>]+>', ' ')
         $b = [System.Net.WebUtility]::HtmlDecode($b)
         $b = $b.Replace('{{contact_name}}', $SITE.ContactName).Replace('{{contact_role}}', $SITE.ContactRole).Replace('{{street}}', $SITE.Street).Replace('{{city}}', $SITE.City).Replace('{{region}}', $SITE.Region).Replace('{{postcode}}', $SITE.Postcode).Replace('{{email}}', $SITE.Email)
@@ -956,7 +959,7 @@ function Get-PageMarkdown {
     <# One page as Markdown, links included. #>
     param($Fragment, [string]$Url)
     $body = if ($Url.EndsWith('/pricing.html')) { $Fragment.Body } else { Hide-Amounts $Fragment.Body }
-    $b = [regex]::Replace($body, '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>|<div class="arts">.*?</a>\s*</div>\s*</div>|</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
+    $b = [regex]::Replace($body, '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>|<div class="arts[^"]*">.*?</a>\s*</div>\s*</div>|</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
     $b = [regex]::Replace($b, '\s+', ' ')
     # Links that hold only words. A card that is one big link keeps its text.
     $b = [regex]::Replace($b, '<a [^>]*?href="([^"]+)"[^>]*>((?:(?!</a>|<h\d|<p[ >]|<div).)*)</a>', {

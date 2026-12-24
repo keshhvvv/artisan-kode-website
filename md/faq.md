@@ -2,11 +2,33 @@
 
 What people ask before they hire us, with the answers we would give across a table. If yours is missing, [ask us](https://artisankode.com/contact.html).
 
-## Before you start
+## About Artisan Kode
 
 ### What is Artisan Kode?
 
 Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code: [what each name means](https://artisankode.com/artisan-code-or-artisan-kode.html).
+
+### Who is behind Artisan Kode?
+
+[Keshav Tyagi](https://artisankode.com/keshav-tyagi.html), who founded it in 2026. An artisan puts their name on the work. This is his, and he’s the one who answers when you call.
+
+### What does Artisan Kode make?
+
+Websites, Google profiles, listings and automations, each made for one business. Nothing off a shelf. We shape your facts until a person enjoys reading them and a machine can’t misread them.
+
+### Who is it for?
+
+Shops, studios, restaurants, suppliers and clinics. People who are brilliant at what they do, and quiet about it online. We work from Gurugram, with businesses anywhere in the world.
+
+### Why does AI presence matter?
+
+Because the first impression now happens without you. Someone asks AI, a few names come back, and the choice is half made. We work on what it can find about you before that moment.
+
+### Where do we begin?
+
+With a [free check](https://artisankode.com/ai-presence-check.html). We ask ChatGPT and Gemini three questions your customers would ask, then show you the answers, exactly as they came.
+
+## Before you start
 
 ### What does the free AI Presence Check actually involve?
 

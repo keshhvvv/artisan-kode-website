@@ -354,6 +354,10 @@ is labelled as one.
 Jost for headlines, Inter for body. Sentence case everywhere. The name in the
 header and footer always comes from the logo file.
 
+The first six questions, "About Artisan Kode", are block pictures (`data-art`, drawn in
+`_src/js/art.js`) whose answers open in `<dialog class="pop pop--qa">`. The build reads
+those dialogs into the FAQ structured data and the text copies.
+
 The questions on `faq.html` also appear on the home, pricing, web development
 and AI search pages. Change an answer everywhere it appears.
 

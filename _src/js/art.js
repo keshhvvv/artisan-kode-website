@@ -186,6 +186,78 @@ function shapes(rnd) {
       return { list, yaw: -0.42, pitch: 0.3, fill: 0.92 };
     },
 
+    /* Kode, with a K. */
+    letter() {
+      const list = [];
+      read(['####.....####', '####....####.', '####...####..', '####..####...', '####.####....', '########.....', '#######......', '#######......', '########.....', '####.####....', '####..####...', '####...####..', '####....####.', '####.....####'], (i, j) => {
+        const arm = i > 3;
+        for (let z = 0; z < 4; z++) list.push({ x: i, y: j, z, d: 1, tone: arm ? (rnd() > 0.5 ? 'peach' : rnd() > 0.45 ? 'ivory' : 'rose') : pick((i + j) / 26), at: rnd() * 0.45, move: arm ? (t) => ({ x: 5 * (1 - out(clamp((t - 0.5) / 0.3))) }) : null });
+      });
+      return { list, yaw: -0.5, pitch: 0.34, fill: 0.84 };
+    },
+
+    /* A pen, and the name it has just signed. */
+    pen() {
+      const list = [], wave = [2, 5, 7, 5, 2, 0, 2, 5, 4, 1, 0, 2, 3, 1, 0, 0];
+      const lean = (t) => { const k = 1 - ease(clamp((t - 0.42) / 0.46)); return { x: -14 * k, y: Math.abs(Math.sin(k * 9)) * 2.4 * Math.min(1, k * 4) }; };
+      wave.forEach((y, x) => {
+        const from = Math.min(y, wave[x - 1] ?? y), to = Math.max(y, wave[x - 1] ?? y);
+        for (let v = from; v <= to; v++) list.push({ x, y: v, z: 0, d: 1.4, tone: rnd() > 0.3 ? 'ivory' : 'peach', at: 0, grow: (t) => out(clamp((t - 0.42 - x / 16 * 0.42) / 0.08)) });
+      });
+      for (let x = 13; x < 32; x++) for (let y = 0; y < 22; y++) {
+        const u = x - 15.5, v = y - 0.5, a = u * 0.55 + v * 0.835, b = Math.abs(u * 0.835 - v * 0.55);
+        if (a < -0.4 || a > 22 || b > Math.min(2.7, 0.75 + a * 0.42, 1 + (22 - a) * 0.9)) continue;
+        const tone = a < 4.2 ? (rnd() > 0.4 ? 'ivory' : 'peach') : a > 5.4 && a < 7 ? 'peach' : pick(a / 21);
+        list.push({ x, y, z: -0.8, d: 2.6 + rnd() * 0.5, tone, at: rnd() * 0.3, move: lean });
+      }
+      return { list, yaw: -0.34, pitch: 0.32, fill: 0.92 };
+    },
+
+    /* Four pieces cut for each other: they meet once, and make one thing. */
+    made() {
+      const list = [], coats = [() => pick(0.1), () => (rnd() > 0.4 ? 'rose' : 'magenta'), () => (rnd() > 0.4 ? 'magenta' : 'purple'), () => (rnd() > 0.45 ? 'peach' : 'ivory')];
+      for (let x = 0; x < 12; x++) for (let y = 0; y < 12; y++) {
+        // The seams have a tongue in each side, like a joint in wood.
+        const right = x >= 6 + (y % 6 > 1 && y % 6 < 4 ? (y < 6 ? 2 : -2) : 0), top = y >= 6 + (x % 6 > 1 && x % 6 < 4 ? (x < 6 ? 2 : -2) : 0);
+        const n = (right ? 1 : 0) + (top ? 2 : 0), sx = right ? 1 : -1, sy = top ? 1 : -1;
+        const join = (t) => { const k = 0.05 + 0.95 * (1 - out(clamp((t - 0.45 - n * 0.06) / 0.34))); return { x: sx * 3.4 * k, y: sy * 3 * k }; };
+        for (let z = 0; z < 6; z++) list.push({ x, y, z, d: 1, tone: coats[n](), at: rnd() * 0.35, move: join });
+      }
+      return { list, yaw: -0.56, pitch: 0.42, fill: 0.76 };
+    },
+
+    /* A shop on its corner. The lights come on. */
+    shop() {
+      const list = [], W = 18, H = 14, D = 9;
+      const put = (x, y, z, tone, more) => list.push({ x, y, z, d: 1, tone, at: 0.05 + rnd() * 0.4, ...more });
+      for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) {
+        const glass = x > 1 && x < 10 && y > 1 && y < 8, door = x > 11 && x < 16 && y < 8;
+        put(x, y, D - 1, glass || door ? 'night' : pick((x + y) / 34));
+        if (glass || (door && y > 3 && x > 12 && x < 15)) list.push({ x, y, z: D, d: 0.35, tone: glass && y < 4 ? 'peach' : 'ivory', at: 0, grow: (t) => out(clamp((t - 0.72 - (door ? 0.1 : 0) - x / W * 0.06) / 0.08)) });
+      }
+      for (let z = 0; z < D - 1; z++) { for (let y = 0; y < H; y++) put(W - 1, y, z, pick((W + y) / 40)); for (let x = 0; x < W - 1; x++) put(x, H - 1, z, rnd() > 0.5 ? 'violet' : 'night'); }
+      for (let x = -1; x <= W; x++) for (let n = 0; n < 4; n++) put(x, 11 - n, D + n, Math.floor((x + 1) / 2) % 2 ? 'ivory' : 'magenta', { move: (t) => ({ y: 5 * (1 - out(clamp((t - 0.42) / 0.24))) }) });
+      for (let x = -2; x <= W + 1; x++) for (let z = -1; z < D + 5; z++) put(x, -1, z, rnd() > 0.5 ? 'night' : 'violet');
+      return { list, yaw: -0.52, pitch: 0.36, fill: 0.9 };
+    },
+
+    /* A few names come back. One of them is lit. */
+    names() {
+      const list = [];
+      [0, 6, 12].forEach((y0, n) => {
+        const lit = n === 1, late = 0.34 + (2 - n) * 0.1;
+        const slide = (t) => { const k = 1 - out(clamp((t - (lit ? 0.6 : late)) / 0.24)); return { x: (lit ? 3 : 0) + 9 * k }; };
+        for (let x = 0; x < 20; x++) for (let y = 0; y < 5; y++) {
+          if ((x === 0 || x === 19) && (y === 0 || y === 4)) continue;
+          const dot = x > 1 && x < 5 && y > 0 && y < 4, word = y === 2 && x > 6 && x < (lit ? 17 : 13 + n);
+          const d = (lit ? 4 : 2) + rnd() * 0.4;
+          list.push({ x, y: y0 + y, z: 0, d, tone: lit ? (rnd() > 0.4 ? 'peach' : 'rose') : pick(n * 0.12), at: rnd() * 0.3, move: slide });
+          if (dot || word) list.push({ x, y: y0 + y, z: d, d: 0.9, tone: lit ? 'ivory' : 'rose', at: 0, move: slide, grow: (t) => out(clamp((t - (lit ? 0.82 : late + 0.16) - x / 20 * 0.06) / 0.1)) });
+        }
+      });
+      return { list, yaw: -0.46, pitch: 0.34, fill: 0.88 };
+    },
+
     /* For the footer in winter (snow.js): two balls of snow, a scarf, and one lit block in hand. */
     snowman() {
       const list = [], put = (x, y, z, tone, d = 1) => list.push({ x, y, z, d, tone, at: 0.05 + clamp(y / 17) * 0.4 + rnd() * 0.12 });
