@@ -267,32 +267,57 @@ function closeDrawer() {
   if (lastFocused instanceof HTMLElement) lastFocused.focus({ preventScroll: true });
 }
 
-/* A pop-up with the full text behind a short line. Without this script the
-   same link leads to the page that explains it. */
+/* A pop-up with the full text behind a short line. The text itself waits in the
+   page, folded away beside its link (.pop-text), because some readers skip a
+   closed <dialog>. Opening moves it into the pop-up and closing puts it back,
+   so there is only ever one copy. Without this script it is simply shown. */
 function initPops() {
   if (!('HTMLDialogElement' in window)) return;
   $$('[data-dialog]').forEach((link) => {
-    const pop = document.getElementById(link.dataset.dialog);
-    if (!pop) return;
+    const text = document.getElementById(link.dataset.dialog);
+    if (!text) return;
     link.setAttribute('role', 'button');
     link.setAttribute('aria-haspopup', 'dialog');
+    // Folded away, its links must not catch the Tab key.
+    const fold = (on) => {
+      text.classList.toggle('is-folded', on);
+      $$('a', text).forEach((a) => { if (on) a.tabIndex = -1; else a.removeAttribute('tabindex'); });
+    };
+    fold(true);
+
+    let pop, back;
+    const build = () => {
+      const id = `${text.id}-h`;
+      pop = document.createElement('dialog');
+      pop.className = 'pop';
+      pop.setAttribute('aria-labelledby', id);
+      pop.innerHTML = `<div class="pop__in" data-lenis-prevent><h3 id="${id}" tabindex="-1" autofocus></h3></div><button class="pop__close" type="button" aria-label="Close"></button>`;
+      $('h3', pop).textContent = $('h2, h3', link.parentElement).textContent;
+      // The dialog's own box is covered by its content, so a click on it is a click outside.
+      pop.addEventListener('click', (e) => { if (e.target === pop || e.target.closest('.pop__close')) pop.close(); });
+      pop.addEventListener('close', () => {
+        document.body.classList.remove('is-locked');
+        lenis?.start();
+        link.focus({ preventScroll: true });
+        back = setTimeout(() => { fold(true); link.before(text); }, 500); // once it has faded out
+      });
+      document.body.append(pop);
+    };
     const open = (e) => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
+      if (!pop) build();
+      clearTimeout(back);
+      fold(false);
+      const box = $('.pop__in', pop);
+      box.append(text);
       pop.showModal();
-      $('.pop__in', pop).scrollTop = 0;
+      box.scrollTop = 0;
       document.body.classList.add('is-locked');
       lenis?.stop();
     };
     link.addEventListener('click', open);
     link.addEventListener('keydown', (e) => { if (e.key === ' ') open(e); });
-    // The dialog's own box is covered by its content, so a click on it is a click outside.
-    pop.addEventListener('click', (e) => { if (e.target === pop || e.target.closest('.pop__close')) pop.close(); });
-    pop.addEventListener('close', () => {
-      document.body.classList.remove('is-locked');
-      lenis?.start();
-      link.focus({ preventScroll: true });
-    });
   });
 }
 

@@ -482,7 +482,7 @@ function Get-QuestionNodes {
     param([string]$Body)
     $found = [System.Collections.ArrayList]@()
     $patterns = @(
-        '(?s)<dialog class="pop pop--qa"[^>]*>\s*<div[^>]*>\s*<h3[^>]*>(?<q>.*?)</h3>(?<a>.*?)</div>'
+        '(?s)<div class="art art--qa"[^>]*>.*?<h3[^>]*>(?<q>.*?)</h3>\s*<div class="pop-text"[^>]*>(?<a>.*?)</div>'
         '(?s)<h3 class="faq__h"><span[^>]*>(?<q>.*?)</span>.*?<div class="faq__a"[^>]*>\s*<div>(?<a>.*?)</div>'
         '(?s)<div class="answer"[^>]*>\s*<h3[^>]*>(?<q>.*?)</h3>(?<a>.*?)</div>'
     )
@@ -927,7 +927,7 @@ function Write-LlmsFull {
         if ($slug -eq 'pricing') { [void]$sb.Append("`n`n---`n## Plans and prices`n`nEvery plan, what it includes and its price: $BASE/pricing.html"); continue }
         $frag = Read-Fragment -Path $f.FullName
         $url  = if ($slug -eq 'index') { "$BASE/" } else { "$BASE/$slug.html" }
-        $b = [regex]::Replace((Hide-Amounts $frag.Body), '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>|<div class="arts[^"]*">.*?</a>\s*</div>\s*</div>|</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
+        $b = [regex]::Replace((Hide-Amounts $frag.Body), '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>|<p class="art__short">.*?</p>|<a class="art__open".*?</a>|</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
         $b = [regex]::Replace($b, '\s+', ' ')
         $b = [regex]::Replace($b, '<h1[^>]*>(.*?)</h1>', "`n`n## `$1`n`nPage: $url`n`n")
         $b = [regex]::Replace($b, '<h2[^>]*>(.*?)</h2>', "`n`n### `$1`n`n")
@@ -959,7 +959,7 @@ function Get-PageMarkdown {
     <# One page as Markdown, links included. #>
     param($Fragment, [string]$Url)
     $body = if ($Url.EndsWith('/pricing.html')) { $Fragment.Body } else { Hide-Amounts $Fragment.Body }
-    $b = [regex]::Replace($body, '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>|<div class="arts[^"]*">.*?</a>\s*</div>\s*</div>|</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
+    $b = [regex]::Replace($body, '(?s)<!--.*?-->|<svg.*?</svg>|<form.*?</form>|<p class="art__short">.*?</p>|<a class="art__open".*?</a>|</?data[^>]*>|<small class="cur-both">|(?<=India: |\))</small>', '')
     $b = [regex]::Replace($b, '\s+', ' ')
     # Links that hold only words. A card that is one big link keeps its text.
     $b = [regex]::Replace($b, '<a [^>]*?href="([^"]+)"[^>]*>((?:(?!</a>|<h\d|<p[ >]|<div).)*)</a>', {

@@ -473,7 +473,10 @@ html:not(.wants-world) .vow__pin { position: relative; height: auto; padding-blo
 .arts--three .art:nth-child(n) { grid-column: span 2; }
 .arts--three .art:nth-child(n) .art__piece { height: clamp(15rem, 23vw, 25rem); }
 .arts--three .art p { max-width: 24em; margin-top: 0; font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3rem); line-height: 1.45; color: var(--ivory); }
-html:not(.js) .shell:has(.arts) ~ .pop { display: block; position: static; opacity: 1; }
+/* The pop-up's text, waiting in the page. Folded, it takes no room and is not
+   seen, but it is still there to be read by machines and screen readers. */
+.js .pop-text:not(.pop *), .pop-text.is-folded { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+html:not(.js) .pop-text { color: var(--mist); }
 @media (max-width: 700px) {
   .art, .art:nth-child(n + 3) { grid-column: span 3; }
   .art:first-child { grid-column: 1 / -1; }

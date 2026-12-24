@@ -355,8 +355,10 @@ Jost for headlines, Inter for body. Sentence case everywhere. The name in the
 header and footer always comes from the logo file.
 
 The first six questions, "About Artisan Kode", are block pictures (`data-art`, drawn in
-`_src/js/art.js`) whose answers open in `<dialog class="pop pop--qa">`. The build reads
-those dialogs into the FAQ structured data and the text copies.
+`_src/js/art.js`) whose answers open in a pop-up. The build reads them into the
+FAQ structured data and the text copies. Pop-up text (here, on the home page and on
+About) stays in the page in `<div class="pop-text">` next to its link, and `initPops`
+moves it into the pop-up: some AI readers skip text that sits in a closed `<dialog>`.
 
 The questions on `faq.html` also appear on the home, pricing, web development
 and AI search pages. Change an answer everywhere it appears.
