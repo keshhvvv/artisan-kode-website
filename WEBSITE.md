@@ -323,7 +323,10 @@ Terms: 50% advance, 50% on handover. Monthly plans stop any month. Before tax (G
 
 Put the picture in `assets/img/` (960 by 1200, plus a 560 by 700 copy whose name
 ends in `-m.webp`) and set `FounderPhoto` at the top of
-`build.ps1`. The profile page and its structured data pick it up. An article
+`build.ps1`. The profile page, its structured data and the sitemap pick it up.
+The picture shown when that page is shared is separate:
+`assets/img/keshav-tyagi-artisan-kode.jpg`, 1200 by 630. When the page changes,
+also change `updated` at the top of `_src/pages/keshav-tyagi.html`. An article
 with `author: Keshav Tyagi` links to that page by itself.
 
 ### What the site says is tracked

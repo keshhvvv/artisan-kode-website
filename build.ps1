@@ -577,11 +577,20 @@ function Get-SchemaJson {
             '@id'      = "$pageUrl#person"
             'name'     = $SITE.ContactName
             'jobTitle' = $SITE.ContactRole
+            'description' = $desc
             'url'      = $pageUrl
             'worksFor' = [ordered]@{ '@id' = "$BASE/#organisation" }
+            'alumniOf' = [ordered]@{ '@type' = 'CollegeOrUniversity'; 'name' = 'SRM University Sonepat' }
+            'knowsAbout' = @('AI presence for businesses', 'AI search visibility', 'Search engine optimisation', 'Google Business Profile', 'Web development', 'Business process automation')
             'sameAs'   = @('https://www.linkedin.com/in/keshhvvv/')
         }
-        if ($SITE.FounderPhoto) { $person['image'] = "$BASE$($SITE.FounderPhoto)" }
+        $page['dateCreated']  = $Meta['created']
+        $page['dateModified'] = $Meta['updated']
+        if ($SITE.FounderPhoto) {
+            $photo = "$BASE$($SITE.FounderPhoto)"
+            $person['image'] = [ordered]@{ '@type' = 'ImageObject'; '@id' = "$pageUrl#photo"; 'url' = $photo; 'contentUrl' = $photo; 'width' = 960; 'height' = 1200; 'caption' = "$($SITE.ContactName), founder of $($SITE.Name), $($SITE.City)" }
+            $page['primaryImageOfPage'] = [ordered]@{ '@id' = "$pageUrl#photo" }
+        }
         [void]$graph.Add($person)
     }
 
@@ -704,7 +713,10 @@ function Build-Page {
     $ogTitle = $title
     if ($meta.ContainsKey('og_title')) { $ogTitle = $meta['og_title'] }
 
-    $ogType = if ($meta['headline']) { 'article' } else { 'website' }
+    $ogType = if ($meta['og_type']) { $meta['og_type'] } elseif ($meta['headline']) { 'article' } else { 'website' }
+    # The picture shown when a link is shared: 1200 by 630
+    $ogImage = if ($meta['og_image']) { $meta['og_image'] } else { '/assets/img/og-consultancy.png' }
+    $ogAlt = if ($meta['og_alt']) { $meta['og_alt'] } else { $SITE.Name }
 
     $bodyClass = "page-$slug"
     if ($meta.ContainsKey('body_class')) { $bodyClass = $meta['body_class'] }
@@ -728,6 +740,8 @@ function Build-Page {
         '{{robots}}'       = $robots
         '{{og_title}}'     = (ConvertTo-HtmlText $ogTitle)
         '{{og_type}}'      = $ogType
+        '{{og_image}}'     = "$BASE$ogImage"
+        '{{og_alt}}'       = (ConvertTo-HtmlText $ogAlt)
         '{{markdown}}'     = $(if ($SITEMAP.Contains($slug)) { "<link rel=`"alternate`" type=`"text/markdown`" href=`"/md/$slug.md`" title=`"This page as Markdown`">`n" } else { '' })
         '{{css}}'          = $CSS
         '{{story}}'        = $(if ($slug -eq 'index') { "<link rel=`"modulepreload`" href=`"/assets/js/story.js?v=$VERSION`">`n" } else { '' })
@@ -797,12 +811,13 @@ function Write-Sitemap {
         $freq = $SITEMAP[$slug][0]
         $prio = $SITEMAP[$slug][1]
         $loc  = if ($slug -eq 'index') { "$BASE/" } else { "$BASE/$slug.html" }
-        "  <url>`n    <loc>$loc</loc>`n    <lastmod>$($keep[$slug].date)</lastmod>`n    <changefreq>$freq</changefreq>`n    <priority>$prio</priority>`n  </url>"
+        $pic = if ($slug -eq 'keshav-tyagi' -and $SITE.FounderPhoto) { "`n    <image:image>`n      <image:loc>$BASE$($SITE.FounderPhoto)</image:loc>`n    </image:image>" } else { '' }
+        "  <url>`n    <loc>$loc</loc>`n    <lastmod>$($keep[$slug].date)</lastmod>`n    <changefreq>$freq</changefreq>`n    <priority>$prio</priority>$pic`n  </url>"
     }
 
     $xml = @"
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 $($rows -join "`n")
 </urlset>
 "@
