@@ -558,6 +558,19 @@
 .table tbody th { font-weight: 500; color: var(--ivory); }
 .table td { color: var(--text-muted); }
 
+/* On phones each row becomes a heading with its two answers side by side, so
+   no column hides off the edge. The labels come from data-label. */
+@media (max-width: 40rem) {
+  .table { display: block; min-width: 0; }
+  .table thead { display: none; }
+  .table tbody { display: block; }
+  .table tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem var(--sp-sm); padding: var(--sp-sm) var(--sp-md); border-bottom: 1px solid var(--line-faint); }
+  .table tbody tr:last-child { border-bottom: 0; }
+  .table tbody th { grid-column: 1 / -1; }
+  .table tbody th, .table tbody td { padding: 0; border: 0; min-width: 0; }
+  .table td::before { content: attr(data-label); display: block; font-size: var(--fs-micro); color: var(--text-faint); }
+}
+
 /* --- Breadcrumb -------------------------------------------------------------------- */
 
 /* Sits just under the fixed bar, on top of the page header */
@@ -596,8 +609,8 @@ nav:has(> .crumbs) { position: absolute; inset: calc(var(--nav-h) + 0.5rem) 0 au
 .article .prose li::marker { color: var(--text-faint); }
 .article .prose blockquote { padding-left: var(--sp-sm); border-left: 2px solid var(--line-strong); color: var(--ivory); }
 .article__more { margin-top: var(--sp-lg); padding-top: var(--sp-sm); border-top: 1px solid var(--line-faint); }
-.article__more a { color: var(--text-soft); }
-.article__more a:hover { color: var(--accent); }
+.article__more a:not(.go) { color: var(--text-soft); }
+.article__more a:not(.go):hover { color: var(--accent); }
 .article-list > section { display: grid; gap: var(--sp-2xs); padding-block: var(--sp-md); border-top: 1px solid var(--line-faint); }
 .article-list h2 { font-size: var(--fs-xl); line-height: 1.25; }
 .article-list p:not(.byline) { color: var(--text-soft); }

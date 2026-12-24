@@ -849,6 +849,8 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
   }
 
   let stops = [];
+  let starFrom = -Infinity; // on the inside pages the closing star stays away until its own section
+  let intro = null; // the lines above the first figure, which sit over it on a phone
   let wordsEnd = Infinity; // the scroll position where the dot words' screen lets go
   function measure() {
     const slim = narrow();
@@ -914,6 +916,8 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
       add(vow.top + vow.h - vh, { z: Z.end + 22, m: 3, grow: 0, ...pose });
       add(vow.top + vow.h, { z: Z.end + 21, m: 3, grow: 0, ...pose, sy: 1.7 });
     }
+    intro = slim ? box('#parts') : null;
+    starFrom = lead && end ? end.top - vh * 0.25 : -Infinity;
     if (end) {
       const d = slim ? 20 : 12.8, sx = slim ? 0 : 0.5, sy = slim ? 0.42 : 0.08;
       add(end.top - vh * 0.25, { z: Z.end + d + 6, m: 3, grow: 0, sx, sy: 1.7 });
@@ -970,7 +974,7 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
 
     star.position.z = now.z < -140 ? Z.end : Z.star;
     const near = (z, ahead = 30) => z < now.z + 3.5 && z > now.z - ahead;
-    star.visible = (near(star.position.z, 34) || Math.abs(now.z) < 9) && !(glints && now.z > -100);
+    star.visible = (near(star.position.z, 34) || Math.abs(now.z) < 9) && !(glints && now.z > -100) && (now.z > -140 || px > starFrom);
     star.rotation.set(Math.sin(clock * 0.16) * 0.05, Math.sin(clock * 0.12) * 0.1, clock * 0.008);
     fibre.material.uniforms.uGrow.value = grow;
     board.uniforms.uGrow.value = grow;
@@ -1043,7 +1047,10 @@ export function mountWorld(canvas, { tier = 'full', root = document } = {}) {
     let src = main;
     down.forEach((d, i) => { pDown.u.t.value = src.texture; pDown.u.px.value.set(1 / src.width, 1 / src.height); pDown.u.first.value = i ? 0 : 1; pDown.run(d); src = d; });
     for (let i = LEVELS - 2; i >= 0; i--) { pUp.u.t.value = src.texture; pUp.u.b.value = down[i].texture; pUp.u.px.value.set(1 / src.width, 1 / src.height); pUp.run(up[i]); src = up[i]; }
-    pEnd.u.uFade.value = now.dim;
+    // On a phone the first figure gathers behind the lines above it, so it stays
+    // faint until they have scrolled away.
+    const vh = window.innerHeight, over = intro ? clamp((px + vh - intro.top) / (vh * 0.3)) * clamp((intro.top + intro.h - px) / (vh * 0.25)) : 0;
+    pEnd.u.uFade.value = now.dim * (1 - 0.75 * over);
     pEnd.run(null);
   }
 

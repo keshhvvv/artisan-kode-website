@@ -76,11 +76,11 @@ Our [robots.txt](https://artisankode.com/robots.txt) lists the crawlers behind C
 
 ### A summary written for assistants
 
-[llms.txt](https://artisankode.com/llms.txt) states who we are, what we do and what we charge. [llms-full.txt](https://artisankode.com/llms-full.txt) is the whole site as plain text. Not every assistant reads these files yet, and they cost nothing to provide.
+[llms.txt](https://artisankode.com/llms.txt) states who we are, what we do and how we work. [llms-full.txt](https://artisankode.com/llms-full.txt) is the whole site as plain text. Not every assistant reads these files yet, and they cost nothing to provide.
 
 ### Facts labelled for machines
 
-Each page carries structured data for the studio, the service, its price, the questions answered on it and where it sits in the site, plus a [sitemap](https://artisankode.com/sitemap.xml) of every page.
+Each page carries structured data for the business, the service, the questions answered on it and where it sits in the site, plus a [sitemap](https://artisankode.com/sitemap.xml) of every page.
 
 ## Start by finding out where you stand.
 

@@ -18,19 +18,19 @@ The details are an illustration, not a real client.
 
 A fast website, a complete Google profile and listings that agree.
 
-[Read more](https://artisankode.com/build.html)
+[Read more about what we build](https://artisankode.com/build.html)
 
 ## How it works
 
 Check, audit, build, track. The first check is free.
 
-[Read more](https://artisankode.com/how-it-works.html)
+[Read more about how it works](https://artisankode.com/how-it-works.html)
 
 ## Why it matters now
 
 People often read the AI answer before they open a website.
 
-[Read more](https://artisankode.com/ai-presence.html)
+[Read more about why it matters](https://artisankode.com/ai-presence.html)
 
 ### What we build
 
