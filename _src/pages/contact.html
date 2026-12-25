@@ -53,6 +53,7 @@ crumb: Contact
         <form class="form" data-brief method="post" action="/enquiry" data-endpoint="/enquiry" novalidate style="margin-top:var(--sp-md)" data-reveal>
 
           <input type="hidden" name="form" value="contact">
+          <script>(function(f){if(f&&window.fetch)fetch("/enquiry?start=1",{cache:"no-store",credentials:"same-origin"}).catch(function(){})})(document.currentScript&&document.currentScript.closest("form"));</script>
           <div class="form__hp" aria-hidden="true">
             <label for="company_website_c">Leave this field empty</label>
             <input type="text" id="company_website_c" name="company_website" tabindex="-1" autocomplete="off">
