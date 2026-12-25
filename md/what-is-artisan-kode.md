@@ -54,7 +54,7 @@ If you typed “Artisan Code” to get here, you’re in the right place. [Here 
 
 Ask ChatGPT or Gemini about your company, and read the answer as a stranger would. Does it sound like the business you built?
 
-If you’d like company, Artisan Kode’s [free AI presence check](https://artisankode.com/ai-presence-check.html) puts three questions your customers would ask to ChatGPT and Gemini, and shows you what they say.
+If you’d rather not look alone, Artisan Kode’s [free AI presence check](https://artisankode.com/ai-presence-check.html) puts three questions your customers would ask to ChatGPT and Gemini, and shows you what they say.
 
 The baker knows the dough. The street knows the baker. Artisan Kode is here so that the machines can know them too.
 
