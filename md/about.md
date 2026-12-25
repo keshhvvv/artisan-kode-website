@@ -1,4 +1,4 @@
-# A partner, not a supplier.
+# About Artisan Kode : A partner, not a supplier.
 
 Artisan Kode is a consultancy that helps businesses build their presence in the AI era. Keshav Tyagi founded it in 2026 in Gurugram, India. We work worldwide, with owners who are good at what they do and missing when people ask AI: shops, studios, restaurants, suppliers, clinics and more.
 

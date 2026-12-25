@@ -1,4 +1,4 @@
-# Get built for AI.
+# Websites, AI SEO and automations : Get built for AI.
 
 Web development, AI SEO and automation, done by one team. An assistant can only repeat what it can read, so we make the facts on your website, Google profile and listings complete, correct and the same everywhere.
 
@@ -22,7 +22,7 @@ A complete Google Business Profile, a way of asking for reviews, and one name, a
 
 ### SEO and AI search
 
-Pages that answer what customers really ask, marked up so that Google and AI assistants can parse them.
+All five layers of search: ranked on Google, the answer in answer boxes, cited by AI answers, remembered by AI, and pages that turn visits into enquiries.
 
 [How AI search works](https://artisankode.com/ai-search-optimisation.html)
 
@@ -63,6 +63,20 @@ We record what ChatGPT and Gemini say about you before we start and check again 
 ### It is honest
 
 We publish only what is true about your business. No bought reviews, no invented awards, no hidden text written for robots.
+
+## Quick answers about a build.
+
+### Which build do I need?
+
+Most businesses start with Launch Setup: a Google profile, reviews, listings and a one-page site AI can read. Launch Basics covers the Google profile alone, and Launch Plus adds a fuller website and more listings.
+
+### How long does a build take?
+
+Usually 7 to 10 working days once we have your details. You get one page first that says what we are building, what it costs, what we need from you and the handover date.
+
+### Who owns the website and the Google profile?
+
+You do. Domain, hosting, Google profile and files are in your name from the start, so nothing stops working if you leave.
 
 ## Know what to build first.
 

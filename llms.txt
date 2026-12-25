@@ -25,6 +25,14 @@ ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code
   Google's AI answers and Perplexity are checked in the audit and are not part
   of the monthly tracking yet. There is no client login or dashboard.
 
+## The five layers of search we work on
+
+- **SEO:** ranked in Google and Bing results.
+- **AEO:** the direct answer in Google's featured snippets and answer boxes.
+- **GEO:** cited by AI answers that show sources, such as Google's AI Overviews, ChatGPT and Gemini.
+- **AIO:** accurate facts about the business in what AI models remember, from trusted sites off the business's own website.
+- **SXO:** fast pages that match what the visitor searched for, with one clear next step.
+
 ## How it works
 
 1. **Check.** We ask ChatGPT and Gemini what the customers would ask, and send

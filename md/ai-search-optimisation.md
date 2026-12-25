@@ -1,8 +1,8 @@
-# Two kinds of search. One body of work.
+# SEO and AI search optimisation : Two kinds of search. One body of work.
 
 Our AI SEO services cover both. Search engines send people to pages. AI assistants read pages and answer on your behalf. Almost everything that helps the second also helps the first: clear writing, honest detail and a fast site.
 
-[See prices](https://artisankode.com/pricing.html) [Free visibility check](https://artisankode.com/ai-presence-check.html)
+[See prices](https://artisankode.com/pricing.html) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ## What changes when a machine answers first.
 
@@ -15,6 +15,30 @@ How classic search optimisation differs from optimising for AI answers
 | Keyword stuffing | Penalised | Useless; the model reads meaning, not density |
 | Consistency of facts | Helps local ranking | Decisive — contradictions make you unusable |
 | Can it be bought | Ads, clearly labelled | No. There is no placement to buy |
+
+## Five layers of search: SEO, AEO, GEO, AIO and SXO.
+
+Being found now happens in five places. Each asks something different of your business, and we work on all five together.
+
+### SEO: ranked on Google and Bing
+
+Search engine optimisation is about classic search results. We put the words customers search for in your titles and headings, keep the site fast and easy to crawl, and get you listed on relevant sites that link back to you.
+
+### AEO: the answer in Google's answer box
+
+Answer engine optimisation is about featured snippets and answer boxes. We use the customer's question as the heading and answer it in the first two lines, so the answer can be lifted as it stands.
+
+### GEO: cited by AI answers
+
+Generative engine optimisation is about AI answers that cite their sources, such as Google's AI Overviews, ChatGPT and Gemini. Your pages stay indexed, allow snippets, and keep every fact accurate and useful, so they can be quoted.
+
+### AIO: remembered by AI
+
+AI optimisation is about what AI models already know about your brand. We publish the same structured facts about you off your own site, on trusted directories, business profiles and the forums of your trade, so the facts AI learns about you agree.
+
+### SXO: visits that become enquiries
+
+Search experience optimisation is about what happens after the click. Pages open fast, match what the visitor searched for, and end with one clear next step.
 
 ## What we do, in order.
 
@@ -42,9 +66,9 @@ Rankings and impressions from Search Console, and a repeatable set of assistant 
 
 ## Common questions.
 
-### What do SEO, GEO and AEO mean?
+### What do SEO, AEO, GEO, AIO and SXO mean?
 
-SEO, search engine optimisation, helps your pages show up in Google's results. AEO, answer engine optimisation, means writing pages so a direct answer can be lifted from them, by Google or by an assistant. GEO, generative engine optimisation, means making the facts about your business easy for tools such as ChatGPT and Gemini to find, trust and use. The three overlap so much that we do them as one job.
+SEO gets your pages ranked in Google and Bing. AEO makes a page the direct answer in a featured snippet or answer box. GEO helps AI answers, such as Google's AI Overviews, ChatGPT and Gemini, cite your pages. AIO helps AI models remember accurate facts about your brand from trusted sites. SXO turns the visit into an enquiry, with fast pages and one clear next step. They overlap so much that we do them as one job.
 
 ### Is "AI SEO" a real thing or a repackaged service?
 
