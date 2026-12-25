@@ -39,6 +39,13 @@ AddCharset utf-8 .txt .css .js .mjs .xml .md .json
   RewriteCond %{DOCUMENT_ROOT}/md/$1.md -f
   RewriteRule ^([a-z-]+)\.html$ md/$1.md [L]
 
+  # Short addresses (/pricing) go to the real page (/pricing.html), so links
+  # and search results without .html still land on the page
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([a-z0-9-]+)/?$ /$1.html [L,R=301]
+
   # Pages that moved
   RewriteRule ^services\.html$ /build.html [L,R=301]
   RewriteRule ^(gurugram|noida)\.html$ /contact.html [L,R=301]
