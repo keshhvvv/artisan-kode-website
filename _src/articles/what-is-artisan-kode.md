@@ -9,6 +9,8 @@ author: Keshav Tyagi
 
 Artisan Kode is a consultancy that helps businesses build their presence in the AI era. I founded it in 2026 in Gurugram, India, and we work with businesses worldwide. That is what it is. Why it exists begins with one person.
 
+Artisan Kode was founded in 2026 in Gurugram and isn’t connected to any earlier business that used the name or domain.
+
 ## The CEO who didn’t feel confident
 
 I met someone who was the CEO of a company. They had the title and the business behind it. But the company had no real presence online, and because of that they didn’t feel confident, about the company or about themselves.
