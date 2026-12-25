@@ -597,8 +597,9 @@ function Get-SchemaJson {
             'knowsAbout' = @('AI presence for businesses', 'AI search visibility', 'Search engine optimisation', 'Google Business Profile', 'Web development', 'Business process automation')
             'sameAs'   = @('https://www.linkedin.com/in/keshhvvv/', 'https://www.crunchbase.com/person/keshav-tyagi-2fcf')
         }
-        $page['dateCreated']  = $Meta['created']
-        $page['dateModified'] = $Meta['updated']
+        # Google wants a date and a time here, not a day alone
+        $page['dateCreated']  = $(if ($Meta['created'] -match '^\d{4}-\d{2}-\d{2}$') { "$($Meta['created'])T00:00:00+05:30" } else { $Meta['created'] })
+        $page['dateModified'] = $(if ($Meta['updated'] -match '^\d{4}-\d{2}-\d{2}$') { "$($Meta['updated'])T00:00:00+05:30" } else { $Meta['updated'] })
         if ($SITE.FounderPhoto) {
             $photo = "$BASE$($SITE.FounderPhoto)"
             $person['image'] = [ordered]@{ '@type' = 'ImageObject'; '@id' = "$pageUrl#photo"; 'url' = $photo; 'contentUrl' = $photo; 'width' = $SITE.FounderPhotoSize[0]; 'height' = $SITE.FounderPhotoSize[1]; 'caption' = "$($SITE.ContactName), founder of $($SITE.Name), $($SITE.City)" }
