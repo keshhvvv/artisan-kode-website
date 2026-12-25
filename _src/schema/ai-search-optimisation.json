@@ -5,7 +5,7 @@
     "name": "AI search optimisation",
     "serviceType": "Search engine and generative engine optimisation",
     "url": "{{base}}/ai-search-optimisation.html",
-    "description": "SEO and AI search optimisation: technical health, pages that answer real questions, and markup machines can read.",
+    "description": "SEO and AI search optimisation in five layers: ranked on Google and Bing (SEO), the answer in answer boxes (AEO), cited by AI answers (GEO), remembered by AI from trusted sites (AIO), and pages that turn visits into enquiries (SXO).",
     "provider": {
       "@id": "{{base}}/#organisation"
     },

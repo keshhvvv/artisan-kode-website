@@ -1,4 +1,4 @@
-# See where you stand.
+# AI visibility audit and consulting : See where you stand.
 
 An AI visibility audit shows what Google, ChatGPT, Gemini and Perplexity say when your customers ask. We look, compare you with your rivals, and write down what to fix first, before anyone builds anything.
 

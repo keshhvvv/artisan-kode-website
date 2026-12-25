@@ -1,4 +1,4 @@
-# One step leads to the next.
+# How Artisan Kode works : One step leads to the next.
 
 Check, audit, build, track. You decide at the end of each step whether to take the next one, and you keep what you have either way.
 
@@ -61,6 +61,20 @@ Each assistant refreshes its sources on its own schedule. Think in months, and e
 ### Then we keep it current
 
 Answers shift, rivals improve and details go out of date. That is why the last step is tracking: we ask again every month and show you what moved.
+
+## Quick answers about working with us.
+
+### How does working with Artisan Kode start?
+
+With a free check. We ask ChatGPT and Gemini three questions your customers would ask and send you the answers within 24 hours, and you decide whether to take the next step.
+
+### Do I have to take every step?
+
+No. You can stop after any step and keep what you have. Skip the audit if the free check already makes the answer obvious.
+
+### How soon will I see results?
+
+Corrected Google profile details can show within days. AI answers change more slowly, because each assistant refreshes its sources on its own schedule, so think in months.
 
 ## Step one is free.
 

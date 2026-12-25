@@ -1,4 +1,4 @@
-# Stay in view, every month.
+# Monthly AI answer tracking : Stay in view, every month.
 
 AI answers move. We keep asking ChatGPT and Gemini the questions your customers ask, and every month you get one page that says where you showed up, what changed and what we do next.
 
@@ -78,6 +78,20 @@ Tracked weekly, 25 questions, 5 rivals, a monthly call and four fixes a month.
 ### Orbit Growth
 
 Up to two locations, 50 questions, and two new pages for your website each month.
+
+## Quick answers about monthly tracking.
+
+### What is AI answer tracking?
+
+AI answer tracking means asking ChatGPT and Gemini the same customer questions every month and recording who they name, what they say about you and which sources they show. You get a one-page report of what changed.
+
+### Which AI assistants do you track every month?
+
+The monthly plans cover ChatGPT and Gemini. Google’s AI answers and Perplexity are checked in the Lens Audit, and are not in the monthly tracking yet.
+
+### Can I stop the monthly plan?
+
+Yes. The monthly plans are billed month to month, and you can stop any month with no notice period.
 
 ## First, see today’s answers.
 

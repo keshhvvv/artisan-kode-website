@@ -1,4 +1,4 @@
-# Find out what AI says about you.
+# Free AI presence check : Find out what AI says about you.
 
 Book a free AI visibility check for your business. A person asks ChatGPT and Gemini what your customers would ask, then sends you the answers. There is no obligation.
 
@@ -38,6 +38,20 @@ The same questions asked again every month, with a one-page report.
 What the check cannot tell you. AI assistants give different answers to different people and change their answers over time. A check is a snapshot taken on one day, from one place, with one set of wordings.
 
 We always show you the exact questions, so you can repeat them yourself. What the check reliably shows is whether the underlying information about your business is complete, consistent and readable — and that is the part anyone can actually act on.
+
+## Quick answers about the free check.
+
+### Is the AI presence check really free?
+
+Yes. There is no charge and no obligation, and the check is not a pretext for a pressure call.
+
+### How long does the free check take?
+
+You get the answers within 24 hours. We only need your business name, what you do and where.
+
+### What do I get back?
+
+Screenshots of what ChatGPT and Gemini answered to three questions your customers would ask, whether you were named, who else was, anything wrong about you, and the one thing we would fix first.
 
 ---
 

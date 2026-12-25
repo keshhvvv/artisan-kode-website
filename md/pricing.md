@@ -1,4 +1,4 @@
-# Start where you are.
+# Pricing and plans : Start where you are.
 
 Lens shows where you stand, Launch fixes it, and Orbit keeps watch. Every price is here, and you know yours before anything starts.
 

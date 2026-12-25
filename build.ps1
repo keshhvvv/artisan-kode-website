@@ -504,7 +504,7 @@ function Get-SchemaJson {
     $pageUrl = if ($Slug -eq 'index') { "$BASE/" } else { "$BASE/$Slug.html" }
 
     $org = [ordered]@{
-        '@type'       = 'Organization'   # not LocalBusiness: there is no place to visit
+        '@type'       = @('Organization', 'ProfessionalService')   # a service business; the address is the area it works from, not a place to visit
         '@id'         = "$BASE/#organisation"
         'name'        = $SITE.Name
         'alternateName' = 'ArtisanKode'
@@ -527,7 +527,9 @@ function Get-SchemaJson {
             'AI presence audits'
             'AI search visibility tracking'
             'Generative engine optimisation'
+            'Answer engine optimisation'
             'Search engine optimisation'
+            'Search experience optimisation'
             'Google Business Profile optimisation'
             'Web development'
             'Business process automation'

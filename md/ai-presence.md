@@ -1,8 +1,8 @@
-# Be the answer, not the afterthought.
+# AI presence for businesses : Be the answer, not the afterthought.
 
 When someone asks Google — or ChatGPT, Gemini or Perplexity — for a business like yours, some businesses get named. AI presence is the work of making sure your business is complete, correct and consistent enough to be in that conversation.
 
-[How we work](https://artisankode.com/how-it-works.html) [Check where you stand, free](https://artisankode.com/ai-presence-check.html)
+[How we work](https://artisankode.com/how-it-works.html) [Book a free AI presence check](https://artisankode.com/ai-presence-check.html)
 
 ## What we build
 
@@ -82,6 +82,20 @@ We record what ChatGPT and Gemini say about your business before we start, then 
 - Your Google profile, in an account that belongs to you
 - Your name, address and phone, the same on each listing we worked on
 - Your prices, services and hours, as real text on your page
+
+## Quick answers about AI presence.
+
+### What is AI presence?
+
+AI presence is how your business appears when someone asks Google or an AI assistant, such as ChatGPT or Gemini, for a business like yours. It depends on whether your details are complete, correct and the same everywhere they are published.
+
+### How is AI presence different from SEO?
+
+SEO helps your pages rank in Google’s results. AI presence also covers the facts assistants use to write their answers: your Google profile, your listings, your structured data and pages written in plain text. Most of the work helps both.
+
+### How do I know if it worked?
+
+We put the same questions to ChatGPT and Gemini before we start and again 30 days after handover, and show you both sets of answers. Answers vary from day to day, so read the direction over time, not one result.
 
 ## See what they say about you now.
 

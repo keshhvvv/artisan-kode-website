@@ -135,7 +135,7 @@ Book a free AI presence check
 ---
 
 
-## See where you stand.
+## AI visibility audit and consulting : See where you stand.
 
 Page: https://artisankode.com/consulting.html
 
@@ -207,7 +207,7 @@ Ask for the full audit Book a free AI presence check
 ---
 
 
-## Get built for AI.
+## Websites, AI SEO and automations : Get built for AI.
 
 Page: https://artisankode.com/build.html
 
@@ -230,7 +230,7 @@ What AI presence covers
 
 #### SEO and AI search
 
-Pages that answer what customers really ask, marked up so that Google and AI assistants can parse them.
+All five layers of search: ranked on Google, the answer in answer boxes, cited by AI answers, remembered by AI, and pages that turn visits into enquiries.
 How AI search works
 
 #### Automations
@@ -270,6 +270,20 @@ We record what ChatGPT and Gemini say about you before we start and check again 
 
 We publish only what is true about your business. No bought reviews, no invented awards, no hidden text written for robots.
 
+### Quick answers about a build.
+
+#### Which build do I need?
+
+Most businesses start with Launch Setup: a Google profile, reviews, listings and a one-page site AI can read. Launch Basics covers the Google profile alone, and Launch Plus adds a fuller website and more listings.
+
+#### How long does a build take?
+
+Usually 7 to 10 working days once we have your details. You get one page first that says what we are building, what it costs, what we need from you and the handover date.
+
+#### Who owns the website and the Google profile?
+
+You do. Domain, hosting, Google profile and files are in your name from the start, so nothing stops working if you leave.
+
 ### Know what to build first.
 
 The free check shows which gaps are real, so you only pay to close those.
@@ -278,7 +292,7 @@ Ask about a build Book a free AI presence check
 ---
 
 
-## Stay in view, every month.
+## Monthly AI answer tracking : Stay in view, every month.
 
 Page: https://artisankode.com/platform.html
 
@@ -355,6 +369,20 @@ Tracked weekly, 25 questions, 5 rivals, a monthly call and four fixes a month.
 
 Up to two locations, 50 questions, and two new pages for your website each month.
 
+### Quick answers about monthly tracking.
+
+#### What is AI answer tracking?
+
+AI answer tracking means asking ChatGPT and Gemini the same customer questions every month and recording who they name, what they say about you and which sources they show. You get a one-page report of what changed.
+
+#### Which AI assistants do you track every month?
+
+The monthly plans cover ChatGPT and Gemini. Google’s AI answers and Perplexity are checked in the Lens Audit, and are not in the monthly tracking yet.
+
+#### Can I stop the monthly plan?
+
+Yes. The monthly plans are billed month to month, and you can stop any month with no notice period.
+
 ### First, see today’s answers.
 
 Tracking starts from a first reading. The free check is that reading.
@@ -363,7 +391,7 @@ Ask about monthly tracking Book a free AI presence check
 ---
 
 
-## Find out what AI says about you.
+## Free AI presence check : Find out what AI says about you.
 
 Page: https://artisankode.com/ai-presence-check.html
 
@@ -404,6 +432,20 @@ The same questions asked again every month, with a one-page report.
 What the check cannot tell you. AI assistants give different answers to different people and change their answers over time. A check is a snapshot taken on one day, from one place, with one set of wordings.
 We always show you the exact questions, so you can repeat them yourself. What the check reliably shows is whether the underlying information about your business is complete, consistent and readable — and that is the part anyone can actually act on.
 
+### Quick answers about the free check.
+
+#### Is the AI presence check really free?
+
+Yes. There is no charge and no obligation, and the check is not a pretext for a pressure call.
+
+#### How long does the free check take?
+
+You get the answers within 24 hours. We only need your business name, what you do and where.
+
+#### What do I get back?
+
+Screenshots of what ChatGPT and Gemini answered to three questions your customers would ask, whether you were named, who else was, anything wrong about you, and the one thing we would fix first.
+
 ---
 ## Plans and prices
 
@@ -412,7 +454,7 @@ Every plan, what it includes and its price: https://artisankode.com/pricing.html
 ---
 
 
-## One step leads to the next.
+## How Artisan Kode works : One step leads to the next.
 
 Page: https://artisankode.com/how-it-works.html
 
@@ -471,6 +513,20 @@ Each assistant refreshes its sources on its own schedule. Think in months, and e
 
 Answers shift, rivals improve and details go out of date. That is why the last step is tracking: we ask again every month and show you what moved.
 
+### Quick answers about working with us.
+
+#### How does working with Artisan Kode start?
+
+With a free check. We ask ChatGPT and Gemini three questions your customers would ask and send you the answers within 24 hours, and you decide whether to take the next step.
+
+#### Do I have to take every step?
+
+No. You can stop after any step and keep what you have. Skip the audit if the free check already makes the answer obvious.
+
+#### How soon will I see results?
+
+Corrected Google profile details can show within days. AI answers change more slowly, because each assistant refreshes its sources on its own schedule, so think in months.
+
 ### Step one is free.
 
 It takes you two minutes to ask, and commits you to nothing.
@@ -479,12 +535,12 @@ Ask a question first Book a free AI presence check
 ---
 
 
-## Be the answer, not the afterthought.
+## AI presence for businesses : Be the answer, not the afterthought.
 
 Page: https://artisankode.com/ai-presence.html
 
 When someone asks Google — or ChatGPT, Gemini or Perplexity — for a business like yours, some businesses get named. AI presence is the work of making sure your business is complete, correct and consistent enough to be in that conversation.
-How we work Check where you stand, free
+How we work Book a free AI presence check
 
 ### What we build
 
@@ -564,6 +620,20 @@ We record what ChatGPT and Gemini say about your business before we start, then 
 - Your name, address and phone, the same on each listing we worked on
 - Your prices, services and hours, as real text on your page
 
+### Quick answers about AI presence.
+
+#### What is AI presence?
+
+AI presence is how your business appears when someone asks Google or an AI assistant, such as ChatGPT or Gemini, for a business like yours. It depends on whether your details are complete, correct and the same everywhere they are published.
+
+#### How is AI presence different from SEO?
+
+SEO helps your pages rank in Google’s results. AI presence also covers the facts assistants use to write their answers: your Google profile, your listings, your structured data and pages written in plain text. Most of the work helps both.
+
+#### How do I know if it worked?
+
+We put the same questions to ChatGPT and Gemini before we start and again 30 days after handover, and show you both sets of answers. Answers vary from day to day, so read the direction over time, not one result.
+
 ### See what they say about you now.
 
 We ask ChatGPT and Gemini what your customers would ask, and send you what they say.
@@ -572,7 +642,7 @@ See all prices Book a free AI presence check
 ---
 
 
-## Hand-built, not assembled.
+## Custom website development : Hand-built, not assembled.
 
 Page: https://artisankode.com/web-development.html
 
@@ -660,12 +730,12 @@ Or get the free check first Start a conversation
 ---
 
 
-## Two kinds of search. One body of work.
+## SEO and AI search optimisation : Two kinds of search. One body of work.
 
 Page: https://artisankode.com/ai-search-optimisation.html
 
 Our AI SEO services cover both. Search engines send people to pages. AI assistants read pages and answer on your behalf. Almost everything that helps the second also helps the first: clear writing, honest detail and a fast site.
-See prices Free visibility check
+See prices Book a free AI presence check
 
 ### What changes when a machine answers first.
 
@@ -676,6 +746,30 @@ Unit of value | The page | The passage — a specific answerable chunk
 Keyword stuffing | Penalised | Useless; the model reads meaning, not density
 Consistency of facts | Helps local ranking | Decisive — contradictions make you unusable
 Can it be bought | Ads, clearly labelled | No. There is no placement to buy
+
+### Five layers of search: SEO, AEO, GEO, AIO and SXO.
+
+Being found now happens in five places. Each asks something different of your business, and we work on all five together.
+
+#### SEO: ranked on Google and Bing
+
+Search engine optimisation is about classic search results. We put the words customers search for in your titles and headings, keep the site fast and easy to crawl, and get you listed on relevant sites that link back to you.
+
+#### AEO: the answer in Google's answer box
+
+Answer engine optimisation is about featured snippets and answer boxes. We use the customer's question as the heading and answer it in the first two lines, so the answer can be lifted as it stands.
+
+#### GEO: cited by AI answers
+
+Generative engine optimisation is about AI answers that cite their sources, such as Google's AI Overviews, ChatGPT and Gemini. Your pages stay indexed, allow snippets, and keep every fact accurate and useful, so they can be quoted.
+
+#### AIO: remembered by AI
+
+AI optimisation is about what AI models already know about your brand. We publish the same structured facts about you off your own site, on trusted directories, business profiles and the forums of your trade, so the facts AI learns about you agree.
+
+#### SXO: visits that become enquiries
+
+Search experience optimisation is about what happens after the click. Pages open fast, match what the visitor searched for, and end with one clear next step.
 
 ### What we do, in order.
 
@@ -703,9 +797,9 @@ Rankings and impressions from Search Console, and a repeatable set of assistant 
 
 ### Common questions.
 
-#### What do SEO, GEO and AEO mean?
+#### What do SEO, AEO, GEO, AIO and SXO mean?
 
-SEO, search engine optimisation, helps your pages show up in Google's results. AEO, answer engine optimisation, means writing pages so a direct answer can be lifted from them, by Google or by an assistant. GEO, generative engine optimisation, means making the facts about your business easy for tools such as ChatGPT and Gemini to find, trust and use. The three overlap so much that we do them as one job.
+SEO gets your pages ranked in Google and Bing. AEO makes a page the direct answer in a featured snippet or answer box. GEO helps AI answers, such as Google's AI Overviews, ChatGPT and Gemini, cite your pages. AIO helps AI models remember accurate facts about your brand from trusted sites. SXO turns the visit into an enquiry, with fast pages and one clear next step. They overlap so much that we do them as one job.
 
 #### Is "AI SEO" a real thing or a repackaged service?
 
@@ -751,14 +845,14 @@ Book a free AI presence check
 ---
 
 
-## Automate the dull parts, keep the judgement.
+## AI automation services for small business : Automate the dull parts, keep the judgement.
 
 Page: https://artisankode.com/ai-automations.html
 
 Our AI automation services for small business take over the handful of tasks somebody still does by hand every day. Those are the ones worth automating, not the parts that need you.
 See what we automate Describe your situation
 
-### Things we are usually asked for.
+### AI automations we are usually asked for.
 
 One simple automation is quoted after a conversation. Several that work together are custom work, quoted after the Lens Audit.
 
@@ -807,6 +901,20 @@ Some tasks take four minutes a week. Automating them costs more than it saves, a
 On pricing. Automation work is not in the fixed plans, because the cost depends on what you already run — your calendar, your billing, your phone system, your CRM if you have one.
 For one simple automation we have a conversation, look at the actual tools, and give you a fixed figure before any work starts. Same terms as everything else: 50% to begin, 50% on handover. Any third-party subscription the automation needs is billed to you directly so you keep control of it.
 
+### Quick answers about AI automation.
+
+#### What can AI automation do for a small business?
+
+It takes over the repeated tasks someone still does by hand: routing enquiries, follow-ups, drafting quotes, reminders and weekly summaries. Anything that commits you, such as a price or a promise, is still approved by a person.
+
+#### How is an automation priced?
+
+Each automation is quoted after we look at the tools you already use, with a fixed figure before any work starts. Half is paid to begin and half on handover.
+
+#### Who owns the automation?
+
+You do. It is built on tools you hold the accounts for and documented in plain language, so it keeps running whether or not you work with us again.
+
 ### What are you doing by hand every week?
 
 Tell us the task. We will say whether it is worth automating, what it would cost, and how long it would take.
@@ -849,7 +957,7 @@ Get your free AI presence check
 ---
 
 
-## Questions, answered in full.
+## Frequently asked questions : Questions, answered in full.
 
 Page: https://artisankode.com/faq.html
 
@@ -1022,7 +1130,7 @@ It can mean a Laravel tool, a careful way of writing software, or us. What each 
 ---
 
 
-## Tell us what you need.
+## Contact Artisan Kode : Tell us what you need.
 
 Page: https://artisankode.com/contact.html
 
@@ -1061,7 +1169,7 @@ How it works Prices Free AI Presence Check
 ---
 
 
-## A partner, not a supplier.
+## About Artisan Kode : A partner, not a supplier.
 
 Page: https://artisankode.com/about.html
 

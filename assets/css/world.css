@@ -43,6 +43,18 @@ main, .footer { position: relative; z-index: 1; }
   letter-spacing: -0.04em;
 }
 
+/* The plain words a search is made of, in small type above the big line */
+.vast__kicker {
+  display: block;
+  margin-bottom: 1.1rem;
+  font-family: var(--font-body);
+  font-size: clamp(0.9375rem, 0.88rem + 0.28vw, 1.125rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--peach);
+}
+
 .scene .lead { max-width: 34ch; color: var(--mist); font-size: clamp(1.0625rem, 0.95rem + 0.42vw, 1.375rem); line-height: 1.5; }
 
 /* --- Call to action: one solid shape, the brightest thing on the page ----------- */

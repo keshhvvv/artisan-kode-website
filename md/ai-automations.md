@@ -1,10 +1,10 @@
-# Automate the dull parts, keep the judgement.
+# AI automation services for small business : Automate the dull parts, keep the judgement.
 
 Our AI automation services for small business take over the handful of tasks somebody still does by hand every day. Those are the ones worth automating, not the parts that need you.
 
 See what we automate [Describe your situation](https://artisankode.com/contact.html)
 
-## Things we are usually asked for.
+## AI automations we are usually asked for.
 
 One simple automation is quoted after a conversation. Several that work together are [custom work](https://artisankode.com/pricing.html#custom), quoted after the Lens Audit.
 
@@ -53,6 +53,20 @@ Some tasks take four minutes a week. Automating them costs more than it saves, a
 On pricing. Automation work is not in the fixed plans, because the cost depends on what you already run — your calendar, your billing, your phone system, your CRM if you have one.
 
 For one simple automation we have a conversation, look at the actual tools, and give you a fixed figure before any work starts. Same terms as everything else: 50% to begin, 50% on handover. Any third-party subscription the automation needs is billed to you directly so you keep control of it.
+
+## Quick answers about AI automation.
+
+### What can AI automation do for a small business?
+
+It takes over the repeated tasks someone still does by hand: routing enquiries, follow-ups, drafting quotes, reminders and weekly summaries. Anything that commits you, such as a price or a promise, is still approved by a person.
+
+### How is an automation priced?
+
+Each automation is quoted after we look at the tools you already use, with a fixed figure before any work starts. Half is paid to begin and half on handover.
+
+### Who owns the automation?
+
+You do. It is built on tools you hold the accounts for and documented in plain language, so it keeps running whether or not you work with us again.
 
 ## What are you doing by hand every week?
 

@@ -1,4 +1,4 @@
-# Questions, answered in full.
+# Frequently asked questions : Questions, answered in full.
 
 What people ask before they hire us, with the answers we would give across a table. If yours is missing, [ask us](https://artisankode.com/contact.html).
 

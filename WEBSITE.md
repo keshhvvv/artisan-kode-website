@@ -140,7 +140,14 @@ list, `1. ` a numbered list, `> ` a quote; `**bold**`, `*italic*` and
 ### What search engines and AI crawlers get
 
 - Questions and answers in the structured data are read from the page by the
-  build, so the two cannot disagree. Services, prices and packages are in
+  build, so the two cannot disagree.
+- Each service page ends with a few "Quick answers": the customer's question as
+  the heading (`<div class="answer">`) and the answer in its first two lines.
+  They feed the FAQ structured data like any other question.
+- The five layers of search (SEO, AEO, GEO, AIO, SXO) are explained once, on
+  `ai-search-optimisation.html#five-layers`, and in `llms.txt`.
+- Each inner page's headline starts with a small line of the plain words people
+  search for (`.vast__kicker`), so the H1 carries them; the big line stays the slogan. Services, prices and packages are in
   `_src/schema/`.
 - `robots.txt` names each AI crawler; the list is in `build.ps1`
   (`Write-Robots`). It was checked against Cloudflare's bot reference in
