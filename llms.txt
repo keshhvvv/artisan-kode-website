@@ -110,6 +110,7 @@ What our guarantee covers is set out in section 8 of the
 
 ## Articles
 
+- [What is Artisan Kode, and why was it made?](https://artisankode.com/what-is-artisan-kode.html): Artisan Kode is a consultancy that helps businesses build their presence in the AI era. Founder Keshav Tyagi on the meeting that led to it and what it does.
 - [ChatGPT has the wrong information about my business. How do I fix it?](https://artisankode.com/chatgpt-wrong-information-about-my-business.html): ChatGPT or Gemini showing old hours, a wrong address or the wrong company? How to find the source, correct it and check again.
 
 ## The whole site as text
