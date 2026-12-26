@@ -1,6 +1,6 @@
-# Show up when Gurugram asks AI
+# AI SEO agency in Gurugram : Show up when Gurugram asks AI.
 
-Artisan Kode is an AI visibility consultancy based in Sector 54, Gurugram. We help local businesses get found and described correctly in ChatGPT, Gemini and Google’s AI answers. Some people call this work GEO, AEO or AI SEO.
+Artisan Kode is an AI SEO agency and AI visibility consultancy in Sector 54, Gurugram (Gurgaon). We help local businesses get found and described correctly in ChatGPT, Gemini and Google’s AI answers. Some people call this work GEO, AEO or AI SEO.
 
 [Get your free AI presence check](https://artisankode.com/ai-presence-check.html)
 
@@ -20,6 +20,22 @@ Artisan Kode is an AI visibility consultancy based in Sector 54, Gurugram. We he
 ## Why it matters here
 
 When someone asks an assistant for a clinic in Sector 56 or a caterer near Golf Course Road, it answers with a few names. It can only describe a business from what it can find. Old hours, a missing address or a site it can’t read can leave you out.
+
+## Common questions
+
+### What does an AI SEO agency do?
+
+It works on what AI tools read about a business: the website, the Google Business Profile and the sites that mention it, so that ChatGPT, Gemini and Google’s AI Overview can find you and describe you correctly. It sits on top of ordinary SEO, not instead of it.
+
+### Can you make ChatGPT recommend my business?
+
+Nobody can make an AI name a business. We make sure it has correct, consistent facts about you from the sources it trusts, which is what decides whether you can be named at all, and we track the answers every month.
+
+### How much does AI SEO cost in Gurugram?
+
+The first check is free. The Lens Audit, the Launch builds and Orbit Partner, our monthly tracking with fixes, each have one fixed price, all on the [pricing page](https://artisankode.com/pricing.html).
+
+Read next: [SEO in Gurugram](https://artisankode.com/seo-agency-gurugram.html) · [Websites in Gurugram](https://artisankode.com/web-development-gurugram.html) · [The five layers of search](https://artisankode.com/ai-search-optimisation.html).
 
 ## Working with us
 
