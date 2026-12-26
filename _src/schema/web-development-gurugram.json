@@ -1,0 +1,34 @@
+[
+  {
+    "@type": "Service",
+    "@id": "{{base}}/web-development-gurugram.html#service",
+    "name": "Website design and development in Gurugram",
+    "serviceType": "Website design and development",
+    "url": "{{base}}/web-development-gurugram.html",
+    "description": "Artisan Kode designs and builds fast, hand-coded websites for Gurugram businesses, from Sector 54 on Golf Course Road. Fixed price, ready in 7 to 10 working days, yours to own.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Gurugram",
+        "alternateName": "Gurgaon"
+      }
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "{{name:launch-setup}}",
+        "url": "{{base}}/pricing.html#launch-setup",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "{{name:launch-plus}}",
+        "url": "{{base}}/pricing.html#launch-plus",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  }
+]

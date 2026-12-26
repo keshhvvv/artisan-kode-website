@@ -107,8 +107,13 @@ What our guarantee covers is set out in section 8 of the
 - [Free AI presence check]({{base}}/ai-presence-check.html): what you get, and how to book.
 - [Websites]({{base}}/web-development.html): how we build sites.
 - [AI presence]({{base}}/ai-presence.html): Google profile and listings.
-- [AI visibility in Gurugram]({{base}}/ai-visibility-gurugram.html): the same work for
+- [AI SEO in Gurugram]({{base}}/ai-visibility-gurugram.html): the same work for
   businesses in Gurugram (Gurgaon), Delhi and Noida.
+- [Websites in Gurugram]({{base}}/web-development-gurugram.html): website design and development in Gurugram (Gurgaon).
+- [SEO in Gurugram]({{base}}/seo-agency-gurugram.html): local SEO for Gurugram businesses.
+- [Websites for Noida]({{base}}/web-development-noida.html): website design and development for Noida and Greater Noida.
+- [SEO in Noida]({{base}}/seo-agency-noida.html): local SEO for Noida businesses.
+- [AI SEO in Noida]({{base}}/ai-seo-agency-noida.html): AI search visibility for Noida businesses.
 - [SEO and AI search]({{base}}/ai-search-optimisation.html): being readable.
 - [Automations]({{base}}/ai-automations.html): repetitive work, handed over.
 - [FAQ]({{base}}/faq.html): questions and full answers.

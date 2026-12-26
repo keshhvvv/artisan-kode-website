@@ -1,0 +1,43 @@
+[
+  {
+    "@type": "Service",
+    "@id": "{{base}}/seo-agency-noida.html#service",
+    "name": "SEO for Noida businesses",
+    "serviceType": "Search engine optimisation",
+    "url": "{{base}}/seo-agency-noida.html",
+    "description": "Local SEO for Noida businesses: Google Business Profile, Maps, website fixes and consistent listings, tracked every week by Artisan Kode. Honest reports, no ranking promises.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Noida"
+      },
+      {
+        "@type": "City",
+        "name": "Greater Noida"
+      }
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "{{name:launch-basics}}",
+        "url": "{{base}}/pricing.html#launch-basics",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "{{name:launch-setup}}",
+        "url": "{{base}}/pricing.html#launch-setup",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "{{name:orbit-partner}}",
+        "url": "{{base}}/pricing.html#orbit-partner",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  }
+]

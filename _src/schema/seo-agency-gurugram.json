@@ -1,0 +1,40 @@
+[
+  {
+    "@type": "Service",
+    "@id": "{{base}}/seo-agency-gurugram.html#service",
+    "name": "SEO in Gurugram",
+    "serviceType": "Search engine optimisation",
+    "url": "{{base}}/seo-agency-gurugram.html",
+    "description": "Local SEO for Gurugram businesses: Google Business Profile, Maps, website fixes and listings, tracked every week. Artisan Kode, Sector 54, Golf Course Road. No ranking promises.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Gurugram",
+        "alternateName": "Gurgaon"
+      }
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "{{name:launch-basics}}",
+        "url": "{{base}}/pricing.html#launch-basics",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "{{name:launch-setup}}",
+        "url": "{{base}}/pricing.html#launch-setup",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "{{name:orbit-partner}}",
+        "url": "{{base}}/pricing.html#orbit-partner",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  }
+]

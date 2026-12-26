@@ -32,7 +32,7 @@ Being found brings enquiries. We link up the replies, follow-ups, reminders and 
 
 [What we automate](https://artisankode.com/ai-automations.html)
 
-Is your business in Gurgaon? Read about [AI visibility in Gurugram](https://artisankode.com/ai-visibility-gurugram.html).
+Local pages. Gurugram (Gurgaon): [websites](https://artisankode.com/web-development-gurugram.html), [SEO](https://artisankode.com/seo-agency-gurugram.html) and [AI SEO](https://artisankode.com/ai-visibility-gurugram.html). Noida: [websites](https://artisankode.com/web-development-noida.html), [SEO](https://artisankode.com/seo-agency-noida.html) and [AI SEO](https://artisankode.com/ai-seo-agency-noida.html).
 
 ## Three sizes.
 

@@ -23,9 +23,13 @@
     "date": "2026-12-25",
     "mark": "39cd405ca0f223cb"
   },
+  "ai-seo-agency-noida": {
+    "date": "2026-12-27",
+    "mark": "c9270ca603ce6e7f"
+  },
   "ai-visibility-gurugram": {
-    "date": "2026-12-24",
-    "mark": "3fc26a98837d4e2f"
+    "date": "2026-12-27",
+    "mark": "f77e298859aff8d8"
   },
   "articles": {
     "date": "2026-12-25",
@@ -36,8 +40,8 @@
     "mark": "e3297d32a95edc9e"
   },
   "build": {
-    "date": "2026-12-25",
-    "mark": "eb795f68c73031f3"
+    "date": "2026-12-27",
+    "mark": "fe3eba0a1004466e"
   },
   "consulting": {
     "date": "2026-12-25",
@@ -83,6 +87,14 @@
     "date": "2026-12-23",
     "mark": "f6bb851617e21dc6"
   },
+  "seo-agency-gurugram": {
+    "date": "2026-12-27",
+    "mark": "adfec4a99bffa7d7"
+  },
+  "seo-agency-noida": {
+    "date": "2026-12-27",
+    "mark": "6d0282b93dcb05bf"
+  },
   "services": {
     "date": "2026-12-23",
     "mark": "e3b0c44298fc1c14"
@@ -102,5 +114,13 @@
   "chatgpt-wrong-information-about-my-business": {
     "date": "2026-12-24",
     "mark": "9f9d295a683374d0"
+  },
+  "web-development-gurugram": {
+    "date": "2026-12-27",
+    "mark": "71bb517c332b1512"
+  },
+  "web-development-noida": {
+    "date": "2026-12-27",
+    "mark": "4bc3544d97fa5b83"
   }
 }

@@ -1,0 +1,37 @@
+[
+  {
+    "@type": "Service",
+    "@id": "{{base}}/ai-seo-agency-noida.html#service",
+    "name": "AI SEO for Noida businesses",
+    "serviceType": "AI search optimisation",
+    "url": "{{base}}/ai-seo-agency-noida.html",
+    "description": "AI SEO for businesses in Noida and Greater Noida: get found and described correctly in ChatGPT, Gemini and Google's AI Overview. Start with a free check from Artisan Kode.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Noida"
+      },
+      {
+        "@type": "City",
+        "name": "Greater Noida"
+      }
+    ],
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "{{name:lens-audit}}",
+        "url": "{{base}}/pricing.html#lens-audit",
+        "availability": "https://schema.org/InStock"
+      },
+      {
+        "@type": "Offer",
+        "name": "{{name:launch-setup}}",
+        "url": "{{base}}/pricing.html#launch-setup",
+        "availability": "https://schema.org/InStock"
+      }
+    ]
+  }
+]
