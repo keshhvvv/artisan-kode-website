@@ -1,4 +1,4 @@
-# AI SEO agency in Gurugram : Show up when Gurugram asks AI.
+# AI SEO agency in Gurgaon (Gurugram) : Show up when Gurugram asks AI.
 
 Artisan Kode is an AI SEO agency and AI visibility consultancy in Sector 54, Gurugram (Gurgaon). We help local businesses get found and described correctly in ChatGPT, Gemini and Google’s AI answers. Some people call this work GEO, AEO or AI SEO.
 

@@ -1,4 +1,4 @@
-# SEO agency in Gurugram : Get found when Gurugram searches.
+# SEO agency in Gurgaon (Gurugram) : Get found when Gurugram searches.
 
 Artisan Kode is an SEO consultancy in Sector 54, Gurugram (Gurgaon). We help local businesses show up on Google search, in the Maps results and in Google's AI Overview, by fixing the things Google reads: your Business Profile, your website and the listings that mention you.
 

@@ -39,7 +39,7 @@ Domain, hosting and files are registered in your name. If you ever move on, noth
 
 ## Areas we cover
 
-Noida and Greater Noida, including Sector 18, the Sector 62 and 63 business area, the Noida–Greater Noida Expressway sectors from 125 to 150, Noida Extension (Greater Noida West) and Knowledge Park. We are not in Noida ourselves: our office is in Sector 54, Gurugram, and we say so plainly.
+Noida and Greater Noida, including Sector 18, the Sector 62 and 63 business area, the Noida–Greater Noida Expressway sectors from 125 to 150, Noida Extension (Greater Noida West) and Knowledge Park. We are based in Sector 54, Gurugram, and come to Noida for meetings.
 
 ## What it costs
 
@@ -57,7 +57,7 @@ Up to five pages, question pages, an enquiry form and a WhatsApp button.
 
 ### Do you have an office in Noida?
 
-No. We are based in Sector 54, Gurugram. We work with Noida and Greater Noida businesses online and by phone, and travel to Noida for meetings when they help.
+No. We are based in Sector 54, Gurugram, and don’t have an office to visit. We work with Noida and Greater Noida businesses online and by phone, and travel to Noida for meetings when they help.
 
 ### How much does a website cost?
 

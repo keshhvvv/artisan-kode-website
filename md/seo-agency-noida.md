@@ -39,7 +39,7 @@ The same searches checked every week, with a one-page report each month.
 
 ## Areas we cover
 
-Noida and Greater Noida, including Sector 18, Sectors 62 and 63, the Expressway sectors from 125 to 150, Noida Extension (Greater Noida West) and Knowledge Park. Our office is in Sector 54, Gurugram.
+Noida and Greater Noida, including Sector 18, Sectors 62 and 63, the Expressway sectors from 125 to 150, Noida Extension (Greater Noida West) and Knowledge Park. We are based in Sector 54, Gurugram.
 
 ## What it costs
 

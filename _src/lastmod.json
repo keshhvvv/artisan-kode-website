@@ -4,8 +4,8 @@
     "mark": "3a82311692232782"
   },
   "about": {
-    "date": "2026-12-25",
-    "mark": "3203df57dad4f22c"
+    "date": "2026-12-29",
+    "mark": "c4c7e23d11bd64cf"
   },
   "ai-automations": {
     "date": "2026-12-25",
@@ -16,28 +16,28 @@
     "mark": "b3421703ef82575f"
   },
   "ai-presence": {
-    "date": "2026-12-25",
-    "mark": "286eff4237439fbf"
+    "date": "2026-12-29",
+    "mark": "bb6465e098edda6b"
   },
   "ai-search-optimisation": {
     "date": "2026-12-25",
     "mark": "39cd405ca0f223cb"
   },
   "ai-seo-agency-noida": {
-    "date": "2026-12-27",
-    "mark": "c9270ca603ce6e7f"
+    "date": "2026-12-29",
+    "mark": "a5db8b11bb25a309"
   },
   "ai-visibility-gurugram": {
-    "date": "2026-12-27",
-    "mark": "f77e298859aff8d8"
+    "date": "2026-12-29",
+    "mark": "3937a180ac9eae1a"
   },
   "articles": {
     "date": "2026-12-25",
     "mark": "27ebc3fb3c58ea95"
   },
   "artisan-code-or-artisan-kode": {
-    "date": "2026-12-24",
-    "mark": "e3297d32a95edc9e"
+    "date": "2026-12-29",
+    "mark": "025113451db602de"
   },
   "build": {
     "date": "2026-12-27",
@@ -52,8 +52,8 @@
     "mark": "74baa2ca5abca01b"
   },
   "faq": {
-    "date": "2026-12-25",
-    "mark": "5a83a823775b49d0"
+    "date": "2026-12-29",
+    "mark": "b69c4eb161450bda"
   },
   "gurugram": {
     "date": "2026-12-23",
@@ -88,12 +88,12 @@
     "mark": "f6bb851617e21dc6"
   },
   "seo-agency-gurugram": {
-    "date": "2026-12-27",
-    "mark": "adfec4a99bffa7d7"
+    "date": "2026-12-29",
+    "mark": "3cf4f08d9cb2cf7d"
   },
   "seo-agency-noida": {
-    "date": "2026-12-27",
-    "mark": "6d0282b93dcb05bf"
+    "date": "2026-12-29",
+    "mark": "91d404e06ae753ea"
   },
   "services": {
     "date": "2026-12-23",
@@ -103,9 +103,17 @@
     "date": "2026-12-24",
     "mark": "962190584ce17848"
   },
+  "web-development-gurugram": {
+    "date": "2026-12-29",
+    "mark": "f14c38ef414826e1"
+  },
+  "web-development-noida": {
+    "date": "2026-12-29",
+    "mark": "07ea9366902e4224"
+  },
   "web-development": {
-    "date": "2026-12-25",
-    "mark": "d6afcf7da3a04b91"
+    "date": "2026-12-29",
+    "mark": "dc5c89bd85fbdee2"
   },
   "what-is-artisan-kode": {
     "date": "2026-12-25",
@@ -114,13 +122,5 @@
   "chatgpt-wrong-information-about-my-business": {
     "date": "2026-12-24",
     "mark": "9f9d295a683374d0"
-  },
-  "web-development-gurugram": {
-    "date": "2026-12-27",
-    "mark": "71bb517c332b1512"
-  },
-  "web-development-noida": {
-    "date": "2026-12-27",
-    "mark": "4bc3544d97fa5b83"
   }
 }

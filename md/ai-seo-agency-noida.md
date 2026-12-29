@@ -1,6 +1,6 @@
 # AI SEO for Noida : Show up when Noida asks AI.
 
-When someone in Noida asks ChatGPT, Gemini or Google's AI Overview for a clinic, a salon or a coaching centre, the answer names a few businesses. Artisan Kode helps Noida and Greater Noida businesses become one of the names, described correctly. Some call this GEO, AEO or AI SEO.
+When someone in Noida asks ChatGPT, Gemini or Google's AI Overview for a clinic, a salon or a coaching centre, the answer names a few businesses. Artisan Kode helps Noida and Greater Noida businesses get found there and described correctly. Some call this GEO, AEO or AI SEO.
 
 [How AI search works](https://artisankode.com/ai-search-optimisation.html) [Get your free AI presence check](https://artisankode.com/ai-presence-check.html)
 

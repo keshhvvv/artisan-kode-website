@@ -1,6 +1,6 @@
-# Website design and development in Gurugram : Built by hand, a short drive from you.
+# Website development company in Gurgaon (Gurugram) : Built by hand, for your business.
 
-Artisan Kode is a website design and development studio in Sector 54, Gurugram (Gurgaon). We design and code websites for local businesses without page builders or bought themes, so they open fast on a phone, show up properly on Google and in AI answers, and stay in your name.
+Artisan Kode is a website design and development company based in Sector 54, Gurugram (Gurgaon). We design and code websites for local businesses without page builders or bought themes, so they open fast on a phone, show up properly on Google and in AI answers, and stay in your name.
 
 [See the prices](https://artisankode.com/pricing.html#launch-plus) [Talk about a website](https://artisankode.com/contact.html)
 
@@ -32,14 +32,14 @@ Domain, hosting, files and your Google Business Profile stay in your name. We sh
 
 ## How it works
 
-- Talk. A call or a visit in Gurugram to understand the business, the customers and what the site has to do.
+- Talk. A call, or a meeting at your place in Gurugram, to understand the business, the customers and what the site has to do.
 - Fixed price. A written quote before anything starts. 50% to begin, 50% at handover.
 - Build. 7 to 10 working days from content and access to a site you can check on your phone.
 - Handover. Everything moves into your name, with a short walkthrough so you can edit it yourself.
 
 ## Areas we cover
 
-We are on Golf Course Road in Sector 54 and work with businesses across Gurugram: DLF Phases 1 to 5, Cyber City, MG Road, Sohna Road, Golf Course Extension Road, Udyog Vihar and the newer sectors along the Dwarka Expressway and in New Gurgaon. We can meet you at your office or shop, or work fully online.
+We are based in Sector 54 and work with businesses across Gurugram: DLF Phases 1 to 5, Cyber City, MG Road, Sohna Road, Golf Course Extension Road, Udyog Vihar and the newer sectors along the Dwarka Expressway and in New Gurgaon. We can meet you at your office or shop, or work fully online.
 
 ## What it costs
 
@@ -73,7 +73,7 @@ Yes. We look at what works on the current site, keep the addresses Google alread
 
 ### Can we meet in person?
 
-Yes. We are in Sector 54 on Golf Course Road and can meet anywhere in Gurugram. You deal directly with Keshav Tyagi, the founder.
+Yes. We don’t have an office to visit, so we come to you, anywhere in Gurugram. You deal directly with Keshav Tyagi, the founder.
 
 ### Is Gurgaon the same as Gurugram?
 
