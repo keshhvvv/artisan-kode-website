@@ -69,11 +69,11 @@ If you decide to work with somebody else later, you hand them the logins and not
 
 ### How much does website development cost?
 
-It depends on the number of pages and what the site has to do. Each plan has one fixed price on the [pricing page](https://artisankode.com/pricing.html), half to start and half at handover, and you know the full price before anything begins.
+It depends on the number of pages and what the site has to do. Each plan has one fixed price on the [pricing page](https://artisankode.com/pricing.html), half to start and half at handover, and you know the full price before anything begins. Our guide explains [what a website costs in India](https://artisankode.com/website-cost-in-india.html).
 
 ### What kinds of websites do you build?
 
-One-page websites, business websites of up to five pages, and redesigns of a site you already have. Online shops and larger sites are quoted in writing after an audit. For local work, see [website development in Gurgaon](https://artisankode.com/web-development-gurugram.html) and [websites for Noida](https://artisankode.com/web-development-noida.html).
+One-page websites, business websites of up to five pages, and redesigns of a site you already have. Online shops and larger sites are quoted in writing after an audit. For local work, see [website development in Gurgaon](https://artisankode.com/web-development-gurugram.html) and [websites for Noida](https://artisankode.com/web-development-noida.html). We can also [automate enquiries and follow-ups](https://artisankode.com/ai-automations.html).
 
 ### Will I be able to edit the site myself?
 

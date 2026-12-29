@@ -51,7 +51,7 @@ Read more about why it matters
 
 ### Artisan Kode, in plain words.
 
-Who we are. A consultancy for business presence in the AI era, founded in 2026 and based in Gurugram, India.
+Who we are. A consultancy for business presence in the AI era, founded in 2026 and based in Gurugram, India. More about Artisan Kode.
 Who we work with. Shops, studios, restaurants, suppliers and clinics, anywhere in the world.
 How we work. By hand, one business at a time. We check what AI says, fix what it reads, and look again every month.
 What you keep. Everything. The website, the logins and the files are in your name from the first day.
@@ -430,7 +430,7 @@ When the gaps are plain already, go straight to fixing them.
 The same questions asked again every month, with a one-page report.
 
 What the check cannot tell you. AI assistants give different answers to different people and change their answers over time. A check is a snapshot taken on one day, from one place, with one set of wordings.
-We always show you the exact questions, so you can repeat them yourself. What the check reliably shows is whether the underlying information about your business is complete, consistent and readable — and that is the part anyone can actually act on.
+We always show you the exact questions, so you can repeat them yourself. What the check reliably shows is whether the underlying information about your business is complete, consistent and readable — and that is the part anyone can actually act on. If an answer is wrong, here is how to fix it.
 
 ### Quick answers about the free check.
 
@@ -564,7 +564,7 @@ It is rarely one big failure. It is four small ones, and they compound.
 
 #### Your details disagree with themselves
 
-One spelling of your name on Google, another on a directory, a third on your own site. An old phone number on a directory you forgot about. A machine trying to work out who you are finds three businesses where there is one, and trusts none of them.
+One spelling of your name on Google, another on a directory, a third on your own site. An old phone number on a directory you forgot about. A machine trying to work out who you are finds three businesses where there is one, and trusts none of them. Here is how to correct wrong information in ChatGPT.
 
 #### The important facts are inside pictures
 
@@ -708,11 +708,11 @@ If you decide to work with somebody else later, you hand them the logins and not
 
 #### How much does website development cost?
 
-It depends on the number of pages and what the site has to do. Each plan has one fixed price on the pricing page, half to start and half at handover, and you know the full price before anything begins.
+It depends on the number of pages and what the site has to do. Each plan has one fixed price on the pricing page, half to start and half at handover, and you know the full price before anything begins. Our guide explains what a website costs in India.
 
 #### What kinds of websites do you build?
 
-One-page websites, business websites of up to five pages, and redesigns of a site you already have. Online shops and larger sites are quoted in writing after an audit. For local work, see website development in Gurgaon and websites for Noida.
+One-page websites, business websites of up to five pages, and redesigns of a site you already have. Online shops and larger sites are quoted in writing after an audit. For local work, see website development in Gurgaon and websites for Noida. We can also automate enquiries and follow-ups.
 
 #### Will I be able to edit the site myself?
 
@@ -1428,7 +1428,7 @@ What people ask before they hire us, with the answers we would give across a tab
 
 #### What is Artisan Kode?
 
-Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Many people search for us as Artisan Code. It’s the same Gurugram consultancy, spelled Kode, with a K: what each name means.
+Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Many people search for us as Artisan Code. It’s the same Gurugram consultancy, spelled Kode, with a K: what each name means. Read why it exists, in the founder’s words.
 
 #### Who is behind Artisan Kode?
 
@@ -1573,6 +1573,11 @@ Ask a question first Book a free AI presence check
 Page: https://artisankode.com/articles.html
 
 Plain guides to how AI and search describe your business, and what to do about it.
+
+### How much does a website cost in India?
+
+What a small business website costs in India, what changes the price, the yearly costs people forget, and seven questions to ask before you pay.
+29 December 2026
 
 ### What is Artisan Kode, and why was it made?
 
@@ -1882,6 +1887,61 @@ These terms are governed by the laws of India, with the courts of Gurugram, Hary
 Questions about these terms go to Keshav Tyagi at Artisan Kode on +91 99589 83325 or through our contact page.
 
 These terms are written in plain language and are not legal advice. They set out honestly how Artisan Kode intends to work. Before relying on them as a contract, have them reviewed by a qualified professional in your jurisdiction.
+
+---
+
+
+## How much does a website cost in India?
+
+Page: https://artisankode.com/website-cost-in-india.html
+
+By Artisan Kode, 29 December 2026
+
+A small business website in India usually costs ₹15,000 to ₹60,000 to build. A custom design runs from about ₹40,000 to ₹1,50,000, and an online shop from about ₹30,000 to ₹5,00,000. Domain and hosting are extra, every year.
+Those ranges come from four price guides published by Indian web companies, compared on 29 December 2026. They are asking prices, not fixed rates, and most leave out 18% GST.
+
+### What each kind of website costs
+
+- A basic business site, about five to ten pages: ₹15,000 to ₹60,000.
+- A custom-designed business site: ₹40,000 to ₹1,50,000.
+- An online shop: ₹30,000 to ₹5,00,000, depending on the products, payments and delivery set-up.
+- A web app with logins or bookings: from about ₹1,20,000.
+
+### What changes the price
+
+- Pages. Ten pages that share one layout cost less than five that are each designed separately.
+- Design. A bought theme is cheaper than a design made for you. It can also look like other sites that use it.
+- Words and photos. If you can’t supply them, someone has to write and shoot them.
+- What the site must do. Payments, bookings and member logins all add work.
+- Who does it. A freelancer often charges less than an agency. Ask who will answer the phone after the site is live.
+
+### What you pay every year
+
+- Domain name: about ₹700 to ₹1,500. Check the renewal price, not only the first-year offer.
+- Hosting: about ₹3,000 to ₹15,000 for a small site.
+- Paid themes and plugins: their licences often renew every year.
+- Maintenance: from about ₹1,500 a month, if you want someone else to look after the site.
+
+### Seven questions to ask before you pay
+
+- Will the domain be registered in my name?
+- Will the hosting account be mine?
+- Do I get all the files?
+- Is GST included in this price?
+- What will I pay in the second year?
+- Can I change my own prices, hours and photos?
+- Are my services, prices and hours real text, or part of a picture?
+The last one matters more than it used to. Google and AI assistants read a page before they describe a business. Plain text is the safest way to give them your facts.
+
+### When a cheap website is enough
+
+If customers already know you and only need your hours, number and address, a single clear page can do the job. Spend more when the site has to win customers who have never heard of you.
+
+### How we price it
+
+Artisan Kode builds websites by hand for small businesses. Each plan has one fixed price, half to start and half at handover, and the domain, hosting and files are in your name. Every price is on our pricing page, and how we build websites explains the work.
+
+All articles
 
 ---
 
