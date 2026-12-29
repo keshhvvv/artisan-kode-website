@@ -375,7 +375,6 @@ $(ConvertFrom-ArticleText $parts[2])
 </article>
 "@
     $meta['headline'] = $meta['title']
-    $meta['og_title'] = $meta['title']
     $meta['crumbs']   = 'Articles > /articles.html'
     if ($meta['browser_title']) { $meta['title'] = $meta['browser_title'] }
     return @{ Meta = $meta; Body = $body }
@@ -777,8 +776,8 @@ function Build-Page {
 
     $fullTitle = if ($title.Contains($SITE.Name)) { $title } else { "$title" + ' | ' + $SITE.Name }
 
-    $ogTitle = $title
-    if ($meta.ContainsKey('og_title')) { $ogTitle = $meta['og_title'] }
+    # One title everywhere: Google may take the shared-link title for its results
+    $ogTitle = $fullTitle
 
     # The mark makes browsers fetch a new photo kept under the same name
     $photoMark = if ($SITE.FounderPhoto) { '?v=' + (Get-FileHash (Join-Path $root $SITE.FounderPhoto.TrimStart('/')) -Algorithm SHA256).Hash.Substring(0, 8).ToLower() } else { '' }
