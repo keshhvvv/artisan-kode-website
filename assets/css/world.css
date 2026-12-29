@@ -666,3 +666,13 @@ html:not(.js) .pop-text { color: var(--mist); }
 /* Links inside an answer look like links. */
 .faq__a a { color: var(--ivory); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.22em; transition: color var(--dur-fast) var(--ease-out); }
 .faq__a a:hover { color: var(--accent); }
+
+/* Clients: three names, large, one line each. The whole row is the link. */
+.clients { padding-block: var(--sp-xl); }
+.clients__list { margin-top: var(--sp-lg); border-bottom: 1px solid var(--line); }
+.clients__list li { position: relative; display: grid; gap: 0.6rem var(--sp-lg); padding-block: var(--sp-md); border-top: 1px solid var(--line); }
+.clients__list strong { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-3xl); line-height: 1.05; letter-spacing: -0.02em; color: var(--ivory); transition: color var(--dur-fast) var(--ease-out); }
+.clients__list a::after { content: ''; position: absolute; inset: 0; }
+.clients__list p { max-width: 46ch; color: var(--text-soft); }
+.clients__list li:hover strong { color: var(--peach); }
+@media (min-width: 900px) { .clients__list li { grid-template-columns: 7fr 5fr; align-items: center; } }
