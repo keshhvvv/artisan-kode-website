@@ -57,6 +57,12 @@ How we work. By hand, one business at a time. We check what AI says, fix what it
 
 What you keep. Everything. The website, the logins and the files are in your name from the first day.
 
+## Who we’ve worked with.
+
+- [MedLinks Capital](https://www.medlinkscapital.com/) : A private investment firm in Toronto, Canada. We built its website, and made it easy for Google and AI assistants to read.
+- [ZERONE](https://zerone.org.in/) : An investment house working across India and Canada. We designed and built its website.
+- [Vinamravaani](https://vinamravaani.com/) : The website of the followers of Muni Shri Vinamra Sagar Ji Maharaj, sharing his talks.
+
 ## Three parts. One partner who stays.
 
 First we find out where you stand. Then we fix what needs fixing. Then we watch it with you, month after month. Start with the first part alone.
