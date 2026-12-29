@@ -37,7 +37,7 @@ The same questions asked again every month, with a one-page report.
 
 What the check cannot tell you. AI assistants give different answers to different people and change their answers over time. A check is a snapshot taken on one day, from one place, with one set of wordings.
 
-We always show you the exact questions, so you can repeat them yourself. What the check reliably shows is whether the underlying information about your business is complete, consistent and readable — and that is the part anyone can actually act on.
+We always show you the exact questions, so you can repeat them yourself. What the check reliably shows is whether the underlying information about your business is complete, consistent and readable — and that is the part anyone can actually act on. If an answer is wrong, here is [how to fix it](https://artisankode.com/chatgpt-wrong-information-about-my-business.html).
 
 ## Quick answers about the free check.
 

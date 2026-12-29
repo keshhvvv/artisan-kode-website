@@ -6,7 +6,7 @@ What people ask before they hire us, with the answers we would give across a tab
 
 ### What is Artisan Kode?
 
-Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Many people search for us as Artisan Code. It’s the same Gurugram consultancy, spelled Kode, with a K: [what each name means](https://artisankode.com/artisan-code-or-artisan-kode.html).
+Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Many people search for us as Artisan Code. It’s the same Gurugram consultancy, spelled Kode, with a K: [what each name means](https://artisankode.com/artisan-code-or-artisan-kode.html). Read [why it exists, in the founder’s words](https://artisankode.com/what-is-artisan-kode.html).
 
 ### Who is behind Artisan Kode?
 

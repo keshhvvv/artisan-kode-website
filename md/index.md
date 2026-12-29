@@ -49,7 +49,7 @@ People ask ChatGPT, Gemini and Google’s AI for a recommendation, and often rea
 
 ## Artisan Kode, in plain words.
 
-Who we are. A consultancy for business presence in the AI era, founded in 2026 and based in Gurugram, India.
+Who we are. A consultancy for business presence in the AI era, founded in 2026 and based in Gurugram, India. [More about Artisan Kode](https://artisankode.com/about.html).
 
 Who we work with. Shops, studios, restaurants, suppliers and clinics, anywhere in the world.
 
