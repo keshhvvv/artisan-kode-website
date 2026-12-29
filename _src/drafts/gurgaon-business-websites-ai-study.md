@@ -1,6 +1,6 @@
 ---
 title: We checked 121 Gurgaon business websites. Here is what AI can’t find on them.
-browser_title: 121 Gurgaon Business Websites, Checked for AI Search
+browser_title: We Checked 121 Gurgaon Websites for AI
 crumb: Gurgaon website study
 description: We checked 121 Gurgaon business websites the way an AI assistant does. The door is open on nearly all of them. The hours and prices are often missing.
 date: 2026-12-30
@@ -51,7 +51,7 @@ Most take minutes to fix. Each can also be the line that gets quoted.
 
 Think about what people ask: “Which dentist in Sector 49 is open on Sunday?” “How much is a one-bedroom pest treatment?” An assistant can only answer with a business whose page, or listing, says so.
 
-You don’t need a full price list. One honest line will do: “Consultation ₹500”, or “from ₹799 for a one-bedroom flat”. A starting price also saves you calls from people who were never going to buy.
+You don’t need a full price list. One honest line will do: a consultation fee, or a starting price for a one-bedroom flat. A starting price also saves you calls from people who were never going to buy.
 
 ## Check your own site in five minutes
 

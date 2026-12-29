@@ -1,6 +1,6 @@
 ---
 title: How much does SEO cost in India?
-browser_title: SEO Cost in India (2027): What a Small Business Pays
+browser_title: SEO Cost in India: What Businesses Pay
 crumb: SEO cost in India
 description: What small businesses in India are quoted for SEO each month, what the money should buy, and how to compare two quotes fairly.
 date: 2027-01-13

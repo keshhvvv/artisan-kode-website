@@ -1,6 +1,6 @@
 ---
 title: What does ChatGPT say about your business? A 20-minute check
-browser_title: What Does ChatGPT Say About Your Business? A 20-Minute Check
+browser_title: What Does ChatGPT Say About Your Business?
 crumb: A 20-minute check
 description: Ten questions to ask ChatGPT, Gemini and Google about your business, how to score the answers, and what to fix first.
 date: 2027-01-06

@@ -1,6 +1,6 @@
 ---
 title: How do I choose an AI SEO agency?
-browser_title: How to Choose an AI SEO Agency: 9 Questions to Ask
+browser_title: How to Choose an AI SEO Agency
 crumb: Choosing an AI SEO agency
 description: Nine questions to ask an AI SEO agency before you pay, the answers worth hearing, and how to test their claims in ten minutes.
 date: 2027-01-16
