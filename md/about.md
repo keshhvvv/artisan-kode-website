@@ -73,9 +73,9 @@ We will not show you a made-up visibility score or a fabricated case study. When
 
 Artisan Kode was founded in 2026 in Gurugram and isn’t connected to any earlier business that used the name or domain.
 
-Artisan Kode is a young studio. You will not find a wall of client logos here, because we are not going to borrow credibility we have not earned yet, and we are certainly not going to invent testimonials.
+Artisan Kode is a young studio with a short list of clients: [MedLinks Capital](https://www.medlinkscapital.com/), [ZERONE](https://zerone.org.in/) and [Vinamravaani](https://vinamravaani.com/). We are not going to invent testimonials to make it look longer.
 
-What we will offer instead is evidence you can check before you commit: a free presence check that is genuinely useful on its own, a written scope before any money changes hands, fixed prices published openly on this site rather than quoted on request, and before-and-after records with the exact prompts so you can verify the result yourself.
+What we also offer is evidence you can check before you commit: a free presence check that is genuinely useful on its own, a written scope before any money changes hands, fixed prices published openly on this site rather than quoted on request, and before-and-after records with the exact prompts so you can verify the result yourself.
 
 If that is not enough to go on, the free check costs you nothing and commits you to nothing. Start there and judge the work.
 

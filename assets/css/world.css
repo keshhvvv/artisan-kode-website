@@ -661,3 +661,12 @@ html:not(.js) .pop-text { color: var(--mist); }
 
 /* Too little room above the headline to tell it: leave the sky alone */
 @container (max-height: 11.5rem) { .story__show, .story__foot { display: none; } }
+
+/* Clients: three names, large, one line each. */
+.clients { padding-block: var(--sp-xl); }
+.clients__list { margin-top: var(--sp-lg); border-bottom: 1px solid var(--line); }
+.clients__list a { display: grid; gap: 0.6rem var(--sp-lg); padding-block: var(--sp-md); border-top: 1px solid var(--line); }
+.clients__list strong { font-family: var(--font-display); font-weight: 400; font-size: var(--fs-3xl); line-height: 1.05; letter-spacing: -0.02em; color: var(--ivory); transition: color var(--dur-fast) var(--ease-out); }
+.clients__list span { max-width: 46ch; color: var(--text-soft); }
+.clients__list a:hover strong { color: var(--peach); }
+@media (min-width: 900px) { .clients__list a { grid-template-columns: 7fr 5fr; align-items: center; } }
