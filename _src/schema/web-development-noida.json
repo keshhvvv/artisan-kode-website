@@ -5,7 +5,7 @@
     "name": "Website design and development for Noida",
     "serviceType": "Website design and development",
     "url": "{{base}}/web-development-noida.html",
-    "description": "Hand-coded, fast websites for businesses in Noida and Greater Noida, built by Artisan Kode. Fixed price, ready in 7 to 10 working days, handed over in your name.",
+    "description": "Website design and development for businesses in Noida and Greater Noida by Artisan Kode. Coded by hand, fixed price, ready in 7 to 10 working days, in your name.",
     "provider": {
       "@id": "{{base}}/#organisation"
     },
