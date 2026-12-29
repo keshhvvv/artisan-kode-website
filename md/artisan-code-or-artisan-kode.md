@@ -12,9 +12,9 @@ Some people use the phrase for software written with care, the way a craftsperso
 
 Our websites are coded for each business instead of being filled into a template. If that’s what you were looking for, see [how we build](https://artisankode.com/web-development.html).
 
-## Artisan Kode, the consultancy
+## Artisan Code agency in Gurugram: that’s Artisan Kode
 
-Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide.
+If you searched for an Artisan Code agency in Gurugram or Delhi NCR, you’re looking for Artisan Kode. Keshav Tyagi founded it in 2026 in Sector 54, Gurugram, to help businesses build their presence in the AI era, and it works with businesses worldwide.
 
 - Consult: we ask the AI assistants what your customers ask, and show you the answers.
 - Build: we put right the website, Google profile and listings those answers draw on.
