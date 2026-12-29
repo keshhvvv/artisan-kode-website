@@ -517,7 +517,7 @@ function Get-SchemaJson {
         'description' = 'Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.'
         'slogan'      = 'Building your presence in the AI era.'
         'url'         = "$BASE/"
-        'logo'        = "$BASE/assets/img/icon-512.png"
+        'logo'        = [ordered]@{ '@type' = 'ImageObject'; '@id' = "$BASE/#logo"; 'url' = "$BASE/assets/img/icon-512.png"; 'contentUrl' = "$BASE/assets/img/icon-512.png"; 'width' = 512; 'height' = 512; 'caption' = $SITE.Name }
         'image'       = "$BASE/assets/img/og-consultancy.png"
         'hasOfferCatalog' = [ordered]@{ '@id' = "$BASE/#offers" }
         'address'     = [ordered]@{
@@ -530,7 +530,7 @@ function Get-SchemaJson {
         'foundingDate' = '2026'
         'foundingLocation' = [ordered]@{ '@type' = 'Place'; 'name' = "$($SITE.City), $($SITE.Region), India" }
         'areaServed'  = @(
-            [ordered]@{ '@type' = 'City'; 'name' = 'Gurugram' }
+            [ordered]@{ '@type' = 'City'; 'name' = 'Gurugram'; 'alternateName' = 'Gurgaon' }
             [ordered]@{ '@type' = 'City'; 'name' = 'Delhi' }
             [ordered]@{ '@type' = 'City'; 'name' = 'Noida' }
             [ordered]@{ '@type' = 'Place'; 'name' = 'Worldwide' }
@@ -543,9 +543,21 @@ function Get-SchemaJson {
             'Search engine optimisation'
             'Search experience optimisation'
             'Google Business Profile optimisation'
-            'Web development'
+            'Website design and development'
             'Business process automation'
         )
+    }
+
+    # The two pages about the business itself name every service and its page.
+    # Names come from each service page's own file, so they cannot drift apart.
+    if ($Slug -in 'index', 'about') {
+        $org['makesOffer'] = @(foreach ($s in 'consulting', 'web-development', 'ai-presence', 'ai-search-optimisation', 'ai-automations', 'platform') {
+            $svc = @([System.IO.File]::ReadAllText((Join-Path $src "schema/$s.json")) | ConvertFrom-Json | ForEach-Object { $_ })[0]
+            [ordered]@{
+                '@type' = 'Offer'
+                'itemOffered' = [ordered]@{ '@type' = 'Service'; '@id' = "$BASE/$s.html#service"; 'name' = $svc.name; 'serviceType' = $svc.serviceType; 'url' = "$BASE/$s.html" }
+            }
+        })
     }
 
     if ($SITE.ContactRole -eq 'Founder') { $org['founder'] = [ordered]@{ '@type' = 'Person'; '@id' = "$BASE/keshav-tyagi.html#person"; 'name' = $SITE.ContactName; 'url' = "$BASE/keshav-tyagi.html" } }
@@ -586,7 +598,7 @@ function Get-SchemaJson {
     if ($Meta.ContainsKey('title')) { $name = $Meta['title'] }
 
     [void]$graph.Add([ordered]@{
-        '@type'       = $(switch ($Slug) { 'about' { 'AboutPage' } 'contact' { 'ContactPage' } 'keshav-tyagi' { 'ProfilePage' } default { 'WebPage' } })
+        '@type'       = $(switch ($Slug) { 'about' { 'AboutPage' } 'contact' { 'ContactPage' } 'keshav-tyagi' { 'ProfilePage' } 'articles' { 'CollectionPage' } default { 'WebPage' } })
         '@id'         = "$pageUrl#page"
         'url'         = $pageUrl
         'name'        = $name
@@ -595,9 +607,23 @@ function Get-SchemaJson {
         'about'       = [ordered]@{ '@id' = "$BASE/#organisation" }
         'inLanguage'  = 'en'
     })
+    $page = $graph[$graph.Count - 1]
+
+    # What each page is mainly about, so a service page is read as that service
+    # and an article as that article, not as one more page about the company.
+    $ownNodes = Join-Path $src "schema/$Slug.json"
+    if ((Test-Path $ownNodes) -and [System.IO.File]::ReadAllText($ownNodes).Contains("/$Slug.html#service`"")) {
+        $page['about'] = $page['mainEntity'] = [ordered]@{ '@id' = "$pageUrl#service" }
+    } elseif ($Meta['headline']) {
+        if ($Slug -ne 'what-is-artisan-kode') { $page.Remove('about') }
+        $page['mainEntity'] = [ordered]@{ '@id' = "$pageUrl#article" }
+    } elseif ($Slug -in 'index', 'about', 'contact') {
+        $page['mainEntity'] = [ordered]@{ '@id' = "$BASE/#organisation" }
+    } elseif ($Slug -eq 'faq') {
+        $page['mainEntity'] = [ordered]@{ '@id' = "$pageUrl#faq" }
+    }
 
     if ($Slug -eq 'keshav-tyagi') {
-        $page = $graph[$graph.Count - 1]
         $page['about'] = $page['mainEntity'] = [ordered]@{ '@id' = "$pageUrl#person" }
         $person = [ordered]@{
             '@type'    = 'Person'
@@ -633,10 +659,23 @@ function Get-SchemaJson {
             if ($Trail[$i].Url) { $node['item'] = "$BASE$($Trail[$i].Url)" }
             [void]$elements.Add($node)
         }
+        $page['breadcrumb'] = [ordered]@{ '@id' = "$pageUrl#breadcrumb" }
         [void]$graph.Add([ordered]@{
             '@type'           = 'BreadcrumbList'
+            '@id'             = "$pageUrl#breadcrumb"
             'itemListElement' = $elements
         })
+    }
+
+    if ($Slug -eq 'articles') {
+        # The same list, in the same order, as the visitor sees
+        $rows = [System.Collections.ArrayList]@()
+        foreach ($a in $articles) {
+            [void]$rows.Add([ordered]@{ '@type' = 'ListItem'; 'position' = $rows.Count + 1; 'name' = $a.Meta['headline']; 'url' = "$BASE/$($a.File.BaseName).html" })
+        }
+        [void]$rows.Add([ordered]@{ '@type' = 'ListItem'; 'position' = $rows.Count + 1; 'name' = 'Artisan Code or Artisan Kode?'; 'url' = "$BASE/artisan-code-or-artisan-kode.html" })
+        $page['mainEntity'] = [ordered]@{ '@id' = "$pageUrl#list" }
+        [void]$graph.Add([ordered]@{ '@type' = 'ItemList'; '@id' = "$pageUrl#list"; 'name' = 'Articles'; 'itemListElement' = $rows })
     }
 
     if ($Meta['headline']) {
@@ -762,7 +801,15 @@ function Build-Page {
                else { 'index, follow, max-image-preview:large, max-snippet:-1' }
 
     $out = (Expand-Contact $Shell).Replace('{{content}}', (Use-SmallStills $frag.Body))
+    # When an article was published and last changed, for anything that reads the head
+    $articleMeta = ''
+    if ($meta['headline']) {
+        $changed = if ($meta['updated']) { $meta['updated'] } else { $meta['date'] }
+        $articleMeta = "<meta property=`"article:published_time`" content=`"$($meta['date'])`">`n<meta property=`"article:modified_time`" content=`"$changed`">`n"
+    }
+
     $swaps = [ordered]@{
+        '{{article_meta}}' = $articleMeta
         '{{lang}}'         = 'en'
         '{{title}}'        = (ConvertTo-HtmlText $fullTitle)
         '{{description}}'  = (ConvertTo-HtmlText $desc)
