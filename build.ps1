@@ -512,7 +512,7 @@ function Get-SchemaJson {
         '@type'       = @('Organization', 'ProfessionalService')   # a service business; the address is the area it works from, not a place to visit
         '@id'         = "$BASE/#organisation"
         'name'        = $SITE.Name
-        'alternateName' = 'ArtisanKode'
+        'alternateName' = @('ArtisanKode', 'Artisan Code')
         'disambiguatingDescription' = "Consultancy for the presence of businesses in the AI era, founded in 2026 in $($SITE.City), India, by $($SITE.ContactName). Spelled Kode, with a K. Not connected to any earlier business that used the name Artisan Kode or the domain artisankode.com."
         'description' = 'Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We check what AI assistants say about a business, fix the website, Google profile and listings those answers draw on, and track ChatGPT and Gemini every month with a one-page report.'
         'slogan'      = 'Building your presence in the AI era.'

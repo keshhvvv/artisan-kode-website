@@ -1420,7 +1420,7 @@ What people ask before they hire us, with the answers we would give across a tab
 
 #### What is Artisan Kode?
 
-Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code: what each name means.
+Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide. We check what AI assistants such as ChatGPT and Gemini say about a business, fix the website, Google profile and listings they read, and track the answers every month. The name is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Many people search for us as Artisan Code. It’s the same Gurugram consultancy, spelled Kode, with a K: what each name means.
 
 #### Who is behind Artisan Kode?
 
@@ -1637,7 +1637,7 @@ More about Keshav
 ### Why the name
 
 An artisan makes things by hand, one at a time, and puts their name on the result. Most websites are not made that way any more — they are assembled from a theme and a stack of plugins, and it shows in how they load and how they read.
-We write ours, and we bring the same care to what AI reads about you. The craft part is not nostalgia: a hand-built page is smaller, faster, easier for a machine to parse and still editable in five years. The kode half is the point too — this is a technical business, not a design-only one. It is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Artisan Kode is sometimes misspelled as Artisan Code: what each name means.
+We write ours, and we bring the same care to what AI reads about you. The craft part is not nostalgia: a hand-built page is smaller, faster, easier for a machine to parse and still editable in five years. The kode half is the point too — this is a technical business, not a design-only one. It is spelled Kode, with a K, and is also written ArtisanKode or artisankode. Many people search for us as Artisan Code. It’s the same Gurugram consultancy, spelled Kode, with a K: what each name means.
 
 ### What a partner does
 
@@ -1731,9 +1731,9 @@ Laravel is a framework for building websites in PHP. Artisan is the command-line
 Some people use the phrase for software written with care, the way a craftsperson makes furniture: small, clear and built to last. It’s an attitude, not a product.
 Our websites are coded for each business instead of being filled into a template. If that’s what you were looking for, see how we build.
 
-### Artisan Kode, the consultancy
+### Artisan Code agency in Gurugram: that’s Artisan Kode
 
-Artisan Kode is a consultancy that helps businesses build their presence in the AI era. We are based in Gurugram, India, and work with businesses worldwide.
+If you searched for an Artisan Code agency in Gurugram or Delhi NCR, you’re looking for Artisan Kode. Keshav Tyagi founded it in 2026 in Sector 54, Gurugram, to help businesses build their presence in the AI era, and it works with businesses worldwide.
 
 - Consult: we ask the AI assistants what your customers ask, and show you the answers.
 - Build: we put right the website, Google profile and listings those answers draw on.
