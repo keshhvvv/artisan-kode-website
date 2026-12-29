@@ -27,7 +27,7 @@ It is rarely one big failure. It is four small ones, and they compound.
 
 ### Your details disagree with themselves
 
-One spelling of your name on Google, another on a directory, a third on your own site. An old phone number on a directory you forgot about. A machine trying to work out who you are finds three businesses where there is one, and trusts none of them.
+One spelling of your name on Google, another on a directory, a third on your own site. An old phone number on a directory you forgot about. A machine trying to work out who you are finds three businesses where there is one, and trusts none of them. Here is [how to correct wrong information in ChatGPT](https://artisankode.com/chatgpt-wrong-information-about-my-business.html).
 
 ### The important facts are inside pictures
 
