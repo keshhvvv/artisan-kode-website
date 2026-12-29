@@ -1,6 +1,6 @@
-# Custom website development : Hand-built, not assembled.
+# Website development for small businesses : Hand-built, not assembled.
 
-We build custom coded websites for small businesses in Gurugram and worldwide, without page builders or bought WordPress themes. Each site carries only what your business needs, so it opens fast on a phone and stays easy to change.
+Artisan Kode designs and develops websites for small businesses in Gurugram (Gurgaon), Delhi NCR and worldwide. We code each one by hand, without page builders or bought WordPress themes, so it opens fast on a phone, and Google and AI assistants can read every word.
 
 [What Launch Plus includes](https://artisankode.com/pricing.html#launch-plus) [Talk about a build](https://artisankode.com/contact.html)
 
@@ -66,6 +66,14 @@ If you decide to work with somebody else later, you hand them the logins and not
 - A walkthrough of how to edit it
 
 ## About the build.
+
+### How much does website development cost?
+
+It depends on the number of pages and what the site has to do. Each plan has one fixed price on the [pricing page](https://artisankode.com/pricing.html), half to start and half at handover, and you know the full price before anything begins.
+
+### What kinds of websites do you build?
+
+One-page websites, business websites of up to five pages, and redesigns of a site you already have. Online shops and larger sites are quoted in writing after an audit. For local work, see [website development in Gurgaon](https://artisankode.com/web-development-gurugram.html) and [websites for Noida](https://artisankode.com/web-development-noida.html).
 
 ### Will I be able to edit the site myself?
 

@@ -1,4 +1,4 @@
-# AI presence for businesses : Be the answer, not the afterthought.
+# AI presence services for businesses : Be the answer, not the afterthought.
 
 When someone asks Google — or ChatGPT, Gemini or Perplexity — for a business like yours, some businesses get named. AI presence is the work of making sure your business is complete, correct and consistent enough to be in that conversation.
 
