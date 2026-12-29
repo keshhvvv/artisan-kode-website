@@ -1,0 +1,28 @@
+[
+  {
+    "@type": "Service",
+    "@id": "{{base}}/ai-development.html#service",
+    "name": "AI development",
+    "serviceType": "Custom AI tool development",
+    "url": "{{base}}/ai-development.html",
+    "description": "Custom AI tools for businesses: assistants, document search, drafting and sorting, built on the business’s own information.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Gurugram",
+        "alternateName": "Gurgaon"
+      },
+      {
+        "@type": "Country",
+        "name": "India"
+      },
+      {
+        "@type": "Place",
+        "name": "Worldwide"
+      }
+    ]
+  }
+]
