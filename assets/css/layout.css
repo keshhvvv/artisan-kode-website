@@ -334,7 +334,7 @@ body.is-locked { overflow: hidden; }
 }
 
 .footer__reach {
-  grid-row: span 2;
+  grid-row: span 3;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -346,7 +346,7 @@ body.is-locked { overflow: hidden; }
 .footer__mail { font-size: var(--fs-lg); line-height: 1.6; color: var(--text-soft); }
 
 .footer__col:nth-of-type(2),
-.footer__col:nth-of-type(3) { grid-row: span 2; }
+.footer__col:nth-of-type(3) { grid-row: span 3; }
 
 /* The headings are larger, bold and bright, so they never read as one more link. */
 .footer__col h2 {
