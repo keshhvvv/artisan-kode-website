@@ -1,0 +1,28 @@
+[
+  {
+    "@type": "Service",
+    "@id": "{{base}}/ai-automation-gurugram.html#service",
+    "name": "AI automation in Gurugram",
+    "serviceType": "AI automation",
+    "url": "{{base}}/ai-automation-gurugram.html",
+    "description": "AI automations for small businesses in Gurgaon (Gurugram): enquiries answered, quotes followed up, reminders and reports sent, on accounts in the client’s name.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Gurugram",
+        "alternateName": "Gurgaon"
+      },
+      {
+        "@type": "City",
+        "name": "Delhi"
+      },
+      {
+        "@type": "City",
+        "name": "Noida"
+      }
+    ]
+  }
+]

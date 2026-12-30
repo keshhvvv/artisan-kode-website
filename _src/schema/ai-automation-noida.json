@@ -1,0 +1,27 @@
+[
+  {
+    "@type": "Service",
+    "@id": "{{base}}/ai-automation-noida.html#service",
+    "name": "AI automation in Noida",
+    "serviceType": "AI automation",
+    "url": "{{base}}/ai-automation-noida.html",
+    "description": "AI automations for small businesses in Noida and Greater Noida: enquiries answered, quotes followed up, reminders and reports sent.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Noida"
+      },
+      {
+        "@type": "City",
+        "name": "Greater Noida"
+      },
+      {
+        "@type": "City",
+        "name": "Delhi"
+      }
+    ]
+  }
+]

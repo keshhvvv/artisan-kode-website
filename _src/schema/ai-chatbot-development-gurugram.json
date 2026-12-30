@@ -1,0 +1,28 @@
+[
+  {
+    "@type": "Service",
+    "@id": "{{base}}/ai-chatbot-development-gurugram.html#service",
+    "name": "AI chatbot development in Gurugram",
+    "serviceType": "AI chatbot development",
+    "url": "{{base}}/ai-chatbot-development-gurugram.html",
+    "description": "AI chatbots for websites and WhatsApp that answer from the business’s own information and hand over to a person.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Gurugram",
+        "alternateName": "Gurgaon"
+      },
+      {
+        "@type": "City",
+        "name": "Delhi"
+      },
+      {
+        "@type": "City",
+        "name": "Noida"
+      }
+    ]
+  }
+]
