@@ -20,8 +20,8 @@ any earlier business that used the name or the domain artisankode.com.
 - **Consult ({{line:consult}}): see where you stand.** An audit and plan showing how a
   business shows up on Google, ChatGPT, Gemini and Perplexity against its
   rivals, and what to fix first.
-- **Build ({{line:build}}): get built for AI.** Websites, Google Business Profile and
-  listings, SEO and AI search work, and automations.
+- **Build ({{line:build}}): get built for AI.** Websites, apps, AI tools, AI SEO and
+  automation, plus the Google Business Profile and listings.
 - **Platform ({{line:platform}}): stay in view, every month.** Tracking of how a business
   shows up in ChatGPT and Gemini answers, with a one-page report each month.
   Google's AI answers and Perplexity are checked in the audit and are not part

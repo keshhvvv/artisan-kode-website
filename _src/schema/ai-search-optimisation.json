@@ -11,6 +11,15 @@
     },
     "areaServed": [
       {
+        "@type": "City",
+        "name": "Gurugram",
+        "alternateName": "Gurgaon"
+      },
+      {
+        "@type": "Country",
+        "name": "India"
+      },
+      {
         "@type": "Place",
         "name": "Worldwide"
       }

@@ -20,8 +20,8 @@ any earlier business that used the name or the domain artisankode.com.
 - **Consult (Lens): see where you stand.** An audit and plan showing how a
   business shows up on Google, ChatGPT, Gemini and Perplexity against its
   rivals, and what to fix first.
-- **Build (Launch): get built for AI.** Websites, Google Business Profile and
-  listings, SEO and AI search work, and automations.
+- **Build (Launch): get built for AI.** Websites, apps, AI tools, AI SEO and
+  automation, plus the Google Business Profile and listings.
 - **Platform (Orbit): stay in view, every month.** Tracking of how a business
   shows up in ChatGPT and Gemini answers, with a one-page report each month.
   Google's AI answers and Perplexity are checked in the audit and are not part
@@ -127,6 +127,7 @@ What our guarantee covers is set out in section 8 of the
 
 ## Articles
 
+- [We checked 121 Gurgaon business websites. Here is what AI can’t find on them.](https://artisankode.com/gurgaon-business-websites-ai-study.html): We checked 121 Gurgaon business websites the way an AI assistant does. The door is open on nearly all of them. The hours and prices are often missing.
 - [How much does a website cost in India?](https://artisankode.com/website-cost-in-india.html): What a small business website costs in India, what changes the price, the yearly costs people forget, and seven questions to ask before you pay.
 - [What is Artisan Kode, and why was it made?](https://artisankode.com/what-is-artisan-kode.html): Artisan Kode is a consultancy that helps businesses build their presence in the AI era. Founder Keshav Tyagi on the meeting that led to it and what it does.
 - [ChatGPT has the wrong information about my business. How do I fix it?](https://artisankode.com/chatgpt-wrong-information-about-my-business.html): ChatGPT or Gemini showing old hours, a wrong address or the wrong company? How to find the source, correct it and check again.
