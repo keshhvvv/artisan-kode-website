@@ -6,7 +6,7 @@ Web development, AI SEO and automation, done by one team. An assistant can only 
 
 ## What we build.
 
-Four kinds of work. Your check or audit decides which of them you need. Often it is one or two.
+Six kinds of work. Your check or audit decides which of them you need. Often it is one or two.
 
 ### Websites
 
@@ -31,6 +31,18 @@ All five layers of search: ranked on Google, the answer in answer boxes, cited b
 Being found brings enquiries. We link up the replies, follow-ups, reminders and quotes so none of them wait for a free moment. Quoted per project.
 
 [What we automate](https://artisankode.com/ai-automations.html)
+
+### App development
+
+Booking, ordering and staff apps, planned around one job. We check first whether you need an app at all.
+
+[How we build apps](https://artisankode.com/app-development.html)
+
+### AI development
+
+Custom AI tools that work from your own information, with a person in charge.
+
+[What we can build](https://artisankode.com/ai-development.html)
 
 Local pages. Gurugram (Gurgaon): [websites](https://artisankode.com/web-development-gurugram.html), [SEO](https://artisankode.com/seo-agency-gurugram.html) and [AI SEO](https://artisankode.com/ai-visibility-gurugram.html). Noida: [websites](https://artisankode.com/web-development-noida.html), [SEO](https://artisankode.com/seo-agency-noida.html) and [AI SEO](https://artisankode.com/ai-seo-agency-noida.html).
 

@@ -224,7 +224,7 @@ See the build plans Book a free AI presence check
 
 ### What we build.
 
-Four kinds of work. Your check or audit decides which of them you need. Often it is one or two.
+Six kinds of work. Your check or audit decides which of them you need. Often it is one or two.
 
 #### Websites
 
@@ -245,6 +245,16 @@ How AI search works
 
 Being found brings enquiries. We link up the replies, follow-ups, reminders and quotes so none of them wait for a free moment. Quoted per project.
 What we automate
+
+#### App development
+
+Booking, ordering and staff apps, planned around one job. We check first whether you need an app at all.
+How we build apps
+
+#### AI development
+
+Custom AI tools that work from your own information, with a person in charge.
+What we can build
 
 Local pages. Gurugram (Gurgaon): websites, SEO and AI SEO. Noida: websites, SEO and AI SEO.
 
@@ -934,6 +944,200 @@ You do. It is built on tools you hold the accounts for and documented in plain l
 ### What are you doing by hand every week?
 
 Tell us the task. We will say whether it is worth automating, what it would cost, and how long it would take.
+Tell us about it
+
+---
+
+
+## App development for small businesses : One job, done well, on every phone.
+
+Page: https://artisankode.com/app-development.html
+
+Artisan Kode plans and builds apps for small businesses in Gurugram (Gurgaon), across India and abroad. We begin with the one thing your customers or staff need to do, and first check whether you need an app at all.
+See what we build Describe your idea
+
+### Apps a small business really uses.
+
+Each one starts from a task that is slow today.
+
+#### Booking
+
+Customers see free times, book, change and cancel without a call. You see the day in one place.
+
+#### Ordering
+
+Regular customers repeat an order in a few taps, and you stop copying it from a chat.
+
+#### Staff and field work
+
+Visits, photos, checklists and signatures from the site, instead of paper that arrives on Friday.
+
+#### Customer accounts
+
+Reports, invoices, class notes or renewals in one private place, so people stop asking you to send them again.
+
+### A web app or a phone app?
+
+We recommend the smaller one that does the job.
+
+#### A good website
+
+People find you, read and call. If that is all they need to do, a website is enough, and we will tell you so.
+
+#### A web app
+
+It opens from a link, works on any phone or computer and needs no download. This suits most bookings, orders and staff tools.
+
+#### A phone app
+
+It is worth having when people open it every week, or when it needs the camera, notifications or a poor connection. It also needs store accounts and regular updates.
+
+### How an app gets built.
+
+You see something working early, and you decide what comes next.
+
+#### We write down the job
+
+Who uses it, what they do, and what must never go wrong. One page, in plain words.
+
+#### You click through it first
+
+We make screens you can try on your own phone before the real building starts. Changes are cheap at this point.
+
+#### We quote it in writing
+
+What is included, what is not, and what running it will cost each month. Nothing starts before you agree.
+
+#### We build the smallest useful version
+
+A few real people use it before everybody does. What they struggle with is fixed first.
+
+#### It is yours
+
+The code, the hosting and any store accounts are in your name, with instructions another developer can follow.
+
+### Quick answers about app development.
+
+#### Does my business need an app?
+
+Often not. If customers visit once or twice a year, a fast website serves them better. An app makes sense when the same people do the same thing with you often, such as booking, ordering or reporting.
+
+#### What is the difference between a web app and a mobile app?
+
+A web app opens from a link in the browser and works on every device. A mobile app is installed from an app store and can use more of the phone. Many businesses should start with a web app.
+
+#### How is an app priced?
+
+Every app is quoted separately, in writing, after we agree what it has to do. The quote also lists what it will cost to run, such as hosting and store fees, which you pay directly.
+
+#### Who owns the app?
+
+You do: the code, the hosting and the store accounts are in your name.
+
+#### Where do you work?
+
+Artisan Kode is based in Gurugram (Gurgaon). We meet businesses in Gurgaon, Delhi and Noida, and work with others across India and abroad by phone and video.
+
+### What should be one tap away?
+
+Tell us what people do with you every week. We will say whether it needs an app, a web app or only a better page.
+Tell us about it
+
+---
+
+
+## AI development services for business : Useful AI, built around your own work.
+
+Page: https://artisankode.com/ai-development.html
+
+Artisan Kode builds custom AI tools for businesses in Gurugram (Gurgaon), across India and abroad. They read your information, do one clear job, and say so when they don’t know.
+See what we build Describe your idea
+
+### AI tools we can build for you.
+
+We connect existing AI models to your information and your tools. We don’t train a new model from nothing, and a small business rarely needs one.
+
+#### An assistant that knows your business
+
+It answers customers from your own services, hours and policies, and passes the conversation to a person when it should.
+
+#### Search across your documents
+
+Ask a question in plain words and get the answer with the page it came from, across contracts, manuals or reports.
+
+#### First drafts
+
+Quotes, replies, summaries and descriptions in your format, ready for somebody to check and send.
+
+#### Reading and sorting
+
+Details taken from invoices, forms or long emails and put where your team needs them.
+
+### How we keep it safe to use.
+
+An AI tool is only useful if you can trust it on an ordinary Tuesday.
+
+#### We test it on your real questions
+
+Before launch we agree a list of questions with right answers. It has to pass that list, and we run it again after every change.
+
+#### It shows where answers come from
+
+Where it answers from your documents, it points to the source, so anyone can check.
+
+#### It stops when it isn’t sure
+
+It hands over to a person instead of guessing. Prices, promises and anything legal stay with you.
+
+#### Your information stays under your control
+
+We tell you which AI company will process it, use business accounts in your name, and share only what the job needs.
+
+### How a project runs.
+
+Small first, then larger if it earns it.
+
+#### One question
+
+What would you like to stop doing, or start answering faster? If a simple rule or an existing product does it, we say so.
+
+#### A small trial
+
+We try it on a sample of your real work and show you what it gets right and wrong.
+
+#### A written quote
+
+What will be built, what it will cost to build, and what the AI will cost to run each month.
+
+#### Launch and watch
+
+A few people use it first. We read the answers with you and correct what is wrong.
+
+### Quick answers about AI development.
+
+#### What does an AI development company do?
+
+It turns AI models into tools that do a job in your business: answering customers, finding facts in documents, drafting or sorting. The work is mostly choosing the right job, connecting your information and testing the answers.
+
+#### What is the difference between AI development and AI automation?
+
+AI automation joins the tools you already use so that a repeated task happens by itself. AI development builds a new tool. Many businesses should start with an automation.
+
+#### Will the AI make mistakes?
+
+Sometimes, as every AI does. We test it on your own questions, make it show its sources, and keep a person in charge of anything that commits you.
+
+#### How is an AI project priced?
+
+Each project is quoted separately, in writing, after a small trial or a clear description of the job. You also see the expected monthly cost of the AI service, which you pay directly.
+
+#### Where do you work?
+
+Artisan Kode is based in Gurugram (Gurgaon). We meet businesses in Gurgaon, Delhi and Noida, and work with others across India and abroad by phone and video.
+
+### What would you ask it first?
+
+Send us one question your team answers every day. We will tell you whether AI should answer it.
 Tell us about it
 
 ---
