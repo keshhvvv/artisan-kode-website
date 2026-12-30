@@ -30,6 +30,16 @@ Titles, schema markup, a sitemap and an llms.txt file are part of the build, so 
 
 Domain, hosting, files and your Google Business Profile stay in your name. We show you how to change prices, hours and photos yourself.
 
+## Websites we have built
+
+### [MedLinks Capital](https://www.medlinkscapital.com/)
+
+A private investment firm in Toronto, Canada. We built its website, and made it easy for Google and AI assistants to read.
+
+### [ZERONE](https://zerone.org.in/)
+
+An investment house working across India and Canada. We designed and built its website.
+
 ## How it works
 
 - Talk. A call, or a meeting at your place in Gurugram, to understand the business, the customers and what the site has to do.

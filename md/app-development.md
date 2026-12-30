@@ -1,6 +1,6 @@
-# App development for small businesses : One job, done well, on every phone.
+# App development company in Gurgaon (Gurugram) : One job, done well, on every phone.
 
-Artisan Kode plans and builds apps for small businesses in Gurugram (Gurgaon), across India and abroad. We begin with the one thing your customers or staff need to do, and first check whether you need an app at all.
+Artisan Kode is an app development company in Sector 54, Gurugram (Gurgaon). We plan and build apps for small businesses here, across India and abroad. We begin with the one thing your customers or staff need to do, and first check whether you need an app at all.
 
 See what we build [Describe your idea](https://artisankode.com/contact.html)
 
