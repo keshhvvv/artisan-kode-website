@@ -334,7 +334,7 @@ body.is-locked { overflow: hidden; }
 }
 
 .footer__reach {
-  grid-row: span 3;
+  grid-row: 1 / span 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -345,8 +345,13 @@ body.is-locked { overflow: hidden; }
 .footer__call { font-size: var(--fs-2xl); line-height: 1.3; color: var(--ivory); }
 .footer__mail { font-size: var(--fs-lg); line-height: 1.6; color: var(--text-soft); }
 
-.footer__col:nth-of-type(2),
-.footer__col:nth-of-type(3) { grid-row: span 3; }
+/* Services is the tall list. The others pair up beside it: Gurgaon under
+   Explore, location under Follow, so the footer stays short. */
+.footer__col:nth-of-type(2) { grid-area: 1 / 2 / span 2; }
+.footer__col:nth-of-type(3) { grid-area: 1 / 3; }
+.footer__col:nth-of-type(4) { grid-area: 1 / 4; }
+.footer__col:nth-of-type(5) { grid-area: 2 / 3; }
+.footer__col:nth-of-type(6) { grid-area: 2 / 4; }
 
 /* The headings are larger, bold and bright, so they never read as one more link. */
 .footer__col h2 {
@@ -420,7 +425,12 @@ body.is-locked { overflow: hidden; }
 
 @media (max-width: 960px) {
   .footer__top { grid-template-columns: repeat(3, 1fr); }
-  .footer__reach { grid-column: 1 / -1; grid-row: auto; }
+  .footer__reach { grid-column: 1 / -1; grid-row: 1; }
+  .footer__col:nth-of-type(2) { grid-area: 2 / 1 / span 2; }
+  .footer__col:nth-of-type(3) { grid-area: 2 / 2; }
+  .footer__col:nth-of-type(4) { grid-area: 2 / 3; }
+  .footer__col:nth-of-type(5) { grid-area: 3 / 2; }
+  .footer__col:nth-of-type(6) { grid-area: 3 / 3; }
 }
 
 @media (max-width: 600px) {
@@ -431,11 +441,12 @@ body.is-locked { overflow: hidden; }
   .footer__line { margin-bottom: 0.5rem; font-size: 1rem; }
   .footer__call { font-size: 1.75rem; }
   .footer__mail { font-size: 1.125rem; line-height: 2.25rem; }
-  .footer__col:nth-of-type(n) { grid-row: auto; }
+  .footer__col:nth-of-type(4) { grid-area: 4 / 1; }
+  .footer__col:nth-of-type(6) { grid-area: 4 / 2; }
   .footer__col h2 { margin-bottom: 0.25rem; font-size: 1.125rem; }
   .footer__col ul { gap: 0; }
   .footer__col li { font-size: 0.875rem; line-height: 2rem; white-space: nowrap; }
-  .footer__col a { display: block; font-size: 0.9375rem; }
+  .footer__col a { display: block; font-size: clamp(0.875rem, 3.9vw, 0.9375rem); }
 
   .footer__bottom { flex-wrap: nowrap; gap: var(--sp-sm); padding-top: 0.25rem; font-size: 0.75rem; }
   .footer__bottom nav { flex-wrap: nowrap; gap: 1.25rem; }

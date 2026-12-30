@@ -17,6 +17,10 @@ Artisan Kode is an AI SEO agency and AI visibility consultancy in Sector 54, Gur
 - Build. We fix the website, the profile and the listings.
 - Track. We ask again every month and show you what changed.
 
+## What we found here
+
+In December 2026 we checked 121 Gurgaon business websites. None of the 119 whose crawler rules we could read shut out ChatGPT’s search crawler. But only 40 of the 117 homepages we opened gave their opening hours. The door is open; the facts are missing. [Read the study](https://artisankode.com/gurgaon-business-websites-ai-study.html).
+
 ## Why it matters here
 
 When someone asks an assistant for a clinic in Sector 56 or a caterer near Golf Course Road, it answers with a few names. It can only describe a business from what it can find. Old hours, a missing address or a site it can’t read can leave you out.
@@ -34,6 +38,14 @@ Nobody can make an AI name a business. We make sure it has correct, consistent f
 ### How much does AI SEO cost in Gurugram?
 
 The first check is free. The Lens Audit, the Launch builds and Orbit Partner, our monthly tracking with fixes, each have one fixed price, all on the [pricing page](https://artisankode.com/pricing.html).
+
+### Can ChatGPT do my SEO for me?
+
+It can help you draft and plan. It can’t verify your Google profile, correct a listing, repair your website or check whether what it wrote about you is true. That is the part we do, and we check every fact with you.
+
+### What is the difference between AI SEO, GEO and AEO?
+
+They are names for nearly the same work. GEO (generative engine optimisation) and AEO (answer engine optimisation) both mean helping AI tools find, understand and quote you. AI SEO is the everyday name for it.
 
 Read next: [SEO in Gurugram](https://artisankode.com/seo-agency-gurugram.html) · [Websites in Gurugram](https://artisankode.com/web-development-gurugram.html) · [The five layers of search](https://artisankode.com/ai-search-optimisation.html).
 

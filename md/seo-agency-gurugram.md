@@ -37,6 +37,10 @@ We check your searches every week and send a one-page report, so you see what mo
 - Track. We check the same searches every week and fix what the tracking shows.
 - Report. A one-page monthly report and a call to go through it.
 
+## What we found here
+
+In December 2026 we checked 121 Gurgaon business websites. None of the 119 whose crawler rules we could read shut out ChatGPT’s search crawler. But only 40 of the 117 homepages we opened gave their opening hours. The door is open; the facts are missing. [Read the study](https://artisankode.com/gurgaon-business-websites-ai-study.html).
+
 ## Areas we cover
 
 All of Gurugram: Golf Course Road, Golf Course Extension Road, Sohna Road, DLF Phases 1 to 5, Cyber City, MG Road, Udyog Vihar and the Dwarka Expressway and New Gurgaon sectors. For a local business we tune the work to the few kilometres around you, because that is how Google ranks map results.

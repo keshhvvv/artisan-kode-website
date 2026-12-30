@@ -1,6 +1,6 @@
-# AI automation services for small business : Automate the dull parts, keep the judgement.
+# AI automation agency in Gurgaon (Gurugram) : Automate the dull parts, keep the judgement.
 
-Our AI automation services for small business take over the handful of tasks somebody still does by hand every day. Those are the ones worth automating, not the parts that need you.
+Artisan Kode is an AI automation agency in Sector 54, Gurugram (Gurgaon), working with small businesses across India. We take over the handful of tasks somebody still does by hand every day. Those are the ones worth automating, not the parts that need you.
 
 See what we automate [Describe your situation](https://artisankode.com/contact.html)
 

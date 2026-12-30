@@ -1,6 +1,6 @@
-# AI development services for business : Useful AI, built around your own work.
+# AI development company in Gurgaon (Gurugram) : Useful AI, built around your own work.
 
-Artisan Kode builds custom AI tools for businesses in Gurugram (Gurgaon), across India and abroad. They read your information, do one clear job, and say so when they don’t know.
+Artisan Kode is an AI development company in Sector 54, Gurugram (Gurgaon). We build custom AI tools for businesses here, across India and abroad. They read your information, do one clear job, and say so when they don’t know.
 
 See what we build [Describe your idea](https://artisankode.com/contact.html)
 
