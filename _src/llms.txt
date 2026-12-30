@@ -116,6 +116,8 @@ What our guarantee covers is set out in section 8 of the
 - [AI SEO in Noida]({{base}}/ai-seo-agency-noida.html): AI search visibility for Noida businesses.
 - [SEO and AI search]({{base}}/ai-search-optimisation.html): being readable.
 - [Automations]({{base}}/ai-automations.html): repetitive work, handed over.
+- [App development]({{base}}/app-development.html): booking, ordering and staff apps.
+- [AI development]({{base}}/ai-development.html): custom AI tools built on your own information.
 - [FAQ]({{base}}/faq.html): questions and full answers.
 - [Articles]({{base}}/articles.html): guides, newest first.
 - [About]({{base}}/about.html): who we are and how we work.

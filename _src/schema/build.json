@@ -67,6 +67,18 @@
         "position": 4,
         "name": "Automations",
         "url": "{{base}}/ai-automations.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 5,
+        "name": "App development",
+        "url": "{{base}}/app-development.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 6,
+        "name": "AI development",
+        "url": "{{base}}/ai-development.html"
       }
     ]
   }

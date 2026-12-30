@@ -1,0 +1,28 @@
+[
+  {
+    "@type": "Service",
+    "@id": "{{base}}/app-development.html#service",
+    "name": "App development",
+    "serviceType": "Mobile and web app development",
+    "url": "{{base}}/app-development.html",
+    "description": "Web and phone apps for small businesses: booking, ordering, staff tools and customer accounts, quoted per project.",
+    "provider": {
+      "@id": "{{base}}/#organisation"
+    },
+    "areaServed": [
+      {
+        "@type": "City",
+        "name": "Gurugram",
+        "alternateName": "Gurgaon"
+      },
+      {
+        "@type": "Country",
+        "name": "India"
+      },
+      {
+        "@type": "Place",
+        "name": "Worldwide"
+      }
+    ]
+  }
+]

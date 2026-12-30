@@ -11,6 +11,10 @@
     "date": "2026-12-25",
     "mark": "aa418393f3552545"
   },
+  "ai-development": {
+    "date": "2026-12-30",
+    "mark": "1504cc5918a12999"
+  },
   "ai-presence-check": {
     "date": "2026-12-29",
     "mark": "f255e3ee88766c3c"
@@ -31,6 +35,10 @@
     "date": "2026-12-29",
     "mark": "3937a180ac9eae1a"
   },
+  "app-development": {
+    "date": "2026-12-30",
+    "mark": "16fc7e1825a51ccc"
+  },
   "articles": {
     "date": "2026-12-29",
     "mark": "2eaa33ae02b02dfa"
@@ -40,8 +48,8 @@
     "mark": "025113451db602de"
   },
   "build": {
-    "date": "2026-12-27",
-    "mark": "fe3eba0a1004466e"
+    "date": "2026-12-30",
+    "mark": "ad7c3e9943d54d79"
   },
   "consulting": {
     "date": "2026-12-25",
