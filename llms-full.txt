@@ -821,11 +821,35 @@ Schema for the business, its services and prices, breadcrumbs and FAQs — then 
 
 Rankings and impressions from Search Console, and a repeatable set of assistant prompts run before and after, recorded verbatim. Assistant answers vary, so we treat them as a sample rather than a score — and we say so instead of dressing it up as a metric.
 
+### What you get at each stage.
+
+You can start with any stage. What we find and what we build is yours to keep.
+
+#### The audit: where you stand
+
+We ask forty questions your customers would ask on Google, ChatGPT, Gemini and Perplexity. You get every answer word for word, a comparison with your rivals, the wrong facts traced to their source, and a written 90-day plan.
+
+#### The build: what they read
+
+We complete your Google Business Profile, make your main listings agree, and give your website clear service pages, plain facts and structured data. If your current site is sound, we work on that one. We check again after 30 days.
+
+#### The tracking: what changes
+
+We put the same questions to ChatGPT and Gemini and send you a one-page report every month: who was named, what was said about you, which sources were used and what comes next.
+
 ### Common questions.
 
 #### What do SEO, AEO, GEO, AIO and SXO mean?
 
 SEO gets your pages ranked in Google and Bing. AEO makes a page the direct answer in a featured snippet or answer box. GEO helps AI answers, such as Google's AI Overviews, ChatGPT and Gemini, cite your pages. AIO helps AI models remember accurate facts about your brand from trusted sites. SXO turns the visit into an enquiry, with fast pages and one clear next step. They overlap so much that we do them as one job.
+
+#### What is included in answer engine optimisation (AEO) and generative engine optimisation (GEO)?
+
+An audit of what Google and the AI assistants say now, service pages that answer real customer questions, facts and listings that agree, structured data, access for AI search crawlers, and the same questions asked again every month. We do it together with your ordinary SEO.
+
+#### Do you work with businesses outside Gurgaon?
+
+Yes. Artisan Kode is based in Gurugram and works with businesses across India and abroad. The audit, the website work and the monthly report can all be done by phone, video and email.
 
 #### Is "AI SEO" a real thing or a repackaged service?
 
@@ -924,6 +948,30 @@ We would rather automate a single task well and have you see the benefit within 
 
 Some tasks take four minutes a week. Automating them costs more than it saves, and we will tell you that rather than sell it.
 
+### How a project runs.
+
+One task at a time, with a person checking at every point that matters.
+
+#### We find the right task
+
+You tell us what somebody repeats every day. We count the minutes together. If it isn’t worth automating, we say so.
+
+#### You get a fixed figure
+
+We look at the tools you already use, write down what the automation will and won’t do, and quote one figure before any work starts.
+
+#### We build it on your accounts
+
+Your WhatsApp, email, forms, calendar, spreadsheet or CRM stays yours. We ask only for the access the job needs.
+
+#### You try it with real work
+
+It runs beside the old way first. You read what it writes before customers do, and we correct what it gets wrong.
+
+#### You take it over
+
+You get plain written instructions: what it does, how to pause it, and what to do when something looks wrong.
+
 On pricing. Automation work is not in the fixed plans, because the cost depends on what you already run — your calendar, your billing, your phone system, your CRM if you have one.
 For one simple automation we have a conversation, look at the actual tools, and give you a fixed figure before any work starts. Same terms as everything else: 50% to begin, 50% on handover. Any third-party subscription the automation needs is billed to you directly so you keep control of it.
 
@@ -932,6 +980,18 @@ For one simple automation we have a conversation, look at the actual tools, and 
 #### What can AI automation do for a small business?
 
 It takes over the repeated tasks someone still does by hand: routing enquiries, follow-ups, drafting quotes, reminders and weekly summaries. Anything that commits you, such as a price or a promise, is still approved by a person.
+
+#### Which AI automation should a small business start with?
+
+Usually the reply to a new enquiry. It happens every day, follows the same steps and a mistake is easy to put right.
+
+#### Do I need AI, or will a simple rule do?
+
+If the steps never change, such as a reminder the day before, a simple rule is cheaper and easier to trust. AI helps where the words change every time, such as reading a messy enquiry or drafting a reply. We use the simplest thing that does the job.
+
+#### Where do you work?
+
+Artisan Kode is based in Gurugram (Gurgaon). We meet businesses in Gurgaon, Delhi and Noida, and work with others across India and abroad by phone and video.
 
 #### How is an automation priced?
 
@@ -1786,6 +1846,11 @@ Page: https://artisankode.com/articles.html
 
 Plain guides to how AI and search describe your business, and what to do about it.
 
+### We checked 121 Gurgaon business websites. Here is what AI can’t find on them.
+
+We checked 121 Gurgaon business websites the way an AI assistant does. The door is open on nearly all of them. The hours and prices are often missing.
+30 December 2026
+
 ### How much does a website cost in India?
 
 What a small business website costs in India, what changes the price, the yearly costs people forget, and seven questions to ask before you pay.
@@ -2099,6 +2164,72 @@ These terms are governed by the laws of India, with the courts of Gurugram, Hary
 Questions about these terms go to Keshav Tyagi at Artisan Kode on +91 99589 83325 or through our contact page.
 
 These terms are written in plain language and are not legal advice. They set out honestly how Artisan Kode intends to work. Before relying on them as a contract, have them reviewed by a qualified professional in your jurisdiction.
+
+---
+
+
+## We checked 121 Gurgaon business websites. Here is what AI can’t find on them.
+
+Page: https://artisankode.com/gurgaon-business-websites-ai-study.html
+
+By Artisan Kode, 30 December 2026
+
+Most Gurgaon business websites let AI in, then leave out what a customer asks first. We opened the homepages of 117 local businesses. Only 40 gave their opening hours. Among the trades that can freely publish a price, only 18 of 87 showed one.
+So the usual worry, that AI is blocked, is mostly the wrong one. The missing facts are ordinary ones, and an owner can add them in an afternoon.
+
+### What we checked
+
+On 29 December 2026 we listed 121 businesses in 15 trades that already show up in web searches for Gurgaon: dentists, interior designers, accountants, preschools, salons and spas, photographers, gyms, property consultants, pest control firms, lawyers, physiotherapists, movers, event planners, skin clinics and coaching centres. We looked at two things on each site: the file that tells crawlers what they may read, and the homepage.
+We don’t name anyone here. The aim is to show a pattern, not to embarrass a business.
+
+### The door is open
+
+Every website can keep a small file, robots.txt, that tells crawlers where they may go. We could check 119 of the 121.
+
+- None of the 119 named ChatGPT’s search crawler, OAI-SearchBot, and shut it out. OpenAI says sites that opt out of it won’t be shown in ChatGPT search answers.
+- Six turned away crawlers that collect text for training AI, such as GPTBot. That is a different choice, and it doesn’t remove a site from ChatGPT search.
+- In five of those six, the lines were a ready-made block added by Cloudflare, a service that sits in front of many websites. The owner may not know they are there.
+- Ten had no such file at all, which simply means “come in”.
+
+### The facts are missing
+
+We could open 117 homepages. This is what they told a visitor, or an assistant reading for one:
+
+- A phone number you can tap: 96 of 117.
+- A clear main heading: 107 of 117.
+- Opening days or hours: 40 of 117.
+- At least one price: 18 of 87. We left out property consultants, whose pages list homes for sale, and lawyers and accountants, whose professional bodies restrict advertising.
+Gyms, movers and dentists did best on hours. None of the photographers or preschools we read gave any on the homepage. Some may have them on another page, but a customer in a hurry, and an assistant looking for one clear line, may not get that far.
+
+### Small mistakes that change the answer
+
+We also found things an owner would want to know about today.
+
+- A mover whose description for Google carries a placeholder phone number, the kind that comes with a template, while the page itself shows the real one.
+- A spa page that arrived as an empty shell when our software opened it. An assistant may see the same blank.
+- An event planner whose page has no title at all, and a photographer whose title starts with “Home” where the trade and the city should be.
+- Another photographer whose page still carries the heading “New home page”.
+Most take minutes to fix. Each can also be the line that gets quoted.
+
+### Why hours and prices matter so much
+
+Think about what people ask: “Which dentist in Sector 49 is open on Sunday?” “How much is a one-bedroom pest treatment?” An assistant can only answer with a business whose page, or listing, says so.
+You don’t need a full price list. One honest line will do: a consultation fee, or a starting price for a one-bedroom flat. A starting price also saves you calls from people who were never going to buy.
+
+### Check your own site in five minutes
+
+- Open your homepage on a phone. Can you see your hours, area and phone number without hunting?
+- Is there at least one price or starting price?
+- Search for your business on Google. Does the line under your name read well, with the right number?
+- Add /robots.txt to your address. Do you see OAI-SearchBot or GPTBot next to “Disallow: /”? If so, ask whether anyone chose that.
+- Copy a sentence from your homepage and search for it in quotation marks. If Google can’t find it, a machine may not be reading your page.
+
+### What this study can’t tell you
+
+These businesses already appear in searches, so the average site in the city may be weaker than this. We read only homepages, on one day, using software and then checking what it reported. We didn’t test whether adding hours or prices changes who gets recommended.
+If you would like to know what AI says about yours, our free AI presence check puts three customer questions to ChatGPT and Gemini and sends you the screenshots.
+
+All articles
 
 ---
 

@@ -64,11 +64,35 @@ Schema for the business, its services and prices, breadcrumbs and FAQs — then 
 
 Rankings and impressions from Search Console, and a repeatable set of assistant prompts run before and after, recorded verbatim. Assistant answers vary, so we treat them as a sample rather than a score — and we say so instead of dressing it up as a metric.
 
+## What you get at each stage.
+
+You can start with any stage. What we find and what we build is yours to keep.
+
+### The audit: where you stand
+
+We ask forty questions your customers would ask on Google, ChatGPT, Gemini and Perplexity. You get every answer word for word, a comparison with your rivals, the wrong facts traced to their source, and a written 90-day plan.
+
+### The build: what they read
+
+We complete your Google Business Profile, make your main listings agree, and give your website clear service pages, plain facts and structured data. If your current site is sound, we work on that one. We check again after 30 days.
+
+### The tracking: what changes
+
+We put the same questions to ChatGPT and Gemini and send you a one-page report every month: who was named, what was said about you, which sources were used and what comes next.
+
 ## Common questions.
 
 ### What do SEO, AEO, GEO, AIO and SXO mean?
 
 SEO gets your pages ranked in Google and Bing. AEO makes a page the direct answer in a featured snippet or answer box. GEO helps AI answers, such as Google's AI Overviews, ChatGPT and Gemini, cite your pages. AIO helps AI models remember accurate facts about your brand from trusted sites. SXO turns the visit into an enquiry, with fast pages and one clear next step. They overlap so much that we do them as one job.
+
+### What is included in answer engine optimisation (AEO) and generative engine optimisation (GEO)?
+
+An audit of what Google and the AI assistants say now, service pages that answer real customer questions, facts and listings that agree, structured data, access for AI search crawlers, and the same questions asked again every month. We do it together with your ordinary SEO.
+
+### Do you work with businesses outside Gurgaon?
+
+Yes. Artisan Kode is based in Gurugram and works with businesses across India and abroad. The audit, the website work and the monthly report can all be done by phone, video and email.
 
 ### Is "AI SEO" a real thing or a repackaged service?
 

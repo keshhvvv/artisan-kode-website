@@ -2,6 +2,12 @@
 
 Plain guides to how AI and search describe your business, and what to do about it.
 
+## [We checked 121 Gurgaon business websites. Here is what AI can’t find on them.](https://artisankode.com/gurgaon-business-websites-ai-study.html)
+
+We checked 121 Gurgaon business websites the way an AI assistant does. The door is open on nearly all of them. The hours and prices are often missing.
+
+30 December 2026
+
 ## [How much does a website cost in India?](https://artisankode.com/website-cost-in-india.html)
 
 What a small business website costs in India, what changes the price, the yearly costs people forget, and seven questions to ask before you pay.

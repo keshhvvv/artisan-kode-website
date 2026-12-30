@@ -50,6 +50,30 @@ We would rather automate a single task well and have you see the benefit within 
 
 Some tasks take four minutes a week. Automating them costs more than it saves, and we will tell you that rather than sell it.
 
+## How a project runs.
+
+One task at a time, with a person checking at every point that matters.
+
+### We find the right task
+
+You tell us what somebody repeats every day. We count the minutes together. If it isn’t worth automating, we say so.
+
+### You get a fixed figure
+
+We look at the tools you already use, write down what the automation will and won’t do, and quote one figure before any work starts.
+
+### We build it on your accounts
+
+Your WhatsApp, email, forms, calendar, spreadsheet or CRM stays yours. We ask only for the access the job needs.
+
+### You try it with real work
+
+It runs beside the old way first. You read what it writes before customers do, and we correct what it gets wrong.
+
+### You take it over
+
+You get plain written instructions: what it does, how to pause it, and what to do when something looks wrong.
+
 On pricing. Automation work is not in the fixed plans, because the cost depends on what you already run — your calendar, your billing, your phone system, your CRM if you have one.
 
 For one simple automation we have a conversation, look at the actual tools, and give you a fixed figure before any work starts. Same terms as everything else: 50% to begin, 50% on handover. Any third-party subscription the automation needs is billed to you directly so you keep control of it.
@@ -59,6 +83,18 @@ For one simple automation we have a conversation, look at the actual tools, and 
 ### What can AI automation do for a small business?
 
 It takes over the repeated tasks someone still does by hand: routing enquiries, follow-ups, drafting quotes, reminders and weekly summaries. Anything that commits you, such as a price or a promise, is still approved by a person.
+
+### Which AI automation should a small business start with?
+
+Usually the reply to a new enquiry. It happens every day, follows the same steps and a mistake is easy to put right.
+
+### Do I need AI, or will a simple rule do?
+
+If the steps never change, such as a reminder the day before, a simple rule is cheaper and easier to trust. AI helps where the words change every time, such as reading a messy enquiry or drafting a reply. We use the simplest thing that does the job.
+
+### Where do you work?
+
+Artisan Kode is based in Gurugram (Gurgaon). We meet businesses in Gurgaon, Delhi and Noida, and work with others across India and abroad by phone and video.
 
 ### How is an automation priced?
 
