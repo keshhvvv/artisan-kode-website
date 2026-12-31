@@ -47,6 +47,34 @@ function face(tone, side, n) {
   return c;
 }
 
+/* The clean print: one bevelled face to a block, in any colour of a gradient. The
+   colour is written as "r,g,b", so that whole areas read as one surface. */
+const CLEAN = { front: 1, top: 1.26, side: 0.5 }, FINE = 32;
+
+function cleanFace(tone, side) {
+  const key = tone + side;
+  if (sheets.has(key)) return sheets.get(key);
+  const c = document.createElement('canvas');
+  c.width = c.height = FINE;
+  const g = c.getContext('2d'), base = tone.split(','), rgb = (m) => `rgb(${base.map((v) => Math.round(Math.min(255, v * CLEAN[side] * m))).join()})`;
+  g.fillStyle = rgb(0.74); // the joint
+  g.fillRect(0, 0, FINE, FINE);
+  const fill = g.createLinearGradient(0, 0, FINE, FINE);
+  fill.addColorStop(0, rgb(1.07)); fill.addColorStop(1, rgb(0.95));
+  g.fillStyle = fill;
+  g.fillRect(1.5, 1.5, FINE - 3, FINE - 3);
+  g.fillStyle = rgb(1.18); // the edge that catches the light
+  g.fillRect(1.5, 1.5, FINE - 3, 2.5);
+  sheets.set(key, c);
+  return c;
+}
+
+// A colour part of the way along a row of colours, in steps small enough not to show.
+function blend(stops, u) {
+  const f = clamp(u, 0, 0.9999) * (stops.length - 1), i = Math.floor(f), a = TONES[stops[i]], b = TONES[stops[i + 1]];
+  return a.map((v, n) => Math.round((v + (b[n] - v) * (f - i)) / 5) * 5).join();
+}
+
 /* --- The sculptures ------------------------------------------------------- */
 
 /* A block: x to the right, y up, z towards the viewer; d is its depth. `at` is
@@ -130,39 +158,81 @@ function shapes(rnd) {
       return { list, yaw: -0.66, pitch: 0.46, fill: 0.92 };
     },
 
-    /* A page in its window. The lines of text light up as they are read. */
+    /* A page in its window: a heading, its text, a button and a picture. The
+       lines light up as they are read. */
     site() {
-      const list = [], text = new Map();
-      const line = (y, a, b, n, tone) => { for (let x = a; x <= b; x++) text.set(`${x},${y}`, [n, tone]); };
-      line(11, 2, 11, 0, 'ivory'); line(10, 2, 11, 0, 'ivory'); line(7, 2, 9, 1, 'peach'); line(5, 2, 10, 2, 'peach'); line(3, 2, 6, 3, 'peach');
-      for (let x = 13; x <= 17; x++) for (let y = 3; y <= 7; y++) text.set(`${x},${y}`, [4, 'rose']);
-      for (let x = 0; x < 20; x++) for (let y = 0; y < 16; y++) {
-        if ((x === 0 || x === 19) && (y === 0 || y === 15)) continue;
-        const bar = y > 12, rim = x === 0 || x === 19 || y === 0, light = y === 14 && (x === 2 || x === 4 || x === 6), at = rnd() * 0.45, lit = text.get(`${x},${y}`);
-        const d = bar || rim ? 2.4 + rnd() * 0.4 : 1.3 + rnd() * 0.35;
-        list.push({ x, y, z: 0, d: light ? 3.1 : d, tone: light ? 'ivory' : bar ? (rnd() > 0.4 ? 'magenta' : 'rose') : rim ? pick((x + y) / 34) : (rnd() > 0.35 ? 'night' : 'violet'), at });
-        if (lit) list.push({ x, y, z: d, d: 1.2, tone: lit[1], at: 0, grow: (t) => out(clamp((t - 0.5 - lit[0] * 0.07 - x / 20 * 0.07) / 0.1)) });
+      const list = [], W = 30, H = 24, on = new Map(), solid = (t) => TONES[t].join();
+      const box = (x0, x1, y0, y1, n, tone) => { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) on.set(`${x},${y}`, [n, typeof tone === 'function' ? tone(x, y) : solid(tone)]); };
+      box(3, 16, 15, 16, 0, 'ivory');
+      box(3, 14, 12, 12, 1, 'peach'); box(3, 16, 10, 10, 2, 'peach'); box(3, 11, 8, 8, 3, 'peach');
+      box(3, 9, 3, 5, 4, () => blend(['magenta', 'rose'], 0.5));
+      // The picture: a sun over two hills.
+      box(19, 26, 4, 16, 5, (x, y) => {
+        const hill = y - 4 < Math.max(6 - Math.abs(x - 21), 4 - Math.abs(x - 25));
+        return hill ? solid('purple') : x > 22 && x < 25 && y > 11 && y < 14 ? solid('ivory') : blend(['rose', 'peach'], (y - 4) / 26);
+      });
+      for (let x = 0; x < W; x++) for (let y = 0; y < H; y++) {
+        const cx = Math.min(x, W - 1 - x), cy = Math.min(y, H - 1 - y);
+        if (cx + cy < 2) continue; // rounded corners
+        const bar = y >= 19, rim = cx === 0 || cy === 0, dot = (y === 21 || y === 20) && x > 1 && x < 10 && x % 3 !== 1, lit = on.get(`${x},${y}`), at = rnd() * 0.45;
+        const d = bar || rim ? 3.4 : 2;
+        list.push({ x, y, z: 0, d, tone: bar ? blend(['magenta', 'rose'], x / W * 0.7) : rim ? blend(['purple', 'magenta', 'magenta'], y / H) : blend(['night', 'violet'], (x + y) / 110), at });
+        if (dot) list.push({ x, y, z: d, d: 0.9, tone: solid('ivory'), at: 0, grow: (t) => out(clamp((t - 0.46 - x * 0.006) / 0.08)) });
+        if (lit) list.push({ x, y, z: d, d: 1.3, tone: lit[1], at: 0, grow: (t) => out(clamp((t - 0.5 - lit[0] * 0.06 - x / W * 0.07) / 0.1)) });
       }
-      return { list, yaw: -0.46, pitch: 0.3, fill: 0.88 };
+      return { list, clean: true, yaw: -0.46, pitch: 0.3, fill: 0.88 };
     },
 
     /* The pin on the map, with a star at its heart. It drops into place. */
     pin() {
-      const list = [], star = new Set();
-      read(['...#...', '..###..', '#######', '.#####.', '..###..', '.##.##.', '.#...#.'], (i, j) => star.add(`${i + 5},${j + 10}`));
-      const drop = (t) => ({ y: 5 * (1 - out(clamp((t - 0.5) / 0.22))) });
-      for (let x = 0; x <= 16; x++) for (let y = 1; y <= 21; y++) {
-        const r = Math.hypot(x - 8, y - 13), inside = y >= 11 ? r <= 7.6 : Math.abs(x - 8) <= (y - 0.4) * 0.68;
-        if (!inside) continue;
-        const lit = star.has(`${x},${y}`);
-        list.push({ x, y, z: 0, d: lit ? 3.9 : 2.6 + rnd() * 0.6, tone: lit ? 'ivory' : pick(y / 21), at: rnd() * 0.4, move: drop });
+      const list = [], solid = (t) => TONES[t].join(), R = 11.4, cy = 20, slope = R / Math.sqrt(cy * cy - R * R), touch = cy - R * R / cy;
+      const drop = (t) => ({ y: 7 * (1 - out(clamp((t - 0.5) / 0.22))) });
+      // How far a point is inside the outline: a circle that narrows to a tip.
+      const depth = (x, y) => (y >= touch ? R - Math.hypot(x, y - cy) : (y * slope + 0.5 - Math.abs(x)) / Math.hypot(1, slope));
+      const star = (x, y) => {
+        const a = Math.PI / 5, turn = Math.atan2(x, y), part = Math.abs(((turn % (2 * a)) + 3 * a) % (2 * a) - a), q = Math.hypot(x, y), out1 = 7.6, in1 = 3.7;
+        const px = q * Math.cos(part), py = q * Math.sin(part), ex = in1 * Math.cos(a) - out1, ey = in1 * Math.sin(a);
+        return ex * py - ey * (px - out1) >= -0.2;
+      };
+      for (let x = -12; x <= 12; x++) for (let y = 0; y <= 32; y++) {
+        const inside = depth(x, y);
+        if (inside < 0) continue;
+        const lit = star(x, y - cy + 0.5), well = Math.hypot(x, y - cy) < 8.5, tone = well ? blend(['night', 'violet'], 0.35 + (y - cy) / 40) : blend(['purple', 'magenta', 'magenta', 'rose'], y / 33);
+        list.push({ x, y, z: 0, d: lit ? 4.6 : well ? 3 : 4.2, tone: lit ? solid('ivory') : tone, at: rnd() * 0.4, move: drop });
       }
-      // The ground it stands on: a small square of streets.
-      for (let x = -3; x <= 19; x++) for (let z = -6; z <= 8; z++) {
-        const road = x === 3 || x === 13 || z === 5 || z === -3;
-        list.push({ x, y: -1, z, d: 1, tone: road ? 'peach' : (rnd() > 0.45 ? 'night' : 'violet'), at: rnd() * 0.3 });
+      // The ground it stands on: streets, and between them quarters of one colour each.
+      const streets = [-9, 9], lanes = [-5, 9];
+      for (let x = -19; x <= 19; x++) for (let z = -11; z <= 15; z++) {
+        const road = streets.includes(x) || lanes.includes(z), quarter = streets.filter((v) => x > v).length + lanes.filter((v) => z > v).length;
+        const shade = clamp(1 - Math.hypot(x, (z - 2) * 1.3) / 5) * 0.55; // the pin's own shadow
+        list.push({ x, y: -1, z, d: 1, tone: (road ? TONES.peach : blend(['night', 'violet'], quarter % 2 ? 0.75 : 0.25).split(',')).map((v) => Math.round(v * (1 - shade))).join(), at: rnd() * 0.3 });
       }
-      return { list, yaw: -0.5, pitch: 0.42, fill: 0.92 };
+      return { list, clean: true, yaw: -0.5, pitch: 0.42, fill: 0.94 };
+    },
+
+    /* The same question and answer in the clean print, for the row it shares. */
+    reply() {
+      const list = [], solid = (t) => TONES[t].join(), mark = new Set(), lines = new Set();
+      read(['..####..', '.######.', '###..###', '##....##', '.....###', '....###.', '...###..', '...##...', '...##...', '........', '...##...', '...##...'], (i, j) => mark.add(`${i + 5},${j + 19}`));
+      for (const [y, end] of [[10, 30], [7, 32], [4, 25]]) for (let x = 17; x <= end; x++) lines.add(`${x},${y}`);
+      const bubble = (x0, y0, w, h, z, tail, body, on, tone, begin) => {
+        const come = begin === 0 ? null : ((t) => { const k = 1 - out(clamp((t - begin) / 0.22)); return { x: 10 * k, y: -4 * k }; });
+        const put = (x, y) => {
+          const d = 2.6;
+          list.push({ x, y, z, d, tone: body(x, y), at: rnd() * 0.35, move: come });
+          if (on.has(`${x},${y}`)) list.push({ x, y, z: z + d, d: 1.2, tone, at: 0, move: come, grow: (t) => out(clamp((t - (begin ? begin + 0.2 + (10 - y) * 0.03 : 0.36) - (x - x0) / w * 0.06) / 0.1)) });
+        };
+        const round = 3.4;
+        for (let x = x0; x < x0 + w; x++) for (let y = y0; y < y0 + h; y++) {
+          const cx = Math.max(0, round - 0.5 - Math.min(x - x0, x0 + w - 1 - x)), cy = Math.max(0, round - 0.5 - Math.min(y - y0, y0 + h - 1 - y));
+          if (Math.hypot(cx, cy) <= round) put(x, y);
+        }
+        tail.forEach(([x, y]) => put(x, y));
+      };
+      const tail = (x, y, dir) => [4, 3, 2, 1].flatMap((n, row) => Array.from({ length: n }, (_, i) => [x + dir * i, y - row]));
+      bubble(0, 17, 18, 16, 0, tail(4, 16, 1), (x, y) => blend(['purple', 'magenta', 'rose'], (y - 13) / 24), mark, solid('ivory'), 0);
+      bubble(14, 1, 22, 13, 4, tail(31, 0, -1), (x, y) => blend(['rose', 'peach', 'peach'], (y + 4) / 14), lines, solid('violet'), 0.5);
+      return { list, clean: true, yaw: -0.42, pitch: 0.3, fill: 0.92 };
     },
 
     /* A customer's question, and the page's answer coming out beside it. */
@@ -322,9 +392,15 @@ function shapes(rnd) {
 /* --- Drawing --------------------------------------------------------------- */
 
 export function sculpture(canvas, name, sign) {
-  const rnd = seeded(name.length * 131 + 7), { list, yaw, pitch, roll = 0, fill, low = 0, over } = shapes(rnd)[name](sign);
+  const rnd = seeded(name.length * 131 + 7), { list, yaw, pitch, roll = 0, fill, low = 0, over, clean } = shapes(rnd)[name](sign);
   const g = canvas.getContext('2d');
   list.forEach((b) => { b.off = [(rnd() - 0.5) * 26, (rnd() - 0.5) * 22, (rnd() - 0.2) * 20]; });
+  // In the clean pieces, a face pressed against a settled neighbour is not drawn at all.
+  if (clean) {
+    const spot = new Map(list.filter((b) => !b.grow).map((b) => [`${b.x},${b.y},${b.z}`, b]));
+    const by = (b, x, y) => { const n = spot.get(`${b.x + x},${b.y + y},${b.z}`); return n && n.d >= b.d && n.move === b.move ? n : null; };
+    list.forEach((b) => { if (!b.grow) b.next = { left: by(b, -1, 0), right: by(b, 1, 0), above: by(b, 0, 1) }; });
+  }
   let W = 0, H = 0, ratio = 1;
   const cr = Math.cos(roll), sr = Math.sin(roll);
 
@@ -362,20 +438,22 @@ export function sculpture(canvas, name, sign) {
     for (const b of list) {
       const came = b.at ? out(clamp((t - b.at * 0.6) / 0.34)) : b.grow ? 1 : out(clamp(t / 0.34)), m = b.move?.(t), full = b.grow ? b.grow(t) : 1;
       if (came < 0.02 || full < 0.02) continue;
-      const k = 1 - came;
+      const k = 1 - came, n = k === 0 && b.next;
+      b.there = k === 0;
       const x = b.x - back[0] + (m?.x || 0) + b.off[0] * k * k, y = b.y - back[1] + (m?.y || 0) + b.off[1] * k * k, z = b.z - back[2] + b.off[2] * k * k;
       const d = b.d * full;
       let alpha = clamp(came * 1.6), ghost = 0;
       if (b.fade) { ghost = ease(clamp((t - b.fade.when) / 0.16)); if (!b.fade.keep) alpha *= 1 - ghost; if (alpha < 0.02) continue; }
       // What is not needed shrinks to a dotted outline of itself.
       const dot = ghost * 0.31;
-      show.push({ x: x + dot, y: y + dot, z: z + dot, d, tone: b.tone, alpha, near: x * X[2] + y * Y[2] + z * 0.001, size: 1 - k * 0.5 - ghost * 0.62 });
+      show.push({ x: x + dot, y: y + dot, z: z + dot, d, tone: b.tone, alpha, near: x * X[2] + y * Y[2] + z * 0.001, size: 1 - k * 0.5 - ghost * 0.62, noSide: (sa > 0 ? n?.left : n?.right)?.there, noTop: n?.above?.there });
     }
     // Column by column from the back, so that no block cuts through another.
     show.sort((p1, p2) => p1.near - p2.near);
+    const skin = (tone, which) => (clean ? cleanFace(tone, which) : face(tone, which, print));
     const side = (img, px, py, ux, uy, vx, vy) => {
       // The canvas is told where the face's corner is and where its two edges run.
-      const [m0, m1, m2, m3, m4, m5] = base, f = 1.015 / CELL;
+      const [m0, m1, m2, m3, m4, m5] = base, f = 1.015 / img.width;
       ux *= f; uy *= f; vx *= f; vy *= f;
       g.setTransform(m0 * ux + m2 * uy, m1 * ux + m3 * uy, m0 * vx + m2 * vy, m1 * vx + m3 * vy, m0 * px + m2 * py + m4, m1 * px + m3 * py + m5);
       g.drawImage(img, 0, 0);
@@ -387,11 +465,11 @@ export function sculpture(canvas, name, sign) {
       const xs = sa > 0 ? b.x : x1; // the side that faces us
       let c = at(xs, y1, sa > 0 ? b.z : z1);
       const dir = sa > 0 ? 1 : -1;
-      side(face(b.tone, 'side', print), c[0], c[1], Z[0] * b.d * s * dir, Z[1] * b.d * s * dir, -Y[0] * s, -Y[1] * s);
+      if (!b.noSide) side(skin(b.tone, 'side'), c[0], c[1], Z[0] * b.d * s * dir, Z[1] * b.d * s * dir, -Y[0] * s, -Y[1] * s);
       c = at(b.x, y1, b.z);
-      side(face(b.tone, 'top', print), c[0], c[1], X[0] * s, X[1] * s, Z[0] * b.d * s, Z[1] * b.d * s);
+      if (!b.noTop) side(skin(b.tone, 'top'), c[0], c[1], X[0] * s, X[1] * s, Z[0] * b.d * s, Z[1] * b.d * s);
       c = at(b.x, y1, z1);
-      side(face(b.tone, 'front', print), c[0], c[1], X[0] * s, X[1] * s, -Y[0] * s, -Y[1] * s);
+      side(skin(b.tone, 'front'), c[0], c[1], X[0] * s, X[1] * s, -Y[0] * s, -Y[1] * s);
     }
     g.globalAlpha = 1;
     // Anything drawn flat on the piece's front, in blocks, at the depth it asks for.
