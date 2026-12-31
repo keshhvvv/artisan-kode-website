@@ -120,6 +120,7 @@ What our guarantee covers is set out in section 8 of the
 - [AI development]({{base}}/ai-development.html): custom AI tools built on your own information.
 - [FAQ]({{base}}/faq.html): questions and full answers.
 - [Articles]({{base}}/articles.html): guides, newest first.
+- [Clients]({{base}}/clients.html): who we have worked with and what we built for each.
 - [About]({{base}}/about.html): who we are and how we work.
 - [Keshav Tyagi]({{base}}/keshav-tyagi.html): founder of Artisan Kode.
 - [Artisan Code or Artisan Kode?]({{base}}/artisan-code-or-artisan-kode.html): what each name means.

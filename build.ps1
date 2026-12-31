@@ -152,6 +152,7 @@ $SITEMAP = [ordered]@{
     'ai-search-optimisation' = @('monthly', '0.7')
     'ai-automations'         = @('monthly', '0.7')
     'app-development'        = @('monthly', '0.7')
+    'clients'                = @('monthly', '0.7')
     'ai-development'         = @('monthly', '0.7')
     'ai-visibility-gurugram' = @('monthly', '0.7')
     'web-development-gurugram' = @('monthly', '0.7')

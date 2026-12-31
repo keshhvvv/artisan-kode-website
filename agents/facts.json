@@ -158,6 +158,12 @@
       "about": "App development company in Gurgaon (Gurugram) for small businesses across India: booking, ordering and staff apps, planned around one job and in your name."
     },
     {
+      "id": "clients",
+      "url": "https://artisankode.com/clients.html",
+      "markdown": "https://artisankode.com/md/clients.md",
+      "about": "The clients of Artisan Kode and what we built for each: MedLinks Capital in Toronto, ZERONE in India and Canada, and Vinamravaani. Open each website and see."
+    },
+    {
       "id": "ai-development",
       "url": "https://artisankode.com/ai-development.html",
       "markdown": "https://artisankode.com/md/ai-development.md",

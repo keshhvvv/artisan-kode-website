@@ -119,6 +119,8 @@ Builds and audits are paid 50% to start and 50% at handover. Tax is added where 
 - [ZERONE](https://zerone.org.in/) : An investment house working across India and Canada. We designed and built its website.
 - [Vinamravaani](https://vinamravaani.com/) : The website of the followers of Muni Shri Vinamra Sagar Ji Maharaj, sharing his talks.
 
+[See what we built for them](https://artisankode.com/clients.html)
+
 ## You see what we check, what we fix and what moves.
 
 Real answers from the assistants your customers use, and the fixes made by hand. On a monthly plan, a one-page report shows what moved and what did not. If we get something wrong, we put it right at no cost.

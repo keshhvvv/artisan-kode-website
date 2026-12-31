@@ -676,3 +676,23 @@ html:not(.js) .pop-text { color: var(--mist); }
 .clients__list p { max-width: 46ch; color: var(--text-soft); }
 .clients__list li:hover strong { color: var(--peach); }
 @media (min-width: 900px) { .clients__list li { grid-template-columns: 7fr 5fr; align-items: center; } }
+.clients__more { margin-top: var(--sp-md); }
+
+/* The clients page: each website on a computer and on a phone, then what was built. */
+.builts { display: grid; gap: clamp(4rem, 8vw, 7rem); }
+.built__shots { position: relative; display: block; padding: 0 6% 7% 0; }
+.built__shots img { display: block; height: auto; border: 1px solid var(--line-strong); }
+.built__wide { width: 100%; border-radius: 10px; }
+.built__phone { position: absolute; right: 0; bottom: 0; width: 19%; border-radius: clamp(10px, 1.6vw, 22px); box-shadow: 0 0 0 clamp(3px, 0.45vw, 6px) #050308, 0 24px 60px rgb(0 0 0 / 0.6); }
+.built__text { display: grid; gap: var(--sp-lg); margin-top: var(--sp-lg); }
+.built__text h2 { font-size: var(--fs-3xl); }
+.built__text .lead { margin-block: 0.8rem 1.2rem; max-width: 34ch; }
+.built__text h3 { color: var(--ivory); }
+.built__text ul { margin-top: 0.4rem; }
+.built__text li { padding-block: 0.9rem; border-bottom: 1px solid var(--line); color: var(--text-soft); max-width: 60ch; }
+.built__text li:last-child { border-bottom: 0; }
+@media (min-width: 900px) { .built__text { grid-template-columns: 5fr 6fr; } }
+@media (max-width: 599px) { .built__shots { padding: 0 0 22% 0; } .built__phone { width: 27%; right: 4%; } }
+.built--left .built__shots { padding-inline: 6% 0; }
+.built--left .built__phone { right: auto; left: 0; }
+@media (max-width: 599px) { .built--left .built__shots { padding-inline: 0; } .built--left .built__phone { left: 4%; } }
