@@ -111,6 +111,8 @@ Builds and audits are paid 50% to start and 50% at handover. Tax is added where 
 
 - Vinamravaani : The website of the followers of Muni Shri Vinamra Sagar Ji Maharaj, sharing his talks.
 
+See what we built for them
+
 ### You see what we check, what we fix and what moves.
 
 Real answers from the assistants your customers use, and the fixes made by hand. On a monthly plan, a one-page report shows what moved and what did not. If we get something wrong, we put it right at no cost.
@@ -1106,6 +1108,53 @@ Tell us about it
 ---
 
 
+## Our clients : See the work for yourself.
+
+Page: https://artisankode.com/clients.html
+
+Three clients, three very different websites. Here is who each one is and what we built. All three are live, so open them on your phone and judge.
+
+### MedLinks Capital
+
+A private investment firm in Toronto, Canada, working in health, technology and infrastructure.
+Visit medlinkscapital.com
+
+#### What we built
+
+- A website that says who the firm is, what it invests in and who leads it, each on its own page.
+- A separate page for every news story, so each one can be found and shared by itself.
+- The facts labelled for Google, and a plain-text copy of the main pages for AI assistants.
+
+### ZERONE
+
+An investment house working across India and Canada, with its own sales and research teams.
+Visit zerone.org.in
+
+#### What we built
+
+- A website designed and coded for them, opening on a city at night with the time in Gurugram and Toronto.
+- One page for each question a founder asks: what the house does, what it studies and where to find it.
+- Every page also in plain text, so AI assistants get the same facts as visitors.
+
+### Vinamravaani
+
+The followers of Muni Shri Vinamra Sagar Ji Maharaj, who share his life, talks and sayings.
+Visit vinamravaani.com
+
+#### What we built
+
+- A website entirely in Hindi that can be kept on a phone’s home screen like an app.
+- His talks arranged by subject and year, and his sayings ready to save as pictures and send to family.
+- A guide in Hindi and English, so the followers can add a new talk or event themselves.
+
+### Yours could be next.
+
+Tell us what your business does. We will tell you what your customers and AI assistants see today, and what we would build.
+Tell us about your business
+
+---
+
+
 ## AI development company in Gurgaon (Gurugram) : Useful AI, built around your own work.
 
 Page: https://artisankode.com/ai-development.html
@@ -2006,7 +2055,7 @@ We will not show you a made-up visibility score or a fabricated case study. When
 ### We are new.
 
 Artisan Kode was founded in 2026 in Gurugram and isn’t connected to any earlier business that used the name or domain.
-Artisan Kode is a young studio with a short list of clients: MedLinks Capital, ZERONE and Vinamravaani. We are not going to invent testimonials to make it look longer.
+Artisan Kode is a young studio with a short list of clients : MedLinks Capital, ZERONE and Vinamravaani. We are not going to invent testimonials to make it look longer.
 What we also offer is evidence you can check before you commit: a free presence check that is genuinely useful on its own, a written scope before any money changes hands, fixed prices published openly on this site rather than quoted on request, and before-and-after records with the exact prompts so you can verify the result yourself.
 If that is not enough to go on, the free check costs you nothing and commits you to nothing. Start there and judge the work.
 
