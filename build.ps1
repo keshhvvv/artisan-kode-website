@@ -100,13 +100,13 @@ $LINES = [ordered]@{
 
 $PLANS = [ordered]@{
     'snapshot'      = @{ Name = 'Lens Snapshot';  Amount = 0;     Usd = 0;    Monthly = $false }
-    'lens-audit'    = @{ Name = 'Lens Audit';     Amount = 14999; Usd = 499;  Monthly = $false }
-    'launch-basics' = @{ Name = 'Launch Basics';  Amount = 11999; Usd = 349;  Monthly = $false }
-    'launch-setup'  = @{ Name = 'Launch Setup';   Amount = 24999; Usd = 899;  Monthly = $false }
-    'launch-plus'   = @{ Name = 'Launch Plus';    Amount = 44999; Usd = 1799; Monthly = $false }
-    'orbit-watch'   = @{ Name = 'Orbit Watch';    Amount = 2499;  Usd = 99;   Monthly = $true  }
-    'orbit-partner' = @{ Name = 'Orbit Partner';  Amount = 7999;  Usd = 349;  Monthly = $true  }
-    'orbit-growth'  = @{ Name = 'Orbit Growth';   Amount = 17999; Usd = 699;  Monthly = $true  }
+    'lens-audit'    = @{ Name = 'Lens Audit';     Amount = 22999; Usd = 599;  Monthly = $false }
+    'launch-basics' = @{ Name = 'Launch Basics';  Amount = 18999; Usd = 449;  Monthly = $false }
+    'launch-setup'  = @{ Name = 'Launch Setup';   Amount = 35999; Usd = 1199; Monthly = $false }
+    'launch-plus'   = @{ Name = 'Launch Plus';    Amount = 61999; Usd = 2299; Monthly = $false }
+    'orbit-watch'   = @{ Name = 'Orbit Watch';    Amount = 4999;  Usd = 149;  Monthly = $true  }
+    'orbit-partner' = @{ Name = 'Orbit Partner';  Amount = 12999; Usd = 449;  Monthly = $true  }
+    'orbit-growth'  = @{ Name = 'Orbit Growth';   Amount = 24999; Usd = 899;  Monthly = $true  }
     # No published price (Keshav, 1 January 2027): we talk first, then quote.
     'custom'        = @{ Name = 'Custom work';    Amount = $null; Usd = $null; Monthly = $false; Quote = $true }
 }
@@ -116,7 +116,7 @@ $PLANS = [ordered]@{
 $CREDIT_DAYS = 30
 
 # How much of the audit fee comes off, as {{credit}}. In dollars it is the whole fee.
-$CREDIT = @{ Amount = 7500; Usd = 499 }
+$CREDIT = @{ Amount = 7500; Usd = 599 }
 
 # key, label, url - the desktop navigation
 $NAV = @(
