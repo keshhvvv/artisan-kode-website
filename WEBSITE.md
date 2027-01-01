@@ -294,7 +294,7 @@ If you add content later, keep both of these true.
 
 ## Prices and plan names
 
-**All of them live in one place: `$LINES`, `$PLANS` and `$CREDIT_DAYS` near the
+**All of them live in one place: `$LINES`, `$PLANS`, `$CREDIT` and `$CREDIT_DAYS` near the
 top of `build.ps1`.** Change a name or an amount there, run `build.ps1`, and
 every page and the contact form follow.
 
@@ -317,9 +317,10 @@ if a page asks for a plan that does not exist.
 | Key | Now |
 |---|---|
 | `snapshot` | Lens Snapshot, free |
-| `lens-audit` | Lens Audit, ₹9,999 or $499, taken off Launch Setup or Launch Plus started within 30 days |
-| `launch-basics` / `launch-setup` / `launch-plus` | ₹7,999 / ₹14,999 / ₹24,999, or $349 / $899 / $1,799 |
-| `orbit-watch` / `orbit-partner` / `orbit-growth` | ₹2,499 / ₹4,999 / ₹9,999, or $99 / $349 / $699, a month |
+| `lens-audit` | Lens Audit, ₹14,999 or $499. ₹7,500 or the full $499 (`{{credit}}`) comes off Launch Setup or Launch Plus started within 30 days |
+| `launch-basics` / `launch-setup` / `launch-plus` | ₹11,999 / ₹24,999 / ₹44,999, or $349 / $899 / $1,799 |
+| `orbit-watch` / `orbit-partner` / `orbit-growth` | ₹2,499 / ₹7,999 / ₹17,999, or $99 / $349 / $699, a month |
+| `custom` | Custom work, no published price (Keshav, 1 January 2027): we talk, then quote |
 
 What each plan includes is written on `pricing.html`, and again in short in
 `_src/schema/` and `_src/llms.txt`.

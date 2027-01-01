@@ -68,7 +68,7 @@ of the answer or get it wrong.
 - **{{name:orbit-partner}}**: weekly tracking, 25 questions, 5 rivals, a monthly report
   and call, four fixes a month.
 - **{{name:orbit-growth}}**: up to two locations, 50 questions, two new website pages a
-  month, listings work, a WhatsApp enquiry assistant.
+  month and listings work.
 - **{{name:custom}}**: four or more locations, an online shop, several automations that
   work together, or about 50 hours of work and up.
 

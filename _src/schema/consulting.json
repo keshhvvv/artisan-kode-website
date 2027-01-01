@@ -50,7 +50,7 @@
       {
         "@type": "Offer",
         "name": "{{name:lens-audit}}",
-        "description": "Forty customer questions on Google, ChatGPT, Gemini and Perplexity, compared with rivals, with the sites the answers draw on, wrong facts traced to their source and a written 90-day plan. The fee comes off {{name:launch-setup}} or {{name:launch-plus}} started within {{credit_days}} days.",
+        "description": "Forty customer questions on Google, ChatGPT, Gemini and Perplexity, compared with rivals, with the sites the answers draw on, wrong facts traced to their source and a written 90-day plan. It earns a credit off {{name:launch-setup}} or {{name:launch-plus}} started within {{credit_days}} days.",
         "url": "{{base}}/pricing.html#lens-audit",
         "availability": "https://schema.org/InStock"
       }

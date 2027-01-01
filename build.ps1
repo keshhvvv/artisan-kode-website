@@ -100,20 +100,23 @@ $LINES = [ordered]@{
 
 $PLANS = [ordered]@{
     'snapshot'      = @{ Name = 'Lens Snapshot';  Amount = 0;     Usd = 0;    Monthly = $false }
-    'lens-audit'    = @{ Name = 'Lens Audit';     Amount = 9999;  Usd = 499;  Monthly = $false }
-    'launch-basics' = @{ Name = 'Launch Basics';  Amount = 7999;  Usd = 349;  Monthly = $false }
-    'launch-setup'  = @{ Name = 'Launch Setup';   Amount = 14999; Usd = 899;  Monthly = $false }
-    'launch-plus'   = @{ Name = 'Launch Plus';    Amount = 24999; Usd = 1799; Monthly = $false }
+    'lens-audit'    = @{ Name = 'Lens Audit';     Amount = 14999; Usd = 499;  Monthly = $false }
+    'launch-basics' = @{ Name = 'Launch Basics';  Amount = 11999; Usd = 349;  Monthly = $false }
+    'launch-setup'  = @{ Name = 'Launch Setup';   Amount = 24999; Usd = 899;  Monthly = $false }
+    'launch-plus'   = @{ Name = 'Launch Plus';    Amount = 44999; Usd = 1799; Monthly = $false }
     'orbit-watch'   = @{ Name = 'Orbit Watch';    Amount = 2499;  Usd = 99;   Monthly = $true  }
-    'orbit-partner' = @{ Name = 'Orbit Partner';  Amount = 4999;  Usd = 349;  Monthly = $true  }
-    'orbit-growth'  = @{ Name = 'Orbit Growth';   Amount = 9999;  Usd = 699;  Monthly = $true  }
-    # A starting price: the page says "from", and the quote follows the audit.
-    'custom'        = @{ Name = 'Custom work';    Amount = 40000; Usd = 2500; Monthly = $false; From = $true }
+    'orbit-partner' = @{ Name = 'Orbit Partner';  Amount = 7999;  Usd = 349;  Monthly = $true  }
+    'orbit-growth'  = @{ Name = 'Orbit Growth';   Amount = 17999; Usd = 699;  Monthly = $true  }
+    # No published price (Keshav, 1 January 2027): we talk first, then quote.
+    'custom'        = @{ Name = 'Custom work';    Amount = $null; Usd = $null; Monthly = $false; Quote = $true }
 }
 
 # How long the audit fee stays creditable against Launch Setup or Launch Plus, in
 # days. It never applies to Launch Basics, which costs less than the audit.
 $CREDIT_DAYS = 30
+
+# How much of the audit fee comes off, as {{credit}}. In dollars it is the whole fee.
+$CREDIT = @{ Amount = 7500; Usd = 499 }
 
 # key, label, url - the desktop navigation
 $NAV = @(
@@ -224,6 +227,7 @@ function Expand-PlanTokens {
     if (-not $Text -or $Text.IndexOf('{{') -lt 0) { return $Text }
 
     $Text = $Text.Replace('{{credit_days}}', [string]$CREDIT_DAYS)
+    if ($Text.Contains('{{credit}}')) { $Text = $Text.Replace('{{credit}}', (Format-Price $CREDIT -Html:$Html)) }
     return [regex]::Replace($Text, '\{\{(line|name|price|amount|usd|per):([a-z-]+)\}\}', {
         param($m)
         $kind = $m.Groups[1].Value; $key = $m.Groups[2].Value
@@ -233,6 +237,7 @@ function Expand-PlanTokens {
         }
         if (-not $PLANS.Contains($key)) { throw "Unknown plan '$key' in $Where" }
         $p = $PLANS[$key]
+        if ($p.Quote -and $kind -in @('price', 'amount', 'usd')) { throw "'$key' has no published price, asked for in $Where" }
         switch ($kind) {
             'name'   { return $p.Name }
             'price'  { return (Format-Price $p -Html:$Html) }
@@ -422,11 +427,11 @@ function Get-PlanOptionsHtml {
     <# The choices in the contact form's "What are you interested in". #>
     $rows = foreach ($key in $PLANS.Keys) {
         $p = $PLANS[$key]
+        if ($p.Quote) { '<option value="{0}">{1}</option>' -f $key, $p.Name; continue }
         if ($p.Amount -eq 0) { '<option value="{0}">{1} (free)</option>' -f $key, $p.Name; continue }
         $per = if ($p.Monthly) { ' a month' } else { '' }
-        $from = if ($p.From) { 'from ' } else { '' }
         # An option cannot hold markup, so main.js puts the right price in.
-        '<option value="{0}" data-inr="{1}, {5}{2}{4}" data-usd="{1}, {5}{3}{4}">{1}</option>' -f $key, $p.Name, (Format-Inr $p.Amount), (Format-Usd $p.Usd), $per, $from
+        '<option value="{0}" data-inr="{1}, {2}{4}" data-usd="{1}, {3}{4}">{1}</option>' -f $key, $p.Name, (Format-Inr $p.Amount), (Format-Usd $p.Usd), $per
     }
     return ($rows -join "`n              ")
 }

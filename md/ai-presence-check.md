@@ -25,7 +25,7 @@ Nothing, unless you want it to. If the check shows gaps, these are the next step
 
 ### Lens Audit
 
-Forty questions, four places, your rivals and a 90-day plan. Its price comes off Launch Setup or Launch Plus.
+Forty questions, four places, your rivals and a 90-day plan. It earns a credit towards Launch Setup or Launch Plus.
 
 ### Launch builds
 

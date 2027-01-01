@@ -41,7 +41,7 @@
       {
         "@type": "Offer",
         "name": "{{name:lens-audit}}",
-        "description": "Forty customer questions on Google, ChatGPT, Gemini and Perplexity, compared with rivals, with the sites the answers draw on, wrong facts traced to their source and a written 90-day plan. The fee comes off {{name:launch-setup}} or {{name:launch-plus}} started within {{credit_days}} days.",
+        "description": "Forty customer questions on Google, ChatGPT, Gemini and Perplexity, compared with rivals, with the sites the answers draw on, wrong facts traced to their source and a written 90-day plan. It earns a credit off {{name:launch-setup}} or {{name:launch-plus}} started within {{credit_days}} days.",
         "url": "{{base}}/pricing.html#lens-audit",
         "availability": "https://schema.org/InStock"
       },
@@ -83,14 +83,14 @@
       {
         "@type": "Offer",
         "name": "{{name:orbit-growth}}",
-        "description": "Everything in {{name:orbit-partner}} for up to two locations: 50 questions, two new website pages a month, ongoing listings work and a WhatsApp enquiry assistant.",
+        "description": "Everything in {{name:orbit-partner}} for up to two locations: 50 questions, two new website pages a month and ongoing listings work.",
         "url": "{{base}}/pricing.html#orbit-growth",
         "availability": "https://schema.org/InStock"
       },
       {
         "@type": "Offer",
         "name": "{{name:custom}}",
-        "description": "For four or more locations, an online shop, several automations that work together, or about 50 hours of work and up. A starting price; quoted in writing after the {{name:lens-audit}}.",
+        "description": "For four or more locations, an online shop, several automations that work together, or about 50 hours of work and up. No set price: we talk first, and quote in writing after the {{name:lens-audit}}.",
         "url": "{{base}}/pricing.html#custom",
         "availability": "https://schema.org/InStock"
       }

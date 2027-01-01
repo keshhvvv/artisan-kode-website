@@ -54,7 +54,7 @@ It looks after how your business shows up when people ask AI. We find out where 
 
 ### What does the paid audit add to the free check?
 
-Forty questions instead of three, asked on Google, ChatGPT, Gemini and Perplexity. It compares you with your rivals, lists the sites the answers lean on, traces wrong facts to their source, and ends in a written 90-day plan. Its price is on the [pricing page](https://artisankode.com/pricing.html#lens-audit) and comes off Launch Setup or Launch Plus if you start it within 30 days.
+Forty questions instead of three, asked on Google, ChatGPT, Gemini and Perplexity. It compares you with your rivals, lists the sites the answers lean on, traces wrong facts to their source, and ends in a written 90-day plan. Its price is on the [pricing page](https://artisankode.com/pricing.html#lens-audit) and it earns a credit off Launch Setup or Launch Plus if you start it within 30 days.
 
 ### What does the monthly tracking cover?
 

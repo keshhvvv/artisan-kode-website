@@ -93,7 +93,7 @@ Begin with the free check. If it shows gaps, you know the price of closing them 
 
 The full picture, and a plan you can act on.
 
-Forty customer questions put to Google, ChatGPT, Gemini and Perplexity, your rivals side by side, and a written 90-day plan. Start Launch Setup or Launch Plus within 30 days and the fee comes off its price.
+Forty customer questions put to Google, ChatGPT, Gemini and Perplexity, your rivals side by side, and a written 90-day plan. Start Launch Setup or Launch Plus within 30 days and you get a credit off its price.
 
 [Everything it includes](https://artisankode.com/pricing.html#lens-audit)
 

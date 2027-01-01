@@ -33,7 +33,7 @@
       {
         "@type": "Offer",
         "name": "{{name:orbit-growth}}",
-        "description": "Everything in {{name:orbit-partner}} for up to two locations: 50 questions, two new website pages a month, ongoing listings work and a WhatsApp enquiry assistant.",
+        "description": "Everything in {{name:orbit-partner}} for up to two locations: 50 questions, two new website pages a month and ongoing listings work.",
         "url": "{{base}}/pricing.html#orbit-growth",
         "availability": "https://schema.org/InStock"
       }

@@ -22,7 +22,7 @@ Free. Within 24 hours.
 
 Forty questions across Google, ChatGPT, Gemini and Perplexity, compared with your rivals, and a 90-day plan in order. Skip this if the check already makes the answer obvious.
 
-Lens Audit. Its fee is taken off Launch Setup or Launch Plus started within 30 days. [Consulting](https://artisankode.com/consulting.html)
+Lens Audit. It earns a credit off Launch Setup or Launch Plus started within 30 days. [Consulting](https://artisankode.com/consulting.html)
 
 -
 
