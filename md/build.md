@@ -48,7 +48,7 @@ Local pages. Gurugram (Gurgaon): [websites](https://artisankode.com/web-developm
 
 ## Three sizes.
 
-Fixed prices, half to start and half at handover. Had an audit in the last 30 days? Its fee comes off Launch Setup or Launch Plus.
+Fixed prices, half to start and half at handover. Had an audit in the last 30 days? It earns a credit off Launch Setup or Launch Plus.
 
 ### Launch Basics
 

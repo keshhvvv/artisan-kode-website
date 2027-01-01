@@ -11,7 +11,7 @@ Start with the free one. It tells you whether the full audit is worth your money
 What the free Snapshot and the paid audit include
 | | Lens Snapshot | Lens Audit |
 | --- | --- | --- |
-| Price | Free | [See pricing](https://artisankode.com/pricing.html#lens-audit). Taken off Launch Setup or Launch Plus started within 30 days |
+| Price | Free | [See pricing](https://artisankode.com/pricing.html#lens-audit). Earns a credit off Launch Setup or Launch Plus started within 30 days |
 | Customer questions we ask | 3 | 40 |
 | Where we ask them | ChatGPT and Gemini | Google, ChatGPT, Gemini and Perplexity |
 | Your rivals | Whoever the answers name | Compared with you, question by question |
@@ -53,7 +53,7 @@ Businesses with more at stake in one decision: several services, more than one l
 
 ### How does the credit work?
 
-If you start Launch Setup or Launch Plus within 30 days of receiving the audit, what you paid for the audit comes off the price of that plan. Launch Basics costs less than the audit, so the credit does not apply to it.
+If you start Launch Setup or Launch Plus within 30 days of receiving the audit, the credit shown on the [pricing page](https://artisankode.com/pricing.html#lens-audit) comes off the price of that plan. Launch Basics costs less than the audit, so the credit does not apply to it.
 
 ### Do I have to hire you afterwards?
 

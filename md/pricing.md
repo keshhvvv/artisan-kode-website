@@ -25,14 +25,14 @@ Free
 
 The full picture and a plan. Best for bigger or busier businesses.
 
-$499 international (India: ₹9,999)
+$499 international (India: ₹14,999)
 
 - 40 customer questions on Google, ChatGPT, Gemini and Perplexity
 - Your rivals, compared question by question
 - The sites AI leans on for your trade and area
 - Wrong facts about you, traced to their source
 - A written 90-day plan, in order
-- Taken off Launch Setup or Launch Plus started within 30 days
+- $499 international (India: ₹7,500) off Launch Setup or Launch Plus started within 30 days
 
 [Ask for the audit](https://artisankode.com/contact.html?package=lens-audit)
 
@@ -44,7 +44,7 @@ Paid once. Half to start, half at handover. [About our builds](https://artisanko
 
 Your Google profile, done properly.
 
-$349 international (India: ₹7,999)
+$349 international (India: ₹11,999)
 
 - Google Business Profile claimed, verified and completed
 - The right categories, services, hours and areas
@@ -59,7 +59,7 @@ Where we suggest most businesses start building
 
 Everything AI reads about you, set up together.
 
-$899 international (India: ₹14,999)
+$899 international (India: ₹24,999)
 
 - Everything in Launch Basics
 - A simple way to ask customers for reviews
@@ -74,7 +74,7 @@ $899 international (India: ₹14,999)
 
 Setup, with room to say more.
 
-$1,799 international (India: ₹24,999)
+$1,799 international (India: ₹44,999)
 
 - Everything in Launch Setup
 - A fuller website of up to five pages
@@ -107,7 +107,7 @@ Tracking and fixing together
 
 We watch, we tell you, and we keep improving it.
 
-$349 international (India: ₹4,999) a month
+$349 international (India: ₹7,999) a month
 
 - 25 customer questions, tracked every week
 - You and 5 rivals
@@ -120,13 +120,12 @@ $349 international (India: ₹4,999) a month
 
 For more than one location, or more to win.
 
-$699 international (India: ₹9,999) a month
+$699 international (India: ₹17,999) a month
 
 - Everything in Orbit Partner
 - 50 customer questions, up to two locations
 - Two new pages for your website each month
 - Ongoing work on your listings
-- A WhatsApp assistant for common enquiries
 
 [Ask about Orbit Growth](https://artisankode.com/contact.html?package=orbit-growth)
 
@@ -140,7 +139,7 @@ Tax, where it applies. Domain and hosting, which you pay directly in your own na
 
 ### Quoted separately
 
-Custom work, from $2,500 international (India: ₹40,000) , after the audit. One simple [automation](https://artisankode.com/ai-automations.html) needs no audit.
+Custom work, after we talk and the audit is done. One simple [automation](https://artisankode.com/ai-automations.html) needs no audit.
 
 ### Our commitment
 
@@ -148,7 +147,7 @@ Everything in your scope, done properly. If we get something wrong, we fix it at
 
 ## Bigger than a plan?
 
-Custom work starts at $2,500 international (India: ₹40,000) . You get one written price before anything begins.
+We talk it through first. Then you get one written price, before anything begins.
 
 We quote after the Lens Audit, so the price rests on what we found and not on a guess. The same 50% in advance and 50% on handover applies.
 
@@ -176,18 +175,18 @@ Which plan suits which situation
 | If this sounds like you | Start here | Price |
 | --- | --- | --- |
 | I have no idea what AI says about us | Lens Snapshot | Free |
-| Our Google listing is missing, half done or not ours | Launch Basics | $349 international (India: ₹7,999) |
-| Customers find our rivals and not us | Launch Setup | $899 international (India: ₹14,999) |
-| We need a proper website as well | Launch Plus | $1,799 international (India: ₹24,999) |
-| We are bigger, and want evidence before we spend | Lens Audit | $499 international (India: ₹9,999) |
-| It is all set up, and we want it to stay right | Orbit Partner | $349 international (India: ₹4,999) a month |
-| We have many locations, a shop, or several systems to connect | Lens Audit, then a custom quote | $499 international (India: ₹9,999) , then from $2,500 international (India: ₹40,000) |
+| Our Google listing is missing, half done or not ours | Launch Basics | $349 international (India: ₹11,999) |
+| Customers find our rivals and not us | Launch Setup | $899 international (India: ₹24,999) |
+| We need a proper website as well | Launch Plus | $1,799 international (India: ₹44,999) |
+| We are bigger, and want evidence before we spend | Lens Audit | $499 international (India: ₹14,999) |
+| It is all set up, and we want it to stay right | Orbit Partner | $349 international (India: ₹7,999) a month |
+| We have many locations, a shop, or several systems to connect | Lens Audit, then a custom quote | $499 international (India: ₹14,999) , then a written quote |
 
 ## The commercial detail.
 
 ### How does the audit credit work?
 
-Start Launch Setup or Launch Plus within 30 days of receiving your audit, and what you paid for the audit comes off the price of that plan. Launch Basics costs less than the audit, so the credit does not apply to it.
+Start Launch Setup or Launch Plus within 30 days of receiving your audit, and $499 international (India: ₹7,500) comes off the price of that plan. Launch Basics costs less than the audit, so the credit does not apply to it.
 
 ### Why 50% in advance?
 

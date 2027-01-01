@@ -16,7 +16,7 @@ Before any work begins you receive a written scope: what we are doing, what it c
 
 Fifty per cent of the agreed fee is payable in advance and work begins once it is received. The remaining fifty per cent is payable on handover. Monthly Orbit plans are billed monthly in advance and may be cancelled at any time with no notice period; cancelling stops the next bill and does not refund the current month.
 
-If you start Launch Setup or Launch Plus within 30 days of receiving a Lens Audit, the fee you paid for the audit is taken off the price of that plan. The credit does not apply to Launch Basics. It can only be used once and is not paid out in cash.
+If you start Launch Setup or Launch Plus within 30 days of receiving a Lens Audit, a credit is taken off the price of that plan. Its amount is the one shown on our [pricing page](https://artisankode.com/pricing.html#lens-audit) on the day you order the audit. The credit does not apply to Launch Basics. It can only be used once and is not paid out in cash.
 
 Prices are in Indian rupees for businesses in India and in US dollars for businesses everywhere else, and are before tax, which in India means GST. The currency and amount on your quotation are the ones that apply. Any applicable taxes are shown on your quotation and invoice. Domain registration and hosting fees are not included and are paid by you directly to those providers.
 
