@@ -128,6 +128,7 @@ What our guarantee covers is set out in section 8 of the
 
 ## Articles
 
+- [How do I get ChatGPT to recommend my business?](https://artisankode.com/get-recommended-by-chatgpt.html): What ChatGPT and Google's AI answers seem to look for when they name local businesses, and the six things a small business can put right.
 - [We checked 121 Gurgaon business websites. Here is what AI can’t find on them.](https://artisankode.com/gurgaon-business-websites-ai-study.html): We checked 121 Gurgaon business websites the way an AI assistant does. The door is open on nearly all of them. The hours and prices are often missing.
 - [How much does a website cost in India?](https://artisankode.com/website-cost-in-india.html): What a small business website costs in India, what changes the price, the yearly costs people forget, and seven questions to ask before you pay.
 - [What is Artisan Kode, and why was it made?](https://artisankode.com/what-is-artisan-kode.html): Artisan Kode is a consultancy that helps businesses build their presence in the AI era. Founder Keshav Tyagi on the meeting that led to it and what it does.
