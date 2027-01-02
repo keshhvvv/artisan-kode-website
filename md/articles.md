@@ -2,6 +2,12 @@
 
 Plain guides to how AI and search describe your business, and what to do about it.
 
+## [How do I get ChatGPT to recommend my business?](https://artisankode.com/get-recommended-by-chatgpt.html)
+
+What ChatGPT and Google's AI answers seem to look for when they name local businesses, and the six things a small business can put right.
+
+2 January 2027
+
 ## [We checked 121 Gurgaon business websites. Here is what AI can’t find on them.](https://artisankode.com/gurgaon-business-websites-ai-study.html)
 
 We checked 121 Gurgaon business websites the way an AI assistant does. The door is open on nearly all of them. The hours and prices are often missing.
